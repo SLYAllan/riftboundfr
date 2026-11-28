@@ -58,10 +58,15 @@ type Ronde = { id: number; round_number: number; status: string };
  * finie.
  */
 export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeClassement: number | null; coupe: number } {
-  const e = evenement as { tournament_phases?: { round_type?: string; rounds?: Ronde[]; rank_required_to_enter_phase?: number | null }[]; top_cut_size?: number | null };
+  const e = evenement as { tournament_phases?: { round_type?: string; rounds?: Ronde[]; number_of_rounds?: number | null; rank_required_to_enter_phase?: number | null }[]; top_cut_size?: number | null };
   if (!Array.isArray(e?.tournament_phases)) throw new Error(FORME);
-  const suisses = e.tournament_phases
-    .filter((p) => p.round_type === "SWISS" && Array.isArray(p.rounds))
+  const phasesSuisses = e.tournament_phases.filter((p) => p.round_type === "SWISS" && Array.isArray(p.rounds));
+  // Une phase n'est finie que si toutes ses rondes prévues existent et sont finies : UVS ne
+  // crée peut-être une ronde qu'en l'appariant, et entre deux rondes la dernière listée est
+  // finie alors que la phase continue. Une conversion lue là serait fausse, à l'antenne.
+  const finie = (p: (typeof phasesSuisses)[number]) =>
+    (p.rounds as Ronde[]).every((r) => r.status === "COMPLETE") && (typeof p.number_of_rounds !== "number" || (p.rounds as Ronde[]).length >= p.number_of_rounds);
+  const suisses = phasesSuisses
     .flatMap((p) => p.rounds as Ronde[])
     .filter((r) => typeof r.id === "number" && typeof r.round_number === "number")
     .sort((a, b) => a.round_number - b.round_number);
@@ -72,7 +77,7 @@ export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeC
   const elimination = e.tournament_phases.find((p) => p.round_type !== "SWISS" && typeof p.rank_required_to_enter_phase === "number");
   return {
     rondeChamp: suisses[0].id,
-    rondeClassement: derniere.status === "COMPLETE" ? derniere.id : null,
+    rondeClassement: phasesSuisses.every(finie) ? derniere.id : null,
     coupe: typeof e.top_cut_size === "number" ? e.top_cut_size : (elimination?.rank_required_to_enter_phase ?? 0),
   };
 }
@@ -141,5 +146,48 @@ export function metagameManuel(lignes: LigneManuelle[]): Metagame {
     lignes: trier(lignes.filter((l) => l.joueurs > 0).map((l) => ({ legende: l.legende, joueurs: l.joueurs, part: l.joueurs / total, conversion: null }))),
     total,
     inconnues: 0,
+  };
+}
+
+/**
+ * Une mémoire des relevés, par tournoi. Un relevé réussi sert `fraicheur` ms ; un échec
+ * n'est retenté qu'après `attenteEchec` ms ; deux lectures en même temps partagent la même
+ * relève. Sans ça, un lien de tournoi faux faisait partir une requête vers UVS à chaque
+ * lecture de l'écran ou du tableau de bord, sans limite : de quoi faire bannir le serveur
+ * par Cloudflare, pour tous les streamers. En panne, on rend le dernier relevé réussi avec
+ * l'erreur.
+ */
+export function memoireReleves<T>(
+  relever: (id: number) => Promise<T>,
+  { fraicheur, attenteEchec, maintenant = Date.now }: { fraicheur: number; attenteEchec: number; maintenant?: () => number },
+): (id: number) => Promise<{ releve: T | null; le: number | null; erreur: string | null }> {
+  const reussis = new Map<number, { le: number; releve: T }>();
+  const echecs = new Map<number, { le: number; erreur: string }>();
+  const enVol = new Map<number, Promise<void>>();
+  return async (id) => {
+    const t = maintenant();
+    const ok = reussis.get(id);
+    const ko = echecs.get(id);
+    if (!(ok && t - ok.le < fraicheur) && !(ko && t - ko.le < attenteEchec)) {
+      let vol = enVol.get(id);
+      if (!vol) {
+        vol = relever(id)
+          .then(
+            (releve) => {
+              reussis.set(id, { le: maintenant(), releve });
+              echecs.delete(id);
+            },
+            (e: unknown) => {
+              echecs.set(id, { le: maintenant(), erreur: e instanceof Error ? e.message : "Relève du tournoi impossible" });
+            },
+          )
+          .finally(() => enVol.delete(id));
+        enVol.set(id, vol);
+      }
+      await vol;
+    }
+    const r = reussis.get(id);
+    const k = echecs.get(id);
+    return { releve: r?.releve ?? null, le: r?.le ?? null, erreur: k && (!r || k.le >= r.le) ? k.erreur : null };
   };
 }

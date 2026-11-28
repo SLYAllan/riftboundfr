@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compterMetagame, idTournoiUvs, lireClassement, lireJoueursRonde, lireTournoiUvs, metagameManuel } from "./overlay-metagame";
+import { compterMetagame, idTournoiUvs, lireClassement, lireJoueursRonde, lireTournoiUvs, memoireReleves, metagameManuel } from "./overlay-metagame";
 
 // Formes relevées le 28 novembre 2026 sur l'API publique d'UVS (RC Europe, event 1227032).
 const phase = (round_type: string, rondes: [number, number, string][]) => ({
@@ -41,6 +41,16 @@ describe("lireTournoiUvs", () => {
     e.tournament_phases[2] = { ...e.tournament_phases[2], rank_required_to_enter_phase: 8 } as never;
     expect(lireTournoiUvs(e).coupe).toBe(8);
     expect(lireTournoiUvs({ ...e, tournament_phases: e.tournament_phases.slice(0, 2) }).coupe).toBe(0);
+  });
+
+  it("ne lit pas le classement entre deux rondes, quand les suivantes ne sont pas encore créées", () => {
+    // UVS ne crée peut-être une ronde qu'en l'appariant : la dernière ronde listée peut être
+    // finie alors que la phase en prévoit d'autres. Une conversion lue là serait fausse.
+    const e = evenement("COMPLETE");
+    e.tournament_phases[1] = { ...e.tournament_phases[1], number_of_rounds: 6 } as never;
+    expect(lireTournoiUvs(e).rondeClassement).toBeNull();
+    e.tournament_phases[1] = { ...e.tournament_phases[1], number_of_rounds: 1 } as never;
+    expect(lireTournoiUvs(e).rondeClassement).toBe(103);
   });
 
   it("ne lit pas le classement tant que les rondes suisses ne sont pas finies", () => {
@@ -121,5 +131,34 @@ describe("metagameManuel", () => {
       total: 4,
       inconnues: 0,
     });
+  });
+});
+
+describe("memoireReleves", () => {
+  it("partage une relève en cours et ne relance pas un échec avant son délai", async () => {
+    let appels = 0;
+    let t = 0;
+    const lire = memoireReleves(async () => { appels++; throw new Error("Le site du tournoi répond 403"); }, { fraicheur: 60_000, attenteEchec: 30_000, maintenant: () => t });
+    const [a, b] = await Promise.all([lire(1), lire(1)]);
+    expect(appels).toBe(1);
+    expect([a.erreur, b.erreur]).toEqual(["Le site du tournoi répond 403", "Le site du tournoi répond 403"]);
+    t = 29_000;
+    await lire(1);
+    expect(appels).toBe(1);
+    t = 31_000;
+    await lire(1);
+    expect(appels).toBe(2);
+  });
+
+  it("garde le dernier relevé réussi pendant une panne, et le relit une fois frais", async () => {
+    let t = 0;
+    let panne = false;
+    const lire = memoireReleves(async (id: number) => { if (panne) throw new Error("panne"); return `relevé ${id} à ${t}`; }, { fraicheur: 60_000, attenteEchec: 30_000, maintenant: () => t });
+    expect(await lire(7)).toEqual({ releve: "relevé 7 à 0", le: 0, erreur: null });
+    t = 10_000;
+    expect((await lire(7)).releve).toBe("relevé 7 à 0");
+    t = 70_000;
+    panne = true;
+    expect(await lire(7)).toEqual({ releve: "relevé 7 à 0", le: 0, erreur: "panne" });
   });
 });

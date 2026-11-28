@@ -1,5 +1,5 @@
 import "server-only";
-import { lireClassement, lireJoueursRonde, lireTournoiUvs } from "./overlay-metagame";
+import { lireClassement, lireJoueursRonde, lireTournoiUvs, memoireReleves } from "./overlay-metagame";
 
 /**
  * La relève d'un tournoi sur l'API publique d'UVS, côté serveur : l'API ne renvoie pas
@@ -15,6 +15,7 @@ const ENTETES = { "User-Agent": "riftboundfrance-overlay", Accept: "application/
 const PAR_PAGE = 500;
 const PAGES_MAX = 20;
 const FRAICHEUR = 60_000;
+const ATTENTE_ECHEC = 30_000;
 
 export interface Releve {
   champ: { id: number; legende: string | null }[];
@@ -52,24 +53,10 @@ export async function releverTournoiUvs(id: number): Promise<Releve> {
   return { champ, classement, coupe };
 }
 
-// ponytail: mémoire du processus, une entrée par tournoi ; suffit pour un seul conteneur.
-const memoire = new Map<number, { le: number; releve: Releve }>();
-
 /**
- * Le relevé d'un tournoi, gardé une minute : l'écran et le tableau de bord le demandent
- * toutes les 30 s, l'API n'a pas à le servir à chaque fois. En panne, on rend le dernier
- * relevé réussi avec l'erreur : l'écran garde ses chiffres, le tableau de bord dit pourquoi.
+ * Le relevé d'un tournoi : gardé une minute (l'écran et le tableau de bord le demandent
+ * toutes les 30 s), un échec retenté au plus toutes les 30 s, une seule relève en vol par
+ * tournoi. Les règles sont dans `memoireReleves`, testée.
  */
-export async function releveEnMemoire(id: number): Promise<{ releve: Releve | null; le: number | null; erreur: string | null }> {
-  const connu = memoire.get(id);
-  if (connu && Date.now() - connu.le < FRAICHEUR) return { releve: connu.releve, le: connu.le, erreur: null };
-  try {
-    const releve = await releverTournoiUvs(id);
-    const le = Date.now();
-    memoire.set(id, { le, releve });
-    return { releve, le, erreur: null };
-  } catch (e) {
-    const erreur = e instanceof Error ? e.message : "Relève du tournoi impossible";
-    return { releve: connu?.releve ?? null, le: connu?.le ?? null, erreur };
-  }
-}
+// ponytail: mémoire du processus, une entrée par tournoi ; suffit pour un seul conteneur.
+export const releveEnMemoire = memoireReleves(releverTournoiUvs, { fraicheur: FRAICHEUR, attenteEchec: ATTENTE_ECHEC });
