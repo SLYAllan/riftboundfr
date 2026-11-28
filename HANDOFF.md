@@ -11,7 +11,7 @@ Design et plan :
 `docs/superpowers/specs/2026-11-28-overlay-ecrans-stream-design.md` et
 `docs/superpowers/plans/2026-11-28-overlay-ecrans-stream.md`.
 
-**Fait, committé sur `main`, pas poussé, pas déployé :**
+**Fait, poussé sur `main`, pas déployé (le Deploy se lance dans Coolify) :**
 - `/overlay/<jeton>/casters` : le **lower third** des casters, le panneau Légende du match
   agrandi (logo du tournoi dans l'hexagone, nom, seconde ligne). Un caster seul en bas à
   gauche, plusieurs un sous chacun ; il s'ouvre en volet et se replie (Afficher / Masquer).
@@ -19,7 +19,11 @@ Design et plan :
   ce n'est pas un lower third, et l'officiel n'en montre pas sur ses plans de caster seul.
 - `/overlay/<jeton>/decklist?joueur=1|2` : le pseudo, la Légende et le champion, le deck
   (8 par rangée, rangé par type puis énergie) et les runes avec leur quantité ; les trois
-  champs de bataille dans la colonne de gauche, en paysage avec leur nom (choix d'Allan). Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
+  champs de bataille dans la colonne de gauche (choix d'Allan), en paysage sur 280 px, sous
+  la Légende et le champion côte à côte, comme la Base dans la retransmission officielle de
+  Star Wars Unlimited. Les vignettes de 124 px avec leur nom à côté étaient « pas ouf ».
+  En haut de la colonne, le logo rond de Riftbound, pas le logo réglé (demande d'Allan) ;
+  pareil sur le metagame. Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
   Exception à la règle du visuel de deck unique, acceptée par Allan, notée dans `AGENTS.md`.
 - `/overlay/<jeton>/metagame` : les six Légendes les plus jouées (part, joueurs, conversion
   dans le Top), relevées en direct sur l'API publique d'UVS depuis le lien du locator, ou

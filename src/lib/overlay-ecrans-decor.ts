@@ -31,6 +31,13 @@ export const COULEURS_ECRANS = {
   colonne: COULEURS_DECOR.fondBas,
 } as const;
 
+/**
+ * Le logo rond de Riftbound. La decklist et le metagame le portent en haut de leur colonne,
+ * à la place du logo du tournoi (choix d'Allan, 28 novembre 2026) ; le bandeau des casters
+ * le prend quand aucun logo n'est réglé.
+ */
+export const EMBLEME_RIFTBOUND = "/stream/RB_riftbound_icon.svg";
+
 type Point = readonly [number, number];
 const points = (pts: readonly Point[]) => pts.map(([x, y]) => `${x},${y}`).join(" ");
 const trace = (d: string, couleur: string, ep: number, opacite = 1) =>
@@ -141,11 +148,12 @@ export const CARTE_DECKLIST = { largeur: 152, hauteur: 212, ecartX: 28, pasY: 25
 export const PASTILLE_QUANTITE = { diametre: 36, debord: 18 } as const;
 
 export const CASES_DECKLIST = {
-  // La colonne de gauche : logo, Légende, champion, puis les champs de bataille (choix
-  // d'Allan, 28 novembre 2026 : sortis de la grille, à la place du nom du tournoi).
-  logo: { left: 40, top: 30, width: 276, height: 100 },
-  legende: { left: 78, top: 150, width: 200, height: 280 },
-  champion: { left: 78, top: 452, width: 200, height: 280 },
+  // La colonne de gauche : logo, Légende et champion côte à côte, puis les champs de
+  // bataille (choix d'Allan, 28 novembre 2026 : sortis de la grille). Empilées l'une sur
+  // l'autre, la Légende et le champion ne laissaient que des vignettes aux champs de bataille.
+  logo: { left: 40, top: 22, width: 266, height: 76 },
+  legende: { left: 12, top: 116, width: 150, height: 210 },
+  champion: { left: 184, top: 116, width: 150, height: 210 },
   etiquette: { left: 1040, top: 26, width: 200, height: 30 },
   plaque: { left: 420, top: 62, width: 1440, height: 100 },
   titre: { left: 480, top: 70, width: 1320, height: 84 },
@@ -155,13 +163,14 @@ export const CASES_DECKLIST = {
 } as const satisfies Record<string, Case>;
 
 /**
- * Les trois champs de bataille, sous le champion : la carte en paysage (88 x 63, sans la
- * tourner) et son nom à côté. En petit dans la grille, couchés, ils ne se lisaient pas.
+ * Les trois champs de bataille, sous la Légende et le champion : la carte en paysage
+ * (88 x 63), sur presque toute la largeur de la colonne. C'est ce que fait la retransmission
+ * officielle de Star Wars Unlimited pour sa Base, l'autre carte paysage du genre. Les
+ * vignettes de 124 px avec leur nom à côté se lisaient mal à l'antenne.
  */
-export const CASES_TERRAINS = [0, 1, 2].map((i) => ({
-  image: { left: 30, top: 760 + i * 98, width: 124, height: 89 },
-  nom: { left: 166, top: 760 + i * 98, width: 160, height: 89 },
-}));
+export const CASES_TERRAINS: Case[] = [0, 1, 2].map((i) => ({ left: 33, top: 372 + i * 224, width: 280, height: 200 }));
+/** Le filet à losange entre la Légende et les champs de bataille, à mi-chemin. */
+const SEPARATION_TERRAINS = (CASES_DECKLIST.legende.top + CASES_DECKLIST.legende.height + CASES_TERRAINS[0].top) / 2;
 
 /**
  * Les cases de la grille, de gauche à droite puis de haut en bas, pour `n` cartes (deck,
@@ -235,15 +244,14 @@ export function svgDecorDecklist(): string {
   <path d="${biseau({ left: g.left + 6, top: g.top + 6, width: g.width - 12, height: g.height - 12 }, 14)}" fill="none" stroke="${filetPale}" stroke-width="1" opacity=".5"/>
   ${losange(g.left, g.top + g.height / 2)}${losange(g.left + g.width, g.top + g.height / 2)}
   ${cadreCarte(c.legende)}${cadreCarte(c.champion)}
-  ${losange(COLONNE / 2 - 5, c.legende.top + c.legende.height + 11, 11)}
-  ${trace(`M30 744H${COLONNE / 2 - 19}M${COLONNE / 2 + 9} 744H326`, COULEURS_DECOR.or, 1.5)}${losange(COLONNE / 2 - 5, 744, 11)}
-  ${CASES_TERRAINS.map((t) => cadreCarte(t.image)).join("")}`,
+  ${trace(`M30 ${SEPARATION_TERRAINS}H${COLONNE / 2 - 19}M${COLONNE / 2 + 9} ${SEPARATION_TERRAINS}H316`, or, 1.5)}${losange(COLONNE / 2 - 5, SEPARATION_TERRAINS, 11)}
+  ${CASES_TERRAINS.map(cadreCarte).join("")}`,
   );
 }
 
 function svgReperesDecklist(): string {
   const c = CASES_DECKLIST;
-  return toile(1920, 1080, [c.logo, c.etiquette, c.titre, c.classement, c.legende, c.champion, ...CASES_TERRAINS.flatMap((t) => [t.image, t.nom]), ...casesGrille(24)].map(repere).join(""));
+  return toile(1920, 1080, [c.logo, c.etiquette, c.titre, c.classement, c.legende, c.champion, ...CASES_TERRAINS, ...casesGrille(24)].map(repere).join(""));
 }
 
 // ─── Écran metagame ─────────────────────────────────────────────────────────────

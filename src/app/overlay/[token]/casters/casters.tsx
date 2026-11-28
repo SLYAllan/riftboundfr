@@ -5,14 +5,12 @@ import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import { castersAffiches } from "@/lib/overlay";
 import { COULEURS_DECOR } from "@/lib/overlay-decor";
-import { CASES_LOWER_THIRD, COULEURS_ECRANS, decoupePortraitLowerThird, LOWER_THIRD, positionsLowerThirds, SEPARATEUR_LOWER_THIRD, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_LOWER_THIRD, COULEURS_ECRANS, decoupePortraitLowerThird, EMBLEME_RIFTBOUND, LOWER_THIRD, positionsLowerThirds, SEPARATEUR_LOWER_THIRD, type Case } from "@/lib/overlay-ecrans-decor";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
 
 const FOND = "/stream/plaque_caster.webp";
-// Sans logo de tournoi, l'hexagone porte l'emblème de Riftbound plutôt que de rester vide.
-const EMBLEME = "/stream/RB_riftbound_icon.svg";
 const DECOUPE = decoupePortraitLowerThird();
 // Avance moyenne d'une capitale Arpona Bold : 0,72 em. Sert à `FitText`, qui compte les
 // caractères au lieu de mesurer (la mesure ment dans le navigateur d'OBS).
@@ -74,7 +72,7 @@ export function Casters({ token }: { token: string }) {
                 className="absolute inset-0 h-full w-full"
               />
               <div className="absolute flex items-center justify-center" style={{ ...dansLeBloc(c.portrait), clipPath: DECOUPE, backgroundColor: COULEURS_DECOR.socle }}>
-                <img src={logo || EMBLEME} alt="" className={`object-contain ${logo ? "h-[74%] w-[74%]" : "h-[52%] w-[52%] opacity-90"}`} />
+                <img src={logo || EMBLEME_RIFTBOUND} alt="" className={`object-contain ${logo ? "h-[74%] w-[74%]" : "h-[52%] w-[52%] opacity-90"}`} />
               </div>
               <div className={`absolute flex flex-col ${ecrans.ltTexte}`} style={{ ...nom, justifyContent: "center", ["--i" as string]: i }}>
                 <FitText chars={Math.floor(nom.width / (TAILLE_NOM * EM_PAR_CARACTERE))} alignement="text-left" className="text-[38px] uppercase leading-none tracking-[0.5px]" fondu={false}>

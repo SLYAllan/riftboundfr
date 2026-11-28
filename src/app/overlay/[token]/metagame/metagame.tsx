@@ -5,7 +5,7 @@ import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import { COULEURS_DECOR } from "@/lib/overlay-decor";
-import { CASES_COLONNE, CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, DECOUPE_PORTRAIT_COLONNE, svgColonneMetagame, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_COLONNE, CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, DECOUPE_PORTRAIT_COLONNE, EMBLEME_RIFTBOUND, svgColonneMetagame, type Case } from "@/lib/overlay-ecrans-decor";
 import { libellesLegendes, type ReponseMetagame } from "@/lib/overlay-metagame";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
@@ -168,11 +168,9 @@ export function EcranMetagame({ token }: { token: string }) {
         <Colonne key={ligne.legende} ligne={ligne} nom={noms[i]} place={places[i]} i={i} libelles={libelles} />
       ))}
 
-      {state.event.logoUrl && (
-        <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
-          <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
-        </div>
-      )}
+      <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
+        <img src={EMBLEME_RIFTBOUND} alt="" className="max-h-full max-w-full object-contain" />
+      </div>
       {donnees && (
         <div className={ecrans.colonneEntree} style={{ ["--i" as string]: lignes.length }}>
           <div className="absolute flex justify-center" style={c.total}>

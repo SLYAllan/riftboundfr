@@ -6,7 +6,7 @@ import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useNomsZh } from "@/hooks/use-noms-zh";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import type { CarteEcran, Decklist } from "@/lib/overlay-decklist";
-import { CASES_DECKLIST, CASES_TERRAINS, casesGrille, COULEURS_ECRANS, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_DECKLIST, CASES_TERRAINS, casesGrille, COULEURS_ECRANS, EMBLEME_RIFTBOUND, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
@@ -29,21 +29,26 @@ function estDecklist(v: unknown): v is Reponse {
 
 /**
  * Un champ de bataille de la colonne de gauche : la carte en paysage, telle qu'elle est
- * imprimée, et son nom à côté.
+ * imprimée, sur presque toute la largeur. Son nom est sur la carte ; sans image, on l'écrit.
  */
-function Terrain({ carte, place, i }: { carte: CarteEcran; place: (typeof CASES_TERRAINS)[number]; i: number }) {
+function Terrain({ carte, place, i }: { carte: CarteEcran; place: Case; i: number }) {
   // Sous /zh, le nom chinois du figurier officiel, comme dans l'overlay du match.
   const nomZh = useNomsZh();
+  const langue = useLangue();
   return (
-    <div className={ecrans.legendeEntree} style={{ ["--i" as string]: 2 + i }}>
-      <div className="absolute overflow-hidden rounded-[6px]" style={{ ...place.image, backgroundColor: creux }}>
-        {carte.image ? <img src={carte.image} alt="" className="h-full w-full object-cover" /> : null}
-      </div>
-      <div className="absolute flex items-center" style={{ ...place.nom, color: texte }}>
-        <FitText chars={10} lines={2} alignement="text-left" className="text-[19px] uppercase leading-[1.1]" fondu={false}>
-          {nomZh(carte.nom)}
-        </FitText>
-      </div>
+    <div className={`absolute overflow-hidden rounded-[8px] ${ecrans.legendeEntree}`} style={{ ...place, ["--i" as string]: 2 + i, backgroundColor: creux }}>
+      {carte.image ? (
+        <img src={carte.image} alt="" className="h-full w-full object-cover" />
+      ) : (
+        <div className="flex h-full items-center justify-center p-3 text-center text-[20px] uppercase" style={{ color: texte }}>{nomZh(carte.nom)}</div>
+      )}
+      {/* L'éditeur chinois n'a pas d'image de champ de bataille utilisable : la carte reste en
+          anglais, et son nom traduit se pose dessus. */}
+      {carte.image && langue === "zh" && (
+        <div className="absolute inset-x-0 bottom-0 flex h-[52px] items-end px-3 pb-2" style={{ color: texte, background: "linear-gradient(transparent, rgba(0,0,0,.85))" }}>
+          <FitText chars={12} alignement="text-left" className="text-[22px] leading-none" fondu={false}>{nomZh(carte.nom)}</FitText>
+        </div>
+      )}
     </div>
   );
 }
@@ -87,8 +92,8 @@ function GrandeCarte({ carte, place, i }: { carte: CarteEcran | null; place: Cas
 /**
  * La decklist d'un joueur en plein écran, mise en page comme le stream officiel et dessinée
  * comme l'overlay du match : la colonne de gauche porte le logo, la Légende, le champion et
- * le tournoi ; le pseudo est dans la plaque, le classement dans sa pastille ; puis le deck,
- * les champs de bataille et les runes avec leur quantité. L'entrée se rejoue à l'antenne et
+ * les champs de bataille ; le pseudo est dans la plaque, le classement dans sa pastille ;
+ * puis le deck et les runes avec leur quantité. L'entrée se rejoue à l'antenne et
  * à chaque nouveau deck.
  */
 export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 }) {
@@ -145,11 +150,9 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
         alt=""
         className={`absolute inset-0 h-full w-full ${ecrans.fondEntree}`}
       />
-      {state.event.logoUrl && (
-        <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
-          <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
-        </div>
-      )}
+      <div className={`absolute flex items-center justify-center p-1 ${ecrans.fondEntree}`} style={c.logo}>
+        <img src={EMBLEME_RIFTBOUND} alt="" className="max-h-full max-w-full object-contain" />
+      </div>
 
       <div className={ecrans.titreDescend}>
         <div className="absolute flex items-center justify-center text-[22px] uppercase leading-none tracking-[3px]" style={{ ...c.etiquette, color: or }}>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CASES_DECKLIST, CASES_METAGAME, CASES_TERRAINS, casesGrille, colonnesMetagame, LOWER_THIRD, PASTILLE_QUANTITE, positionsLowerThirds, RANGEE_LOWER_THIRD } from "./overlay-ecrans-decor";
+import { CASES_DECKLIST, CASES_METAGAME, CASES_TERRAINS, casesGrille, colonnesMetagame, LOWER_THIRD, PASTILLE_QUANTITE, positionsLowerThirds, RANGEE_LOWER_THIRD, type Case } from "./overlay-ecrans-decor";
 
 describe("positionsLowerThirds", () => {
   const largeur = (e: number) => LOWER_THIRD.largeur * e;
@@ -85,24 +85,28 @@ describe("casesGrille, centrage", () => {
 });
 
 describe("colonne de la decklist", () => {
+  // Le cadre d'une carte déborde de 6 px : 10 px d'écart entre deux cases laissent voir le fond.
+  const DEBORD_CADRE = 6;
+  const ecartes = (a: Case, b: Case) =>
+    a.left + a.width + 10 <= b.left || b.left + b.width + 10 <= a.left || a.top + a.height + 10 <= b.top || b.top + b.height + 10 <= a.top;
+
   it("range le logo, la Légende, le champion et les trois champs de bataille sans chevauchement", () => {
     const c = CASES_DECKLIST;
-    const blocs = [c.logo, c.legende, c.champion, ...CASES_TERRAINS.map((t) => t.image)];
+    const blocs = [c.logo, c.legende, c.champion, ...CASES_TERRAINS];
     for (const b of blocs) {
-      expect(b.left).toBeGreaterThanOrEqual(20);
-      expect(b.left + b.width).toBeLessThanOrEqual(336);
+      expect(b.left - DEBORD_CADRE).toBeGreaterThanOrEqual(0);
+      // 346 : le filet d'or de la colonne.
+      expect(b.left + b.width + DEBORD_CADRE).toBeLessThanOrEqual(346);
+      expect(b.top + b.height + DEBORD_CADRE).toBeLessThanOrEqual(1050);
     }
-    for (let i = 1; i < blocs.length; i++) expect(blocs[i].top).toBeGreaterThanOrEqual(blocs[i - 1].top + blocs[i - 1].height + 8);
-    const dernier = blocs[blocs.length - 1];
-    expect(dernier.top + dernier.height).toBeLessThanOrEqual(1050);
+    for (let i = 0; i < blocs.length; i++) for (let j = i + 1; j < blocs.length; j++) expect(ecartes(blocs[i], blocs[j])).toBe(true);
   });
 
-  it("montre les champs de bataille en paysage, avec leur nom à côté", () => {
+  it("montre les champs de bataille en paysage, sur presque toute la largeur de la colonne", () => {
     expect(CASES_TERRAINS).toHaveLength(3);
     for (const t of CASES_TERRAINS) {
-      expect(t.image.width / t.image.height).toBeCloseTo(88 / 63, 1);
-      expect(t.nom.left).toBeGreaterThanOrEqual(t.image.left + t.image.width);
-      expect(t.nom.left + t.nom.width).toBeLessThanOrEqual(336);
+      expect(t.width / t.height).toBeCloseTo(88 / 63, 1);
+      expect(t.width).toBeGreaterThanOrEqual(0.75 * 346);
     }
   });
 });
