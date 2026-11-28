@@ -31,7 +31,8 @@ export interface Metagame {
 export type ReponseMetagame = Omit<Metagame, "lignes"> & {
   titre: string;
   source: "uvs" | "manuel";
-  lignes: (LigneMetagame & { image: string | null })[];
+  /** `portrait` : l'icône de la Légende de l'overlay, cadrée sur le visage ; `image` : sa carte, en secours. */
+  lignes: (LigneMetagame & { image: string | null; portrait: string | null })[];
   coupe: number;
   /** Heure du dernier relevé réussi du tournoi, en ISO ; `null` pour la saisie à la main. */
   releveLe: string | null;

@@ -5,19 +5,34 @@
  * images de `public/stream/` et les gabarits Photoshop.
  *
  * Mesures relevées sur la VOD du Regional Championship Europe (chaîne Riftbound), en
- * 1920x1080 : les plaques des casters au jour 1, vers 1268 s.
+ * 1920x1080 : les plaques des casters au jour 1, vers 1268 s. La mise en page vient de
+ * l'officiel ; les couleurs sont celles du décor du match (`COULEURS_DECOR`), fond bleu
+ * nuit et filets d'or : l'officiel est blanc bleuté, Allan a voulu la direction
+ * artistique de l'overlay (28 novembre 2026).
  *
  * Le module ne fait que du calcul : le navigateur l'importe.
  */
+import { COULEURS_DECOR } from "./overlay-decor";
 import { grilleDecklist } from "./overlay-decklist";
 
 export type Case = { left: number; top: number; width: number; height: number };
 
+/** Les couleurs des écrans, tirées du décor du match : une seule palette pour tout l'overlay. */
 export const COULEURS_ECRANS = {
-  encre: "#092a4d",
-  plaqueHaut: "#eef8fa",
-  plaqueBas: "#dfe5ec",
-  plaqueBord: "#cfe7ef",
+  texte: "#ffffff",
+  texteDoux: "#e6edf1",
+  /** L'encre posée sur l'or (celle du chrono). */
+  encreSurOr: "#211a29",
+  or: COULEURS_DECOR.or,
+  /** L'or de la pastille de classement du match. */
+  orVif: "#d4a745",
+  encreSurOrVif: "#3a3325",
+  plaqueHaut: COULEURS_DECOR.plaqueHaut,
+  plaqueBas: COULEURS_DECOR.plaqueBas,
+  bord: COULEURS_DECOR.bordPlaque,
+  panneau: COULEURS_DECOR.panneauSombre,
+  pastille: COULEURS_DECOR.panneauClair,
+  creux: "#0f1824",
   embleme: "#142132",
   emblemeBord: "#d7c291",
 } as const;
@@ -72,21 +87,22 @@ export function svgEmblemeCaster(): string {
 /** Le logo dans l'emblème : un carré centré, assez petit pour ne pas toucher le bord. */
 export const LOGO_EMBLEME: Case = { left: 34, top: 29, width: 80, height: 80 };
 
-/** La plaque blanc bleuté de l'officiel : un fond qui pâlit vers le bas, les bords plus bleus. */
+/** La plaque, comme celle du pseudo dans l'overlay du match : bleu nuit, centre assombri, filet d'or. */
 export function svgPlaqueCaster(): string {
-  const { plaqueHaut, plaqueBas, plaqueBord } = COULEURS_ECRANS;
+  const { plaqueHaut, plaqueBas, bord, or } = COULEURS_ECRANS;
   const { largeur, hauteur, rayon } = PLAQUE_CASTER;
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${largeur}" height="${hauteur}" viewBox="0 0 ${largeur} ${hauteur}">
   <defs>
     <linearGradient id="haut-bas" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${plaqueHaut}"/><stop offset="1" stop-color="${plaqueBas}"/></linearGradient>
-    <linearGradient id="bords" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="${plaqueBord}" stop-opacity=".9"/><stop offset=".1" stop-color="#ffffff" stop-opacity=".35"/>
-      <stop offset=".88" stop-color="#ffffff" stop-opacity=".35"/><stop offset="1" stop-color="${plaqueBord}" stop-opacity=".9"/>
+    <linearGradient id="centre" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="${COULEURS_DECOR.plaqueCentre}" stop-opacity="0"/><stop offset=".35" stop-color="${COULEURS_DECOR.plaqueCentre}" stop-opacity=".35"/>
+      <stop offset=".65" stop-color="${COULEURS_DECOR.plaqueCentre}" stop-opacity=".35"/><stop offset="1" stop-color="${COULEURS_DECOR.plaqueCentre}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="${largeur}" height="${hauteur}" rx="${rayon}" fill="url(#haut-bas)"/>
-  <rect width="${largeur}" height="${hauteur}" rx="${rayon}" fill="url(#bords)"/>
-  <rect x=".75" y=".75" width="${largeur - 1.5}" height="${hauteur - 1.5}" rx="${rayon - 0.75}" fill="none" stroke="#ffffff" stroke-opacity=".7" stroke-width="1.5"/>
+  <rect width="${largeur}" height="${hauteur}" rx="${rayon}" fill="url(#centre)"/>
+  <rect x="1" y="1" width="${largeur - 2}" height="${hauteur - 2}" rx="${rayon - 1}" fill="none" stroke="${or}" stroke-width="2"/>
+  <rect x="6.5" y="6.5" width="${largeur - 13}" height="${hauteur - 13}" rx="${rayon - 5}" fill="none" stroke="${bord}" stroke-width="1"/>
 </svg>`;
 }
 
@@ -109,7 +125,7 @@ export const CARTE_DECKLIST = { largeur: 152, hauteur: 212, ecartX: 28, pasY: 25
 export const PASTILLE_QUANTITE = { diametre: 36, debord: 18 } as const;
 
 export const CASES_DECKLIST = {
-  logo: { left: 60, top: 0, width: 225, height: 168 },
+  logo: { left: 60, top: 24, width: 225, height: 144 },
   etiquette: { left: 375, top: 87, width: 178, height: 36 },
   classement: { left: 375, top: 128, width: 178, height: 32 },
   titre: { left: 578, top: 70, width: 1230, height: 100 },
@@ -145,34 +161,40 @@ export function casesGrille(n: number): Case[] {
 const rect = (c: Case, r: number, attributs: string) => `<rect x="${c.left}" y="${c.top}" width="${c.width}" height="${c.height}" rx="${r}" ${attributs}/>`;
 
 /**
- * Fond clair des écrans plein écran, comme l'officiel : blanc bleuté, plus soutenu en bas
- * à droite, traversé de traînées de lumière. Sans illustration : celles de l'officiel
- * appartiennent à Riot, et le décor doit pouvoir passer sous n'importe quelle Légende.
+ * Fond des écrans plein écran, dans la direction artistique de l'overlay du match : bleu
+ * nuit qui fonce vers le bas, lueur bleue en bas et en haut à droite, les arcs fins de la
+ * colonne du match, un filet d'or en haut et en bas. Sans illustration : le décor doit
+ * passer sous n'importe quelle Légende.
  */
-function fondClair(): string {
-  const trainee = (d: string, largeur: number, opacite: number) => `<path d="${d}" fill="none" stroke="#ffffff" stroke-width="${largeur}" stroke-linecap="round" opacity="${opacite}"/>`;
+function fondSombre(): string {
+  const { fondHaut, fondBas, lueurBas, arc, or, filet } = COULEURS_DECOR;
+  const courbe = (d: string, opacite = 0.8) => `<path d="${d}" fill="none" stroke="${arc}" stroke-width="1.5" opacity="${opacite}"/>`;
   return `<defs>
-    <linearGradient id="fond-clair" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#eef8fc"/><stop offset=".55" stop-color="#d9eef8"/><stop offset="1" stop-color="#bfe2f2"/>
-    </linearGradient>
-    <radialGradient id="halo" cx=".82" cy=".12" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fond-sombre" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${fondHaut}"/><stop offset="1" stop-color="${fondBas}"/></linearGradient>
+    <radialGradient id="lueur-bas" cx=".18" cy="1.05" r=".55"><stop offset="0" stop-color="${lueurBas}" stop-opacity=".9"/><stop offset="1" stop-color="${lueurBas}" stop-opacity="0"/></radialGradient>
+    <radialGradient id="lueur-haut" cx=".9" cy="-.05" r=".5"><stop offset="0" stop-color="${lueurBas}" stop-opacity=".7"/><stop offset="1" stop-color="${lueurBas}" stop-opacity="0"/></radialGradient>
   </defs>
-  <rect width="1920" height="1080" fill="url(#fond-clair)"/>
-  <rect width="1920" height="1080" fill="url(#halo)"/>
-  ${trainee("M1180 -40C1420 160 1640 210 1980 160", 60, 0.35)}
-  ${trainee("M1320 -60C1500 120 1700 160 1990 90", 18, 0.6)}
-  ${trainee("M-60 1010C380 900 760 1010 1180 1120", 70, 0.3)}
-  ${trainee("M1500 1120C1640 900 1800 840 1990 860", 34, 0.4)}
-  ${trainee("M-40 140C120 60 220 40 360 -30", 26, 0.45)}`;
+  <rect width="1920" height="1080" fill="url(#fond-sombre)"/>
+  <rect width="1920" height="1080" fill="url(#lueur-bas)"/>
+  <rect width="1920" height="1080" fill="url(#lueur-haut)"/>
+  ${courbe("M-40 640C260 700 520 860 560 1120")}
+  ${courbe("M300 -40C420 120 470 300 440 520", 0.6)}
+  ${courbe("M1380 1120C1420 880 1600 720 1960 700")}
+  ${courbe("M1560 -40C1600 120 1720 220 1960 250", 0.6)}
+  <rect y="10" width="1920" height="2" fill="${or}"/><rect y="16" width="1920" height="1" fill="${filet}" opacity=".6"/>
+  <rect y="1068" width="1920" height="2" fill="${or}"/><rect y="1063" width="1920" height="1" fill="${filet}" opacity=".6"/>`;
 }
+
+/** Un panneau du décor : bleu nuit à demi transparent, bordé d'or comme les cadres du match. */
+const panneau = (x: Case, r = 14) =>
+  rect(x, r, `fill="${COULEURS_ECRANS.panneau}" fill-opacity=".72" stroke="${COULEURS_ECRANS.or}" stroke-opacity=".85" stroke-width="2"`);
 
 export function svgDecorDecklist(): string {
   const c = CASES_DECKLIST;
-  const panneau = (x: Case) => rect(x, 16, `fill="#ffffff" fill-opacity=".32" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"`);
-  const or = "#c8a55c";
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondClair()}
-  ${rect(c.logo, 14, `fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"`)}
-  ${panneau(c.panneauGauche)}${panneau(c.panneauGrille)}
+  const { or } = COULEURS_ECRANS;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondSombre()}
+  ${panneau(c.logo)}
+  ${panneau(c.panneauGauche, 16)}${panneau(c.panneauGrille, 16)}
   <rect x="375" y="61.5" width="560" height="2" fill="${or}"/>
   <rect x="929" y="56.5" width="12" height="12" transform="rotate(45 935 62.5)" fill="none" stroke="${or}" stroke-width="2"/>
   <rect x="944" y="61.5" width="40" height="2" fill="${or}" opacity=".6"/>
@@ -217,12 +239,12 @@ export function colonnesMetagame(n: number): Case[] {
 }
 
 export function svgDecorMetagame(): string {
-  const or = "#c8a55c";
+  const { or } = COULEURS_ECRANS;
   const c = CASES_METAGAME;
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondClair()}
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondSombre()}
   <rect x="810" y="164" width="885" height="2" fill="${or}"/>
   <rect x="1689" y="159" width="12" height="12" transform="rotate(45 1695 165)" fill="none" stroke="${or}" stroke-width="2"/>
-  ${rect({ left: c.logo.left - 12, top: c.total.top - 24, width: c.logo.width + 24, height: c.logo.top + c.logo.height - c.total.top + 36 }, 16, `fill="#ffffff" fill-opacity=".32" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"`)}
+  ${panneau({ left: c.logo.left - 12, top: c.total.top - 24, width: c.logo.width + 24, height: c.logo.top + c.logo.height - c.total.top + 36 }, 16)}
 </svg>`;
 }
 

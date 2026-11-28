@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { getLegendIconUrl } from "@/lib/banners";
 import { findCard } from "@/lib/card-printing";
 import { imageChinoise } from "@/lib/cards-zh";
 import { resolveDeckCards } from "@/lib/deck-cards";
@@ -45,7 +46,7 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
   const chinois = new URL(req.url).searchParams.get("langue") === "zh";
   const lignes = metagame.lignes.map((l) => {
     const c = findCard(map, l.legende);
-    return { ...l, image: c ? ((chinois ? imageChinoise(c.riftboundId) : null) ?? c.imageUrl) : null };
+    return { ...l, image: c ? ((chinois ? imageChinoise(c.riftboundId) : null) ?? c.imageUrl) : null, portrait: getLegendIconUrl(l.legende) };
   });
 
   const corps: ReponseMetagame = { titre: m.titre, source, ...metagame, lignes, coupe, releveLe, erreur };

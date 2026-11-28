@@ -5,14 +5,14 @@ import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import { nomEtTitre } from "@/lib/overlay";
-import { CASES_METAGAME, colonnesMetagame, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, type Case } from "@/lib/overlay-ecrans-decor";
 import type { ReponseMetagame } from "@/lib/overlay-metagame";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
 
 const FOND = "/stream/decor_metagame.webp";
-const ENCRE = "#062c52";
+const { texte, texteDoux, or, encreSurOr, panneau, pastille, bord, creux } = COULEURS_ECRANS;
 const EM_PAR_CARACTERE = 0.72;
 // L'écran relit les chiffres toutes les 30 s ; le serveur garde le tournoi une minute.
 const RELECTURE = 30_000;
@@ -57,27 +57,32 @@ function Colonne({ ligne, place, i, libelleConv }: { ligne: ReponseMetagame["lig
   const [nom] = nomEtTitre(ligne.legende);
   const delai = 250 + i * 80;
   return (
-    <div className={`absolute overflow-hidden rounded-[10px] border-2 border-[#e2c06a] bg-white/85 shadow-[0_10px_24px_rgba(6,44,82,0.18)] ${ecrans.colonneEntree}`} style={{ ...place, ["--i" as string]: i }}>
-      <div className="absolute inset-x-[7px] top-[7px] flex h-[42px] items-center justify-center overflow-hidden rounded-[4px] bg-[#efc75e] px-2 text-[24px] uppercase leading-none" style={{ color: ENCRE }}>
+    <div className={`absolute overflow-hidden rounded-[10px] border-2 shadow-[0_10px_24px_rgba(0,0,0,0.45)] ${ecrans.colonneEntree}`} style={{ ...place, ["--i" as string]: i, borderColor: or, backgroundColor: panneau }}>
+      <div className="absolute inset-x-[7px] top-[7px] flex h-[42px] items-center justify-center overflow-hidden rounded-[4px] px-2 text-[24px] uppercase leading-none" style={{ backgroundColor: or, color: encreSurOr }}>
         <FitText chars={Math.floor((place.width - 30) / (24 * EM_PAR_CARACTERE))} fondu={false}>{nom}</FitText>
       </div>
-      <div className="absolute inset-x-[7px] top-[53px] h-[440px] overflow-hidden rounded-[4px] bg-[#1b2a3d]">
-        {/* Agrandie pour que l'illustration seule remplisse le portrait : à la taille de la
-            case, on voyait le bandeau du nom et le texte de la carte sous le personnage. */}
-        {ligne.image && <img src={ligne.image} alt="" className="absolute left-1/2 top-[-26px] h-[760px] w-auto max-w-none -translate-x-1/2" />}
-        {/* Le bas du portrait se fond dans la colonne, comme les traînées blanches de l'officiel. */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white/95 to-transparent" />
+      <div className="absolute inset-x-[7px] top-[53px] h-[440px] overflow-hidden rounded-[4px]" style={{ backgroundColor: creux }}>
+        {/* L'icône de la Légende de l'overlay, cadrée sur le visage : l'illustration de la
+            carte, elle, laissait le visage de côté (retour d'Allan, 28 novembre 2026). La
+            carte ne sert qu'en secours, agrandie pour cacher son bandeau et son texte. */}
+        {ligne.portrait ? (
+          <img src={ligne.portrait} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
+        ) : (
+          ligne.image && <img src={ligne.image} alt="" className="absolute left-1/2 top-[-26px] h-[760px] w-auto max-w-none -translate-x-1/2" />
+        )}
+        {/* Le bas du portrait se fond dans la colonne. */}
+        <div className="absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to top, ${panneau}, transparent)` }} />
       </div>
-      <div className="absolute inset-x-0 top-[505px] text-center text-[56px] leading-none tabular-nums" style={{ color: ENCRE }}>
+      <div className="absolute inset-x-0 top-[505px] text-center text-[56px] leading-none tabular-nums" style={{ color: texte }}>
         <Nombre valeur={ligne.part * 100} suffixe="%" delai={delai} />
       </div>
-      <div className="absolute left-1/2 top-[576px] flex h-[40px] min-w-[86px] -translate-x-1/2 items-center justify-center rounded-[6px] bg-[#b9a1d6] px-3 text-[24px] leading-none text-white tabular-nums">
+      <div className="absolute left-1/2 top-[576px] flex h-[40px] min-w-[86px] -translate-x-1/2 items-center justify-center rounded-[6px] border px-3 text-[24px] leading-none tabular-nums" style={{ backgroundColor: pastille, borderColor: bord, color: texte }}>
         <Nombre valeur={ligne.joueurs} delai={delai} />
       </div>
       {ligne.conversion !== null && (
         <div className="absolute inset-x-[18px] top-[640px] flex h-[34px] items-stretch overflow-hidden rounded-[4px] text-[18px] uppercase leading-none">
-          <span className="flex items-center bg-[#efc75e] px-2.5" style={{ color: ENCRE }}>{libelleConv}</span>
-          <span className="flex flex-1 items-center justify-center bg-white tabular-nums" style={{ color: ENCRE }}>
+          <span className="flex items-center px-2.5" style={{ backgroundColor: or, color: encreSurOr }}>{libelleConv}</span>
+          <span className="flex flex-1 items-center justify-center tabular-nums" style={{ backgroundColor: creux, color: texte }}>
             <Nombre valeur={ligne.conversion * 100} suffixe="%" delai={delai} />
           </span>
         </div>
@@ -142,7 +147,7 @@ export function EcranMetagame({ token }: { token: string }) {
         alt=""
         className={`absolute inset-0 h-full w-full ${ecrans.fondEntree}`}
       />
-      <div className={`absolute flex items-center ${ecrans.titreDescend}`} style={{ ...c.titre, color: ENCRE }}>
+      <div className={`absolute flex items-center ${ecrans.titreDescend}`} style={{ ...c.titre, color: texte }}>
         <FitText chars={Math.floor(c.titre.width / (110 * EM_PAR_CARACTERE))} alignement="text-right" className="text-[110px] uppercase leading-none" fondu={false}>
           {titre}
         </FitText>
@@ -154,12 +159,12 @@ export function EcranMetagame({ token }: { token: string }) {
 
       {donnees && (
         <div className={ecrans.colonneEntree} style={{ ["--i" as string]: lignes.length }}>
-          <div className="absolute flex items-center justify-center rounded-[4px] bg-[#efc75e] text-[26px] uppercase leading-none" style={{ ...c.total, color: ENCRE }}>
+          <div className="absolute flex items-center justify-center rounded-[4px] text-[26px] uppercase leading-none" style={{ ...c.total, backgroundColor: or, color: encreSurOr }}>
             <Nombre valeur={donnees.total} delai={250 + lignes.length * 80} />
             &nbsp;{t("joueurs")}
           </div>
           {donnees.inconnues > 0 && (
-            <div className="absolute flex items-center justify-center text-[18px] leading-none" style={{ ...c.inconnues, color: ENCRE }}>
+            <div className="absolute flex items-center justify-center text-[18px] leading-none" style={{ ...c.inconnues, color: texteDoux }}>
               {donnees.inconnues} {t("Légendes inconnues")}
             </div>
           )}

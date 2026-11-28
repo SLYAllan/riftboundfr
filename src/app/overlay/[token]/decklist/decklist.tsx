@@ -5,13 +5,13 @@ import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import type { CarteEcran, Decklist } from "@/lib/overlay-decklist";
-import { CASES_DECKLIST, casesGrille, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_DECKLIST, casesGrille, COULEURS_ECRANS, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
 
 const FOND = "/stream/decor_decklist.webp";
-const ENCRE = "#062c52";
+const { texte, or, encreSurOr, orVif, encreSurOrVif, creux } = COULEURS_ECRANS;
 // Avance moyenne d'une capitale Arpona Bold, pour `FitText` (voir casters.tsx).
 const EM_PAR_CARACTERE = 0.72;
 const TAILLE_TITRE = 84;
@@ -33,7 +33,7 @@ function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: C
   const diametre = PASTILLE_QUANTITE.diametre * e;
   return (
     <div className={`absolute ${ecrans.carteEntree}`} style={{ ...place, ["--i" as string]: i }}>
-      <div className="absolute inset-0 overflow-hidden bg-[#1b2a3d] shadow-[0_6px_14px_rgba(6,44,82,0.25)]" style={{ borderRadius: 8 * e }}>
+      <div className="absolute inset-0 overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.45)]" style={{ borderRadius: 8 * e, backgroundColor: creux }}>
         {carte.image ? (
           couchee ? (
             <img src={carte.image} alt="" className="absolute left-1/2 top-1/2 max-w-none object-cover" style={{ width: place.height, height: place.width, transform: "translate(-50%, -50%) rotate(-90deg)" }} />
@@ -45,8 +45,8 @@ function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: C
         )}
       </div>
       <div
-        className="absolute left-1/2 flex items-center justify-center rounded-full bg-[#0d2236] text-white ring-2 ring-white"
-        style={{ width: diametre, height: diametre, top: place.height - diametre / 2, transform: "translateX(-50%)", fontSize: 19 * e }}
+        className="absolute left-1/2 flex items-center justify-center rounded-full text-white ring-2"
+        style={{ width: diametre, height: diametre, top: place.height - diametre / 2, transform: "translateX(-50%)", fontSize: 19 * e, backgroundColor: "#0b121b", ["--tw-ring-color" as string]: or }}
       >
         {carte.quantite}
       </div>
@@ -58,7 +58,7 @@ function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: C
 function GrandeCarte({ carte, place, i }: { carte: CarteEcran | null; place: Case; i: number }) {
   if (!carte) return null;
   return (
-    <div className={`absolute overflow-hidden rounded-[12px] bg-[#1b2a3d] shadow-[0_8px_18px_rgba(6,44,82,0.3)] ${ecrans.legendeEntree}`} style={{ ...place, ["--i" as string]: i }}>
+    <div className={`absolute overflow-hidden rounded-[12px] shadow-[0_8px_20px_rgba(0,0,0,0.5)] ${ecrans.legendeEntree}`} style={{ ...place, ["--i" as string]: i, backgroundColor: creux }}>
       {carte.image ? <img src={carte.image} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center p-3 text-center text-[18px] text-white">{carte.nom}</div>}
     </div>
   );
@@ -121,18 +121,18 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
       )}
 
       <div className={ecrans.titreEntree}>
-        <div className="absolute flex items-center justify-center bg-[#efc75e] text-[22px] uppercase leading-none tracking-[1px]" style={{ ...c.etiquette, color: ENCRE }}>
+        <div className="absolute flex items-center justify-center text-[22px] uppercase leading-none tracking-[1px]" style={{ ...c.etiquette, backgroundColor: or, color: encreSurOr }}>
           {t("Decklist")}
         </div>
         {classement && (
           // La valeur seule (« 2nd », « Top 8 », « 13-0-3 »), comme la pastille du match : avec
           // un libellé « Classement », la case de 178 px coupait la valeur, et élargie elle
           // passait sous le pseudo.
-          <div className="absolute flex items-center justify-center overflow-hidden bg-[#b9a1d6] px-2.5 text-[19px] uppercase leading-none text-white" style={c.classement}>
+          <div className="absolute flex items-center justify-center overflow-hidden px-2.5 text-[19px] uppercase leading-none" style={{ ...c.classement, backgroundColor: orVif, color: encreSurOrVif }}>
             <FitText chars={Math.floor((c.classement.width - 20) / (19 * EM_PAR_CARACTERE))} fondu={false}>{classement}</FitText>
           </div>
         )}
-        <div className="absolute flex items-center overflow-hidden" style={{ ...c.titre, color: ENCRE }}>
+        <div className="absolute flex items-center overflow-hidden" style={{ ...c.titre, color: texte }}>
           <FitText chars={Math.floor(c.titre.width / (TAILLE_TITRE * EM_PAR_CARACTERE))} alignement="text-left" className="text-[84px] uppercase leading-none" fondu={false}>
             {p.name}
           </FitText>

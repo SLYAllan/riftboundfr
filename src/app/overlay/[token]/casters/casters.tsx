@@ -60,7 +60,7 @@ export function Casters({ token }: { token: string }) {
               alt=""
               className="absolute inset-0 h-full w-full"
             />
-            <div className="absolute inset-y-0 flex flex-col justify-center text-[#092a4d]" style={{ left: gauche, width: largeurTexte }}>
+            <div className="absolute inset-y-0 flex flex-col justify-center text-white" style={{ left: gauche, width: largeurTexte }}>
               <FitText chars={Math.floor(largeurTexte / (TAILLE_NOM * EM_PAR_CARACTERE))} className="text-[46px] uppercase leading-none tracking-[0.5px]" fondu={false}>
                 {c.nom}
               </FitText>
