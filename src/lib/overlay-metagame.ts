@@ -1,4 +1,4 @@
-import type { LigneManuelle } from "./overlay";
+import { nomEtTitre, type LigneManuelle } from "./overlay";
 
 /**
  * Le metagame d'un tournoi : combien de joueurs par Légende, leur part du champ et leur
@@ -70,7 +70,10 @@ export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeC
     .flatMap((p) => p.rounds as Ronde[])
     .filter((r) => typeof r.id === "number" && typeof r.round_number === "number")
     .sort((a, b) => a.round_number - b.round_number);
-  if (suisses.length === 0) throw new Error(FORME);
+  if (phasesSuisses.length === 0) throw new Error(FORME);
+  // Les phases existent avant la première ronde : ce n'est pas une réponse inattendue, et le
+  // tableau de bord doit le dire autrement.
+  if (suisses.length === 0) throw new Error("Le tournoi n’a pas encore commencé");
   const derniere = suisses[suisses.length - 1];
   // `top_cut_size` est vide sur le RC Europe : la coupe y est la place qu'il faut pour
   // entrer dans la phase d'élimination.
@@ -159,18 +162,28 @@ export function metagameManuel(lignes: LigneManuelle[]): Metagame {
  */
 export function memoireReleves<T>(
   relever: (id: number) => Promise<T>,
-  { fraicheur, attenteEchec, maintenant = Date.now }: { fraicheur: number; attenteEchec: number; maintenant?: () => number },
-): (id: number) => Promise<{ releve: T | null; le: number | null; erreur: string | null }> {
+  {
+    fraicheur,
+    attenteEchec,
+    relanceMin = attenteEchec,
+    maintenant = Date.now,
+  }: { fraicheur: number; attenteEchec: number; /** Écart minimal entre deux relèves forcées (« Actualiser »). */ relanceMin?: number; maintenant?: () => number },
+): (id: number, options?: { forcer?: boolean }) => Promise<{ releve: T | null; le: number | null; erreur: string | null }> {
   const reussis = new Map<number, { le: number; releve: T }>();
   const echecs = new Map<number, { le: number; erreur: string }>();
   const enVol = new Map<number, Promise<void>>();
-  return async (id) => {
+  const lancees = new Map<number, number>();
+  return async (id, { forcer = false } = {}) => {
     const t = maintenant();
     const ok = reussis.get(id);
     const ko = echecs.get(id);
-    if (!(ok && t - ok.le < fraicheur) && !(ko && t - ko.le < attenteEchec)) {
+    const perime = !(ok && t - ok.le < fraicheur) && !(ko && t - ko.le < attenteEchec);
+    // « Actualiser » passe outre la fraîcheur, jamais l'écart minimal : la route est publique.
+    const force = forcer && t - (lancees.get(id) ?? -Infinity) >= relanceMin;
+    if (perime || force) {
       let vol = enVol.get(id);
       if (!vol) {
+        lancees.set(id, t);
         vol = relever(id)
           .then(
             (releve) => {
@@ -190,4 +203,14 @@ export function memoireReleves<T>(
     const k = echecs.get(id);
     return { releve: r?.releve ?? null, le: r?.le ?? null, erreur: k && (!r || k.le >= r.le) ? k.erreur : null };
   };
+}
+
+/**
+ * Le nom à montrer sur la colonne de chaque Légende : le champion seul (« Riven »), sauf
+ * quand deux Légendes affichées ont le même champion (les deux Master Yi) : on garde alors
+ * leur titre, sans quoi les deux colonnes se ressemblaient trait pour trait.
+ */
+export function libellesLegendes(noms: string[]): string[] {
+  const courts = noms.map((n) => nomEtTitre(n)[0]);
+  return noms.map((n, i) => (courts.filter((c) => c === courts[i]).length > 1 ? n : courts[i]));
 }

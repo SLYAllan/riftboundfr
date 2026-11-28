@@ -16,6 +16,8 @@ const PAR_PAGE = 500;
 const PAGES_MAX = 20;
 const FRAICHEUR = 60_000;
 const ATTENTE_ECHEC = 30_000;
+// « Actualiser » au tableau de bord : une relève forcée au plus toutes les 15 s par tournoi.
+const RELANCE_MIN = 15_000;
 
 export interface Releve {
   champ: { id: number; legende: string | null }[];
@@ -59,4 +61,4 @@ export async function releverTournoiUvs(id: number): Promise<Releve> {
  * tournoi. Les règles sont dans `memoireReleves`, testée.
  */
 // ponytail: mémoire du processus, une entrée par tournoi ; suffit pour un seul conteneur.
-export const releveEnMemoire = memoireReleves(releverTournoiUvs, { fraicheur: FRAICHEUR, attenteEchec: ATTENTE_ECHEC });
+export const releveEnMemoire = memoireReleves(releverTournoiUvs, { fraicheur: FRAICHEUR, attenteEchec: ATTENTE_ECHEC, relanceMin: RELANCE_MIN });

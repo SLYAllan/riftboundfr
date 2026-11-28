@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { compterMetagame, idTournoiUvs, lireClassement, lireJoueursRonde, lireTournoiUvs, memoireReleves, metagameManuel } from "./overlay-metagame";
+import { compterMetagame, idTournoiUvs, libellesLegendes, lireClassement, lireJoueursRonde, lireTournoiUvs, memoireReleves, metagameManuel } from "./overlay-metagame";
 
 // Formes relevées le 28 novembre 2026 sur l'API publique d'UVS (RC Europe, event 1227032).
 const phase = (round_type: string, rondes: [number, number, string][]) => ({
@@ -55,6 +55,10 @@ describe("lireTournoiUvs", () => {
 
   it("ne lit pas le classement tant que les rondes suisses ne sont pas finies", () => {
     expect(lireTournoiUvs(evenement("IN_PROGRESS")).rondeClassement).toBeNull();
+  });
+
+  it("dit qu'un tournoi n'a pas encore commencé quand ses rondes suisses n'existent pas encore", () => {
+    expect(() => lireTournoiUvs({ tournament_phases: [{ round_type: "SWISS", rounds: [] }] })).toThrow("Le tournoi n’a pas encore commencé");
   });
 
   it("refuse une réponse sans phase", () => {
@@ -160,5 +164,25 @@ describe("memoireReleves", () => {
     t = 70_000;
     panne = true;
     expect(await lire(7)).toEqual({ releve: "relevé 7 à 0", le: 0, erreur: "panne" });
+  });
+});
+
+describe("libellesLegendes", () => {
+  it("donne le nom court, et le titre quand deux Légendes ont le même champion", () => {
+    expect(libellesLegendes(["Riven, The Exile", "Master Yi, Wuju Bladesman", "Master Yi, Wuju Master"])).toEqual(["Riven", "Master Yi, Wuju Bladesman", "Master Yi, Wuju Master"]);
+  });
+});
+
+describe("memoireReleves, relève forcée", () => {
+  it("relit un relevé encore frais quand on le force, mais pas plus d'une fois par délai", async () => {
+    let appels = 0;
+    let t = 0;
+    const lire = memoireReleves(async () => ++appels, { fraicheur: 60_000, attenteEchec: 30_000, relanceMin: 15_000, maintenant: () => t });
+    await lire(1);
+    t = 5_000;
+    await lire(1, { forcer: true });
+    expect(appels).toBe(1);
+    t = 16_000;
+    expect((await lire(1, { forcer: true })).releve).toBe(2);
   });
 });

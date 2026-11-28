@@ -353,8 +353,13 @@ export function fusionnerPatchs(a: PatchOverlay, b: PatchOverlay): PatchOverlay 
   if (a.points || b.points) sortie.points = { ...a.points, ...b.points };
   // `cards` porte des tableaux (listes, index) : on remplace, on ne concatène pas.
   if (a.cards || b.cards) sortie.cards = { ...a.cards, ...b.cards };
-  // Un patch d'écran remplace `casters` ou `metagame` en entier : on ne fusionne qu'un niveau.
-  if (a.ecrans || b.ecrans) sortie.ecrans = { ...a.ecrans, ...b.ecrans };
+  // Deux niveaux : un patch qui ne touche que `casters.visible` (un bouton de Stream Deck,
+  // demain) ne doit pas effacer la liste des casters qu'un autre patch vient d'envoyer.
+  if (a.ecrans || b.ecrans) {
+    sortie.ecrans = { ...a.ecrans, ...b.ecrans };
+    if (a.ecrans?.casters || b.ecrans?.casters) sortie.ecrans.casters = { ...a.ecrans?.casters, ...b.ecrans?.casters };
+    if (a.ecrans?.metagame || b.ecrans?.metagame) sortie.ecrans.metagame = { ...a.ecrans?.metagame, ...b.ecrans?.metagame };
+  }
   if (a.players || b.players) {
     // Le cast tient à l'intersection du type : `players` y est à la fois un tuple
     // profond et un tableau de Partial, et TypeScript ne réconcilie pas les deux.
@@ -506,7 +511,9 @@ function normaliserEcrans(v: unknown): OverlayStateData["ecrans"] {
       }),
     },
     metagame: {
-      titre: texte(m.titre) || "METAGAME",
+      // Le titre par défaut ne sert qu'à un état qui n'en a jamais eu : remis à chaque
+      // champ vide, il revenait sous les doigts dès qu'on effaçait la dernière lettre.
+      titre: m.titre === undefined ? "METAGAME" : texte(m.titre),
       lienTournoi: texte(m.lienTournoi, URL_MAX),
       coupe: entier(m.coupe, 0, COUPE_MAX, 0),
       manuel: manuel
@@ -541,7 +548,10 @@ export function applyStateUpdate(base: OverlayStateData, patch: DeepPartial<Over
       index: patch.cards?.index ?? base?.cards?.index,
       seconds: patch.cards?.seconds ?? base?.cards?.seconds,
     }),
-    ecrans: normaliserEcrans({ ...base?.ecrans, ...patch.ecrans }),
+    ecrans: normaliserEcrans({
+      casters: { ...base?.ecrans?.casters, ...patch.ecrans?.casters },
+      metagame: { ...base?.ecrans?.metagame, ...patch.ecrans?.metagame },
+    }),
   };
 }
 

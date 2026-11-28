@@ -325,3 +325,21 @@ describe("lireEtatStocke", () => {
     expect(lireEtatStocke(null).ecrans.metagame.titre).toBe("METAGAME");
   });
 });
+
+describe("écrans du stream, patchs partiels", () => {
+  it("garde la liste des casters quand un patch ne change que l'affichage", () => {
+    const base = applyStateUpdate(defaultOverlayState(), { ecrans: { casters: { visible: false, liste: [{ nom: "Burts", detail: "" }] } } } as never);
+    const s = applyStateUpdate(base, { ecrans: { casters: { visible: true } } } as never);
+    expect(s.ecrans.casters).toEqual({ visible: true, liste: [{ nom: "Burts", detail: "" }] });
+  });
+
+  it("fusionne deux patchs du même écran champ par champ", () => {
+    const f = fusionnerPatchs({ ecrans: { metagame: { titre: "A" } } } as never, { ecrans: { metagame: { coupe: 8 } } } as never);
+    expect(f.ecrans).toEqual({ metagame: { titre: "A", coupe: 8 } });
+  });
+
+  it("laisse effacer le titre du metagame, et ne le remplit que s'il n'a jamais été écrit", () => {
+    expect(applyStateUpdate(defaultOverlayState(), { ecrans: { metagame: { titre: "" } } } as never).ecrans.metagame.titre).toBe("");
+    expect(applyStateUpdate({ ...defaultOverlayState(), ecrans: undefined } as never, {}).ecrans.metagame.titre).toBe("METAGAME");
+  });
+});

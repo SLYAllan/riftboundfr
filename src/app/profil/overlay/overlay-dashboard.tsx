@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type ChangeEvent, type DragEvent, type Rea
 import {
   AlertTriangle, ArrowLeft, ArrowLeftRight, ArrowRight, ArrowUp, Check, Copy, Download, Eraser, ExternalLink, KeyRound, Pause, Play, RefreshCw, RotateCcw, Square, Upload, X,
 } from "lucide-react";
-import { applyStateUpdate, carteAuCadre, entrelace, manchesPourGagner, montrerCarteDuCote, CLASSEMENT_MAX, CLE_URL_MEDIA, COTE_MAX_MEDIA, COULEURS_POINTS, TYPES_IMAGE, type GenreMedia, type OverlayStateData } from "@/lib/overlay";
+import { applyStateUpdate, carteAuCadre, entrelace, manchesPourGagner, montrerCarteDuCote, CLASSEMENT_MAX, CLE_URL_MEDIA, COTE_MAX_MEDIA, COULEURS_POINTS, DECK_MAX, TYPES_IMAGE, type GenreMedia, type OverlayStateData } from "@/lib/overlay";
 import { creerFileEnvoi } from "@/lib/overlay-envoi";
 import { adopterChampsPartages, fusionnerPatchs, type PatchOverlay } from "@/lib/overlay";
 import { useListesOverlay } from "@/hooks/use-listes-overlay";
@@ -1257,6 +1257,9 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
                     value={brouillonDeck[i]}
                     onChange={(e) => setBrouillonDeck((b) => (i === 0 ? [e.target.value, b[1]] : [b[0], e.target.value]))}
                     placeholder={t("Collez une decklist")}
+                    // La validation refuse un deck de plus de 4 000 caractères : sans limite ici,
+                    // un collage trop long faisait échouer « Charger » sans rien sauver.
+                    maxLength={DECK_MAX}
                     aria-label={`${t("Decklist")}, ${t("joueur")} ${i + 1}`}
                     rows={3}
                     className={inputCls + " font-mono text-base sm:text-xs"}
@@ -1274,7 +1277,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
                       majCards({ lists: paire(cards.lists, i, noms), ignored: paire(cards.ignored, i, []), index: paire(cards.index, i, 0) });
                       // Le texte entier part aussi dans l'état : l'écran decklist en tire les
                       // quantités, la Légende, les champs de bataille et les runes.
-                      setPlayer(i, { deck: brouillonDeck[i] });
+                      setPlayer(i, { deck: brouillonDeck[i].slice(0, DECK_MAX) });
                     }}
                     disabled={!brouillonDeck[i].trim()}
                     className={btnPlein}

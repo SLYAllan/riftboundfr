@@ -4,10 +4,9 @@ import { useLangue, useT } from "@/components/i18n-provider";
 import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
-import { nomEtTitre } from "@/lib/overlay";
 import { COULEURS_DECOR } from "@/lib/overlay-decor";
 import { CASES_COLONNE, CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, DECOUPE_PORTRAIT_COLONNE, svgColonneMetagame, type Case } from "@/lib/overlay-ecrans-decor";
-import type { ReponseMetagame } from "@/lib/overlay-metagame";
+import { libellesLegendes, type ReponseMetagame } from "@/lib/overlay-metagame";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
@@ -61,8 +60,7 @@ const dans = (c: Case) => ({ left: c.left, top: c.top, width: c.width, height: c
  * Une Légende : son nom sur le bandeau, son portrait, sa part du champ, ses joueurs, sa
  * conversion. Le pilier et ses filets d'or sont une image posée dessous.
  */
-function Colonne({ ligne, place, i, libelles }: { ligne: ReponseMetagame["lignes"][number]; place: Case; i: number; libelles: { joueurs: string; conversion: string } }) {
-  const [nom] = nomEtTitre(ligne.legende);
+function Colonne({ ligne, nom, place, i, libelles }: { ligne: ReponseMetagame["lignes"][number]; nom: string; place: Case; i: number; libelles: { joueurs: string; conversion: string } }) {
   const delai = 250 + i * 80;
   const c = CASES_COLONNE;
   return (
@@ -145,6 +143,7 @@ export function EcranMetagame({ token }: { token: string }) {
   if (!state) return <div className={styles.root} />;
   const c = CASES_METAGAME;
   const lignes = donnees?.lignes.slice(0, 6) ?? [];
+  const noms = libellesLegendes(lignes.map((l) => l.legende));
   const places = colonnesMetagame(lignes.length);
   const fond = state.event.fondMetagameUrl || FOND;
   const titre = donnees?.titre ?? state.ecrans.metagame.titre;
@@ -166,7 +165,7 @@ export function EcranMetagame({ token }: { token: string }) {
       </div>
 
       {lignes.map((ligne, i) => (
-        <Colonne key={ligne.legende} ligne={ligne} place={places[i]} i={i} libelles={libelles} />
+        <Colonne key={ligne.legende} ligne={ligne} nom={noms[i]} place={places[i]} i={i} libelles={libelles} />
       ))}
 
       {state.event.logoUrl && (

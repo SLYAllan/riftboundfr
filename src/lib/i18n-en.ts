@@ -1465,4 +1465,5 @@ export const EN: Record<string, string> = {
   "Bandeau des casters": "Caster lower third",
   "Un bandeau à vous ? Partez du gabarit (652 × 132) : le logo, le nom et la seconde ligne se posent dessus.": "Your own lower third? Start from the template (652 × 132): the logo, name and second line sit on top of it.",
   "Le logo du tournoi se pose dans l’hexagone. Un caster seul s’affiche en bas à gauche ; à plusieurs, ils se partagent la largeur, un sous chacun.": "The tournament logo sits in the hexagon. A single caster appears bottom left; several share the width, one under each.",
+  "Copie impossible": "Copy failed",
 };

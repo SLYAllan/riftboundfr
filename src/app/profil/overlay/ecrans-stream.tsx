@@ -187,8 +187,12 @@ function EtatMetagame({ token, reglages, classes }: { token: string; reglages: O
   const cle = JSON.stringify(reglages);
   useEffect(() => {
     const controleur = new AbortController();
+    // Après un clic sur « Actualiser », la première lecture force une relève du tournoi :
+    // sans ça, le serveur rendait la même minute de mémoire et l'heure ne bougeait pas.
+    let forcer = essai > 0;
     const lire = () =>
-      fetch(`/api/overlay/${token}/metagame`, { cache: "no-store", signal: controleur.signal })
+      fetch(`/api/overlay/${token}/metagame${forcer ? "?frais=1" : ""}`, { cache: "no-store", signal: controleur.signal })
+        .finally(() => { forcer = false; })
         .then(async (r) => {
           const corps: unknown = await r.json().catch(() => null);
           const d = corps as ReponseMetagame | null;
@@ -404,15 +408,23 @@ function BlocEcran({
           <code className="min-w-[240px] flex-1 truncate rounded-lg bg-surface-raised px-3 py-2 text-sm">{url}</code>
           <button
             data-suivi={suivi}
-            onClick={() => { void navigator.clipboard.writeText(url); setCopie(url); setTimeout(() => setCopie(null), 1500); }}
+            onClick={() => {
+              // « Copié » seulement si la copie a réussi : un navigateur qui refuse le
+              // presse-papiers laissait croire le lien copié.
+              navigator.clipboard.writeText(url).then(
+                () => setCopie(url),
+                () => setCopie(`echec:${url}`),
+              );
+              setTimeout(() => setCopie(null), 2000);
+            }}
             className={`${classes.vide} min-w-[7.5rem]`}
           >
             {copie === url ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}
-            {copie === url ? t("Copié") : t("Copier")}
+            {copie === url ? t("Copié") : copie === `echec:${url}` ? t("Copie impossible") : t("Copier")}
           </button>
         </div>
       ))}
-      <p role="status" aria-live="polite" className="sr-only">{copie ? t("Copié") : ""}</p>
+      <p role="status" aria-live="polite" className="sr-only">{copie?.startsWith("echec:") ? t("Copie impossible") : copie ? t("Copié") : ""}</p>
 
       <div className="mt-4">{children}</div>
 

@@ -31,7 +31,8 @@ export async function GET(req: Request, { params }: { params: Promise<{ token: s
     if (id === null) {
       erreur = "Lien de tournoi non reconnu : collez l’adresse d’un tournoi du locator UVS.";
     } else {
-      const r = await releveEnMemoire(id);
+      // `?frais=1` : le bouton « Actualiser » du tableau de bord ; borné côté mémoire.
+      const r = await releveEnMemoire(id, { forcer: new URL(req.url).searchParams.get("frais") === "1" });
       erreur = r.erreur;
       if (r.releve) {
         source = "uvs";

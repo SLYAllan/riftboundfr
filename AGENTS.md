@@ -586,10 +586,10 @@ son travail.
 | `npm run dev` | ✅ | Serveur de développement sur http://localhost:3000. |
 | `npm run build` | ✅ | Build de production. Quelques minutes. |
 | `npx tsc --noEmit` | ✅ | Vérification des types. Sortie 0, aucune erreur. |
-| `npm test` | ✅ | Vitest. **85 fichiers, 506 tests, tous verts** (relevé du 21 novembre 2026). |
+| `npm test` | ✅ | Vitest. **88 fichiers, 576 tests, tous verts** (relevé du 28 novembre 2026). |
 | `npm run verify` | ✅ | `tsc --noEmit && next build`. **La porte avant tout push.** |
 | `npm run maj:stats` | ✅ | **La routine des stats**, six étapes dans l'ordre. `-- --sec` pour un essai à blanc. |
-| `npm run lint` | ✅ | **0 erreur, 98 avertissements.** Les avertissements restent à réduire. |
+| `npm run lint` | ✅ | **0 erreur, 118 avertissements** (28 novembre 2026). Les avertissements restent à réduire. |
 | `npm run sync-prices` | ✅ | Relève les prix CardNexus (~30 s). Demande la base et `CARDNEXUS_API_KEY`. |
 | `npm run maj:overlay` | ✅ | **La routine de l'overlay**, deux étapes. Demande la base. `-- --sec` pour un essai à blanc. |
 | `npm run maj:cartes-zh` | ✅ | **La routine des cartes chinoises** (~20 s), étape 1 de la précédente. Demande la base. |
@@ -601,8 +601,8 @@ son travail.
 Lancer un seul test : `npx vitest run src/lib/deck-code.test.ts`
 Un seul cas : `npx vitest run -t "nom du test"`
 
-**`npm run lint` passe au dernier relevé du 28 août 2026** — 0 erreur et
-98 avertissements. La commande fait désormais partie de la porte CI ; les
+**`npm run lint` passe au dernier relevé du 28 novembre 2026** — 0 erreur et
+118 avertissements. La commande fait désormais partie de la porte CI ; les
 avertissements restent à réduire sans les confondre avec des erreurs.
 
 **Quatre pièges de plateforme déjà payés :**
