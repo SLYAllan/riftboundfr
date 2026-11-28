@@ -45,10 +45,10 @@ Design et plan :
   « Copié » seulement si la copie a réussi.
 
 **Pas fait :**
-1. **Vérification dans OBS : faite à moitié.** Les trois écrans sont passés à l'antenne
-   dans une scène d'essai, captures complètes, scène retirée ensuite. Pas faite après la
-   refonte des champs de bataille ni pour l'aperçu, et le déroulé de l'entrée n'a pas été
-   capturé en rafale assez longue.
+1. **Vérifié dans OBS** (scène d'essai créée puis retirée, ta scène remise à l'antenne) :
+   les trois écrans s'affichent, champs de bataille dans la colonne compris, et l'entrée de
+   la decklist se déroule au passage à l'antenne (capture de 6 Ko à 81 Ko en une seconde).
+   Pas vu dans OBS : l'aperçu du tableau de bord, qui n'y passe pas.
 2. **La relève UVS depuis le serveur de production** : pas essayée ; `ssh root@…` refuse ma
    clé (le dépôt passe par PuTTY et un mot de passe). Si
    Cloudflare la bloque, le tableau de bord affiche l'erreur et la saisie à la main reste.
