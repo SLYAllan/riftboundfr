@@ -36,6 +36,13 @@ describe("lireTournoiUvs", () => {
     expect(lireTournoiUvs(evenement("COMPLETE"))).toEqual({ rondeChamp: 101, rondeClassement: 103, coupe: 8 });
   });
 
+  it("lit la coupe sur la phase d'élimination quand le tournoi ne la donne pas ailleurs", () => {
+    const e = { ...evenement("COMPLETE"), top_cut_size: null };
+    e.tournament_phases[2] = { ...e.tournament_phases[2], rank_required_to_enter_phase: 8 } as never;
+    expect(lireTournoiUvs(e).coupe).toBe(8);
+    expect(lireTournoiUvs({ ...e, tournament_phases: e.tournament_phases.slice(0, 2) }).coupe).toBe(0);
+  });
+
   it("ne lit pas le classement tant que les rondes suisses ne sont pas finies", () => {
     expect(lireTournoiUvs(evenement("IN_PROGRESS")).rondeClassement).toBeNull();
   });

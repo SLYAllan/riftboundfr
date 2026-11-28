@@ -27,6 +27,17 @@ export interface Metagame {
   inconnues: number;
 }
 
+/** Ce que rend `/api/overlay/<jeton>/metagame`, lu par l'écran et par le tableau de bord. */
+export type ReponseMetagame = Omit<Metagame, "lignes"> & {
+  titre: string;
+  source: "uvs" | "manuel";
+  lignes: (LigneMetagame & { image: string | null })[];
+  coupe: number;
+  /** Heure du dernier relevé réussi du tournoi, en ISO ; `null` pour la saisie à la main. */
+  releveLe: string | null;
+  erreur: string | null;
+};
+
 const FORME = "Réponse du tournoi inattendue";
 
 /** L'identifiant d'un tournoi, depuis l'adresse du locator UVS ou un nombre seul. */
@@ -46,7 +57,7 @@ type Ronde = { id: number; round_number: number; status: string };
  * finie.
  */
 export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeClassement: number | null; coupe: number } {
-  const e = evenement as { tournament_phases?: { round_type?: string; rounds?: Ronde[] }[]; top_cut_size?: number };
+  const e = evenement as { tournament_phases?: { round_type?: string; rounds?: Ronde[]; rank_required_to_enter_phase?: number | null }[]; top_cut_size?: number | null };
   if (!Array.isArray(e?.tournament_phases)) throw new Error(FORME);
   const suisses = e.tournament_phases
     .filter((p) => p.round_type === "SWISS" && Array.isArray(p.rounds))
@@ -55,10 +66,13 @@ export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeC
     .sort((a, b) => a.round_number - b.round_number);
   if (suisses.length === 0) throw new Error(FORME);
   const derniere = suisses[suisses.length - 1];
+  // `top_cut_size` est vide sur le RC Europe : la coupe y est la place qu'il faut pour
+  // entrer dans la phase d'élimination.
+  const elimination = e.tournament_phases.find((p) => p.round_type !== "SWISS" && typeof p.rank_required_to_enter_phase === "number");
   return {
     rondeChamp: suisses[0].id,
     rondeClassement: derniere.status === "COMPLETE" ? derniere.id : null,
-    coupe: typeof e.top_cut_size === "number" ? e.top_cut_size : 0,
+    coupe: typeof e.top_cut_size === "number" ? e.top_cut_size : (elimination?.rank_required_to_enter_phase ?? 0),
   };
 }
 
