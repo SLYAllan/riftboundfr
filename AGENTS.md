@@ -59,6 +59,11 @@ besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
   pages de deck posent en `og:image`, pas le carré, qui pèse 4,4 Mo et coûte 5 à 7 s.
   Rendu à plat paysage 2258x1518 = `generateDeckImage` de
   `src/lib/export-image.ts`, déclenché par le bouton « Exporter » d'une page deck.
+  **Une seule exception, acceptée par Allan le 28 novembre 2026 : l'écran decklist de
+  l'overlay** (`/overlay/<jeton>/decklist`), parce qu'OBS demande une page animée,
+  calquée sur le stream officiel. Ses règles sont dans `src/lib/overlay-decklist.ts`,
+  ses cartes passent par `resolveDeckCards`. Tout autre visuel de deck reste
+  `/api/decklist-image`.
 - **Visuels de tier list** → `scripts/gen-tierlist-image.mts`, voir
   `content/tweets/README.md`.
 - **Décors de l'overlay** (`public/stream/decor*.webp`, `gabarit*.psd`) →
@@ -477,6 +482,16 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   bataille et des champions.** Porte les trois règles ci-dessus (`r.ok`, forme,
   échec visible) plus l'annulation de la requête en cours quand la Légende change,
   sinon la réponse lente arrive en dernier et affiche le mauvais deck.
+- **Les écrans du stream** (`/overlay/<jeton>/casters`, `/decklist?joueur=1|2`), une
+  source OBS chacun, pilotés par `src/app/profil/overlay/ecrans-stream.tsx`. Leur
+  géométrie et leur décor vivent dans `overlay-ecrans-decor.ts` (mesurés sur la VOD
+  du RC Europe, comme `overlay-decor.ts`) ; `gen:decor` en sort les images et les
+  gabarits. L'entrée se rejoue sur `obsSourceActiveChanged` (`use-entree-obs.ts`),
+  pas sur la visibilité : l'aperçu du mode studio la jouerait hors antenne.
+- **`lireEtatStocke` — l'état lu en base, remis à la forme du jour.** Tout lecteur
+  passe par lui (`getStateByToken`, la page du tableau de bord) : l'état brut d'un
+  streamer qui n'a rien sauvé depuis un champ neuf n'a pas ce champ, et l'écran qui
+  le lit tombait au chargement.
 - `overlay.ts` — `secondesChrono` rend les secondes affichées, négatives quand le
   chrono passe zéro. `echelleTexte` dit de combien réduire un texte de l'overlay :
   `FitText` compte les caractères, et sur deux lignes il faut compter les MOTS, sinon le

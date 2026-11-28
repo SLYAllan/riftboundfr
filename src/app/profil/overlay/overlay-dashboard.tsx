@@ -379,7 +379,9 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       setErreurMedia({ genre, texte: t("L’image n’a pas pu être retirée.") });
     }
   }
-  const [brouillonDeck, setBrouillonDeck] = useState<[string, string]>(["", ""]);
+  // Repart du deck enregistré : il nourrit l'écran decklist, et une page rechargée
+  // laissait sinon croire qu'aucun deck n'était chargé.
+  const [brouillonDeck, setBrouillonDeck] = useState<[string, string]>([initial.players[0].deck ?? "", initial.players[1].deck ?? ""]);
   // Coercition volontaire : un état sauvé sous l'ANCIENNE forme portait `auto` en
   // tableau et pas de `mode`. Sans ça, `?? false` garde le tableau (truthy), le patch
   // repart avec un `auto` tableau, la validation le refuse (400) et plus rien ne se
@@ -1178,7 +1180,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
               libelle={t("Vider les decklists")}
               confirmation={t("Confirmer ?")}
               icone={<Eraser size={15} aria-hidden />}
-              onConfirme={() => { setBrouillonDeck(["", ""]); majCards({ lists: [[], []], ignored: [[], []], index: [0, 0], mode: "none" }); }}
+              onConfirme={() => { setBrouillonDeck(["", ""]); majCards({ lists: [[], []], ignored: [[], []], index: [0, 0], mode: "none" }); update({ players: [{ deck: "" }, { deck: "" }] }); }}
               className={btnDanger + " ml-auto"}
             />
           </div>
@@ -1270,6 +1272,9 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
                         (n) => !battlefields.includes(n) && !legendes.has(n) && !/ Rune$/i.test(n),
                       );
                       majCards({ lists: paire(cards.lists, i, noms), ignored: paire(cards.ignored, i, []), index: paire(cards.index, i, 0) });
+                      // Le texte entier part aussi dans l'état : l'écran decklist en tire les
+                      // quantités, la Légende, les champs de bataille et les runes.
+                      setPlayer(i, { deck: brouillonDeck[i] });
                     }}
                     disabled={!brouillonDeck[i].trim()}
                     className={btnPlein}
@@ -1419,6 +1424,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       <EcransStream
         state={state}
         update={update}
+        token={token}
         urlOverlay={overlayUrl}
         envoyerMedia={envoyerMedia}
         retirerMedia={retirerMedia}

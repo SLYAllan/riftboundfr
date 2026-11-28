@@ -1433,4 +1433,13 @@ export const EN: Record<string, string> = {
   "Le logo du tournoi se pose dans l’emblème de la première plaque.": "The tournament logo sits in the emblem of the first plate.",
   "Envoyer mon décor": "Upload my design",
   "Retirer mon décor": "Remove my design",
+  "Un fond à vous ? Partez du gabarit (1920 × 1080) : les cartes, le pseudo et le logo se posent dessus.": "Your own background? Start from the template (1920 × 1080): the cards, player name and logo sit on top of it.",
+  "Collez la decklist de chaque joueur dans « Cartes à l’écran », puis « Charger » : elle part aussi sur cet écran.": "Paste each player's decklist in “Cards on screen”, then “Load”: it also goes to this screen.",
+  "Lecture du deck impossible": "Could not read the deck",
+  "aucun deck chargé.": "no deck loaded.",
+  "lecture du deck…": "reading the deck…",
+  "Légende absente du deck": "No Legend in the deck",
+  "cartes à l’écran": "cards on screen",
+  "Introuvables, montrées avec leur nom :": "Not found, shown by name:",
+  "Ce deck n’est pas celui de la Légende du joueur : c’est peut-être celui du match d’avant.": "This deck is not for the player's Legend: it may be the one from the previous match.",
 };
