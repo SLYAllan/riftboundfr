@@ -2,7 +2,8 @@
  * Tire de `src/lib/overlay-decor.ts` les images de l'overlay. À lancer par
  * `npm run gen:decor`, qui enchaîne avec les gabarits Photoshop.
  *
- * Écrit `public/stream/decor.webp`, `decor_compact.webp`, `decor_chrono.webp` et les deux
+ * Écrit `public/stream/decor.webp`, `decor_compact.webp`, `decor_chrono.webp`, les décors
+ * des écrans du stream (`sourcesDecorEcrans`) et les deux
  * cadres de cartes du complet (`cadre_cartes_*.webp`, tirés des dessins d'Allan), plus les
  * calques en PNG que lit `gen-gabarit-psd.py`, dans `node_modules/.cache/decor-overlay/`
  * (cadres de cartes compris, posés là où l'overlay les pose),
@@ -13,6 +14,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import sharp from "sharp";
 import { calquesGabarit, placementCartes, sourcesDecor, svgChrono, svgDecor, svgDecorCompact, svgFond, svgFondCompact, svgMasqueFond, svgMasqueFondCompact } from "../src/lib/overlay-decor";
 import { empreinteDecor } from "../src/lib/overlay-decor-empreinte";
+import { sourcesDecorEcrans } from "../src/lib/overlay-ecrans-decor";
 
 const STREAM = "public/stream";
 const CALQUES = "node_modules/.cache/decor-overlay";
@@ -37,6 +39,18 @@ for (const [nom, svg] of Object.entries(sourcesDecor())) {
 for (const [nom, svg] of [["fond", svgFond()], ["masque", svgMasqueFond()], ["decor", svgDecor()], ["fond_compact", svgFondCompact()], ["masque_compact", svgMasqueFondCompact()], ["decor_compact", svgDecorCompact()], ["chrono", svgChrono()]] as const) {
   await image(svg).png().toFile(`${CALQUES}/${nom}.png`);
 }
+
+// Les écrans du stream, chacun à sa taille. `ecrans.json` dit à `gen-gabarit-psd.py`
+// quel gabarit écrire et comment nommer ses calques.
+const ecrans: { nom: string; gabarit: string; calqueFond: string; calqueReperes: string; largeur: number; hauteur: number }[] = [];
+for (const [nom, { svg, reperes, largeur, hauteur, gabarit, calqueFond, calqueReperes }] of Object.entries(sourcesDecorEcrans())) {
+  await sharp(Buffer.from(svg)).resize(largeur, hauteur).webp({ lossless: true }).toFile(`${STREAM}/${nom}.webp`);
+  console.log(`${STREAM}/${nom}.webp`);
+  await sharp(Buffer.from(svg)).resize(largeur, hauteur).png().toFile(`${CALQUES}/${nom}.png`);
+  await sharp(Buffer.from(reperes)).resize(largeur, hauteur).png().toFile(`${CALQUES}/reperes_${nom}.png`);
+  ecrans.push({ nom, gabarit, calqueFond, calqueReperes, largeur, hauteur });
+}
+writeFileSync(`${CALQUES}/ecrans.json`, JSON.stringify(ecrans));
 
 // Une image par pièce dorée, et leur liste de dessous en dessus : le gabarit en fait un
 // calque chacune, pour qu'on puisse en cacher ou en refaire une sans toucher aux autres.

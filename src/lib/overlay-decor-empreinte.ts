@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { placementCartes, sourcesDecor } from "./overlay-decor";
+import { sourcesDecorEcrans } from "./overlay-ecrans-decor";
 
 /**
  * Empreinte du dessin dont sortent les images de `public/stream/`. `npm run gen:decor`
@@ -15,5 +16,5 @@ import { placementCartes, sourcesDecor } from "./overlay-decor";
  */
 export const empreinteDecor = () =>
   createHash("sha256")
-    .update(JSON.stringify({ ...sourcesDecor(), cartes: [placementCartes("left"), placementCartes("right"), placementCartes("left", true), placementCartes("right", true)] }))
+    .update(JSON.stringify({ ...sourcesDecor(), cartes: [placementCartes("left"), placementCartes("right"), placementCartes("left", true), placementCartes("right", true)], ecrans: sourcesDecorEcrans() }))
     .digest("hex");

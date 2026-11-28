@@ -54,15 +54,28 @@ def gabarit(suffixe, sortie, avec_chrono):
     return decor
 
 
+def gabarit_ecran(ecran):
+    """Le gabarit d'un écran du stream : son fond à remplacer, et ses repères cachés."""
+    fond = calque(ecran["nom"])
+    psd = PSDImage.frompil(fond)
+    psd.create_pixel_layer(fond, name=ecran["calqueFond"])
+    psd.create_pixel_layer(calque(f"reperes_{ecran['nom']}"), name=ecran["calqueReperes"]).visible = False
+    psd.save(STREAM / ecran["gabarit"])
+    return fond
+
+
 def ecart(chemin, attendu):
     """Relit le fichier écrit et compare, en prémultiplié : un pixel transparent n'a pas de couleur."""
-    relu = PSDImage.open(chemin).composite(force=True, viewport=(0, 0, 1920, 1080)).convert("RGBA")
+    relu = PSDImage.open(chemin).composite(force=True, viewport=(0, 0, *attendu.size)).convert("RGBA")
     pre = lambda im: (lambda a: np.dstack([a[..., :3] * a[..., 3:4] / 255, a[..., 3]]))(np.asarray(im).astype(float))
     return np.abs(pre(relu) - pre(attendu)).max(axis=2)
 
 
 echec = False
-for chemin, attendu in ((STREAM / "gabarit.psd", gabarit("", "gabarit.psd", True)), (STREAM / "gabarit_compact.psd", gabarit("_compact", "gabarit_compact.psd", False))):
+ecrans = json.loads((CALQUES / "ecrans.json").read_text(encoding="utf-8"))
+a_relire = [(STREAM / "gabarit.psd", gabarit("", "gabarit.psd", True)), (STREAM / "gabarit_compact.psd", gabarit("_compact", "gabarit_compact.psd", False))]
+a_relire += [(STREAM / e["gabarit"], gabarit_ecran(e)) for e in ecrans]
+for chemin, attendu in a_relire:
     e = ecart(chemin, attendu)
     faux = int((e > 8).sum())
     print(f"{chemin} : {chemin.stat().st_size // 1024} Ko, {faux} pixels s'écartent du décor (écart max {e.max():.0f})")
