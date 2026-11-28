@@ -1,4 +1,4 @@
-import { CHAMPS_COMPAGNON, CHAMPS_JOUEUR_COMPAGNON, CLASSEMENT_MAX, CLE_URL_MEDIA, couleurHex, type PatchOverlay } from "./overlay";
+import { CASTER_TEXTE_MAX, CASTERS_MAX, CHAMPS_COMPAGNON, CHAMPS_JOUEUR_COMPAGNON, CLASSEMENT_MAX, CLE_URL_MEDIA, COUPE_MAX, couleurHex, DECK_MAX, JOUEURS_MAX, MANUEL_MAX, type PatchOverlay } from "./overlay";
 
 // Le type vit dans `overlay.ts`, avec la forme de l'état et la fusion des patchs :
 // il en existait ici une seconde définition, plus plate, et les deux avaient
@@ -39,7 +39,7 @@ function nombre(value: unknown, chemin: string, min: number, max: number): strin
 function validerJoueur(value: unknown, index: number): string | null {
   if (!estObjet(value)) return `players.${index} doit être un objet`;
   const prefixe = `players.${index}`;
-  const inconnu = champsConnus(value, ["name", "legendId", "legendName", "championName", "battlefields", "gamesWon", "classement", "camUrl", "camBackground", "camNonce"], prefixe);
+  const inconnu = champsConnus(value, ["name", "legendId", "legendName", "championName", "battlefields", "gamesWon", "classement", "camUrl", "camBackground", "camNonce", "deck"], prefixe);
   if (inconnu) return inconnu;
   if (value.classement !== undefined) {
     const erreur = chaine(value.classement, `${prefixe}.classement`, CLASSEMENT_MAX);
@@ -57,6 +57,10 @@ function validerJoueur(value: unknown, index: number): string | null {
   }
   if (value.camUrl !== undefined) {
     const erreur = chaine(value.camUrl, `${prefixe}.camUrl`, LIMITES.url);
+    if (erreur) return erreur;
+  }
+  if (value.deck !== undefined) {
+    const erreur = chaine(value.deck, `${prefixe}.deck`, DECK_MAX);
     if (erreur) return erreur;
   }
   if (value.camBackground !== undefined && typeof value.camBackground !== "boolean") return `${prefixe}.camBackground doit être un booléen`;
@@ -79,12 +83,74 @@ function validerJoueur(value: unknown, index: number): string | null {
   return null;
 }
 
+// Mêmes bornes que `normaliserEcrans` (overlay.ts) : ce qui en sort doit passer ici.
+function validerEcrans(value: unknown): string | null {
+  if (!estObjet(value)) return "ecrans doit être un objet";
+  const inconnu = champsConnus(value, ["casters", "metagame"], "ecrans");
+  if (inconnu) return inconnu;
+  if (value.casters !== undefined) {
+    const c = value.casters;
+    if (!estObjet(c)) return "ecrans.casters doit être un objet";
+    const champ = champsConnus(c, ["visible", "liste"], "ecrans.casters");
+    if (champ) return champ;
+    if (c.visible !== undefined && typeof c.visible !== "boolean") return "ecrans.casters.visible doit être un booléen";
+    if (c.liste !== undefined) {
+      if (!Array.isArray(c.liste) || c.liste.length > CASTERS_MAX) return `ecrans.casters.liste accepte au maximum ${CASTERS_MAX} casters`;
+      for (const [i, caster] of c.liste.entries()) {
+        if (!estObjet(caster)) return `ecrans.casters.liste.${i} doit être un objet`;
+        const cle = champsConnus(caster, ["nom", "detail"], `ecrans.casters.liste.${i}`);
+        if (cle) return cle;
+        for (const k of ["nom", "detail"] as const) {
+          if (caster[k] !== undefined) {
+            const erreur = chaine(caster[k], `ecrans.casters.liste.${i}.${k}`, CASTER_TEXTE_MAX);
+            if (erreur) return erreur;
+          }
+        }
+      }
+    }
+  }
+  if (value.metagame !== undefined) {
+    const m = value.metagame;
+    if (!estObjet(m)) return "ecrans.metagame doit être un objet";
+    const champ = champsConnus(m, ["titre", "lienTournoi", "coupe", "manuel"], "ecrans.metagame");
+    if (champ) return champ;
+    if (m.titre !== undefined) {
+      const erreur = chaine(m.titre, "ecrans.metagame.titre");
+      if (erreur) return erreur;
+    }
+    if (m.lienTournoi !== undefined) {
+      const erreur = chaine(m.lienTournoi, "ecrans.metagame.lienTournoi", LIMITES.url);
+      if (erreur) return erreur;
+    }
+    if (m.coupe !== undefined) {
+      const erreur = nombre(m.coupe, "ecrans.metagame.coupe", 0, COUPE_MAX);
+      if (erreur) return erreur;
+    }
+    if (m.manuel !== undefined) {
+      if (!Array.isArray(m.manuel) || m.manuel.length > MANUEL_MAX) return `ecrans.metagame.manuel accepte au maximum ${MANUEL_MAX} lignes`;
+      for (const [i, ligne] of m.manuel.entries()) {
+        if (!estObjet(ligne)) return `ecrans.metagame.manuel.${i} doit être un objet`;
+        const cle = champsConnus(ligne, ["legende", "joueurs"], `ecrans.metagame.manuel.${i}`);
+        if (cle) return cle;
+        const erreur = chaine(ligne.legende, `ecrans.metagame.manuel.${i}.legende`) ?? nombre(ligne.joueurs, `ecrans.metagame.manuel.${i}.joueurs`, 0, JOUEURS_MAX);
+        if (erreur) return erreur;
+      }
+    }
+  }
+  return null;
+}
+
 export function validerPatchOverlay(value: unknown): ValidationOverlay {
   if (!estObjet(value)) return { ok: false, error: "Le patch overlay doit être un objet JSON" };
   if (JSON.stringify(value).length > LIMITES.corps) return { ok: false, error: "Le patch overlay dépasse 32 Kio" };
 
-  const inconnu = champsConnus(value, ["event", "format", "maxPoints", "points", "players", "cards"]);
+  const inconnu = champsConnus(value, ["event", "format", "maxPoints", "points", "players", "cards", "ecrans"]);
   if (inconnu) return { ok: false, error: inconnu };
+
+  if (value.ecrans !== undefined) {
+    const erreur = validerEcrans(value.ecrans);
+    if (erreur) return { ok: false, error: erreur };
+  }
 
   if (value.format !== undefined && !["BO1", "BO3", "BO5"].includes(String(value.format))) {
     return { ok: false, error: "format doit être BO1, BO3 ou BO5" };

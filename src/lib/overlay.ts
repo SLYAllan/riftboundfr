@@ -15,7 +15,7 @@ export const TYPES_IMAGE = ["image/png", "image/jpeg", "image/webp", "image/gif"
  * Les genres en `2` sont les décors de la nouvelle version (`overlay-version.ts`) : avec
  * une seule case par mode, envoyer le sien avant la bascule l'aurait posé aussi sur
  * l'ancienne version, celle du direct. */
-export type GenreMedia = "logo" | "background" | "backgroundNocam" | "backgroundCompact" | "background2" | "backgroundNocam2" | "backgroundCompact2";
+export type GenreMedia = "logo" | "background" | "backgroundNocam" | "backgroundCompact" | "background2" | "backgroundNocam2" | "backgroundCompact2" | "fondDecklist" | "fondMetagame" | "plaqueCaster";
 
 /** Où vit l'adresse d'une image envoyée, dans `event`. Partagée par le tableau de
  * bord et par la route qui supprime : les deux doivent viser le même champ. */
@@ -27,6 +27,9 @@ export const CLE_URL_MEDIA = {
   background2: "background2Url",
   backgroundNocam2: "backgroundNocam2Url",
   backgroundCompact2: "backgroundCompact2Url",
+  fondDecklist: "fondDecklistUrl",
+  fondMetagame: "fondMetagameUrl",
+  plaqueCaster: "plaqueCasterUrl",
 } as const satisfies Record<GenreMedia, string>;
 
 export function estGenreMedia(v: string): v is GenreMedia {
@@ -38,7 +41,7 @@ export function estGenreMedia(v: string): v is GenreMedia {
  * Le décor doit rester en 1920x1080 : il se pose au pixel près sur les découpes du
  * gabarit. Le logo, lui, s'affiche dans une case de 275x184.
  */
-export const COTE_MAX_MEDIA: Record<GenreMedia, number> = { logo: 512, background: 1920, backgroundNocam: 1920, backgroundCompact: 1920, background2: 1920, backgroundNocam2: 1920, backgroundCompact2: 1920 };
+export const COTE_MAX_MEDIA: Record<GenreMedia, number> = { logo: 512, background: 1920, backgroundNocam: 1920, backgroundCompact: 1920, background2: 1920, backgroundNocam2: 1920, backgroundCompact2: 1920, fondDecklist: 1920, fondMetagame: 1920, plaqueCaster: 1024 };
 
 /**
  * Le vrai format d'une image, lu dans ses premiers octets.
@@ -61,7 +64,7 @@ export function typeReel(octets: Uint8Array): string | null {
   return null;
 }
 const DECOR_MAX = 3 * 1024 * 1024;
-export const TAILLE_MAX_MEDIA: Record<GenreMedia, number> = { logo: 512 * 1024, background: DECOR_MAX, backgroundNocam: DECOR_MAX, backgroundCompact: DECOR_MAX, background2: DECOR_MAX, backgroundNocam2: DECOR_MAX, backgroundCompact2: DECOR_MAX };
+export const TAILLE_MAX_MEDIA: Record<GenreMedia, number> = { logo: 512 * 1024, background: DECOR_MAX, backgroundNocam: DECOR_MAX, backgroundCompact: DECOR_MAX, background2: DECOR_MAX, backgroundNocam2: DECOR_MAX, backgroundCompact2: DECOR_MAX, fondDecklist: DECOR_MAX, fondMetagame: DECOR_MAX, plaqueCaster: DECOR_MAX };
 
 export interface OverlayPlayer {
   name: string;
@@ -84,7 +87,29 @@ export interface OverlayPlayer {
   // recharge le flux. Un VDO.Ninja figé ne repart pas tout seul, et la seule
   // parade était de retirer le lien puis de le recoller.
   camNonce?: number;
+  // La decklist collée dans le tableau de bord, en texte brut (`parseDeckCode`). Elle
+  // nourrit l'écran decklist ; le compagnon n'y touche pas.
+  deck?: string;
 }
+
+/** Une plaque de caster : le nom, et une seconde ligne facultative (pseudo, rôle). */
+export interface Caster {
+  nom: string;
+  detail: string;
+}
+
+/** Une ligne du metagame saisie à la main, quand aucun tournoi ne donne les Légendes. */
+export interface LigneManuelle {
+  legende: string;
+  joueurs: number;
+}
+
+export const CASTERS_MAX = 4;
+export const CASTER_TEXTE_MAX = 60;
+export const DECK_MAX = 4_000;
+export const MANUEL_MAX = 64;
+export const COUPE_MAX = 512;
+export const JOUEURS_MAX = 10_000;
 
 export interface OverlayStateData {
   // `logoUrl` : logo de la compétition, vide par défaut (emplacement réservé).
@@ -111,7 +136,7 @@ export interface OverlayStateData {
   // site. Les mêmes en `2` (`background2Url`…) servent la nouvelle version seule.
   // `couleurPoint` / `couleurChiffres` : fond du point marqué et couleur des chiffres,
   // en `#rrggbb`. Vide = les couleurs de `COULEURS_POINTS`.
-  event: { title: string; round: string; logoUrl?: string; endsAt?: string | null; timerVisible?: boolean; pointsVisible?: boolean; paused?: number | null; timerDepassement?: boolean; timerMonte?: boolean; layout?: OverlayLayout; backgroundUrl?: string; backgroundNocamUrl?: string; backgroundCompactUrl?: string; background2Url?: string; backgroundNocam2Url?: string; backgroundCompact2Url?: string; couleurPoint?: string; couleurChiffres?: string };
+  event: { title: string; round: string; logoUrl?: string; endsAt?: string | null; timerVisible?: boolean; pointsVisible?: boolean; paused?: number | null; timerDepassement?: boolean; timerMonte?: boolean; layout?: OverlayLayout; backgroundUrl?: string; backgroundNocamUrl?: string; backgroundCompactUrl?: string; background2Url?: string; backgroundNocam2Url?: string; backgroundCompact2Url?: string; fondDecklistUrl?: string; fondMetagameUrl?: string; plaqueCasterUrl?: string; couleurPoint?: string; couleurChiffres?: string };
   format: OverlayFormat;
   maxPoints: number;
   points: { a: number; b: number };
@@ -134,10 +159,16 @@ export interface OverlayStateData {
     index: [number, number];
     seconds: number;
   };
+  // Les écrans du stream, une source OBS chacun. Seul le tableau de bord les écrit.
+  // `metagame.coupe` : taille du Top, 0 = celle que donne le tournoi UVS.
+  ecrans: {
+    casters: { visible: boolean; liste: Caster[] };
+    metagame: { titre: string; lienTournoi: string; coupe: number; manuel: LigneManuelle[] };
+  };
 }
 
 function emptyPlayer(name: string): OverlayPlayer {
-  return { name, legendId: null, legendName: "", championName: "", battlefields: [], gamesWon: 0, classement: "", camUrl: "", camBackground: false };
+  return { name, legendId: null, legendName: "", championName: "", battlefields: [], gamesWon: 0, classement: "", camUrl: "", camBackground: false, deck: "" };
 }
 
 /**
@@ -158,13 +189,19 @@ export function nomEtTitre(nom: string): [string, string] {
 
 export function defaultOverlayState(): OverlayStateData {
   return {
-    event: { title: "Riftbound France", round: "", logoUrl: "", endsAt: null, timerVisible: true, pointsVisible: true, timerDepassement: false, timerMonte: false, layout: "cams", backgroundUrl: "", backgroundNocamUrl: "", backgroundCompactUrl: "", background2Url: "", backgroundNocam2Url: "", backgroundCompact2Url: "", couleurPoint: "", couleurChiffres: "" },
+    event: { title: "Riftbound France", round: "", logoUrl: "", endsAt: null, timerVisible: true, pointsVisible: true, timerDepassement: false, timerMonte: false, layout: "cams", backgroundUrl: "", backgroundNocamUrl: "", backgroundCompactUrl: "", background2Url: "", backgroundNocam2Url: "", backgroundCompact2Url: "", fondDecklistUrl: "", fondMetagameUrl: "", plaqueCasterUrl: "", couleurPoint: "", couleurChiffres: "" },
     format: "BO3",
     maxPoints: 8,
     points: { a: 0, b: 0 },
     players: [emptyPlayer("Joueur 1"), emptyPlayer("Joueur 2")],
     cards: { lists: [[], []], ignored: [[], []], mode: "none", auto: false, index: [0, 0], seconds: 5 },
+    ecrans: normaliserEcrans(undefined),
   };
+}
+
+/** Une ligne vide laisserait une plaque vide à l'écran. */
+export function castersAffiches(liste: Caster[]): Caster[] {
+  return liste.filter((c) => c.nom.trim() !== "");
 }
 
 // Deux decks mêlés en un seul défilé : on alterne une carte de chacun (joueur 1,
@@ -316,6 +353,8 @@ export function fusionnerPatchs(a: PatchOverlay, b: PatchOverlay): PatchOverlay 
   if (a.points || b.points) sortie.points = { ...a.points, ...b.points };
   // `cards` porte des tableaux (listes, index) : on remplace, on ne concatène pas.
   if (a.cards || b.cards) sortie.cards = { ...a.cards, ...b.cards };
+  // Un patch d'écran remplace `casters` ou `metagame` en entier : on ne fusionne qu'un niveau.
+  if (a.ecrans || b.ecrans) sortie.ecrans = { ...a.ecrans, ...b.ecrans };
   if (a.players || b.players) {
     // Le cast tient à l'intersection du type : `players` y est à la fois un tuple
     // profond et un tableau de Partial, et TypeScript ne réconcilie pas les deux.
@@ -366,6 +405,7 @@ function normaliserJoueur(v: unknown, nomParDefaut: string): OverlayPlayer {
     classement: texte(p.classement, CLASSEMENT_MAX),
     camUrl: texte(p.camUrl, URL_MAX),
     camBackground: p.camBackground === true,
+    deck: texte(p.deck, DECK_MAX),
   };
   // `camNonce` n'existe qu'une fois la caméra relancée. On l'omet plutôt que d'y poser
   // 0 : il sert de clé d'iframe, et le poser à chaque sauvegarde rechargerait le flux.
@@ -421,6 +461,9 @@ function normaliserEvent(v: unknown): OverlayStateData["event"] {
     background2Url: texte(e.background2Url, URL_MAX),
     backgroundNocam2Url: texte(e.backgroundNocam2Url, URL_MAX),
     backgroundCompact2Url: texte(e.backgroundCompact2Url, URL_MAX),
+    fondDecklistUrl: texte(e.fondDecklistUrl, URL_MAX),
+    fondMetagameUrl: texte(e.fondMetagameUrl, URL_MAX),
+    plaqueCasterUrl: texte(e.plaqueCasterUrl, URL_MAX),
     couleurPoint: couleurHex(e.couleurPoint),
     couleurChiffres: couleurHex(e.couleurChiffres),
   };
@@ -448,6 +491,35 @@ function normaliserCards(v: unknown): OverlayStateData["cards"] {
   };
 }
 
+function normaliserEcrans(v: unknown): OverlayStateData["ecrans"] {
+  const e = (v ?? {}) as Record<string, unknown>;
+  const c = (e.casters ?? {}) as Record<string, unknown>;
+  const m = (e.metagame ?? {}) as Record<string, unknown>;
+  const liste = Array.isArray(c.liste) ? c.liste : [];
+  const manuel = Array.isArray(m.manuel) ? m.manuel : [];
+  return {
+    casters: {
+      visible: c.visible === true,
+      liste: liste.slice(0, CASTERS_MAX).map((x) => {
+        const o = (x ?? {}) as Record<string, unknown>;
+        return { nom: texte(o.nom, CASTER_TEXTE_MAX), detail: texte(o.detail, CASTER_TEXTE_MAX) };
+      }),
+    },
+    metagame: {
+      titre: texte(m.titre) || "METAGAME",
+      lienTournoi: texte(m.lienTournoi, URL_MAX),
+      coupe: entier(m.coupe, 0, COUPE_MAX, 0),
+      manuel: manuel
+        .map((x) => {
+          const o = (x ?? {}) as Record<string, unknown>;
+          return { legende: texte(o.legende), joueurs: entier(o.joueurs, 0, JOUEURS_MAX, 0) };
+        })
+        .filter((l) => l.legende !== "")
+        .slice(0, MANUEL_MAX),
+    },
+  };
+}
+
 export function applyStateUpdate(base: OverlayStateData, patch: DeepPartial<OverlayStateData> & { players?: Array<Partial<OverlayPlayer>> }): OverlayStateData {
   const format = patch.format ?? base?.format;
   const max = entier(patch.maxPoints ?? base?.maxPoints, 8, 10, 8);
@@ -469,6 +541,7 @@ export function applyStateUpdate(base: OverlayStateData, patch: DeepPartial<Over
       index: patch.cards?.index ?? base?.cards?.index,
       seconds: patch.cards?.seconds ?? base?.cards?.seconds,
     }),
+    ecrans: normaliserEcrans({ ...base?.ecrans, ...patch.ecrans }),
   };
 }
 

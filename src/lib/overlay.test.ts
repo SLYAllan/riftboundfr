@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { defaultOverlayState, clampPoints, applyStateUpdate, makeToken, typeReel, recalerMedias, estGenreMedia, echelleOverlay, echelleTexte, secondesChrono, encreSur, nomEtTitre, carteAuCadre, montrerCarteDuCote } from "./overlay";
+import { validerPatchOverlay } from "./overlay-validation";
+import { defaultOverlayState, castersAffiches, fusionnerPatchs, clampPoints, applyStateUpdate, makeToken, typeReel, recalerMedias, estGenreMedia, echelleOverlay, echelleTexte, secondesChrono, encreSur, nomEtTitre, carteAuCadre, montrerCarteDuCote } from "./overlay";
 
 describe("nomEtTitre", () => {
   it("coupe à la virgule, chinoise comprise", () => {
@@ -279,5 +280,35 @@ describe("secondesChrono", () => {
     // Sans l'option, une pause prise en prolongation reste à zéro.
     expect(secondesChrono({ paused: -30 }, T0)).toBe(0);
     expect(secondesChrono({ paused: -30, timerDepassement: true }, T0)).toBe(-30);
+  });
+});
+
+describe("écrans du stream", () => {
+  it("donne les écrans par défaut à un état d'avant ces champs", () => {
+    const s = applyStateUpdate({ ...defaultOverlayState(), ecrans: undefined } as never, {});
+    expect(s.ecrans).toEqual({ casters: { visible: false, liste: [] }, metagame: { titre: "METAGAME", lienTournoi: "", coupe: 0, manuel: [] } });
+    expect(s.players[0].deck).toBe("");
+    expect(validerPatchOverlay(JSON.parse(JSON.stringify(s))).ok).toBe(true);
+  });
+
+  it("borne les casters, le deck et la saisie à la main", () => {
+    const s = applyStateUpdate(defaultOverlayState(), { players: [{ deck: "x".repeat(5000) }, {}], ecrans: { casters: { visible: true, liste: Array(6).fill({ nom: "a", detail: "" }) }, metagame: { manuel: [{ legende: "Riven, The Exile", joueurs: -3 }] } } } as never);
+    expect(s.players[0].deck).toHaveLength(4000);
+    expect(s.ecrans.casters.liste).toHaveLength(4);
+    expect(s.ecrans.metagame.manuel[0].joueurs).toBe(0);
+  });
+
+  it("fusionne deux patchs d'écrans sans perdre l'autre écran", () => {
+    const f = fusionnerPatchs({ ecrans: { casters: { visible: true, liste: [] } } } as never, { ecrans: { metagame: { titre: "T" } } } as never);
+    expect(f.ecrans).toEqual({ casters: { visible: true, liste: [] }, metagame: { titre: "T" } });
+  });
+
+  it("recale les nouveaux décors sur le nouveau jeton", () => {
+    const e = recalerMedias({ ...defaultOverlayState().event, plaqueCasterUrl: "/api/overlay/ancien/media/plaqueCaster?v=1" }, "ancien", "neuf");
+    expect(e.plaqueCasterUrl).toBe("/api/overlay/neuf/media/plaqueCaster?v=1");
+  });
+
+  it("ne garde que les casters nommés", () => {
+    expect(castersAffiches([{ nom: " ", detail: "x" }, { nom: "Burts", detail: "" }])).toEqual([{ nom: "Burts", detail: "" }]);
   });
 });

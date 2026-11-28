@@ -53,7 +53,7 @@ describe("validerPatchOverlay", () => {
       maxPoints: 12,
       points: { a: 99, b: null },
       players: [
-        { name: "Alice", deck: "vieux champ", gamesWon: 42, battlefields: ["a", "b", "c", "d"] },
+        { name: "Alice", ancienChamp: "vieux champ", gamesWon: 42, battlefields: ["a", "b", "c", "d"] },
         { name: "Bob", legendId: 7 },
       ],
       // La forme d'avant : `auto` en tableau, aucun `mode`.
@@ -70,7 +70,7 @@ describe("validerPatchOverlay", () => {
     expect(remis.players[0].battlefields).toHaveLength(3);
     expect(remis.players[0].gamesWon).toBe(5);
     expect(remis.players[1].legendId).toBeNull();
-    expect(remis.players[0]).not.toHaveProperty("deck");
+    expect(remis.players[0]).not.toHaveProperty("ancienChamp");
     expect(remis.event).not.toHaveProperty("vitrine");
     expect(validerPatchOverlay(JSON.parse(JSON.stringify(remis)))).toMatchObject({ ok: true });
   });
@@ -108,5 +108,21 @@ describe("couleurs des points", () => {
     expect(validerPatchOverlay(JSON.parse(JSON.stringify(etat)))).toMatchObject({ ok: true });
     expect(validerPatchOverlay({ event: { couleurPoint: "" } })).toMatchObject({ ok: true });
     expect(validerPatchOverlay({ event: { couleurChiffres: "url(x)" } })).toMatchObject({ ok: false });
+  });
+});
+
+describe("écrans du stream", () => {
+  it("accepte des casters", () => {
+    expect(validerPatchOverlay({ ecrans: { casters: { visible: true, liste: [{ nom: "Burts", detail: "@burts" }] } } }).ok).toBe(true);
+  });
+
+  it.each([
+    ["un champ inconnu", { ecrans: { inconnu: 1 } }],
+    ["cinq casters", { ecrans: { casters: { visible: true, liste: Array(5).fill({ nom: "a", detail: "" }) } } }],
+    ["un nom de 61 caractères", { ecrans: { casters: { visible: true, liste: [{ nom: "x".repeat(61), detail: "" }] } } }],
+    ["un deck de 4 001 caractères", { players: [{ deck: "x".repeat(4001) }] }],
+    ["une coupe de 513", { ecrans: { metagame: { coupe: 513 } } }],
+  ])("refuse %s", (_nom, patch) => {
+    expect(validerPatchOverlay(patch).ok).toBe(false);
   });
 });
