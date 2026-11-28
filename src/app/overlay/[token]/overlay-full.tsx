@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
+import { useEchelle } from "@/hooks/use-echelle";
 import { getBannerUrl, getLegendIconUrl } from "@/lib/banners";
 import { normaliserLienCamera } from "@/lib/overlay-cam";
 import { decorDuNouveauGabarit } from "@/lib/overlay-version";
 import { CASE_CHRONO, caseOverlay, decoupeCss, placementCartes, type Cote, type NomCase } from "@/lib/overlay-decor";
-import { COULEURS_POINTS, echelleOverlay, encreSur, entrelace, manchesPourGagner, nomEtTitre, secondesChrono, type OverlayPlayer, type OverlayStateData } from "@/lib/overlay";
+import { COULEURS_POINTS, encreSur, entrelace, manchesPourGagner, nomEtTitre, secondesChrono, type OverlayPlayer, type OverlayStateData } from "@/lib/overlay";
 import styles from "./overlay.module.css";
 import { FitText } from "./fit-text";
 import { useLangue, useT } from "@/components/i18n-provider";
@@ -558,26 +559,6 @@ function BasGauche({ event, vitrine }: { event: OverlayStateData["event"]; vitri
       </div>
     </>
   );
-}
-
-/**
- * Met la toile 1920x1080 à la taille de la source d'OBS.
- *
- * Sans ça, une source réglée à autre chose que 1920x1080 gardait la toile ancrée en
- * haut à gauche : le décor débordait à droite et tout l'overlay paraissait poussé
- * vers la droite. Le facteur est posé en variable CSS, le centrage est fait par la
- * feuille de style.
- */
-function useEchelle() {
-  useEffect(() => {
-    const poser = () => {
-      const e = echelleOverlay(window.innerWidth, window.innerHeight);
-      document.documentElement.style.setProperty("--echelle-overlay", String(e));
-    };
-    poser();
-    window.addEventListener("resize", poser);
-    return () => window.removeEventListener("resize", poser);
-  }, []);
 }
 
 /**
