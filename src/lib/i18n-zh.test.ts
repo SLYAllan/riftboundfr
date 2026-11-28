@@ -9,6 +9,8 @@ const PAGES = [
   "src/app/profil/overlay/overlay-dashboard.tsx",
   "src/app/overlay/[token]/overlay-full.tsx",
   "src/app/compagnon/[token]/[cle]/compagnon.tsx",
+  "src/app/profil/overlay/ecrans-stream.tsx",
+  "src/app/overlay/[token]/casters/casters.tsx",
 ];
 
 function phrases(fichier: string): string[] {

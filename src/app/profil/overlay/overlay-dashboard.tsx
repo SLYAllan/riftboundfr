@@ -7,6 +7,7 @@ import { applyStateUpdate, carteAuCadre, entrelace, manchesPourGagner, montrerCa
 import { creerFileEnvoi } from "@/lib/overlay-envoi";
 import { adopterChampsPartages, fusionnerPatchs, type PatchOverlay } from "@/lib/overlay";
 import { useListesOverlay } from "@/hooks/use-listes-overlay";
+import { EcransStream } from "./ecrans-stream";
 import { useNomsZh } from "@/hooks/use-noms-zh";
 import { normaliserLienCamera } from "@/lib/overlay-cam";
 import { parseDeckCode } from "@/lib/deck-code";
@@ -1414,6 +1415,17 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
         </div>
       </section>
       </details>
+
+      <EcransStream
+        state={state}
+        update={update}
+        urlOverlay={overlayUrl}
+        envoyerMedia={envoyerMedia}
+        retirerMedia={retirerMedia}
+        envoi={envoi}
+        erreurMedia={erreurMedia}
+        classes={{ plein: btnPlein, vide: btnVide, danger: btnDanger, champ: inputCls }}
+      />
     </div>
   );
 }

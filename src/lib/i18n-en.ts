@@ -1421,4 +1421,16 @@ export const EN: Record<string, string> = {
     "No tournament list yet",
   "pour le tournoi":
     "for tournaments",
+  "Écrans du stream": "Stream screens",
+  "Chaque écran a son lien : dans OBS, une source Navigateur de 1920 × 1080 par écran. Rangez-les dans vos scènes : l’animation se joue quand la source passe à l’antenne.": "Each screen has its own link: in OBS, one 1920 × 1080 Browser source per screen. Put them in your scenes: the animation plays when the source goes live.",
+  "Plaques des casters": "Caster name plates",
+  "Une plaque à vous ? Partez du gabarit (524 × 124) : elle se répète pour chaque caster.": "Your own plate? Start from the template (524 × 124): it repeats for each caster.",
+  "Caster": "Caster",
+  "Nom du caster": "Caster name",
+  "Pseudo ou rôle (facultatif)": "Handle or role (optional)",
+  "Seconde ligne du caster": "Caster second line",
+  "Afficher": "Show",
+  "Le logo du tournoi se pose dans l’emblème de la première plaque.": "The tournament logo sits in the emblem of the first plate.",
+  "Envoyer mon décor": "Upload my design",
+  "Retirer mon décor": "Remove my design",
 };
