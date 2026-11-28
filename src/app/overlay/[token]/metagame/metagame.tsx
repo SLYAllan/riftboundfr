@@ -5,14 +5,16 @@ import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import { nomEtTitre } from "@/lib/overlay";
-import { CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, type Case } from "@/lib/overlay-ecrans-decor";
+import { COULEURS_DECOR } from "@/lib/overlay-decor";
+import { CASES_COLONNE, CASES_METAGAME, colonnesMetagame, COULEURS_ECRANS, DECOUPE_PORTRAIT_COLONNE, svgColonneMetagame, type Case } from "@/lib/overlay-ecrans-decor";
 import type { ReponseMetagame } from "@/lib/overlay-metagame";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
 
 const FOND = "/stream/decor_metagame.webp";
-const { texte, texteDoux, or, encreSurOr, panneau, pastille, bord, creux } = COULEURS_ECRANS;
+const PILIER = `data:image/svg+xml;utf8,${encodeURIComponent(svgColonneMetagame())}`;
+const { texte, texteDoux, or, orVif, encreSurOrVif, creux } = COULEURS_ECRANS;
 const EM_PAR_CARACTERE = 0.72;
 // L'écran relit les chiffres toutes les 30 s ; le serveur garde le tournoi une minute.
 const RELECTURE = 30_000;
@@ -52,37 +54,44 @@ function Nombre({ valeur, suffixe = "", delai = 0 }: { valeur: number; suffixe?:
   );
 }
 
-/** Une Légende : son nom sur l'étiquette dorée, son portrait, sa part du champ, ses joueurs, sa conversion. */
-function Colonne({ ligne, place, i, libelleConv }: { ligne: ReponseMetagame["lignes"][number]; place: Case; i: number; libelleConv: string }) {
+/** Une case de colonne, en coordonnées de la colonne. */
+const dans = (c: Case) => ({ left: c.left, top: c.top, width: c.width, height: c.height });
+
+/**
+ * Une Légende : son nom sur le bandeau, son portrait, sa part du champ, ses joueurs, sa
+ * conversion. Le pilier et ses filets d'or sont une image posée dessous.
+ */
+function Colonne({ ligne, place, i, libelles }: { ligne: ReponseMetagame["lignes"][number]; place: Case; i: number; libelles: { joueurs: string; conversion: string } }) {
   const [nom] = nomEtTitre(ligne.legende);
   const delai = 250 + i * 80;
+  const c = CASES_COLONNE;
   return (
-    <div className={`absolute overflow-hidden rounded-[10px] border-2 shadow-[0_10px_24px_rgba(0,0,0,0.45)] ${ecrans.colonneEntree}`} style={{ ...place, ["--i" as string]: i, borderColor: or, backgroundColor: panneau }}>
-      <div className="absolute inset-x-[7px] top-[7px] flex h-[42px] items-center justify-center overflow-hidden rounded-[4px] px-2 text-[24px] uppercase leading-none" style={{ backgroundColor: or, color: encreSurOr }}>
-        <FitText chars={Math.floor((place.width - 30) / (24 * EM_PAR_CARACTERE))} fondu={false}>{nom}</FitText>
+    <div className={`absolute ${ecrans.colonneEntree}`} style={{ ...place, ["--i" as string]: i }}>
+      <img src={PILIER} alt="" className="absolute inset-0 h-full w-full" />
+      <div className="absolute flex items-center" style={{ ...dans(c.nom), color: texte }}>
+        <FitText chars={Math.floor(c.nom.width / (24 * EM_PAR_CARACTERE))} className="text-[24px] uppercase leading-none tracking-[0.5px]" fondu={false}>{nom}</FitText>
       </div>
-      <div className="absolute inset-x-[7px] top-[53px] h-[440px] overflow-hidden rounded-[4px]" style={{ backgroundColor: creux }}>
+      <div className="absolute overflow-hidden" style={{ ...dans(c.portrait), clipPath: DECOUPE_PORTRAIT_COLONNE, backgroundColor: creux }}>
         {/* L'icône de la Légende de l'overlay, cadrée sur le visage : l'illustration de la
-            carte, elle, laissait le visage de côté (retour d'Allan, 28 novembre 2026). La
-            carte ne sert qu'en secours, agrandie pour cacher son bandeau et son texte. */}
+            carte laissait le visage de côté (retour d'Allan, 28 novembre 2026). La carte ne
+            sert qu'en secours, agrandie pour cacher son bandeau et son texte. */}
         {ligne.portrait ? (
           <img src={ligne.portrait} alt="" className="absolute inset-0 h-full w-full object-cover object-[50%_30%]" />
         ) : (
-          ligne.image && <img src={ligne.image} alt="" className="absolute left-1/2 top-[-26px] h-[760px] w-auto max-w-none -translate-x-1/2" />
+          ligne.image && <img src={ligne.image} alt="" className="absolute left-1/2 top-[-26px] h-[800px] w-auto max-w-none -translate-x-1/2" />
         )}
-        {/* Le bas du portrait se fond dans la colonne. */}
-        <div className="absolute inset-x-0 bottom-0 h-28" style={{ background: `linear-gradient(to top, ${panneau}, transparent)` }} />
+        <div className="absolute inset-x-0 bottom-0 h-32" style={{ background: `linear-gradient(to top, ${COULEURS_DECOR.socle}, transparent)` }} />
       </div>
-      <div className="absolute inset-x-0 top-[505px] text-center text-[56px] leading-none tabular-nums" style={{ color: texte }}>
+      <div className="absolute flex items-center justify-center text-[64px] leading-none tabular-nums" style={{ ...dans(c.part), color: texte }}>
         <Nombre valeur={ligne.part * 100} suffixe="%" delai={delai} />
       </div>
-      <div className="absolute left-1/2 top-[576px] flex h-[40px] min-w-[86px] -translate-x-1/2 items-center justify-center rounded-[6px] border px-3 text-[24px] leading-none tabular-nums" style={{ backgroundColor: pastille, borderColor: bord, color: texte }}>
-        <Nombre valeur={ligne.joueurs} delai={delai} />
+      <div className="absolute flex items-center justify-center gap-2 text-[22px] uppercase leading-none tabular-nums" style={{ ...dans(c.joueurs), color: texteDoux }}>
+        <Nombre valeur={ligne.joueurs} delai={delai} /> {libelles.joueurs}
       </div>
       {ligne.conversion !== null && (
-        <div className="absolute inset-x-[18px] top-[640px] flex h-[34px] items-stretch overflow-hidden rounded-[4px] text-[18px] uppercase leading-none">
-          <span className="flex items-center px-2.5" style={{ backgroundColor: or, color: encreSurOr }}>{libelleConv}</span>
-          <span className="flex flex-1 items-center justify-center tabular-nums" style={{ backgroundColor: creux, color: texte }}>
+        <div className="absolute flex flex-col items-center justify-center gap-1.5 leading-none" style={dans(c.conversion)}>
+          <span className="text-[15px] uppercase tracking-[2px]" style={{ color: texteDoux }}>{libelles.conversion}</span>
+          <span className="text-[36px] tabular-nums" style={{ color: or }}>
             <Nombre valeur={ligne.conversion * 100} suffixe="%" delai={delai} />
           </span>
         </div>
@@ -92,9 +101,10 @@ function Colonne({ ligne, place, i, libelleConv }: { ligne: ReponseMetagame["lig
 }
 
 /**
- * La répartition des Légendes du tournoi, comme le « Metagame » du stream officiel : les six
- * Légendes les plus jouées en colonnes, et le nombre de joueurs. Les chiffres viennent du
- * tournoi UVS collé dans le tableau de bord, ou de la saisie à la main.
+ * La répartition des Légendes du tournoi, mise en page comme le « Metagame » du stream
+ * officiel et dessinée comme l'overlay du match : six piliers bordés d'or sous le titre, et
+ * la colonne du match à droite avec le logo, le total et le tournoi. Les chiffres viennent
+ * du tournoi UVS collé dans le tableau de bord, ou de la saisie à la main.
  */
 export function EcranMetagame({ token }: { token: string }) {
   useEchelle();
@@ -138,6 +148,8 @@ export function EcranMetagame({ token }: { token: string }) {
   const places = colonnesMetagame(lignes.length);
   const fond = state.event.fondMetagameUrl || FOND;
   const titre = donnees?.titre ?? state.ecrans.metagame.titre;
+  const libelles = { joueurs: t("joueurs"), conversion: t("Conversion") };
+  const pente = c.total.width * 0.1;
 
   return (
     <div className={styles.root} key={entree}>
@@ -148,31 +160,39 @@ export function EcranMetagame({ token }: { token: string }) {
         className={`absolute inset-0 h-full w-full ${ecrans.fondEntree}`}
       />
       <div className={`absolute flex items-center ${ecrans.titreDescend}`} style={{ ...c.titre, color: texte }}>
-        <FitText chars={Math.floor(c.titre.width / (110 * EM_PAR_CARACTERE))} alignement="text-right" className="text-[110px] uppercase leading-none" fondu={false}>
+        <FitText chars={Math.floor(c.titre.width / (88 * EM_PAR_CARACTERE))} className="text-[88px] uppercase leading-none tracking-[1px]" fondu={false}>
           {titre}
         </FitText>
       </div>
 
       {lignes.map((ligne, i) => (
-        <Colonne key={ligne.legende} ligne={ligne} place={places[i]} i={i} libelleConv={t("Conv.")} />
+        <Colonne key={ligne.legende} ligne={ligne} place={places[i]} i={i} libelles={libelles} />
       ))}
 
+      {state.event.logoUrl && (
+        <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
+          <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
+        </div>
+      )}
       {donnees && (
         <div className={ecrans.colonneEntree} style={{ ["--i" as string]: lignes.length }}>
-          <div className="absolute flex items-center justify-center rounded-[4px] text-[26px] uppercase leading-none" style={{ ...c.total, backgroundColor: or, color: encreSurOr }}>
-            <Nombre valeur={donnees.total} delai={250 + lignes.length * 80} />
-            &nbsp;{t("joueurs")}
+          <div className="absolute flex justify-center" style={c.total}>
+            <div className="flex h-full items-center justify-center gap-2 overflow-hidden text-[24px] uppercase leading-none" style={{ backgroundColor: orVif, color: encreSurOrVif, minWidth: c.total.width, paddingInline: pente, clipPath: `polygon(0 0, 100% 0, calc(100% - ${pente}px) 100%, ${pente}px 100%)` }}>
+              <Nombre valeur={donnees.total} delai={250 + lignes.length * 80} /> {libelles.joueurs}
+            </div>
           </div>
           {donnees.inconnues > 0 && (
-            <div className="absolute flex items-center justify-center text-[18px] leading-none" style={{ ...c.inconnues, color: texteDoux }}>
-              {donnees.inconnues} {t("Légendes inconnues")}
+            <div className="absolute flex items-center justify-center text-[18px] uppercase leading-none tracking-[0.5px]" style={{ ...c.inconnues, color: texteDoux }}>
+              {donnees.inconnues} {donnees.inconnues === 1 ? t("Légende inconnue") : t("Légendes inconnues")}
             </div>
           )}
         </div>
       )}
-      {state.event.logoUrl && (
-        <div className={`absolute flex items-center justify-center p-4 ${ecrans.fondEntree}`} style={c.logo}>
-          <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
+      {state.event.title && (
+        <div className={`absolute flex items-center ${ecrans.fondEntree}`} style={{ ...c.tournoi, color: texte }}>
+          <FitText chars={13} lines={2} className="text-2xl font-normal uppercase leading-[1.05] tracking-wide" fondu={false}>
+            {state.event.title}
+          </FitText>
         </div>
       )}
     </div>

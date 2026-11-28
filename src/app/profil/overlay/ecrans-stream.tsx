@@ -67,11 +67,11 @@ export function EcransStream({
         </p>
 
         <BlocEcran
-          titre={t("Plaques des casters")}
+          titre={t("Bandeau des casters")}
           liens={[{ url: `${urlOverlay}/casters`, suivi: "copie_lien_casters" }]}
           genre="plaqueCaster"
           gabarit="/stream/gabarit_caster.psd"
-          aideDecor={t("Une plaque à vous ? Partez du gabarit (524 × 124) : elle se répète pour chaque caster.")}
+          aideDecor={t("Un bandeau à vous ? Partez du gabarit (652 × 132) : le logo, le nom et la seconde ligne se posent dessus.")}
           {...media}
         >
           <div className="space-y-2">
@@ -104,7 +104,7 @@ export function EcransStream({
             {casters.visible ? t("Masquer") : t("Afficher")}
           </button>
           <p className="mt-2 text-xs text-ink-muted">
-            {t("Le logo du tournoi se pose dans l’emblème de la première plaque.")}
+            {t("Le logo du tournoi se pose dans l’hexagone. Un caster seul s’affiche en bas à gauche ; à plusieurs, ils se partagent la largeur, un sous chacun.")}
           </p>
         </BlocEcran>
 

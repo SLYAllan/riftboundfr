@@ -11,10 +11,13 @@ import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
 
 const FOND = "/stream/decor_decklist.webp";
-const { texte, or, encreSurOr, orVif, encreSurOrVif, creux } = COULEURS_ECRANS;
+const { texte, or, orVif, encreSurOrVif, creux, anneau } = COULEURS_ECRANS;
 // Avance moyenne d'une capitale Arpona Bold, pour `FitText` (voir casters.tsx).
 const EM_PAR_CARACTERE = 0.72;
-const TAILLE_TITRE = 84;
+const TAILLE_TITRE = 64;
+// Une requête ratée se retente : sans ça, une seule coupure laissait l'écran sans cartes
+// jusqu'au deck suivant, pendant que le tableau de bord, lui, disait que tout allait bien.
+const NOUVEL_ESSAI = 5_000;
 
 type Reponse = Decklist & { pseudo: string };
 
@@ -25,15 +28,15 @@ function estDecklist(v: unknown): v is Reponse {
 
 /**
  * Une carte de la grille : son image, ou son nom si la base ne la connaît pas, et sa
- * quantité dans une pastille sous la carte. Un champ de bataille est une carte couchée :
- * on le tourne d'un quart de tour, comme le stream officiel.
+ * quantité dans un anneau de manche du match, sous la carte. Un champ de bataille est une
+ * carte couchée : on le tourne d'un quart de tour, comme le stream officiel.
  */
 function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: Case; couchee: boolean; i: number }) {
   const e = place.width / 152;
   const diametre = PASTILLE_QUANTITE.diametre * e;
   return (
     <div className={`absolute ${ecrans.carteEntree}`} style={{ ...place, ["--i" as string]: i }}>
-      <div className="absolute inset-0 overflow-hidden shadow-[0_6px_16px_rgba(0,0,0,0.45)]" style={{ borderRadius: 8 * e, backgroundColor: creux }}>
+      <div className="absolute inset-0 overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.5)]" style={{ borderRadius: 7 * e, backgroundColor: creux }}>
         {carte.image ? (
           couchee ? (
             <img src={carte.image} alt="" className="absolute left-1/2 top-1/2 max-w-none object-cover" style={{ width: place.height, height: place.width, transform: "translate(-50%, -50%) rotate(-90deg)" }} />
@@ -45,8 +48,8 @@ function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: C
         )}
       </div>
       <div
-        className="absolute left-1/2 flex items-center justify-center rounded-full text-white ring-2"
-        style={{ width: diametre, height: diametre, top: place.height - diametre / 2, transform: "translateX(-50%)", fontSize: 19 * e, backgroundColor: "#0b121b", ["--tw-ring-color" as string]: or }}
+        className="absolute left-1/2 flex items-center justify-center rounded-full text-white tabular-nums"
+        style={{ width: diametre, height: diametre, top: place.height - diametre / 2, transform: "translateX(-50%)", fontSize: 19 * e, backgroundColor: anneau, boxShadow: `0 0 0 ${2 * e}px ${or}` }}
       >
         {carte.quantite}
       </div>
@@ -54,20 +57,22 @@ function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: C
   );
 }
 
-/** La Légende ou le champion, en grand dans le panneau de gauche. */
+/** La Légende ou le champion, en grand dans la colonne de gauche. */
 function GrandeCarte({ carte, place, i }: { carte: CarteEcran | null; place: Case; i: number }) {
   if (!carte) return null;
   return (
-    <div className={`absolute overflow-hidden rounded-[12px] shadow-[0_8px_20px_rgba(0,0,0,0.5)] ${ecrans.legendeEntree}`} style={{ ...place, ["--i" as string]: i, backgroundColor: creux }}>
+    <div className={`absolute overflow-hidden rounded-[10px] ${ecrans.legendeEntree}`} style={{ ...place, ["--i" as string]: i, backgroundColor: creux }}>
       {carte.image ? <img src={carte.image} alt="" className="h-full w-full object-cover" /> : <div className="flex h-full items-center justify-center p-3 text-center text-[18px] text-white">{carte.nom}</div>}
     </div>
   );
 }
 
 /**
- * La decklist d'un joueur en plein écran, comme le stream officiel : le pseudo en titre, la
- * Légende et le champion à gauche, puis le deck, les champs de bataille et les runes avec
- * leur quantité. L'entrée se rejoue à l'antenne et à chaque nouveau deck.
+ * La decklist d'un joueur en plein écran, mise en page comme le stream officiel et dessinée
+ * comme l'overlay du match : la colonne de gauche porte le logo, la Légende, le champion et
+ * le tournoi ; le pseudo est dans la plaque, le classement dans sa pastille ; puis le deck,
+ * les champs de bataille et les runes avec leur quantité. L'entrée se rejoue à l'antenne et
+ * à chaque nouveau deck.
  */
 export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 }) {
   useEchelle();
@@ -82,17 +87,25 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
   useEffect(() => {
     if (!deck.trim()) return;
     const controleur = new AbortController();
-    fetch(`/api/overlay/${token}/decklist?joueur=${joueur + 1}${langue === "zh" ? "&langue=zh" : ""}`, { cache: "no-store", signal: controleur.signal })
-      .then(async (r) => {
-        const corps: unknown = await r.json();
-        // Sur une erreur, l'écran reste tel quel : un message d'erreur n'a rien à faire à
-        // l'antenne. Le tableau de bord, lui, l'affiche.
-        if (r.ok && estDecklist(corps)) setResultat({ deck, donnees: corps });
-      })
-      .catch(() => {
-        /* requête coupée par un deck plus récent, ou réseau : le prochain changement retente */
-      });
-    return () => controleur.abort();
+    let minuteur: ReturnType<typeof setTimeout> | undefined;
+    const lire = () => {
+      fetch(`/api/overlay/${token}/decklist?joueur=${joueur + 1}${langue === "zh" ? "&langue=zh" : ""}`, { cache: "no-store", signal: controleur.signal })
+        .then(async (r) => {
+          const corps: unknown = await r.json().catch(() => null);
+          // Sur une erreur, l'écran reste tel quel (un message n'a rien à faire à l'antenne)
+          // et on retente ; le tableau de bord, lui, affiche l'erreur.
+          if (r.ok && estDecklist(corps)) setResultat({ deck, donnees: corps });
+          else minuteur = setTimeout(lire, NOUVEL_ESSAI);
+        })
+        .catch((e: unknown) => {
+          if ((e as Error).name !== "AbortError") minuteur = setTimeout(lire, NOUVEL_ESSAI);
+        });
+    };
+    lire();
+    return () => {
+      clearTimeout(minuteur);
+      controleur.abort();
+    };
   }, [token, joueur, deck, langue]);
 
   if (!state) return <div className={styles.root} />;
@@ -105,6 +118,8 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
   const fond = state.event.fondDecklistUrl || FOND;
   const c = CASES_DECKLIST;
   const classement = p.classement?.trim() ?? "";
+  // La pente de la pastille, comme celle du classement dans l'overlay du match.
+  const pente = c.classement.width * 0.12;
 
   return (
     <div className={styles.root} key={`${entree}-${deck}`}>
@@ -115,28 +130,34 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
         className={`absolute inset-0 h-full w-full ${ecrans.fondEntree}`}
       />
       {state.event.logoUrl && (
-        <div className={`absolute flex items-center justify-center p-5 ${ecrans.fondEntree}`} style={c.logo}>
+        <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
           <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
         </div>
       )}
+      {state.event.title && (
+        <div className={`absolute flex items-center ${ecrans.fondEntree}`} style={{ ...c.tournoi, color: texte }}>
+          <FitText chars={13} lines={2} className="text-2xl font-normal uppercase leading-[1.05] tracking-wide" fondu={false}>
+            {state.event.title}
+          </FitText>
+        </div>
+      )}
 
-      <div className={ecrans.titreEntree}>
-        <div className="absolute flex items-center justify-center text-[22px] uppercase leading-none tracking-[1px]" style={{ ...c.etiquette, backgroundColor: or, color: encreSurOr }}>
+      <div className={ecrans.titreDescend}>
+        <div className="absolute flex items-center justify-center text-[22px] uppercase leading-none tracking-[3px]" style={{ ...c.etiquette, color: or }}>
           {t("Decklist")}
         </div>
-        {classement && (
-          // La valeur seule (« 2nd », « Top 8 », « 13-0-3 »), comme la pastille du match : avec
-          // un libellé « Classement », la case de 178 px coupait la valeur, et élargie elle
-          // passait sous le pseudo.
-          <div className="absolute flex items-center justify-center overflow-hidden px-2.5 text-[19px] uppercase leading-none" style={{ ...c.classement, backgroundColor: orVif, color: encreSurOrVif }}>
-            <FitText chars={Math.floor((c.classement.width - 20) / (19 * EM_PAR_CARACTERE))} fondu={false}>{classement}</FitText>
-          </div>
-        )}
         <div className="absolute flex items-center overflow-hidden" style={{ ...c.titre, color: texte }}>
-          <FitText chars={Math.floor(c.titre.width / (TAILLE_TITRE * EM_PAR_CARACTERE))} alignement="text-left" className="text-[84px] uppercase leading-none" fondu={false}>
+          <FitText chars={Math.floor(c.titre.width / (TAILLE_TITRE * EM_PAR_CARACTERE))} className="text-[64px] uppercase leading-none tracking-[1px]" fondu={false}>
             {p.name}
           </FitText>
         </div>
+        {classement && (
+          <div className="absolute flex justify-center" style={c.classement}>
+            <div className="flex h-full items-center overflow-hidden" style={{ backgroundColor: orVif, color: encreSurOrVif, minWidth: c.classement.width, paddingInline: pente, clipPath: `polygon(0 0, 100% 0, calc(100% - ${pente}px) 100%, ${pente}px 100%)` }}>
+              <FitText chars={Math.floor((c.classement.width - 2 * pente) / (20 * EM_PAR_CARACTERE))} className="text-[20px] uppercase leading-none" fondu={false}>{classement}</FitText>
+            </div>
+          </div>
+        )}
       </div>
 
       {donnees && (

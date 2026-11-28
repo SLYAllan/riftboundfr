@@ -1460,4 +1460,9 @@ export const EN: Record<string, string> = {
   "Ajouter une Légende…": "Add a Legend…",
   "Sert quand aucun lien de tournoi n’est collé, ou tant que le tournoi n’a rien rendu.": "Used when no tournament link is pasted, or until the tournament returns something.",
   "Conv.": "Conv.",
+  "Conversion": "Conversion",
+  "Légende inconnue": "unknown Legend",
+  "Bandeau des casters": "Caster lower third",
+  "Un bandeau à vous ? Partez du gabarit (652 × 132) : le logo, le nom et la seconde ligne se posent dessus.": "Your own lower third? Start from the template (652 × 132): the logo, name and second line sit on top of it.",
+  "Le logo du tournoi se pose dans l’hexagone. Un caster seul s’affiche en bas à gauche ; à plusieurs, ils se partagent la largeur, un sous chacun.": "The tournament logo sits in the hexagon. A single caster appears bottom left; several share the width, one under each.",
 };

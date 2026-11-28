@@ -284,4 +284,9 @@ export const ZH: Record<string, string> = {
   "Ajouter une Légende…": "新增傳奇…",
   "Sert quand aucun lien de tournoi n’est collé, ou tant que le tournoi n’a rien rendu.": "未貼上比賽連結，或比賽尚未回傳資料時使用。",
   "Conv.": "晉級率",
+  "Conversion": "晉級率",
+  "Légende inconnue": "個未知傳奇",
+  "Bandeau des casters": "主播名牌條",
+  "Un bandeau à vous ? Partez du gabarit (652 × 132) : le logo, le nom et la seconde ligne se posent dessus.": "想用自己的名牌條？請從範本（652 × 132）開始：標誌、名稱和第二行會放在上面。",
+  "Le logo du tournoi se pose dans l’hexagone. Un caster seul s’affiche en bas à gauche ; à plusieurs, ils se partagent la largeur, un sous chacun.": "比賽標誌會放在六角形中。單一主播顯示在左下角；多位主播則平分寬度，每人一條。",
 };

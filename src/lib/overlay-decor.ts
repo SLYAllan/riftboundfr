@@ -16,7 +16,7 @@ export type Piece = "panneau" | "bas";
 
 const LARGEUR = 1920;
 const HAUTEUR = 1080;
-const COLONNE = 356;
+export const COLONNE = 356;
 
 export const COULEURS_DECOR = {
   or: "#c8a55c",
@@ -50,9 +50,9 @@ export const COULEURS_DECOR = {
 type Point = readonly [number, number];
 const points = (pts: readonly Point[]) => pts.map(([x, y]) => `${x},${y}`).join(" ");
 
-const HEX_PORTRAIT: readonly Point[] = [[28, 82], [90, 82], [125, 131], [90, 180], [28, 180], [18, 170], [18, 92]];
+export const HEX_PORTRAIT: readonly Point[] = [[28, 82], [90, 82], [125, 131], [90, 180], [28, 180], [18, 170], [18, 92]];
 /** Le bout de la bannière : elle ne finit pas en pointe, un arc la creuse. */
-const BOUT_BANNIERE = "L362 116L358.5 120Q352 131 358.5 142L362 146L320.5 187";
+export const BOUT_BANNIERE = "L362 116L358.5 120Q352 131 358.5 142L362 146L320.5 187";
 const TRAPEZE_TERRAIN: readonly Point[] = [[27, 527], [318, 527], [293, 591], [52, 591]];
 
 /** Les cases que le code remplit, en coordonnées de la colonne de gauche. */
@@ -144,7 +144,7 @@ export function decoupeCss(nom: "portrait" | "terrainArt", cote: Cote): string {
   return `polygon(${sommets.join(",")})`;
 }
 
-const defs = `<defs>
+export const defs = `<defs>
   <linearGradient id="panneau" gradientUnits="userSpaceOnUse" x1="98" x2="358"><stop offset="0" stop-color="${COULEURS_DECOR.panneauSombre}"/><stop offset="1" stop-color="${COULEURS_DECOR.panneauClair}"/></linearGradient>
   <linearGradient id="colonne" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COULEURS_DECOR.fondHaut}"/><stop offset="1" stop-color="${COULEURS_DECOR.fondBas}"/></linearGradient>
   <linearGradient id="lueur" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${COULEURS_DECOR.lueurBas}" stop-opacity="0"/><stop offset="1" stop-color="${COULEURS_DECOR.lueurBas}"/></linearGradient>
@@ -245,7 +245,7 @@ function svg(contenu: string): string {
 }
 
 /** Ce qu'il y a dans la colonne, sans ses découpes : calque de fond du gabarit. */
-function fondColonne(): string {
+export function fondColonne(): string {
   const { arc, filet, filetLarge } = COULEURS_DECOR;
   const courbe = (d: string) => `<path d="${d}" fill="none" stroke="${arc}" stroke-width="1.5" opacity=".8"/>`;
   return `<rect width="${COLONNE}" height="${HAUTEUR}" fill="url(#colonne)"/>
