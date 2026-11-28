@@ -3,9 +3,10 @@ import { useEffect, useState } from "react";
 import { useLangue, useT } from "@/components/i18n-provider";
 import { useEchelle } from "@/hooks/use-echelle";
 import { useEntreeObs } from "@/hooks/use-entree-obs";
+import { useNomsZh } from "@/hooks/use-noms-zh";
 import { useOverlayPoll } from "@/hooks/use-overlay-poll";
 import type { CarteEcran, Decklist } from "@/lib/overlay-decklist";
-import { CASES_DECKLIST, casesGrille, COULEURS_ECRANS, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
+import { CASES_DECKLIST, CASES_TERRAINS, casesGrille, COULEURS_ECRANS, PASTILLE_QUANTITE, type Case } from "@/lib/overlay-ecrans-decor";
 import { FitText } from "../fit-text";
 import styles from "../overlay.module.css";
 import ecrans from "../ecrans.module.css";
@@ -27,22 +28,38 @@ function estDecklist(v: unknown): v is Reponse {
 }
 
 /**
- * Une carte de la grille : son image, ou son nom si la base ne la connaît pas, et sa
- * quantité dans un anneau de manche du match, sous la carte. Un champ de bataille est une
- * carte couchée : on le tourne d'un quart de tour, comme le stream officiel.
+ * Un champ de bataille de la colonne de gauche : la carte en paysage, telle qu'elle est
+ * imprimée, et son nom à côté.
  */
-function CarteGrille({ carte, place, couchee, i }: { carte: CarteEcran; place: Case; couchee: boolean; i: number }) {
+function Terrain({ carte, place, i }: { carte: CarteEcran; place: (typeof CASES_TERRAINS)[number]; i: number }) {
+  // Sous /zh, le nom chinois du figurier officiel, comme dans l'overlay du match.
+  const nomZh = useNomsZh();
+  return (
+    <div className={ecrans.legendeEntree} style={{ ["--i" as string]: 2 + i }}>
+      <div className="absolute overflow-hidden rounded-[6px]" style={{ ...place.image, backgroundColor: creux }}>
+        {carte.image ? <img src={carte.image} alt="" className="h-full w-full object-cover" /> : null}
+      </div>
+      <div className="absolute flex items-center" style={{ ...place.nom, color: texte }}>
+        <FitText chars={10} lines={2} alignement="text-left" className="text-[19px] uppercase leading-[1.1]" fondu={false}>
+          {nomZh(carte.nom)}
+        </FitText>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Une carte de la grille : son image, ou son nom si la base ne la connaît pas, et sa
+ * quantité dans un anneau de manche du match, sous la carte.
+ */
+function CarteGrille({ carte, place, i }: { carte: CarteEcran; place: Case; i: number }) {
   const e = place.width / 152;
   const diametre = PASTILLE_QUANTITE.diametre * e;
   return (
     <div className={`absolute ${ecrans.carteEntree}`} style={{ ...place, ["--i" as string]: i }}>
       <div className="absolute inset-0 overflow-hidden shadow-[0_8px_18px_rgba(0,0,0,0.5)]" style={{ borderRadius: 7 * e, backgroundColor: creux }}>
         {carte.image ? (
-          couchee ? (
-            <img src={carte.image} alt="" className="absolute left-1/2 top-1/2 max-w-none object-cover" style={{ width: place.height, height: place.width, transform: "translate(-50%, -50%) rotate(-90deg)" }} />
-          ) : (
-            <img src={carte.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-          )
+          <img src={carte.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
         ) : (
           <div className="flex h-full items-center justify-center p-2 text-center text-white" style={{ fontSize: 15 * e }}>{carte.nom}</div>
         )}
@@ -111,9 +128,8 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
   if (!state) return <div className={styles.root} />;
   const p = state.players[joueur];
   const donnees = resultat?.deck === deck && deck.trim() ? resultat.donnees : null;
-  const grille = donnees
-    ? [...donnees.cartes.map((carte) => ({ carte, couchee: false })), ...donnees.terrains.map((carte) => ({ carte, couchee: true })), ...donnees.runes.map((carte) => ({ carte, couchee: false }))]
-    : [];
+  // Les champs de bataille vivent dans la colonne de gauche (`CASES_TERRAINS`), pas dans la grille.
+  const grille = donnees ? [...donnees.cartes, ...donnees.runes] : [];
   const places = casesGrille(grille.length);
   const fond = state.event.fondDecklistUrl || FOND;
   const c = CASES_DECKLIST;
@@ -132,13 +148,6 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
       {state.event.logoUrl && (
         <div className={`absolute flex items-center justify-center p-3 ${ecrans.fondEntree}`} style={c.logo}>
           <img src={state.event.logoUrl} alt="" className="max-h-full max-w-full object-contain" />
-        </div>
-      )}
-      {state.event.title && (
-        <div className={`absolute flex items-center ${ecrans.fondEntree}`} style={{ ...c.tournoi, color: texte }}>
-          <FitText chars={13} lines={2} className="text-2xl font-normal uppercase leading-[1.05] tracking-wide" fondu={false}>
-            {state.event.title}
-          </FitText>
         </div>
       )}
 
@@ -164,8 +173,11 @@ export function EcranDecklist({ token, joueur }: { token: string; joueur: 0 | 1 
         <>
           <GrandeCarte carte={donnees.legende} place={c.legende} i={0} />
           <GrandeCarte carte={donnees.champion} place={c.champion} i={1} />
-          {grille.map(({ carte, couchee }, i) => (
-            <CarteGrille key={`${carte.nom}-${i}`} carte={carte} place={places[i]} couchee={couchee} i={i} />
+          {donnees.terrains.slice(0, CASES_TERRAINS.length).map((terrain, i) => (
+            <Terrain key={`${terrain.nom}-${i}`} carte={terrain} place={CASES_TERRAINS[i]} i={i} />
+          ))}
+          {grille.map((carte, i) => (
+            <CarteGrille key={`${carte.nom}-${i}`} carte={carte} place={places[i]} i={i} />
           ))}
         </>
       )}

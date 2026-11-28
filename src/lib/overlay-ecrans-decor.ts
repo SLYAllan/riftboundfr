@@ -141,10 +141,11 @@ export const CARTE_DECKLIST = { largeur: 152, hauteur: 212, ecartX: 28, pasY: 25
 export const PASTILLE_QUANTITE = { diametre: 36, debord: 18 } as const;
 
 export const CASES_DECKLIST = {
-  logo: { left: 40, top: 36, width: 276, height: 150 },
-  legende: { left: 60, top: 214, width: 235, height: 329 },
-  champion: { left: 60, top: 567, width: 235, height: 329 },
-  tournoi: { left: 30, top: 916, width: 296, height: 120 },
+  // La colonne de gauche : logo, Légende, champion, puis les champs de bataille (choix
+  // d'Allan, 28 novembre 2026 : sortis de la grille, à la place du nom du tournoi).
+  logo: { left: 40, top: 30, width: 276, height: 100 },
+  legende: { left: 78, top: 150, width: 200, height: 280 },
+  champion: { left: 78, top: 452, width: 200, height: 280 },
   etiquette: { left: 1040, top: 26, width: 200, height: 30 },
   plaque: { left: 420, top: 62, width: 1440, height: 100 },
   titre: { left: 480, top: 70, width: 1320, height: 84 },
@@ -152,6 +153,15 @@ export const CASES_DECKLIST = {
   cadreGrille: { left: 410, top: 214, width: 1460, height: 836 },
   grille: { left: 434, top: 238, width: 1412, height: 790 },
 } as const satisfies Record<string, Case>;
+
+/**
+ * Les trois champs de bataille, sous le champion : la carte en paysage (88 x 63, sans la
+ * tourner) et son nom à côté. En petit dans la grille, couchés, ils ne se lisaient pas.
+ */
+export const CASES_TERRAINS = [0, 1, 2].map((i) => ({
+  image: { left: 30, top: 760 + i * 98, width: 124, height: 89 },
+  nom: { left: 166, top: 760 + i * 98, width: 160, height: 89 },
+}));
 
 /**
  * Les cases de la grille, de gauche à droite puis de haut en bas, pour `n` cartes (deck,
@@ -225,13 +235,15 @@ export function svgDecorDecklist(): string {
   <path d="${biseau({ left: g.left + 6, top: g.top + 6, width: g.width - 12, height: g.height - 12 }, 14)}" fill="none" stroke="${filetPale}" stroke-width="1" opacity=".5"/>
   ${losange(g.left, g.top + g.height / 2)}${losange(g.left + g.width, g.top + g.height / 2)}
   ${cadreCarte(c.legende)}${cadreCarte(c.champion)}
-  ${losange(COLONNE / 2 - 5, c.legende.top + c.legende.height + 12, 11)}`,
+  ${losange(COLONNE / 2 - 5, c.legende.top + c.legende.height + 11, 11)}
+  ${trace(`M30 744H${COLONNE / 2 - 19}M${COLONNE / 2 + 9} 744H326`, COULEURS_DECOR.or, 1.5)}${losange(COLONNE / 2 - 5, 744, 11)}
+  ${CASES_TERRAINS.map((t) => cadreCarte(t.image)).join("")}`,
   );
 }
 
 function svgReperesDecklist(): string {
   const c = CASES_DECKLIST;
-  return toile(1920, 1080, [c.logo, c.tournoi, c.etiquette, c.titre, c.classement, c.legende, c.champion, ...casesGrille(24)].map(repere).join(""));
+  return toile(1920, 1080, [c.logo, c.etiquette, c.titre, c.classement, c.legende, c.champion, ...CASES_TERRAINS.flatMap((t) => [t.image, t.nom]), ...casesGrille(24)].map(repere).join(""));
 }
 
 // ─── Écran metagame ─────────────────────────────────────────────────────────────
@@ -344,7 +356,7 @@ export const sourcesDecorEcrans = () => ({
     hauteur: 1080,
     gabarit: "gabarit_decklist.psd",
     calqueFond: "<- REPLACE THIS BACKGROUND (cards, player name and logo are placed by the site)",
-    calqueReperes: "Guide: logo, label, player name, ranking, Legend, champion and card areas (keep hidden)",
+    calqueReperes: "Guide: logo, label, player name, ranking, Legend, champion, battlefield and card areas (keep hidden)",
   },
   decor_metagame: {
     svg: svgDecorMetagame(),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CASES_DECKLIST, CASES_METAGAME, casesGrille, colonnesMetagame, LOWER_THIRD, PASTILLE_QUANTITE, positionsLowerThirds, RANGEE_LOWER_THIRD } from "./overlay-ecrans-decor";
+import { CASES_DECKLIST, CASES_METAGAME, CASES_TERRAINS, casesGrille, colonnesMetagame, LOWER_THIRD, PASTILLE_QUANTITE, positionsLowerThirds, RANGEE_LOWER_THIRD } from "./overlay-ecrans-decor";
 
 describe("positionsLowerThirds", () => {
   const largeur = (e: number) => LOWER_THIRD.largeur * e;
@@ -81,5 +81,28 @@ describe("casesGrille, centrage", () => {
     const bas = Math.max(...c.map((x) => x.top + x.height)) + PASTILLE_QUANTITE.debord * (c[0].width / 152);
     expect(c[0].left - z.left).toBeCloseTo(z.left + z.width - droite, 0);
     expect(c[0].top - z.top).toBeCloseTo(z.top + z.height - bas, 0);
+  });
+});
+
+describe("colonne de la decklist", () => {
+  it("range le logo, la Légende, le champion et les trois champs de bataille sans chevauchement", () => {
+    const c = CASES_DECKLIST;
+    const blocs = [c.logo, c.legende, c.champion, ...CASES_TERRAINS.map((t) => t.image)];
+    for (const b of blocs) {
+      expect(b.left).toBeGreaterThanOrEqual(20);
+      expect(b.left + b.width).toBeLessThanOrEqual(336);
+    }
+    for (let i = 1; i < blocs.length; i++) expect(blocs[i].top).toBeGreaterThanOrEqual(blocs[i - 1].top + blocs[i - 1].height + 8);
+    const dernier = blocs[blocs.length - 1];
+    expect(dernier.top + dernier.height).toBeLessThanOrEqual(1050);
+  });
+
+  it("montre les champs de bataille en paysage, avec leur nom à côté", () => {
+    expect(CASES_TERRAINS).toHaveLength(3);
+    for (const t of CASES_TERRAINS) {
+      expect(t.image.width / t.image.height).toBeCloseTo(88 / 63, 1);
+      expect(t.nom.left).toBeGreaterThanOrEqual(t.image.left + t.image.width);
+      expect(t.nom.left + t.nom.width).toBeLessThanOrEqual(336);
+    }
   });
 });
