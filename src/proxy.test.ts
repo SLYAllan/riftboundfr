@@ -18,3 +18,23 @@ it("refuse aussi une origine HTTP et accepte la même origine HTTPS", () => {
     })).status).toBe(statut);
   }
 });
+
+const entetes = (chemin: string) => {
+  const r = proxy(new NextRequest(`https://riftboundfrance.fr${chemin}`, { headers: { host: "riftboundfrance.fr" } }));
+  return { cadre: r.headers.get("X-Frame-Options"), csp: r.headers.get("Content-Security-Policy") ?? "" };
+};
+
+it("laisse le tableau de bord montrer l'aperçu des écrans, et seulement lui", () => {
+  for (const prefixe of ["", "/en", "/zh"]) {
+    const overlay = entetes(`${prefixe}/overlay/abc/decklist`);
+    expect(overlay.cadre).toBe("SAMEORIGIN");
+    expect(overlay.csp).toContain("frame-ancestors 'self'");
+    expect(entetes(`${prefixe}/profil/overlay`).csp).toMatch(/frame-src 'self'(;|$)/);
+  }
+  const accueil = entetes("/");
+  expect(accueil.cadre).toBe("DENY");
+  expect(accueil.csp).toContain("frame-ancestors 'none'");
+  expect(accueil.csp).toContain("frame-src 'none'");
+  expect(entetes("/profil").csp).toContain("frame-src 'none'");
+  expect(entetes("/compagnon/abc/def").csp).toContain("frame-ancestors 'none'");
+});

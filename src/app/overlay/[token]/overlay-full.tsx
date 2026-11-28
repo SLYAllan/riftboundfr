@@ -229,7 +229,7 @@ function PastilleClassement({ texte, side, compact }: { texte: string; side: Cot
  * Tout ce qu'un joueur a à l'écran, sans le décor : d'abord ce qui se voit à travers
  * ses découpes (sans z-index, donc dessous), puis les textes, au-dessus.
  */
-function Colonne({ p, side, format, sansCam = false, compact = false }: { p: OverlayPlayer; side: Cote; format: OverlayStateData["format"]; sansCam?: boolean; compact?: boolean }) {
+function Colonne({ p, side, format, sansCam = false, compact = false, apercu = false }: { p: OverlayPlayer; side: Cote; format: OverlayStateData["format"]; sansCam?: boolean; compact?: boolean; apercu?: boolean }) {
   const t = useT();
   const nomsZh = useNomsZh();
   const icone = p.legendName ? getLegendIconUrl(p.legendName) : null;
@@ -239,7 +239,9 @@ function Colonne({ p, side, format, sansCam = false, compact = false }: { p: Ove
   // Un seul champ de bataille : c'est celui en jeu, choisi depuis le tableau de bord.
   const bf = p.battlefields[0] ?? "";
   const art = useBattlefieldArt(bf ? [bf] : []);
-  const cam = normaliserLienCamera(p.camUrl);
+  // Dans l'aperçu du tableau de bord, pas de caméra : chaque aperçu ouvrait une connexion de
+  // spectateur VDO.Ninja de plus, pour une image de 300 px de large.
+  const cam = apercu ? null : normaliserLienCamera(p.camUrl);
   const place = (nom: NomCase) => caseOverlay(nom, side, compact);
   const classement = p.classement?.trim() ?? "";
   return (
@@ -566,7 +568,7 @@ function BasGauche({ event, vitrine }: { event: OverlayStateData["event"]; vitri
  * chrono ni logo, sur un fond transparent. Pour qui stream depuis un téléphone
  * (Moblin), où l'image tient dans une main : d'où les points plus gros.
  */
-export function OverlayFull({ token, compact = false }: { token: string; compact?: boolean }) {
+export function OverlayFull({ token, compact = false, apercu = false }: { token: string; compact?: boolean; apercu?: boolean }) {
   useEchelle();
   const state = useOverlayPoll(token);
   if (!state) return <div className={styles.root} />;
@@ -613,8 +615,8 @@ export function OverlayFull({ token, compact = false }: { token: string; compact
         couleurChiffres={event.couleurChiffres}
         echelle={compact ? 1.35 : 1}
       />
-      <Colonne p={state.players[0]} side="left" format={state.format} sansCam={sansCam} compact={compact} />
-      <Colonne p={state.players[1]} side="right" format={state.format} sansCam={sansCam} compact={compact} />
+      <Colonne p={state.players[0]} side="left" format={state.format} sansCam={sansCam} compact={compact} apercu={apercu} />
+      <Colonne p={state.players[1]} side="right" format={state.format} sansCam={sansCam} compact={compact} apercu={apercu} />
       {!compact && <BasGauche event={event} vitrine={vitrine} />}
       {/* Deux cadres, gauche et droite. Le mode a déjà rempli `gauche`/`droite` : un
           deck chacun, ou les deux mêlés à droite. */}

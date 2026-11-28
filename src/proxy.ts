@@ -48,7 +48,10 @@ export function proxy(request: NextRequest) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 
-  response.headers.set("X-Frame-Options", "DENY");
+  // L'aperçu du tableau de bord encadre les pages de l'overlay : elles acceptent le site
+  // lui-même, rien d'autre. Toutes les autres pages restent interdites de cadre.
+  const tableauOverlay = cheminNu === "/profil/overlay";
+  response.headers.set("X-Frame-Options", estOverlay ? "SAMEORIGIN" : "DENY");
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   response.headers.set(
@@ -78,8 +81,8 @@ export function proxy(request: NextRequest) {
         ? "img-src 'self' data: blob: https:"
         : "img-src 'self' data: blob: https://cmsassets.rgpub.io https://cdn.discordapp.com https://www.google-analytics.com https://*.google-analytics.com https://*.g.doubleclick.net",
       "connect-src 'self' https://cmsassets.rgpub.io https://www.google-analytics.com https://*.google-analytics.com https://analytics.google.com https://*.analytics.google.com https://stats.g.doubleclick.net",
-      "frame-ancestors 'none'",
-      estOverlay ? "frame-src https://vdo.ninja https://*.vdo.ninja" : "frame-src 'none'",
+      estOverlay ? "frame-ancestors 'self'" : "frame-ancestors 'none'",
+      estOverlay ? "frame-src https://vdo.ninja https://*.vdo.ninja" : tableauOverlay ? "frame-src 'self'" : "frame-src 'none'",
     ].join("; "),
   );
 

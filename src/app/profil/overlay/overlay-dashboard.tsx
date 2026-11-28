@@ -8,6 +8,7 @@ import { creerFileEnvoi } from "@/lib/overlay-envoi";
 import { adopterChampsPartages, fusionnerPatchs, type PatchOverlay } from "@/lib/overlay";
 import { useListesOverlay } from "@/hooks/use-listes-overlay";
 import { EcransStream } from "./ecrans-stream";
+import { ApercuOverlay } from "./apercu-overlay";
 import { useNomsZh } from "@/hooks/use-noms-zh";
 import { normaliserLienCamera } from "@/lib/overlay-cam";
 import { parseDeckCode } from "@/lib/deck-code";
@@ -525,7 +526,11 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
   const [minutes, setMinutes] = useState(50);
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-4 py-8 sm:px-6">
+    // Deux colonnes sur grand écran : les réglages, et l'aperçu en direct qui reste en vue
+    // (tes exemples Streamlabs et StreamElements, 28 novembre 2026). Sur téléphone, l'aperçu
+    // passe sous les réglages : le score reste en haut, c'est lui qu'on touche en direct.
+    <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:items-start xl:gap-8">
+    <div className="min-w-0 space-y-6">
       <header>
         <h1 className="text-balance text-3xl font-bold" style={{ fontFamily: "var(--font-rubik), \"Noto Sans TC\", sans-serif" }}>
           {t("Overlay de stream")}
@@ -1436,6 +1441,10 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
         erreurMedia={erreurMedia}
         classes={{ plein: btnPlein, vide: btnVide, danger: btnDanger, champ: inputCls }}
       />
+    </div>
+    <aside className="mt-6 xl:sticky xl:top-20 xl:mt-0">
+      <ApercuOverlay urlOverlay={overlayUrl} classes={{ plein: btnPlein, vide: btnVide, danger: btnDanger, champ: inputCls }} />
+    </aside>
     </div>
   );
 }

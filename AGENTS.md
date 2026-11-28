@@ -528,7 +528,10 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
      middleware travaillent sur `cheminNu`, sans le préfixe ;
   3. pose les en-têtes de sécurité et la CSP ;
   4. élargit la CSP pour `/overlay/` seulement (iframe VDO.Ninja + images de
-     n'importe quel hôte). Ne pas élargir ailleurs.
+     n'importe quel hôte). Ne pas élargir ailleurs. Une exception, pour l'aperçu en
+     direct du tableau de bord : les pages `/overlay/` acceptent d'être encadrées par le
+     site seul (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`), et seul
+     `/profil/overlay` peut encadrer le site (`frame-src 'self'`). `proxy.test.ts` le tient.
 - **`src/app/layout.tsx`** — coquille du site, `metadataBase`, polices, analytics.
 - **`entrypoint.sh`** — démarrage du conteneur : `node migrate.mjs` puis
   `node server.js`. **Deux échecs, deux codes de sortie** : sortie 1 = schéma vide
