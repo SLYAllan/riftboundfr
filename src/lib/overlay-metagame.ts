@@ -1,0 +1,130 @@
+import type { LigneManuelle } from "./overlay";
+
+/**
+ * Le metagame d'un tournoi : combien de joueurs par Légende, leur part du champ et leur
+ * conversion. Les règles de comptage vivent ici ; la relève elle-même (réseau, mémoire)
+ * est dans `overlay-metagame-serveur.ts`.
+ *
+ * La source est l'API publique du logiciel officiel des tournois (UVS), celle que lit son
+ * « locator ». Elle n'est pas documentée : les formes lues ici ont été relevées le
+ * 28 novembre 2026 sur le RC Europe (event 1227032). Une forme qui change lève une erreur
+ * au lieu de compter faux.
+ */
+
+export interface LigneMetagame {
+  legende: string;
+  joueurs: number;
+  /** Part des joueurs dont la Légende est connue, de 0 à 1. */
+  part: number;
+  /** Part de ses joueurs entrés dans la coupe, de 0 à 1 ; `null` tant qu'on ne peut pas la dire. */
+  conversion: number | null;
+}
+
+export interface Metagame {
+  lignes: LigneMetagame[];
+  /** Tous les joueurs du champ, Légende inconnue comprise. */
+  total: number;
+  inconnues: number;
+}
+
+const FORME = "Réponse du tournoi inattendue";
+
+/** L'identifiant d'un tournoi, depuis l'adresse du locator UVS ou un nombre seul. */
+export function idTournoiUvs(lien: string): number | null {
+  const texte = lien.trim();
+  if (/^\d+$/.test(texte)) return Number(texte);
+  const m = texte.match(/^https:\/\/locator\.riftbound\.uvsgames\.com\/events\/(\d+)(?:[/?#].*)?$/);
+  return m ? Number(m[1]) : null;
+}
+
+type Ronde = { id: number; round_number: number; status: string };
+
+/**
+ * Les rondes à lire. Le champ se compte sur la PREMIÈRE ronde suisse : tous ceux qui ont
+ * commencé, abandons compris ; les rondes du Top n'ont que huit joueurs et fausseraient
+ * tout. La conversion se lit sur le classement de la DERNIÈRE ronde suisse, une fois
+ * finie.
+ */
+export function lireTournoiUvs(evenement: unknown): { rondeChamp: number; rondeClassement: number | null; coupe: number } {
+  const e = evenement as { tournament_phases?: { round_type?: string; rounds?: Ronde[] }[]; top_cut_size?: number };
+  if (!Array.isArray(e?.tournament_phases)) throw new Error(FORME);
+  const suisses = e.tournament_phases
+    .filter((p) => p.round_type === "SWISS" && Array.isArray(p.rounds))
+    .flatMap((p) => p.rounds as Ronde[])
+    .filter((r) => typeof r.id === "number" && typeof r.round_number === "number")
+    .sort((a, b) => a.round_number - b.round_number);
+  if (suisses.length === 0) throw new Error(FORME);
+  const derniere = suisses[suisses.length - 1];
+  return {
+    rondeChamp: suisses[0].id,
+    rondeClassement: derniere.status === "COMPLETE" ? derniere.id : null,
+    coupe: typeof e.top_cut_size === "number" ? e.top_cut_size : 0,
+  };
+}
+
+type Statut = { id: number; deck_defining_card?: { name?: string } | null };
+
+function resultats(pages: unknown[]): unknown[] {
+  return pages.flatMap((p) => {
+    const r = (p as { results?: unknown })?.results;
+    if (!Array.isArray(r)) throw new Error(FORME);
+    return r;
+  });
+}
+
+/** Les joueurs d'une ronde, une fois chacun, avec la Légende déposée (ou `null`). */
+export function lireJoueursRonde(pages: unknown[]): { id: number; legende: string | null }[] {
+  const vus = new Map<number, string | null>();
+  for (const match of resultats(pages)) {
+    const relations = (match as { player_match_relationships?: { user_event_status?: Statut }[] }).player_match_relationships;
+    if (!Array.isArray(relations)) throw new Error(FORME);
+    for (const r of relations) {
+      const s = r.user_event_status;
+      if (typeof s?.id !== "number" || vus.has(s.id)) continue;
+      vus.set(s.id, s.deck_defining_card?.name?.trim() || null);
+    }
+  }
+  return [...vus].map(([id, legende]) => ({ id, legende }));
+}
+
+/** Le rang de chaque joueur dans un classement. */
+export function lireClassement(pages: unknown[]): { id: number; rang: number }[] {
+  return resultats(pages).flatMap((l) => {
+    const ligne = l as { rank?: number; user_event_status?: { id?: number } };
+    return typeof ligne.rank === "number" && typeof ligne.user_event_status?.id === "number" ? [{ id: ligne.user_event_status.id, rang: ligne.rank }] : [];
+  });
+}
+
+const trier = (lignes: LigneMetagame[]) => lignes.sort((a, b) => b.joueurs - a.joueurs || a.legende.localeCompare(b.legende));
+
+/**
+ * La part d'une Légende se calcule sur les joueurs dont la Légende est connue : en début de
+ * tournoi, quand la moitié n'a pas déposé son deck, les parts additionnées tombaient sinon
+ * bien sous 100 %. Les inconnues se comptent à part, jamais rangées dans une Légende.
+ */
+export function compterMetagame(champ: { id: number; legende: string | null }[], classement: { id: number; rang: number }[] | null, coupe: number): Metagame {
+  const parLegende = new Map<string, number[]>();
+  for (const j of champ) {
+    if (!j.legende) continue;
+    parLegende.set(j.legende, [...(parLegende.get(j.legende) ?? []), j.id]);
+  }
+  const connus = champ.length - champ.filter((j) => !j.legende).length;
+  const rangs = classement && coupe > 0 ? new Map(classement.map((c) => [c.id, c.rang])) : null;
+  const lignes = [...parLegende].map(([legende, ids]) => ({
+    legende,
+    joueurs: ids.length,
+    part: ids.length / connus,
+    conversion: rangs ? ids.filter((id) => (rangs.get(id) ?? Infinity) <= coupe).length / ids.length : null,
+  }));
+  return { lignes: trier(lignes), total: champ.length, inconnues: champ.length - connus };
+}
+
+/** La saisie à la main du tableau de bord, comptée comme un tournoi : ni inconnue ni conversion. */
+export function metagameManuel(lignes: LigneManuelle[]): Metagame {
+  const total = lignes.reduce((n, l) => n + l.joueurs, 0);
+  return {
+    lignes: trier(lignes.filter((l) => l.joueurs > 0).map((l) => ({ legende: l.legende, joueurs: l.joueurs, part: l.joueurs / total, conversion: null }))),
+    total,
+    inconnues: 0,
+  };
+}
