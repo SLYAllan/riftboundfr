@@ -2,15 +2,21 @@
 
 ## 28 novembre 2026 — écrans du stream : casters, decklist, metagame
 
-Demandés par Allan : trois sources OBS à part, calquées sur le stream officiel du RC Europe
-(mise en page mesurée sur les VOD de la chaîne Riftbound), dans le bleu nuit et or de
-l'overlay du match (son retour en cours de route). Design et plan :
+Demandés par Allan : trois sources OBS à part. La mise en page de la decklist et du
+metagame vient du stream officiel du RC Europe (mesurée sur les VOD de la chaîne Riftbound) ;
+le dessin est celui de l'overlay du match (colonne, biseaux, filets d'or doublés, losanges,
+pastille de classement), après deux retours d'Allan le même jour : « en sombre comme la DA
+de base », puis « c'est moche » sur une première version aux cartes arrondies génériques.
+Design et plan :
 `docs/superpowers/specs/2026-11-28-overlay-ecrans-stream-design.md` et
 `docs/superpowers/plans/2026-11-28-overlay-ecrans-stream.md`.
 
 **Fait, committé sur `main`, pas poussé, pas déployé :**
-- `/overlay/<jeton>/casters` : jusqu'à quatre plaques, le logo du streamer dans l'emblème
-  de la première, entrée en cascade et sortie à l'envers (bouton Afficher / Masquer).
+- `/overlay/<jeton>/casters` : le **lower third** des casters, le panneau Légende du match
+  agrandi (logo du tournoi dans l'hexagone, nom, seconde ligne). Un caster seul en bas à
+  gauche, plusieurs un sous chacun ; il s'ouvre en volet et se replie (Afficher / Masquer).
+  La première version copiait les plaques posées sur le bureau des casters de l'officiel :
+  ce n'est pas un lower third, et l'officiel n'en montre pas sur ses plans de caster seul.
 - `/overlay/<jeton>/decklist?joueur=1|2` : le pseudo, la Légende et le champion, le deck
   (8 par rangée, rangé par type puis énergie), les champs de bataille couchés et les runes,
   avec leur quantité. Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
@@ -24,6 +30,17 @@ l'overlay du match (son retour en cours de route). Design et plan :
   deck et de la relève. Traduit en anglais et en chinois.
 - Corrigé en passant : `lireEtatStocke`. Le tableau de bord de chaque streamer inscrit
   serait tombé au chargement sur un état d'avant `ecrans`.
+- Relecture neuve de toute la branche, quatre défauts corrigés : un bandeau masqué
+  réapparaissait au passage de sa scène à l'antenne ; la decklist ne retentait pas une
+  requête ratée ; la conversion se lisait avant la fin des rondes suisses ; un lien faux
+  faisait partir une requête vers UVS à chaque lecture (`memoireReleves`).
+
+**Petits défauts laissés, relevés par la relecture** : un patch partiel d'écran remplace
+l'objet entier ; la zone de decklist n'a pas de limite (au-delà de 4 000 caractères,
+« Charger » ne sauve rien) ; le titre du metagame revient à « METAGAME » quand on l'efface ;
+les deux Master Yi ont le même nom et le même portrait sur le metagame ; « Actualiser » ne
+contourne pas la minute de mémoire du serveur ; un tournoi pas commencé affiche « Réponse du
+tournoi inattendue » ; `AGENTS.md` dit encore 506 tests et 98 avertissements de lint.
 
 **Pas fait :**
 1. **Vérification dans OBS** : OBS était fermé. Tout a été vérifié dans Chromium en
@@ -35,7 +52,7 @@ l'overlay du match (son retour en cours de route). Design et plan :
    `curl -s -o /dev/null -w "%{http_code}" -A riftboundfrance-overlay https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/1227032/`
 3. TopDeck.gg (Légendes des tournois qui y tournent) : il faut une clé d'API d'Allan.
 
-**Preuve :** `npx vitest run` (565 tests verts le 28 novembre), `npm run verify` sortie 0.
+**Preuve :** `npx vitest run` (570 tests verts le 28 novembre), `npm run verify` sortie 0.
 
 ## 22 novembre 2026 — hexgate 330 (Regional Open S5 de Ningbo), Orlando, routine
 
