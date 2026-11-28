@@ -18,8 +18,8 @@ Design et plan :
   La première version copiait les plaques posées sur le bureau des casters de l'officiel :
   ce n'est pas un lower third, et l'officiel n'en montre pas sur ses plans de caster seul.
 - `/overlay/<jeton>/decklist?joueur=1|2` : le pseudo, la Légende et le champion, le deck
-  (8 par rangée, rangé par type puis énergie), les champs de bataille couchés et les runes,
-  avec leur quantité. Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
+  (8 par rangée, rangé par type puis énergie) et les runes avec leur quantité ; les trois
+  champs de bataille dans la colonne de gauche, en paysage avec leur nom (choix d'Allan). Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
   Exception à la règle du visuel de deck unique, acceptée par Allan, notée dans `AGENTS.md`.
 - `/overlay/<jeton>/metagame` : les six Légendes les plus jouées (part, joueurs, conversion
   dans le Top), relevées en direct sur l'API publique d'UVS depuis le lien du locator, ou
@@ -28,6 +28,10 @@ Design et plan :
 - Un gabarit PSD et une case de décor envoyé par écran ; `npm run gen:decor` les refait.
 - Volet « Écrans du stream » du tableau de bord : liens, gabarits, réglages, état de chaque
   deck et de la relève. Traduit en anglais et en chinois.
+- **Aperçu en direct dans le tableau de bord** (d'après les éditeurs Streamlabs et
+  StreamElements montrés par Allan) : deux colonnes sur grand écran, l'écran choisi à droite,
+  fond damier, sombre ou clair, « Rejouer », lien OBS de l'écran. Les pages `/overlay/`
+  acceptent d'être encadrées par le site seul ; `?apercu=1` ne charge pas les caméras.
 - Corrigé en passant : `lireEtatStocke`. Le tableau de bord de chaque streamer inscrit
   serait tombé au chargement sur un état d'avant `ecrans`.
 - Relecture neuve de toute la branche, quatre défauts corrigés : un bandeau masqué
@@ -35,24 +39,24 @@ Design et plan :
   requête ratée ; la conversion se lisait avant la fin des rondes suisses ; un lien faux
   faisait partir une requête vers UVS à chaque lecture (`memoireReleves`).
 
-**Petits défauts laissés, relevés par la relecture** : un patch partiel d'écran remplace
-l'objet entier ; la zone de decklist n'a pas de limite (au-delà de 4 000 caractères,
-« Charger » ne sauve rien) ; le titre du metagame revient à « METAGAME » quand on l'efface ;
-les deux Master Yi ont le même nom et le même portrait sur le metagame ; « Actualiser » ne
-contourne pas la minute de mémoire du serveur ; un tournoi pas commencé affiche « Réponse du
-tournoi inattendue » ; `AGENTS.md` dit encore 506 tests et 98 avertissements de lint.
+- Les petits défauts de la relecture sont corrigés aussi : patch partiel d'écran, titre du
+  metagame effaçable, les deux Master Yi distincts, tournoi pas commencé, « Actualiser » qui
+  force une relève (au plus toutes les 15 s), zone de decklist limitée à 4 000 caractères,
+  « Copié » seulement si la copie a réussi.
 
 **Pas fait :**
-1. **Vérification dans OBS** : OBS était fermé. Tout a été vérifié dans Chromium en
-   1920x1080 (positions calées sur les captures officielles, animations mesurées image par
-   image), ce qui ne remplace pas la capture OBS. À faire à la réouverture.
-2. **La relève UVS depuis le serveur de production** : jamais essayée (il faut `ssh`). Si
+1. **Vérification dans OBS : faite à moitié.** Les trois écrans sont passés à l'antenne
+   dans une scène d'essai, captures complètes, scène retirée ensuite. Pas faite après la
+   refonte des champs de bataille ni pour l'aperçu, et le déroulé de l'entrée n'a pas été
+   capturé en rafale assez longue.
+2. **La relève UVS depuis le serveur de production** : pas essayée ; `ssh root@…` refuse ma
+   clé (le dépôt passe par PuTTY et un mot de passe). Si
    Cloudflare la bloque, le tableau de bord affiche l'erreur et la saisie à la main reste.
    Commande à lancer sur le serveur :
    `curl -s -o /dev/null -w "%{http_code}" -A riftboundfrance-overlay https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/1227032/`
 3. TopDeck.gg (Légendes des tournois qui y tournent) : il faut une clé d'API d'Allan.
 
-**Preuve :** `npx vitest run` (570 tests verts le 28 novembre), `npm run verify` sortie 0.
+**Preuve :** `npx vitest run` (579 tests verts le 28 novembre), `npm run verify` sortie 0.
 
 ## 22 novembre 2026 — hexgate 330 (Regional Open S5 de Ningbo), Orlando, routine
 
