@@ -51,3 +51,20 @@
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: none; }
 }
+
+/* Écran metagame : le titre descend, puis les colonnes montent l'une après l'autre. Les
+   pourcentages comptent depuis zéro dans le composant, pas ici. */
+.titreDescend {
+  animation: descend 450ms cubic-bezier(0.2, 0, 0, 1) 100ms both;
+}
+.colonneEntree {
+  animation: monteColonne 450ms cubic-bezier(0.2, 0, 0, 1) calc(250ms + var(--i, 0) * 80ms) both;
+}
+@keyframes descend {
+  from { opacity: 0; transform: translateY(-30px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes monteColonne {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: none; }
+}

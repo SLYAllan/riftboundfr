@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { CASES_DECKLIST, casesGrille, EMBLEME_CASTER, PASTILLE_QUANTITE, PLAQUE_CASTER, positionsPlaques, RANGEE_CASTERS } from "./overlay-ecrans-decor";
+import { CASES_DECKLIST, CASES_METAGAME, casesGrille, colonnesMetagame, EMBLEME_CASTER, PASTILLE_QUANTITE, PLAQUE_CASTER, positionsPlaques, RANGEE_CASTERS } from "./overlay-ecrans-decor";
 
 describe("positionsPlaques", () => {
   it("centre la rangée de plaques", () => {
@@ -47,5 +47,27 @@ describe("casesGrille", () => {
     const c = casesGrille(n);
     expect(c).toHaveLength(n);
     expect(c.every(dedans)).toBe(true);
+  });
+});
+
+describe("colonnesMetagame", () => {
+  const zone = CASES_METAGAME.colonnes;
+  it("remplit la zone avec six colonnes, comme l'officiel", () => {
+    const c = colonnesMetagame(6);
+    expect(c[0].left).toBe(zone.left);
+    expect(c[5].left + c[5].width).toBe(zone.left + zone.width);
+  });
+
+  it("centre deux colonnes", () => {
+    const c = colonnesMetagame(2);
+    const gauche = c[0].left - zone.left;
+    const droite = zone.left + zone.width - (c[1].left + c[1].width);
+    expect(Math.abs(gauche - droite)).toBeLessThanOrEqual(1);
+  });
+
+  it.each([1, 3, 6, 9])("ne sort jamais de la zone (%i Légendes)", (n) => {
+    const c = colonnesMetagame(n);
+    expect(c.length).toBe(Math.min(n, 6));
+    expect(c.every((x) => x.left >= zone.left && x.left + x.width <= zone.left + zone.width && x.top === zone.top && x.height === zone.height)).toBe(true);
   });
 });

@@ -189,6 +189,51 @@ export function svgReperesDecklist(): string {
 </svg>`;
 }
 
+// ─── Écran metagame ─────────────────────────────────────────────────────────────
+// Mesuré sur le jour 2 (VOD zBmcMGjS910, 2380 s) : le titre en haut à droite, six colonnes
+// de 222 px tous les 247 px, le total à droite. L'officiel y pose une illustration de Riot ;
+// chez nous, le logo du streamer.
+
+export const COLONNE_METAGAME = { largeur: 222, ecart: 25, max: 6 } as const;
+
+export const CASES_METAGAME = {
+  titre: { left: 117, top: 38, width: 1676, height: 112 },
+  colonnes: { left: 117, top: 213, width: 1457, height: 726 },
+  total: { left: 1627, top: 700, width: 241, height: 44 },
+  inconnues: { left: 1627, top: 752, width: 241, height: 30 },
+  logo: { left: 1627, top: 800, width: 241, height: 200 },
+} as const satisfies Record<string, Case>;
+
+/**
+ * Les colonnes des Légendes, six au plus, centrées dans leur zone : avec moins de six
+ * Légendes, elles se resserrent au milieu au lieu de laisser un trou à droite.
+ */
+export function colonnesMetagame(n: number): Case[] {
+  const { largeur, ecart, max } = COLONNE_METAGAME;
+  const z = CASES_METAGAME.colonnes;
+  const k = Math.max(0, Math.min(max, n));
+  const depart = z.left + Math.round((z.width - (k * largeur + (k - 1) * ecart)) / 2);
+  return Array.from({ length: k }, (_, i) => ({ left: depart + i * (largeur + ecart), top: z.top, width: largeur, height: z.height }));
+}
+
+export function svgDecorMetagame(): string {
+  const or = "#c8a55c";
+  const c = CASES_METAGAME;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondClair()}
+  <rect x="810" y="164" width="885" height="2" fill="${or}"/>
+  <rect x="1689" y="159" width="12" height="12" transform="rotate(45 1695 165)" fill="none" stroke="${or}" stroke-width="2"/>
+  ${rect({ left: c.logo.left - 12, top: c.total.top - 24, width: c.logo.width + 24, height: c.logo.top + c.logo.height - c.total.top + 36 }, 16, `fill="#ffffff" fill-opacity=".32" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"`)}
+</svg>`;
+}
+
+export function svgReperesMetagame(): string {
+  const c = CASES_METAGAME;
+  const trait = `fill="none" stroke="#e0218a" stroke-width="2" stroke-dasharray="8 6"`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  ${[c.titre, c.total, c.inconnues, c.logo, ...colonnesMetagame(6)].map((x) => rect(x, 8, trait)).join("")}
+</svg>`;
+}
+
 /**
  * Les images que `npm run gen:decor` écrit dans `public/stream/`, chacune à sa taille,
  * avec son gabarit Photoshop et le nom de ses calques (en anglais, comme les gabarits du
@@ -213,5 +258,14 @@ export const sourcesDecorEcrans = () => ({
     gabarit: "gabarit_decklist.psd",
     calqueFond: "<- REPLACE THIS BACKGROUND (cards, player name and logo are placed by the site)",
     calqueReperes: "Guide: logo, tags, player name, Legend, champion and card areas (keep hidden)",
+  },
+  decor_metagame: {
+    svg: svgDecorMetagame(),
+    reperes: svgReperesMetagame(),
+    largeur: 1920,
+    hauteur: 1080,
+    gabarit: "gabarit_metagame.psd",
+    calqueFond: "<- REPLACE THIS BACKGROUND (title, Legend columns, total and logo are placed by the site)",
+    calqueReperes: "Guide: title, the six Legend columns, total and logo areas (keep hidden)",
   },
 });
