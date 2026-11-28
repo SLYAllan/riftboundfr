@@ -492,6 +492,14 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   passe par lui (`getStateByToken`, la page du tableau de bord) : l'état brut d'un
   streamer qui n'a rien sauvé depuis un champ neuf n'a pas ce champ, et l'écran qui
   le lit tombait au chargement.
+- **`overlay-metagame.ts` — l'écran metagame.** Les Légendes d'un tournoi se lisent sur
+  l'API publique d'UVS (celle du locator, non documentée) : `deck_defining_card` dans les
+  appariements de la première ronde suisse (le champ) et le classement de la dernière
+  (la conversion, coupe lue sur `rank_required_to_enter_phase` quand `top_cut_size` est
+  vide). Le navigateur ne peut pas l'appeler (pas de CORS) : `overlay-metagame-serveur.ts`
+  relève côté serveur et garde le tournoi une minute en mémoire. En panne, l'écran garde
+  ses chiffres et le tableau de bord dit pourquoi ; sans relevé, la saisie à la main.
+  **Pas vérifié depuis le serveur de production** : Cloudflare peut y bloquer l'appel.
 - `overlay.ts` — `secondesChrono` rend les secondes affichées, négatives quand le
   chrono passe zéro. `echelleTexte` dit de combien réduire un texte de l'overlay :
   `FitText` compte les caractères, et sur deux lignes il faut compter les MOTS, sinon le
@@ -542,6 +550,8 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   `apercu` = **1200x630** pour les aperçus de lien.
   Ne jamais écrire un autre rendu d'image de deck.
 - `/api/overlay/*` — état de l'habillage de stream, adressé par jeton.
+  `/api/overlay/<jeton>/decklist?joueur=1|2` et `/api/overlay/<jeton>/metagame` servent
+  les écrans du stream (cartes résolues en base, relève du tournoi UVS).
   `/api/overlay/[token]/compagnon` écrit sans session Discord : la clé du lien de
   partage voyage en en-tête `x-cle-compagnon`, pas dans l'adresse, pour ne pas
   s'écrire dans les journaux du serveur à chaque point marqué.

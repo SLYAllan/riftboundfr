@@ -1,5 +1,42 @@
 # HANDOFF — état des lieux
 
+## 28 novembre 2026 — écrans du stream : casters, decklist, metagame
+
+Demandés par Allan : trois sources OBS à part, calquées sur le stream officiel du RC Europe
+(mise en page mesurée sur les VOD de la chaîne Riftbound), dans le bleu nuit et or de
+l'overlay du match (son retour en cours de route). Design et plan :
+`docs/superpowers/specs/2026-11-28-overlay-ecrans-stream-design.md` et
+`docs/superpowers/plans/2026-11-28-overlay-ecrans-stream.md`.
+
+**Fait, committé sur `main`, pas poussé, pas déployé :**
+- `/overlay/<jeton>/casters` : jusqu'à quatre plaques, le logo du streamer dans l'emblème
+  de la première, entrée en cascade et sortie à l'envers (bouton Afficher / Masquer).
+- `/overlay/<jeton>/decklist?joueur=1|2` : le pseudo, la Légende et le champion, le deck
+  (8 par rangée, rangé par type puis énergie), les champs de bataille couchés et les runes,
+  avec leur quantité. Le deck est le texte collé dans « Cartes à l'écran » puis « Charger ».
+  Exception à la règle du visuel de deck unique, acceptée par Allan, notée dans `AGENTS.md`.
+- `/overlay/<jeton>/metagame` : les six Légendes les plus jouées (part, joueurs, conversion
+  dans le Top), relevées en direct sur l'API publique d'UVS depuis le lien du locator, ou
+  saisies à la main. Vérifié sur le RC Europe : Riven 41 %, Kai'Sa 17 %, Kennen 15 %,
+  comme la colonne jour 1 de l'écran officiel, et un Top 8 de 4 Riven, 3 Kennen, 1 Kai'Sa.
+- Un gabarit PSD et une case de décor envoyé par écran ; `npm run gen:decor` les refait.
+- Volet « Écrans du stream » du tableau de bord : liens, gabarits, réglages, état de chaque
+  deck et de la relève. Traduit en anglais et en chinois.
+- Corrigé en passant : `lireEtatStocke`. Le tableau de bord de chaque streamer inscrit
+  serait tombé au chargement sur un état d'avant `ecrans`.
+
+**Pas fait :**
+1. **Vérification dans OBS** : OBS était fermé. Tout a été vérifié dans Chromium en
+   1920x1080 (positions calées sur les captures officielles, animations mesurées image par
+   image), ce qui ne remplace pas la capture OBS. À faire à la réouverture.
+2. **La relève UVS depuis le serveur de production** : jamais essayée (il faut `ssh`). Si
+   Cloudflare la bloque, le tableau de bord affiche l'erreur et la saisie à la main reste.
+   Commande à lancer sur le serveur :
+   `curl -s -o /dev/null -w "%{http_code}" -A riftboundfrance-overlay https://api.cloudflare.riftbound.uvsgames.com/hydraproxy/api/v2/events/1227032/`
+3. TopDeck.gg (Légendes des tournois qui y tournent) : il faut une clé d'API d'Allan.
+
+**Preuve :** `npx vitest run` (565 tests verts le 28 novembre), `npm run verify` sortie 0.
+
 ## 22 novembre 2026 — hexgate 330 (Regional Open S5 de Ningbo), Orlando, routine
 
 **Seedé en prod le 23 novembre** (à la demande d'Allan), pas déployé : 1 204 listes de

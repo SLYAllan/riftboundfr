@@ -12,6 +12,7 @@ const PAGES = [
   "src/app/profil/overlay/ecrans-stream.tsx",
   "src/app/overlay/[token]/casters/casters.tsx",
   "src/app/overlay/[token]/decklist/decklist.tsx",
+  "src/app/overlay/[token]/metagame/metagame.tsx",
 ];
 
 function phrases(fichier: string): string[] {

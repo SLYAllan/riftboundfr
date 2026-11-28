@@ -1426,6 +1426,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
         update={update}
         token={token}
         urlOverlay={overlayUrl}
+        legendes={legends}
         envoyerMedia={envoyerMedia}
         retirerMedia={retirerMedia}
         envoi={envoi}

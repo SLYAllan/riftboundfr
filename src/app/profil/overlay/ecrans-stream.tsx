@@ -1,8 +1,11 @@
 "use client";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AlertTriangle, Check, Copy, Download, Eye, EyeOff, RotateCw, Upload, X } from "lucide-react";
-import { CASTER_TEXTE_MAX, CASTERS_MAX, CLE_URL_MEDIA, TYPES_IMAGE, type Caster, type GenreMedia, type OverlayStateData, type PatchOverlay } from "@/lib/overlay";
+import { AlertTriangle, Check, Copy, Download, Eye, EyeOff, Plus, RotateCw, Upload, X } from "lucide-react";
+import { CASTER_TEXTE_MAX, CASTERS_MAX, CLE_URL_MEDIA, COUPE_MAX, JOUEURS_MAX, MANUEL_MAX, TYPES_IMAGE, type Caster, type GenreMedia, type OverlayStateData, type PatchOverlay } from "@/lib/overlay";
 import { deckColleAuJoueur, type Decklist } from "@/lib/overlay-decklist";
+import type { ReponseMetagame } from "@/lib/overlay-metagame";
+import type { LegendeOverlay } from "@/hooks/use-listes-overlay";
+import { useNomsZh } from "@/hooks/use-noms-zh";
 import { useT } from "@/components/i18n-provider";
 
 /** Les classes des boutons et des champs du tableau de bord : les écrans gardent le même air. */
@@ -31,15 +34,21 @@ export function EcransStream({
   update,
   token,
   urlOverlay,
+  legendes,
   ...media
 }: Media & {
   update: (patch: PatchOverlay) => void;
   token: string;
   /** L'adresse de l'overlay du match, préfixe de langue compris : les écrans en dérivent. */
   urlOverlay: string;
+  /** Les Légendes déjà chargées par le tableau de bord, pour la saisie à la main du metagame. */
+  legendes: LegendeOverlay[];
 }) {
   const t = useT();
   const { state, classes } = media;
+  const metagame = state.ecrans.metagame;
+  // Un patch d'écran remplace `metagame` en entier : on repart toujours de l'état courant.
+  const majMetagame = (p: Partial<OverlayStateData["ecrans"]["metagame"]>) => update({ ecrans: { metagame: { ...metagame, ...p } } });
   const casters = state.ecrans.casters;
   // Quatre lignes toujours là : on remplit celle qu'on veut, une ligne vide ne fait pas de plaque.
   const lignes: Caster[] = Array.from({ length: CASTERS_MAX }, (_, i) => casters.liste[i] ?? { nom: "", detail: "" });
@@ -119,8 +128,170 @@ export function EcransStream({
             ))}
           </ul>
         </BlocEcran>
+
+        <BlocEcran
+          titre={t("Metagame du tournoi")}
+          liens={[{ url: `${urlOverlay}/metagame`, suivi: "copie_lien_metagame" }]}
+          genre="fondMetagame"
+          gabarit="/stream/gabarit_metagame.psd"
+          aideDecor={t("Un fond à vous ? Partez du gabarit (1920 × 1080) : le titre, les colonnes des Légendes et le total se posent dessus.")}
+          {...media}
+        >
+          <div className="flex flex-wrap gap-3 text-sm">
+            <label className="block min-w-[14rem] flex-1">
+              <span className="mb-1 block text-xs text-ink-muted">{t("Titre")}</span>
+              <input value={metagame.titre} onChange={(e) => majMetagame({ titre: e.target.value })} maxLength={120} className={classes.champ} />
+            </label>
+            <label className="block w-32">
+              <span className="mb-1 block text-xs text-ink-muted">{t("Taille du Top")}</span>
+              <input
+                type="number"
+                min={0}
+                max={COUPE_MAX}
+                value={metagame.coupe}
+                onChange={(e) => majMetagame({ coupe: Math.max(0, Math.min(COUPE_MAX, Math.round(Number(e.target.value) || 0))) })}
+                className={classes.champ}
+              />
+            </label>
+          </div>
+          <p className="mt-1 text-xs text-ink-muted">{t("0 : la taille du Top donnée par le tournoi. Elle sert à la conversion, montrée à la fin des rondes suisses.")}</p>
+          <label className="mt-3 block text-sm">
+            <span className="mb-1 block text-xs text-ink-muted">{t("Lien du tournoi (locator UVS)")}</span>
+            <input
+              value={metagame.lienTournoi}
+              onChange={(e) => majMetagame({ lienTournoi: e.target.value })}
+              placeholder="https://locator.riftbound.uvsgames.com/events/…"
+              maxLength={2048}
+              className={classes.champ}
+            />
+          </label>
+          <p className="mt-1 text-xs text-ink-muted">
+            {t("Les Légendes viennent du logiciel officiel des tournois, si les decks y ont été déposés. Sinon, remplissez la répartition à la main ci-dessous.")}
+          </p>
+          <EtatMetagame token={token} reglages={metagame} classes={classes} />
+          <SaisieMetagame lignes={metagame.manuel} legendes={legendes} onChange={(manuel) => majMetagame({ manuel })} classes={classes} />
+        </BlocEcran>
       </div>
     </details>
+  );
+}
+
+/**
+ * D'où viennent les chiffres de l'écran metagame, relus sur la même route que lui : le
+ * tournoi (avec l'heure du relevé) ou la saisie à la main, et l'erreur s'il y en a une.
+ */
+function EtatMetagame({ token, reglages, classes }: { token: string; reglages: OverlayStateData["ecrans"]["metagame"]; classes: ClassesTableau }) {
+  const t = useT();
+  const [etat, setEtat] = useState<{ cle: string; donnees: ReponseMetagame | null; erreur: string | null } | null>(null);
+  const [essai, setEssai] = useState(0);
+  const cle = JSON.stringify(reglages);
+  useEffect(() => {
+    const controleur = new AbortController();
+    const lire = () =>
+      fetch(`/api/overlay/${token}/metagame`, { cache: "no-store", signal: controleur.signal })
+        .then(async (r) => {
+          const corps: unknown = await r.json().catch(() => null);
+          const d = corps as ReponseMetagame | null;
+          if (r.ok && d && Array.isArray(d.lignes) && typeof d.total === "number") setEtat({ cle, donnees: d, erreur: null });
+          else setEtat({ cle, donnees: null, erreur: (corps as { error?: string } | null)?.error ?? `${t("Lecture du metagame impossible")} (${r.status})` });
+        })
+        .catch((e: unknown) => {
+          if ((e as Error).name !== "AbortError") setEtat({ cle, donnees: null, erreur: t("Lecture du metagame impossible") });
+        });
+    // Une seconde après un réglage : il vient de partir par la file de sauvegarde.
+    const premier = setTimeout(lire, 1000);
+    const suivants = setInterval(lire, 30_000);
+    return () => {
+      clearTimeout(premier);
+      clearInterval(suivants);
+      controleur.abort();
+    };
+  }, [token, cle, essai, t]);
+
+  const actualiser = (
+    <button onClick={() => setEssai((n) => n + 1)} className={classes.vide}>
+      <RotateCw size={15} aria-hidden />
+      {t("Actualiser")}
+    </button>
+  );
+  if (!etat || etat.cle !== cle) return <p className="mt-3 text-sm text-ink-muted">{t("lecture du metagame…")}</p>;
+  if (!etat.donnees) {
+    return (
+      <p role="alert" className="mt-3 flex flex-wrap items-center gap-2 text-sm text-error-light">
+        <AlertTriangle size={14} aria-hidden />
+        {etat.erreur}
+        {actualiser}
+      </p>
+    );
+  }
+  const d = etat.donnees;
+  const heure = d.releveLe ? new Date(d.releveLe).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : null;
+  return (
+    <div className="mt-3 space-y-1 text-sm">
+      <p className="flex flex-wrap items-center gap-2 text-ink-secondary">
+        {d.source === "uvs" ? `${t("Relevé du tournoi à")} ${heure}` : t("Saisie à la main")} · {d.total} {t("joueurs")}
+        {d.inconnues > 0 && ` · ${d.inconnues} ${t("Légendes inconnues")}`}
+        {actualiser}
+      </p>
+      {d.erreur && (
+        <p role="alert" className="flex items-start gap-1.5 text-xs text-warning">
+          <AlertTriangle size={14} className="mt-px shrink-0" aria-hidden />
+          {d.source === "uvs" ? `${t("Dernière relève en échec, l’écran garde les chiffres de")} ${heure} : ${d.erreur}` : d.erreur}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/** La répartition à la main : une Légende et son nombre de joueurs par ligne. */
+function SaisieMetagame({ lignes, legendes, onChange, classes }: { lignes: OverlayStateData["ecrans"]["metagame"]["manuel"]; legendes: LegendeOverlay[]; onChange: (l: OverlayStateData["ecrans"]["metagame"]["manuel"]) => void; classes: ClassesTableau }) {
+  const t = useT();
+  const nomsZh = useNomsZh();
+  // Une Légende déjà choisie ne revient pas dans la liste des autres lignes.
+  const prises = new Set(lignes.map((l) => l.legende));
+  const libres = legendes.filter((l) => !prises.has(l.name));
+  return (
+    <div className="mt-4 border-t border-hairline pt-3">
+      <h4 className="text-sm font-semibold">{t("Répartition à la main")}</h4>
+      <ul className="mt-2 space-y-2">
+        {lignes.map((l, i) => (
+          <li key={l.legende} className="flex items-center gap-2">
+            <span className="min-w-0 flex-1 text-sm">{nomsZh(l.legende)}</span>
+            {/* Dans une boîte : le `w-full` des champs du tableau de bord l'emportait sur une
+                largeur posée à côté, et la ligne se cassait en trois. */}
+            <div className="w-28 shrink-0">
+              <input
+                type="number"
+                min={0}
+                max={JOUEURS_MAX}
+                value={l.joueurs}
+                onChange={(e) => onChange(lignes.map((x, j) => (j === i ? { ...x, joueurs: Math.max(0, Math.min(JOUEURS_MAX, Math.round(Number(e.target.value) || 0))) } : x)))}
+                aria-label={`${t("Joueurs")} : ${l.legende}`}
+                className={classes.champ}
+              />
+            </div>
+            <button onClick={() => onChange(lignes.filter((_, j) => j !== i))} aria-label={`${t("Retirer")} ${l.legende}`} className={classes.danger}>
+              <X size={15} aria-hidden />
+            </button>
+          </li>
+        ))}
+      </ul>
+      {lignes.length < MANUEL_MAX && (
+        <select
+          value=""
+          onChange={(e) => e.target.value && onChange([...lignes, { legende: e.target.value, joueurs: 1 }])}
+          aria-label={t("Ajouter une Légende")}
+          className={`${classes.champ} mt-2`}
+        >
+          <option value="">{t("Ajouter une Légende…")}</option>
+          {libres.map((l) => <option key={l.id} value={l.name}>{nomsZh(l.name)}</option>)}
+        </select>
+      )}
+      <p className="mt-1 flex items-center gap-1.5 text-xs text-ink-muted">
+        <Plus size={13} aria-hidden />
+        {t("Sert quand aucun lien de tournoi n’est collé, ou tant que le tournoi n’a rien rendu.")}
+      </p>
+    </div>
   );
 }
 
