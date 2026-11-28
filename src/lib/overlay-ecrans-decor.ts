@@ -9,6 +9,7 @@
  *
  * Le module ne fait que du calcul : le navigateur l'importe.
  */
+import { grilleDecklist } from "./overlay-decklist";
 
 export type Case = { left: number; top: number; width: number; height: number };
 
@@ -99,6 +100,95 @@ export function svgReperesPlaqueCaster(): string {
 </svg>`;
 }
 
+// ─── Écran decklist ─────────────────────────────────────────────────────────────
+// Mesuré sur le Top 8 (VOD EcDd1nsTvSY, 2010 s) : huit cartes par rangée, la Légende et le
+// champion dans un panneau à gauche, le pseudo en grand titre.
+
+export const CARTE_DECKLIST = { largeur: 152, hauteur: 212, ecartX: 28, pasY: 255 } as const;
+/** La pastille de quantité, centrée sur le bas de la carte : elle en dépasse de moitié. */
+export const PASTILLE_QUANTITE = { diametre: 36, debord: 18 } as const;
+
+export const CASES_DECKLIST = {
+  logo: { left: 60, top: 0, width: 225, height: 168 },
+  etiquette: { left: 375, top: 87, width: 178, height: 36 },
+  classement: { left: 375, top: 128, width: 178, height: 32 },
+  titre: { left: 578, top: 70, width: 1230, height: 100 },
+  panneauGauche: { left: 18, top: 188, width: 297, height: 772 },
+  panneauGrille: { left: 345, top: 188, width: 1463, height: 772 },
+  legende: { left: 50, top: 216, width: 235, height: 329 },
+  champion: { left: 50, top: 609, width: 235, height: 329 },
+  grille: { left: 372, top: 216, width: 1412, height: 740 },
+} as const satisfies Record<string, Case>;
+
+/**
+ * Les cases de la grille, de gauche à droite puis de haut en bas, pour `n` cartes (deck,
+ * champs de bataille, runes). À la taille de l'officiel tant qu'elles tiennent, sinon
+ * réduites ensemble pour ne jamais sortir du panneau, pastille comprise.
+ */
+export function casesGrille(n: number): Case[] {
+  const { colonnes, rangees } = grilleDecklist(n);
+  const { largeur, hauteur, ecartX, pasY } = CARTE_DECKLIST;
+  const z = CASES_DECKLIST.grille;
+  const e = Math.min(
+    1,
+    z.width / (colonnes * largeur + (colonnes - 1) * ecartX),
+    (z.height - PASTILLE_QUANTITE.debord) / (rangees * hauteur + (rangees - 1) * (pasY - hauteur)),
+  );
+  return Array.from({ length: n }, (_, i) => ({
+    left: z.left + (i % colonnes) * (largeur + ecartX) * e,
+    top: z.top + Math.floor(i / colonnes) * pasY * e,
+    width: largeur * e,
+    height: hauteur * e,
+  }));
+}
+
+const rect = (c: Case, r: number, attributs: string) => `<rect x="${c.left}" y="${c.top}" width="${c.width}" height="${c.height}" rx="${r}" ${attributs}/>`;
+
+/**
+ * Fond clair des écrans plein écran, comme l'officiel : blanc bleuté, plus soutenu en bas
+ * à droite, traversé de traînées de lumière. Sans illustration : celles de l'officiel
+ * appartiennent à Riot, et le décor doit pouvoir passer sous n'importe quelle Légende.
+ */
+function fondClair(): string {
+  const trainee = (d: string, largeur: number, opacite: number) => `<path d="${d}" fill="none" stroke="#ffffff" stroke-width="${largeur}" stroke-linecap="round" opacity="${opacite}"/>`;
+  return `<defs>
+    <linearGradient id="fond-clair" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#eef8fc"/><stop offset=".55" stop-color="#d9eef8"/><stop offset="1" stop-color="#bfe2f2"/>
+    </linearGradient>
+    <radialGradient id="halo" cx=".82" cy=".12" r=".5"><stop offset="0" stop-color="#ffffff" stop-opacity=".9"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1920" height="1080" fill="url(#fond-clair)"/>
+  <rect width="1920" height="1080" fill="url(#halo)"/>
+  ${trainee("M1180 -40C1420 160 1640 210 1980 160", 60, 0.35)}
+  ${trainee("M1320 -60C1500 120 1700 160 1990 90", 18, 0.6)}
+  ${trainee("M-60 1010C380 900 760 1010 1180 1120", 70, 0.3)}
+  ${trainee("M1500 1120C1640 900 1800 840 1990 860", 34, 0.4)}
+  ${trainee("M-40 140C120 60 220 40 360 -30", 26, 0.45)}`;
+}
+
+export function svgDecorDecklist(): string {
+  const c = CASES_DECKLIST;
+  const panneau = (x: Case) => rect(x, 16, `fill="#ffffff" fill-opacity=".32" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"`);
+  const or = "#c8a55c";
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">${fondClair()}
+  ${rect(c.logo, 14, `fill="#ffffff" fill-opacity=".55" stroke="#ffffff" stroke-opacity=".8" stroke-width="2"`)}
+  ${panneau(c.panneauGauche)}${panneau(c.panneauGrille)}
+  <rect x="375" y="61.5" width="560" height="2" fill="${or}"/>
+  <rect x="929" y="56.5" width="12" height="12" transform="rotate(45 935 62.5)" fill="none" stroke="${or}" stroke-width="2"/>
+  <rect x="944" y="61.5" width="40" height="2" fill="${or}" opacity=".6"/>
+</svg>`;
+}
+
+/** Repères du gabarit decklist : ce que le site pose sur le décor. */
+export function svgReperesDecklist(): string {
+  const c = CASES_DECKLIST;
+  const trait = `fill="none" stroke="#e0218a" stroke-width="2" stroke-dasharray="8 6"`;
+  const cartes = casesGrille(24).map((x) => rect(x, 8, trait)).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+  ${[c.logo, c.etiquette, c.classement, c.titre, c.legende, c.champion].map((x) => rect(x, 6, trait)).join("")}${cartes}
+</svg>`;
+}
+
 /**
  * Les images que `npm run gen:decor` écrit dans `public/stream/`, chacune à sa taille,
  * avec son gabarit Photoshop et le nom de ses calques (en anglais, comme les gabarits du
@@ -114,5 +204,14 @@ export const sourcesDecorEcrans = () => ({
     gabarit: "gabarit_caster.psd",
     calqueFond: "<- REPLACE THIS PLATE (one plate per caster)",
     calqueReperes: "Guide: name area, and the part the logo emblem covers on the first plate (keep hidden)",
+  },
+  decor_decklist: {
+    svg: svgDecorDecklist(),
+    reperes: svgReperesDecklist(),
+    largeur: 1920,
+    hauteur: 1080,
+    gabarit: "gabarit_decklist.psd",
+    calqueFond: "<- REPLACE THIS BACKGROUND (cards, player name and logo are placed by the site)",
+    calqueReperes: "Guide: logo, tags, player name, Legend, champion and card areas (keep hidden)",
   },
 });

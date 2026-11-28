@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { EMBLEME_CASTER, PLAQUE_CASTER, positionsPlaques, RANGEE_CASTERS } from "./overlay-ecrans-decor";
+import { CASES_DECKLIST, casesGrille, EMBLEME_CASTER, PASTILLE_QUANTITE, PLAQUE_CASTER, positionsPlaques, RANGEE_CASTERS } from "./overlay-ecrans-decor";
 
 describe("positionsPlaques", () => {
   it("centre la rangée de plaques", () => {
@@ -25,5 +25,27 @@ describe("positionsPlaques", () => {
     const p = positionsPlaques(4, true);
     expect(p[0].left - EMBLEME_CASTER.debord).toBeGreaterThanOrEqual(RANGEE_CASTERS.marge);
     expect(p[3].left + p[3].width).toBeLessThanOrEqual(1920 - RANGEE_CASTERS.marge);
+  });
+});
+
+describe("casesGrille", () => {
+  const dedans = (c: { left: number; top: number; width: number; height: number }) =>
+    c.left >= CASES_DECKLIST.grille.left - 0.5 &&
+    c.top >= CASES_DECKLIST.grille.top - 0.5 &&
+    c.left + c.width <= CASES_DECKLIST.grille.left + CASES_DECKLIST.grille.width + 0.5 &&
+    c.top + c.height + PASTILLE_QUANTITE.debord <= CASES_DECKLIST.grille.top + CASES_DECKLIST.grille.height + 0.5;
+
+  it("pose 23 cartes comme l'officiel : 152 x 212, tous les 180 px, rangées tous les 255", () => {
+    const c = casesGrille(23);
+    expect(c).toHaveLength(23);
+    expect(c[0]).toMatchObject({ left: 372, top: 216, width: 152, height: 212 });
+    expect(c[1].left - c[0].left).toBe(180);
+    expect(c[8].top - c[0].top).toBe(255);
+  });
+
+  it.each([1, 24, 30, 40, 64])("tient %i cartes dans la zone, pastille comprise", (n) => {
+    const c = casesGrille(n);
+    expect(c).toHaveLength(n);
+    expect(c.every(dedans)).toBe(true);
   });
 });
