@@ -3,7 +3,7 @@ import { getUserFromSession } from "@/lib/session";
 import { getOrCreateOverlayState } from "@/lib/overlay-server";
 import { cleCompagnon } from "@/lib/overlay-compagnon";
 import { avantBascule } from "@/lib/overlay-version";
-import type { OverlayStateData } from "@/lib/overlay";
+import { lireEtatStocke } from "@/lib/overlay";
 import { OverlayDashboard } from "./overlay-dashboard";
 import type { Metadata } from "next";
 import { langueCourante, metaTraduite } from "@/lib/i18n-server";
@@ -26,5 +26,5 @@ export default async function OverlayDashboardPage() {
   const row = await getOrCreateOverlayState(user.id);
   // Lu ici, côté serveur : dans le composant, l'heure du rendu différerait entre le
   // serveur et le navigateur.
-  return <OverlayDashboard token={row.token} cleCompagnon={cleCompagnon(row.token)} initial={row.state as unknown as OverlayStateData} avantBascule={avantBascule()} />;
+  return <OverlayDashboard token={row.token} cleCompagnon={cleCompagnon(row.token)} initial={lireEtatStocke(row.state)} avantBascule={avantBascule()} />;
 }

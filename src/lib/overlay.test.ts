@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import { validerPatchOverlay } from "./overlay-validation";
-import { defaultOverlayState, castersAffiches, fusionnerPatchs, clampPoints, applyStateUpdate, makeToken, typeReel, recalerMedias, estGenreMedia, echelleOverlay, echelleTexte, secondesChrono, encreSur, nomEtTitre, carteAuCadre, montrerCarteDuCote } from "./overlay";
+import { defaultOverlayState, castersAffiches, fusionnerPatchs, lireEtatStocke, clampPoints, applyStateUpdate, makeToken, typeReel, recalerMedias, estGenreMedia, echelleOverlay, echelleTexte, secondesChrono, encreSur, nomEtTitre, carteAuCadre, montrerCarteDuCote } from "./overlay";
 
 describe("nomEtTitre", () => {
   it("coupe à la virgule, chinoise comprise", () => {
@@ -310,5 +310,18 @@ describe("écrans du stream", () => {
 
   it("ne garde que les casters nommés", () => {
     expect(castersAffiches([{ nom: " ", detail: "x" }, { nom: "Burts", detail: "" }])).toEqual([{ nom: "Burts", detail: "" }]);
+  });
+});
+
+describe("lireEtatStocke", () => {
+  it("rend un état complet à partir d'un état stocké avant les écrans du stream", () => {
+    const ancien = { ...defaultOverlayState(), ecrans: undefined, players: [{ name: "Alice" }, { name: "Bob" }] };
+    const s = lireEtatStocke(ancien);
+    expect(s.ecrans.casters).toEqual({ visible: false, liste: [] });
+    expect(s.players[0]).toMatchObject({ name: "Alice", deck: "" });
+  });
+
+  it("rend l'état par défaut pour un contenu illisible", () => {
+    expect(lireEtatStocke(null).ecrans.metagame.titre).toBe("METAGAME");
   });
 });

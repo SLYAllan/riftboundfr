@@ -1,6 +1,6 @@
 import "server-only";
 import { prisma } from "@/lib/prisma";
-import { defaultOverlayState, makeToken, applyStateUpdate, recalerMedias, type OverlayStateData, type PatchOverlay } from "@/lib/overlay";
+import { defaultOverlayState, lireEtatStocke, makeToken, applyStateUpdate, recalerMedias, type OverlayStateData, type PatchOverlay } from "@/lib/overlay";
 
 export async function getOrCreateOverlayState(userId: string) {
   // `upsert` et pas find-puis-create : deux premières requêtes du même streamer
@@ -15,7 +15,7 @@ export async function getOrCreateOverlayState(userId: string) {
 
 export async function getStateByToken(token: string): Promise<OverlayStateData | null> {
   const row = await prisma.overlayState.findUnique({ where: { token } });
-  return row ? (row.state as unknown as OverlayStateData) : null;
+  return row ? lireEtatStocke(row.state) : null;
 }
 
 export async function saveState(userId: string, patch: PatchOverlay) {

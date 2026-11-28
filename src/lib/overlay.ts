@@ -546,6 +546,17 @@ export function applyStateUpdate(base: OverlayStateData, patch: DeepPartial<Over
 }
 
 /**
+ * L'état tel qu'il est en base, remis à la forme du jour. Les lecteurs (tableau de bord,
+ * API de l'overlay, compagnon) passaient l'état brut : un état écrit avant un champ
+ * neuf n'a pas ce champ, et l'écran qui le lit tombait au chargement. Seule une
+ * sauvegarde remettait la forme, et un streamer qui n'a rien changé n'en fait pas.
+ */
+export function lireEtatStocke(brut: unknown): OverlayStateData {
+  const base = brut && typeof brut === "object" ? (brut as OverlayStateData) : defaultOverlayState();
+  return applyStateUpdate(base, {});
+}
+
+/**
  * Recale les adresses d'images sur un nouveau jeton.
  *
  * Les images envoyées sont servies SOUS le jeton (`/api/overlay/<jeton>/media/...`)
