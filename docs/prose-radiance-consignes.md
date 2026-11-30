@@ -8,7 +8,7 @@ Tu écris seulement les fichiers de sortie demandés.
 
 Les fiches Légendes affichent maintenant les cartes et les résultats du set **Radiance**
 (11 tournois, 2 033 joueurs classés au relevé du 8 novembre 2026 ; à relire dans
-l'en-tête de `radianceTier`, `scripts/tier-tables.ts`, avant chaque passe). Leur prose, elle, décrit encore les listes de
+l'en-tête de `radianceApresBanTier`, `scripts/tier-tables.ts`, avant chaque passe ; depuis le 30 novembre 2026, cartes ET résultats se comptent depuis le ban du 23 novembre). Leur prose, elle, décrit encore les listes de
 **Vendetta** : des cartes qui ne sont plus jouées, des chiffres d'un autre set. Tu la
 réécris pour qu'elle colle à ce que la page affiche.
 

@@ -10,19 +10,19 @@
   "archetype": "Défausse : jouer ses cartes ailleurs que depuis la main",
   "legendAbility": "Chaque carte jouée depuis autre chose que votre main amplifie Kennen. Désamplifiez-le et épuisez-le pour donner Assaut 2 à une unité le temps du tour.",
   "gameplan": {
-    "earlyGame": "Lightning Rush, dans toutes les listes, regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. Le deck se remplit exprès. Trifarian Captain, aussi dans toutes les listes, va chercher une petite unité ou un équipement.",
-    "midGame": "Lightning Rush se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. Rhasa the Sunderer, à 10 énergie de base, descend d'une énergie par carte dans la défausse.",
-    "lateGame": "Fizz, Trickster rejoue un sort de la défausse en arrivant. Kennen, Storm of Shuriken rend un sort de la défausse rejouable après une conquête.",
-    "winCondition": "Une défausse pleine qui paie les grosses unités, plus un Assaut 2 gratuit au moment du combat."
+    "earlyGame": "Lightning Rush, dans toutes les listes, regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. Le deck se remplit exprès. Trifarian Captain, dans 82 % des listes, va chercher une petite unité ou un équipement dans les quatre cartes du dessus.",
+    "midGame": "Lightning Rush se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. Tail-Cloaked Matriarch, dans 59 % des listes, une fois amplifiée, joue gratuitement depuis la défausse une unité de 3 énergie au plus.",
+    "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue un sort de la défausse en arrivant. Kennen, Storm of Shuriken, dans 86 % des listes, rend un sort de la défausse rejouable après une conquête.",
+    "winCondition": "Une défausse pleine qui rejoue ses sorts et ses unités, plus un Assaut 2 gratuit au moment du combat."
   },
   "strengths": [
-    "479 joueurs classés sur 23 tournois, 79 dans les 10 % de tête : 16,5 % de conversion contre 10,0 % de moyenne, et cinq titres, dont le Regional Championship d'Europe et le Regional Open de Ningbo",
-    "Lightning Rush et Trifarian Captain dans toutes les listes : le deck choisit ce qu'il pioche et ce qu'il envoie dans la défausse",
-    "Minefield et Zaun Warrens dans au moins 94 % des listes : les terrains remplissent la défausse et filtrent la main, ils font partie du plan",
+    "Depuis le ban, 38 joueurs classés sur 5 tournois et 8 dans les 10 % de tête : 21,1 % de conversion contre 10,1 % pour le format. Troisième au Showdown de Manille, quatrième à la City Challenge de Chengdu",
+    "Lightning Rush dans toutes les listes : le deck choisit ce qu'il pioche et ce qu'il envoie dans la défausse",
+    "Zaun Warrens et Minefield, dans 77 % et 68 % des listes : les terrains remplissent la défausse et filtrent la main, ils font partie du plan",
     "Gust, Star-Crossed et Switcheroo, peu chers, répondent en plein combat"
   ],
   "weaknesses": [
-    "Vingt-cinq places dans un Top 8, pour cinq titres : il va souvent loin sans gagner",
+    "Bien moins joué qu'avant le ban, et aucun titre depuis : son bon chiffre repose sur 38 joueurs",
     "Remplir la défausse prend des tours, les départs très rapides le prennent de vitesse",
     "Sans carte jouée hors de la main, la Légende reste désamplifiée et ne donne aucun bonus"
   ],

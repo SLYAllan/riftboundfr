@@ -10,9 +10,9 @@
   "archetype": "Jetons temporaires, tempo à répétition",
   "legendAbility": "Quatre énergie et épuiser Lillia posent un jeton Esprit de 3 Puissance, temporaire. La capacité coûte une énergie de moins par unité temporaire déjà en jeu.",
   "gameplan": {
-    "earlyGame": "Sprite Fountain, dans 99 % des listes, pose un Esprit de 3 Puissance, préparé et temporaire, et en pose un autre quand il meurt. Ravenbloom Student gagne +1 Puissance à chaque sort joué. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
-    "midGame": "Sprite Burst, dans 97 % des listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans toutes les listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
-    "lateGame": "Unchecked Power, dans 86 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
+    "earlyGame": "Sprite Fountain, dans toutes les listes, pose un Esprit de 3 Puissance, préparé et temporaire, et en pose un autre quand il meurt. Ravenbloom Student gagne +1 Puissance à chaque sort joué. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
+    "midGame": "Sprite Burst, dans toutes les listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans toutes les listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
+    "lateGame": "Unchecked Power, dans 69 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
     "winCondition": "Couvrir les champs de bataille d'Esprits qui ne coûtent presque rien, et vider le terrain avec Unchecked Power si besoin."
   },
   "keyCards": [
@@ -118,12 +118,13 @@
     }
   ],
   "strengths": [
-    "Huit cartes dans au moins 90 % des listes : la liste est fixée",
-    "Troisième à la City Challenge de Suzhou",
+    "Depuis le ban, 74 joueurs classés sur 6 tournois, 13 dans les 10 % de tête : 17,6 % de conversion contre 10,1 % pour le format",
+    "A gagné la City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste. Troisième à Shanghai, cinquième au Showdown de Budapest",
+    "Onze cartes dans au moins 91 % des listes : la liste est fixée",
     "Defy, Discipline, Stupefy, En Garde et Battle Preparations répondent pendant le tour adverse"
   ],
   "weaknesses": [
-    "Aucun titre sur 22 tournois, malgré 11,9 % de conversion, au-dessus de la moyenne du format (151 joueurs classés, 18 dans les 10 % de tête), et une deuxième place au Regional Open de Ningbo",
+    "Un seul titre depuis le ban, et l'écart avec la moyenne ne tient pas encore le test",
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {

@@ -22,9 +22,14 @@ for (const f of fichiers) {
   const mortes = pack.cartes.filter((c) => !c.jouee_en_radiance && !jouees.has(c.nom)).map((c) => c.nom);
 
   const texteProse = JSON.stringify(p.prose);
-  const texteGuide = [p.guide.bref, p.guide.gagne, p.guide.plan].join("\n");
+  // Une Légende sans guide dans `legend-guides.ts` (Riven, Evelynn) n'en reçoit pas.
+  const texteGuide = p.guide ? [p.guide.bref, p.guide.gagne, p.guide.plan].join("\n") : "";
+  if (!p.guide && pack.guide_actuel) faute(slug, "guide manquant alors que la Légende en a un");
   for (const m of texteGuide.matchAll(/\[\[([^\]]+)\]\]/g)) if (!jouees.has(m[1])) faute(slug, `carte du guide hors listes Radiance : ${m[1]}`);
-  for (const n of mortes) if ((texteProse + texteGuide).includes(n)) faute(slug, `carte plus jouée encore citée : ${n}`);
+  // « City Challenge » n'est pas la carte Challenge : un simple `includes` refusait
+  // toute phrase qui nommait une City Challenge.
+  const cite = (texte, n) => new RegExp(`(?<!City )${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(texte);
+  for (const n of mortes) if (cite(texteProse + texteGuide, n)) faute(slug, `carte plus jouée encore citée : ${n}`);
   if (/[—–]/.test(texteProse + texteGuide)) faute(slug, "tiret cadratin ou demi-cadratin");
   if (/`|\$\{/.test(texteGuide)) faute(slug, "backtick ou ${ dans le guide");
   if (p.prose.legendAbility !== pack.prose_actuelle.legendAbility) faute(slug, "legendAbility modifié");
@@ -35,6 +40,7 @@ for (const f of fichiers) {
 
   if (!ecrire) continue;
   prose[`${slug}.json`] = p.prose;
+  if (!p.guide) continue;
   const debut = guides.indexOf(`  "${slug}": {`);
   if (debut < 0) { faute(slug, "guide introuvable dans legend-guides.ts"); continue; }
   const fin = guides.indexOf("\n  },", debut);

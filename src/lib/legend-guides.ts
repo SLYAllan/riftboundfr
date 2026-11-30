@@ -103,17 +103,17 @@ Ce surplus paie le haut du deck. **[[Dazzling Aurora]]** joue gratuitement une u
   },
   "kennen-heart-of-the-tempest": {
     slug: "kennen-heart-of-the-tempest",
-    bref: `Kennen est un deck **Ordre/Chaos** de **défausse** : il joue ses cartes depuis partout sauf sa main. Sur Radiance, 479 joueurs classés sur 23 tournois, 79 dans les 10 % de tête : 16,5 % de conversion contre 10,0 % de moyenne, et cinq titres, dont le Regional Championship d'Europe et le Regional Open de Ningbo. C'est aussi un deck **difficile** : tout dépend de ce que vous remplissez, et du moment où vous le dépensez.`,
+    bref: `Kennen est un deck **Ordre/Chaos** de **défausse** : il joue ses cartes depuis partout sauf sa main. Depuis le ban du 23 novembre, 38 joueurs classés sur 5 tournois, 8 dans les 10 % de tête : 21,1 % de conversion contre 10,1 % pour le format, sans titre. C'est aussi un deck **difficile** : tout dépend de ce que vous remplissez, et du moment où vous le dépensez.`,
     gagne: `Chaque carte jouée ailleurs que depuis votre main amplifie Kennen. Désamplifiez-le et épuisez-le, et une unité gagne **Assaut 2** pour le tour. Le bonus ne vous coûte rien d'autre que d'avoir rempli votre défausse avant.
 
-**[[Rhasa the Sunderer]]** transforme ce remplissage en victoire : 10 d'énergie de base, une de moins par carte dans la défausse. Le deck passe ses premiers tours à remplir sa défausse, puis pose une menace que personne ne paie au prix fort.`,
-    plan: `**Début de partie.** **[[Lightning Rush]]** est dans toutes les listes, en trois exemplaires : elle regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. **[[Trifarian Captain]]**, aussi dans toutes les listes, cherche une petite unité ou un équipement dans les quatre cartes du dessus.
+La défausse sert ensuite de seconde main : **[[Fizz, Trickster]]** y reprend un sort, **[[Tail-Cloaked Matriarch]]** une unité, et **[[Lightning Rush]]** s'y rejoue grâce à Flux.`,
+    plan: `**Début de partie.** **[[Lightning Rush]]** est dans toutes les listes, en trois exemplaires : elle regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. **[[Trifarian Captain]]**, dans 82 % des listes, cherche une petite unité ou un équipement dans les quatre cartes du dessus.
 
-**Milieu de partie.** **[[Lightning Rush]]** se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. C'est là que **[[Rhasa the Sunderer]]** devient payable, et que **[[Minefield]]** et **[[Zaun Warrens]]**, dans 95 % et 94 % des listes, pèsent sur les combats : le premier envoie deux cartes dans la défausse à chaque conquête, le second défausse puis pioche.
+**Milieu de partie.** **[[Lightning Rush]]** se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. **[[Zaun Warrens]]** et **[[Minefield]]**, dans 77 % et 68 % des listes, pèsent sur les combats : le premier défausse puis pioche à chaque conquête, le second envoie deux cartes dans la défausse. **[[Tail-Cloaked Matriarch]]**, une fois amplifiée, joue gratuitement depuis la défausse une unité de 3 énergie au plus.
 
 **Fin de partie.** **[[Fizz, Trickster]]** rejoue un sort de la défausse en arrivant, **[[Kennen, Storm of Shuriken]]** rend un sort de la défausse rejouable après une conquête. L'Assaut 2 gratuit tranche le combat qui compte.
 
-**Ce qui le bat.** Les départs rapides. Remplir prend des tours, et tant que rien n'est joué hors de votre main, la Légende reste désamplifiée et ne donne rien. Sur Radiance, ce défaut ne l'a pas empêché de gagner le Regional Championship d'Europe, le Regional Open de Ningbo et la City Challenge de Chengdu du 7 novembre.`,
+**Ce qui le bat.** Les départs rapides. Remplir prend des tours, et tant que rien n'est joué hors de votre main, la Légende reste désamplifiée et ne donne rien. Depuis le ban, il finit troisième au Showdown de Manille et quatrième à la City Challenge de Chengdu, sans titre.`,
   },
   "master-yi-wuju-bladesman": {
     slug: "master-yi-wuju-bladesman",
@@ -223,13 +223,13 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "vex-gloomist": {
     slug: "vex-gloomist",
-    bref: `Vex est un deck **Calme/Chaos** de **contrôle défensif** bâti sur les cartes cachées et l'attrition. Sur Radiance, 192 joueurs classés sur 21 tournois, 21 dans les 10 % de tête : 10,9 % de conversion contre 10,0 % de moyenne, et deux titres, à Fuzhou et à Guangzhou. C'est un deck **difficile** à piloter, pour qui aime frustrer l'adversaire.`,
-    gagne: `Le principe, c'est l'incertitude. **[[Tideturner]]**, **[[Evelynn, Entrancing]]** et **[[Edge of Night]]** se posent face cachée et se révèlent en réaction, au moment où ça fait le plus mal. L'adversaire ne sait jamais ce que vous tenez, donc il attaque mal. Autour, **[[Defy]]** contre ses sorts de 4 énergie ou moins et **[[Discipline]]** donne +2 Puissance à une unité en plein combat, en vous faisant piocher. La Légende pioche en plus à chaque champ de bataille tenu.`,
-    plan: `**Début de partie.** Posez **[[Scuttle Crab]]** et vos unités clés sur un champ de bataille, et gardez-les en vie à tout prix. Chaque tour tenu fait piocher la Légende.
+    bref: `Vex est un deck **Calme/Chaos** de **contrôle défensif** bâti sur les cartes cachées et l'attrition. Depuis le ban du 23 novembre, c'est la Légende la plus jouée : 95 joueurs classés sur 6 tournois, 15 dans les 10 % de tête, soit 15,8 % de conversion contre 10,1 % pour le format, sans titre. C'est un deck **difficile** à piloter, pour qui aime frustrer l'adversaire.`,
+    gagne: `Le principe, c'est l'incertitude. **[[Tornado Warrior]]**, **[[Evelynn, Entrancing]]** et **[[Edge of Night]]** se posent face cachée et se révèlent au moment où ça fait le plus mal. L'adversaire ne sait jamais ce que vous tenez, donc il attaque mal. Révélé, **[[Tornado Warrior]]** amplifie une carte de son champ de bataille : sur **[[Steel Paws]]**, c'est +7 Puissance pour le tour. Autour, **[[Defy]]** contre les sorts de 4 énergie ou moins et **[[Discipline]]** donne +2 Puissance à une unité en plein combat, en vous faisant piocher. La Légende pioche en plus à chaque champ de bataille tenu.`,
+    plan: `**Début de partie.** Posez **[[Steel Paws]]**, une unité à 1 énergie, et vos unités clés sur un champ de bataille, et gardez-les en vie. **[[Scuttle Crab]]**, dans 56 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Chaque tour tenu fait piocher la Légende.
 
 **Milieu de partie.** Posez vos cartes face cachée et protégez vos positions avec vos réactions Calme. **[[Vex, Apathetic]]** étourdit les unités que l'adversaire pose tant qu'elle est sur un champ de bataille, et **[[Bedeviling Stranger]]** renvoie une unité adverse en main quand le champ de bataille compte 4 unités ou plus.
 
-**Fin de partie.** **[[Zhonya's Hourglass]]** sauve une unité qui allait mourir, **[[Back Off]]** étourdit un attaquant et fait piocher. L'adversaire s'use sur vos défenses, et vous gardez l'initiative tant que votre position tient.`,
+**Fin de partie.** **[[Astral Heron]]**, dans 89 % des listes, fait baisser le coût de votre deuxième carte du tour, et **[[Back Off]]** étourdit un attaquant. L'adversaire s'use sur vos défenses, et vous gardez l'initiative tant que votre position tient.`,
   },
   "viktor-herald-of-the-arcane": {
     slug: "viktor-herald-of-the-arcane",
@@ -319,17 +319,17 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "lillia-bashful-bloom": {
     slug: "lillia-bashful-bloom",
-    bref: `Lillia est un deck **Calme/Esprit** de **jetons temporaires** : elle remplit le terrain d'Esprits de 3 Puissance qui ne restent qu'un temps. Sur Radiance, 151 joueurs classés sur 22 tournois, 18 dans les 10 % de tête (11,9 %), aucun titre. Le deck est de difficulté Moyenne.`,
+    bref: `Lillia est un deck **Calme/Esprit** de **jetons temporaires** : elle remplit le terrain d'Esprits de 3 Puissance qui ne restent qu'un temps. Depuis le ban du 23 novembre, 74 joueurs classés sur 6 tournois, 13 dans les 10 % de tête, soit 17,6 % de conversion contre 10,1 % pour le format, et un titre, à la City Challenge de Chengdu. Le deck est de difficulté Moyenne.`,
     gagne: `La Légende pose un Esprit de 3 Puissance, temporaire, pour quatre énergie. Chaque unité temporaire déjà en jeu lui retire une énergie : plus vous avez d'Esprits, moins le suivant coûte.
 
-**[[Sprite Fountain]]** et **[[Sprite Burst]]**, dans 98 % et 95 % des listes, en posent d'autres, et **[[Lillia, Fae Fawn]]** en laisse un derrière elle chaque fois qu'elle quitte un endroit. Autour, **[[Defy]]**, **[[Discipline]]** et **[[Stupefy]]** répondent en plein combat.`,
+**[[Sprite Fountain]]** et **[[Sprite Burst]]**, dans toutes les listes, en posent d'autres, et **[[Lillia, Fae Fawn]]** en laisse un derrière elle chaque fois qu'elle quitte un endroit. Autour, **[[Defy]]**, **[[Discipline]]** et **[[Stupefy]]** répondent en plein combat.`,
     plan: `**Début de partie.** **[[Sprite Fountain]]** pose un Esprit préparé, puis un autre quand il meurt. **[[Ravenbloom Student]]** gagne +1 Puissance à chaque sort joué.
 
 **Milieu de partie.** **[[Sprite Burst]]** pose deux Esprits d'un coup, et la Légende devient presque gratuite. **[[Smoke and Mirrors]]** échange deux de vos unités de place et pioche une carte. **[[Charm]]** déplace une unité adverse.
 
-**Fin de partie.** **[[Unchecked Power]]** épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille. Vous y perdez des jetons, l'adversaire de vraies unités.
+**Fin de partie.** **[[Unchecked Power]]**, dans 69 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille. Vous y perdez des jetons, l'adversaire de vraies unités.
 
-**Ce qui le bat.** Les Esprits ne restent pas : un adversaire qui tient le temps qu'ils disparaissent reprend la main. Sur Radiance, 11,9 % de conversion, au-dessus de la moyenne sans que l'écart tienne le test, et deux deuxièmes places, à Chengdu le 7 novembre et au Regional Open de Ningbo.`,
+**Ce qui le bat.** Les Esprits ne restent pas : un adversaire qui tient le temps qu'ils disparaissent reprend la main. Depuis le ban, 17,6 % de conversion, au-dessus de la moyenne sans que l'écart tienne encore le test, et un titre à Chengdu.`,
   },
   "leona-radiant-dawn": {
     slug: "leona-radiant-dawn",

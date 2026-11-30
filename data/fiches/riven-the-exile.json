@@ -154,18 +154,17 @@
   "archetype": "Tempo et réactions, unités qui arrivent préparées",
   "legendAbility": "Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées. Une unité posée là peut servir tout de suite, sans attendre le tour suivant.",
   "gameplan": {
-    "earlyGame": "Scuttle Crab, dans 84 % des listes, pioche en arrivant et peut conquérir un champ de bataille malgré ses 0 Puissance. Tideturner et Bedeviling Stranger attendent cachés. Defy, dans toutes les listes, contre un sort adverse jusqu'à 4 énergie.",
-    "midGame": "Riven, Broken Blade, dans toutes les listes, choisit un effet chaque fois qu'elle s'épuise, un effet différent à chaque fois dans le tour : prendre un bonus, le dépenser pour étourdir une unité adverse, ou le dépenser pour se préparer. Blade of the Exile peut s'équiper en épuisant une unité alliée, ce qui déclenche Riven. Stellacorn Herder pioche à chaque déplacement.",
-    "lateGame": "Astral Heron, posé sur un champ de bataille, baisse de 2 énergie et 2 Puissance le coût de la deuxième carte du tour. Baron Nashor, dans 62 % des listes, donne +2 Puissance à toutes vos autres unités et ne peut pas être choisi par les sorts adverses.",
+    "earlyGame": "Bedeviling Stranger et Reckless Innovator sont dans toutes les listes. Bedeviling Stranger attend caché, puis renvoie une unité adverse dans la main de son propriétaire sur un champ de bataille qui compte au moins 4 unités. Scuttle Crab, dans 74 % des listes, pioche en arrivant et peut conquérir malgré ses 0 Puissance. Defy, dans toutes les listes, contre un sort jusqu'à 4 énergie.",
+    "midGame": "Depuis le ban, le champion joué est Riven, Deserter, dans 94 % des listes. Elle gagne +1 Puissance pour le tour chaque fois qu'une autre unité alliée s'épuise, et une fois par tour elle épuise une unité alliée pour en préparer une. Reckless Innovator, quand il s'épuise, pose un équipement Gold ou fait piocher. Blade of the Exile, dans toutes les listes, s'équipe en épuisant une unité alliée. Vex, Apathetic étourdit chaque unité qu'un adversaire joue sur son champ de bataille.",
+    "lateGame": "Astral Heron, dans 83 % des listes, posé sur un champ de bataille, baisse de 2 énergie et 2 Puissance le coût de la deuxième carte du tour. Baron Nashor, dans 69 % des listes, donne +2 Puissance à toutes vos autres unités et ne peut pas être choisi par les sorts adverses.",
     "winCondition": "Tenir les champs de bataille avec des unités qui arrivent prêtes, et répondre à chaque sort adverse."
   },
   "strengths": [
-    "983 joueurs classés sur 23 tournois, 180 dans les 10 % de tête : 18,3 % de conversion contre 10,0 % pour le format",
-    "Neuf titres : les Showdowns de Sacramento et d'Orlando, l'Invitational de Houston et les City Challenge de Pékin, de Suzhou, de Guangzhou (deux fois) et de Shenzhen (deux fois)",
-    "Neuf cartes dans au moins 95 % des listes : la liste est fixée",
-    "Defy, Discipline, Star-Crossed, Gust et Not So Fast répondent pendant le tour adverse"
+    "Cinq cartes dans au moins 91 % des listes : Blade of the Exile, Bedeviling Stranger, Reckless Innovator, Defy et Discipline. La liste est fixée",
+    "Defy, Discipline, Gust, Star-Crossed et Battle Preparations se jouent en Réaction, pendant le tour adverse"
   ],
   "weaknesses": [
+    "Le ban l'a frappée : depuis le 23 novembre, 45 joueurs classés sur 6 tournois et 2 dans les 10 % de tête, soit 4,4 % de conversion contre 10,1 % pour le format, et aucun titre. Sa meilleure place est quatrième au Showdown de Manille",
     "La Légende n'aide que sur un champ de bataille que vous contrôlez déjà",
     "Le deck vit de ses réactions et de ses cartes cachées : il faut garder des runes pour le tour adverse, et choisir le bon moment"
   ]

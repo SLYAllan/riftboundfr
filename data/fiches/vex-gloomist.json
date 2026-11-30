@@ -10,9 +10,9 @@
   "archetype": "Contrôle d'un seul champ de bataille",
   "legendAbility": "Quand vous ou un allié contrôlez un champ de bataille, épuisez Vex pour piocher. Tenir rapporte une carte par tour.",
   "gameplan": {
-    "earlyGame": "Scuttle Crab pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille à moindres frais. Defy et Discipline gardent la réponse ouverte.",
-    "midGame": "Vex, Apathetic, dans toutes les listes, étourdit chaque unité que l'adversaire pose tant qu'elle est sur un champ de bataille, et l'empêche de la déplacer. Bedeviling Stranger et Tideturner attendent face cachée.",
-    "lateGame": "Zhonya's Hourglass et Back Off protègent la position pendant que la Légende pioche à chaque tour tenu.",
+    "earlyGame": "Bedeviling Stranger, Steel Paws et Tornado Warrior sont dans au moins 92 % des listes. Steel Paws ne coûte qu'une énergie, et gagne +7 Puissance une fois amplifiée. Scuttle Crab, dans 56 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Defy et Discipline gardent la réponse ouverte.",
+    "midGame": "Vex, Apathetic, dans toutes les listes, étourdit chaque unité que l'adversaire pose tant qu'elle est sur un champ de bataille, et l'empêche de la déplacer. Tornado Warrior, joué depuis face cachée, amplifie une carte de son champ de bataille jusqu'à la fin du tour : sur Steel Paws, c'est +7 Puissance. Evelynn, Entrancing et Pyke, Returned, dans 68 % et 62 % des listes, attendent face cachée.",
+    "lateGame": "Astral Heron, dans 89 % des listes, baisse le coût de la deuxième carte du tour quand il est sur un champ de bataille. Back Off, dans 83 % des listes, étourdit un attaquant, pendant que la Légende pioche à chaque tour tenu.",
     "winCondition": "Tenir un champ de bataille, piocher chaque tour, et laisser l'adversaire s'user dessus."
   },
   "keyCards": [
@@ -118,13 +118,13 @@
     }
   ],
   "strengths": [
-    "192 joueurs classés sur 21 tournois, 21 dans les 10 % de tête : 10,9 % de conversion contre 10,0 % de moyenne, et deux titres",
-    "Defy et Switcheroo dans 99 % des listes, Discipline et Bedeviling Stranger dans 95 %",
-    "Vex, Apathetic dans toutes les listes : elle étourdit les unités que l'adversaire pose",
-    "Startipped Peak dans 41 % des listes : tenir ce terrain canalise une rune épuisée"
+    "La Légende la plus jouée depuis le ban : 95 joueurs classés sur 6 tournois, 15 dans les 10 % de tête, soit 15,8 % de conversion contre 10,1 % pour le format",
+    "Deuxième aux City Challenge de Pékin et de Guangzhou, troisième à Pékin et à Chengdu",
+    "Neuf cartes dans au moins 91 % des listes : Defy, Switcheroo, Bedeviling Stranger, Boots of Swiftness, Discipline, Steel Paws, Tornado Warrior, Rebuke et Star-Crossed",
+    "Startipped Peak dans 61 % des listes : tenir ce terrain canalise une rune épuisée"
   ],
   "weaknesses": [
-    "Deux titres sur 21 tournois, pour 192 joueurs classés : l'écart avec la moyenne ne tient pas le test (p = 0,63)",
+    "Aucun titre depuis le ban, malgré ses places dans les Top 8",
     "Difficile à jouer : beaucoup de cartes cachées ou en Réaction, à poser au bon moment",
     "Sans position tenue, la Légende ne pioche plus rien"
   ],

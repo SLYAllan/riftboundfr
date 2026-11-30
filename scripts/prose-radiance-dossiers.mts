@@ -15,6 +15,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { LEGEND_GUIDES } from "../src/lib/legend-guides";
 import { prisma } from "../src/lib/prisma";
+import { DERNIER_BAN } from "../src/lib/apres-ban";
+import { BANNED_CARD_NAMES } from "../src/lib/banned-cards";
 
 const SORTIE = process.argv[2];
 if (!SORTIE) throw new Error("Usage : npx tsx --env-file=.env scripts/prose-radiance-dossiers.mts <dossier>");
@@ -66,8 +68,8 @@ for (const f of fs.readdirSync("data/fiches")) {
     contexte: {
       set: "Radiance",
       definition_conversion: "part des joueurs classés de la Légende qui finissent dans les 10 % de tête de leur tournoi",
-      ban: "cartes comptées sur les listes jouées depuis la ban list du 15 septembre 2026 (annoncée le 18) ; Stacked Deck est interdit",
-      a_completer: "moyenne du format et effectif du set : lire `scripts/tier-tables.ts`, en-tête de radianceTier",
+      ban: `cartes ET résultats comptés sur les tournois joués depuis la ban list du ${DERNIER_BAN} ; cartes interdites : ${[...BANNED_CARD_NAMES].join(", ")}`,
+      a_completer: "moyenne du format et effectif depuis le ban : lire `scripts/tier-tables.ts`, en-tête de radianceApresBanTier",
     },
     fiche: {
       domains: lire(fiche.domains),
