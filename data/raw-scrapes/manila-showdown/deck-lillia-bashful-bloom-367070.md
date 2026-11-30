@@ -1,0 +1,330 @@
+1. [Home](https://riftdecks.com/)
+2. [Riftbound Meta](https://riftdecks.com/legends/constructed)
+3. [Lillia, Bashful Bloom](https://riftdecks.com/legends/constructed/lillia-bashful-bloom)
+
+# Lillia, Bashful Bloom by koаlаbeаr
+
+"Lillia, Bashful Bloom" decklist by Koalabear. 469th at Riftbound Showdown Manila 2026 by Unbox.gh on 2026-11-27
+
+[![](https://riftdecks.com/img/symbols/riftbound/type_legend.png)   Lillia, Bashful Bloom](https://riftdecks.com/legends/constructed/lillia-bashful-bloom) [Calm Mind](https://riftdecks.com/riftbound-metagame/constructed/calm-mind) [koаlаbeаr](https://riftdecks.com/players/koalabear) [Riftbound Showdown Manila 2026](https://riftdecks.com/riftbound-tournaments/riftbound-showdown-manila-2026-tournament-decks-20033) [Riftbound Decks](https://riftdecks.com/)
+
+**![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png)![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png)Lillia, Bashful Bloom**
+**, a deck by [koаlаbeаr](https://riftdecks.com/players/koalabear)**
+
+469th at
+Riftbound Showdown Manila 2026 513 players on
+2026-11-27
+
+[ConstructedConstructed](https://riftdecks.com/riftbound-metagame/constructed) 66 Cards
+
+[Bookmark](https://riftdecks.com/riftbound-metagame/deck-lillia-bashful-bloom-367070#) Similar decks
+
+Export
+
+
+Submit Missing Cards or Errors
+
+![](https://riftdecks.com/img/cards/riftbound/VEN/ven-038-166_cropped.png)![](https://riftdecks.com/img/cards/riftbound/UNL/unl-208-219_cropped.png)![](https://riftdecks.com/img/cards/riftbound/UNL/unl-209-219_cropped.png)
+
+|     |     |     |     |     |     |
+| --- | --- | --- | --- | --- | --- |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_legend.png)   legend (1) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Lillia, Bashful Bloom](https://riftdecks.com/cards/details-lillia-bashful-bloom) | $0.16 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png)![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_champion.png)   champion (1) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Lillia, Fae Fawn](https://riftdecks.com/cards/details-lillia-fae-fawn) | $0.31 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_unit.png)   unit (7) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **2** | [Lonely Poro](https://riftdecks.com/cards/details-lonely-poro) | $0.18 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Ravenbloom Student](https://riftdecks.com/cards/details-ravenbloom-student) | $0.24 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![showcase](https://riftdecks.com/img/symbols/riftbound/rarity_showcase.png) | **1** | [Akali, Silent](https://riftdecks.com/cards/details-akali-silent) | $0.25 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Thousand-Tailed Watcher](https://riftdecks.com/cards/details-thousand-tailed-watcher) | $19.67 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_gear.png)   gear (9) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Brutalizer](https://riftdecks.com/cards/details-brutalizer) | $0.45 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Mask of Foresight](https://riftdecks.com/cards/details-mask-of-foresight) | $0.89 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Sprite Fountain](https://riftdecks.com/cards/details-sprite-fountain) | $5.83 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_spell.png)   spell (23) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **2** | [Charm](https://riftdecks.com/cards/details-charm) | $0.26 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **3** | [Defy](https://riftdecks.com/cards/details-defy) | $2.03 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **2** | [En Garde](https://riftdecks.com/cards/details-en-garde) | $0.16 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **3** | [Stupefy](https://riftdecks.com/cards/details-stupefy) | $0.24 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Battle Preparations](https://riftdecks.com/cards/details-battle-preparations) | $0.17 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **3** | [Discipline](https://riftdecks.com/cards/details-discipline) | $0.99 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **2** | [Smoke and Mirrors](https://riftdecks.com/cards/details-smoke-and-mirrors) | $0.77 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **1** | [Smoke Screen](https://riftdecks.com/cards/details-smoke-screen) | $0.16 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **3** | [Sprite Burst](https://riftdecks.com/cards/details-sprite-burst) | $0.13 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![epic](https://riftdecks.com/img/symbols/riftbound/rarity_epic.png) | **1** | [Unchecked Power](https://riftdecks.com/cards/details-unchecked-power) | $24.69 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_battlefields.png)   battlefields (3) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **1** | [Black Flame Altar](https://riftdecks.com/cards/details-black-flame-altar) | $0.10 | ![colorless](https://riftdecks.com/img/symbols/riftbound/rune_colorless.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **1** | [Dusk Rose Lab](https://riftdecks.com/cards/details-dusk-rose-lab) | $0.11 | ![colorless](https://riftdecks.com/img/symbols/riftbound/rune_colorless.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **1** | [Seat of Power](https://riftdecks.com/cards/details-seat-of-power) | $0.16 | ![colorless](https://riftdecks.com/img/symbols/riftbound/rune_colorless.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_runes.png)   runes (12) |  |
+| ![showcase](https://riftdecks.com/img/symbols/riftbound/rarity_showcase.png) | **7** | [Calm Rune](https://riftdecks.com/cards/details-calm-rune) | $0.10 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **5** | [Mind Rune](https://riftdecks.com/cards/details-mind-rune) | $0.09 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+| ![](https://riftdecks.com/img/symbols/riftbound/group_sideboard.png)   sideboard (10) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **1** | [Charm](https://riftdecks.com/cards/details-charm) | $0.26 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Decree of Insight](https://riftdecks.com/cards/details-decree-of-insight) | $0.68 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![common](https://riftdecks.com/img/symbols/riftbound/rarity_common.png) | **1** | [Twilight Shroud](https://riftdecks.com/cards/details-twilight-shroud) | $0.12 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![epic](https://riftdecks.com/img/symbols/riftbound/rarity_epic.png) | **1** | [Lilting Lullaby](https://riftdecks.com/cards/details-lilting-lullaby) | $1.36 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png)![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Smoke and Mirrors](https://riftdecks.com/cards/details-smoke-and-mirrors) | $0.77 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+| ![rare](https://riftdecks.com/img/symbols/riftbound/rarity_rare.png) | **1** | [Last Stand](https://riftdecks.com/cards/details-last-stand) | $0.22 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![showcase](https://riftdecks.com/img/symbols/riftbound/rarity_showcase.png) | **1** | [Akali, Silent](https://riftdecks.com/cards/details-akali-silent) | $0.25 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **2** | [Tomb-Raider Barbara](https://riftdecks.com/cards/details-tomb-raider-barbara) | $0.14 | ![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) |  |
+| ![uncommon](https://riftdecks.com/img/symbols/riftbound/rarity_uncommon.png) | **1** | [Singularity](https://riftdecks.com/cards/details-singularity) | $0.57 | ![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) |  |
+|  |  |
+
+Buy this deck
+
+![](https://riftdecks.com/img/logos/tcg_player.png)$87.05
+@TCGPlayer
+
+Affiliate link disclaimer
+
+x1
+
+![](https://riftdecks.com/img/cards/riftbound/OGN/ogn-105-298_full.png)
+
+## Visual Decklist
+
+Deck Style
+
+Grouped
+
+Horizontal
+
+Grid
+
+Download Image
+
+
+![calm](https://riftdecks.com/img/symbols/riftbound/rune_calm.png)![mind](https://riftdecks.com/img/symbols/riftbound/rune_mind.png)
+
+469th
+
+Lillia, Bashful Bloom
+
+
+**by koаlаbeаr**
+
+Riftbound Showdown Manila 2026
+
+@ Unbox.gh 2026-11-27
+
+513 Players
+
+![](https://static.riftdecks.com/images/organization_logos/0476f362-ab09-4f14-b8c5-53ad9c149824.jpg)
+
+x1
+
+[![Lillia, Bashful Bloom](https://riftdecks.com/img/cards/riftbound/UNL/unl-230-219_full.png)](https://riftdecks.com/cards/details-lillia-bashful-bloom)
+
+x7
+
+[![Calm Rune](https://riftdecks.com/img/cards/riftbound/OGN/ogn-042-298_full.png)](https://riftdecks.com/cards/details-calm-rune)
+
+x5
+
+[![Mind Rune](https://riftdecks.com/img/cards/riftbound/OGN/ogn-089a-298_full.png)](https://riftdecks.com/cards/details-mind-rune)
+
+x1
+
+[![Black Flame Altar](https://riftdecks.com/img/cards/riftbound/UNL/unl-208-219_full.png)](https://riftdecks.com/cards/details-black-flame-altar)
+
+x1
+
+[![Dusk Rose Lab](https://riftdecks.com/img/cards/riftbound/UNL/unl-209-219_full.png)](https://riftdecks.com/cards/details-dusk-rose-lab)
+
+x1
+
+[![Seat of Power](https://riftdecks.com/img/cards/riftbound/SFD/sfd-217-221_full.png)](https://riftdecks.com/cards/details-seat-of-power)
+
+x1
+
+[![Lillia, Fae Fawn](https://riftdecks.com/img/cards/riftbound/UNL/unl-082a-219_full.png)](https://riftdecks.com/cards/details-lillia-fae-fawn)
+
+x2
+
+[![Lonely Poro](https://riftdecks.com/img/cards/riftbound/SFD/sfd-036-221_full.png)](https://riftdecks.com/cards/details-lonely-poro)
+
+x3
+
+[![Ravenbloom Student](https://riftdecks.com/img/cards/riftbound/OGN/ogn-103-298_full.png)](https://riftdecks.com/cards/details-ravenbloom-student)
+
+x1
+
+[![Akali, Silent](https://riftdecks.com/img/cards/riftbound/VEN/ven-038-166_full.png)](https://riftdecks.com/cards/details-akali-silent)
+
+x1
+
+[![Thousand-Tailed Watcher](https://riftdecks.com/img/cards/riftbound/OGN/ogn-116-298_full.png)](https://riftdecks.com/cards/details-thousand-tailed-watcher)
+
+x3
+
+[![Brutalizer](https://riftdecks.com/img/cards/riftbound/SFD/sfd-042-221_full.png)](https://riftdecks.com/cards/details-brutalizer)
+
+x3
+
+[![Mask of Foresight](https://riftdecks.com/img/cards/riftbound/OGN/ogn-060-298_full.png)](https://riftdecks.com/cards/details-mask-of-foresight)
+
+x3
+
+[![Sprite Fountain](https://riftdecks.com/img/cards/riftbound/UNL/unl-078-219_full.png)](https://riftdecks.com/cards/details-sprite-fountain)
+
+x2
+
+[![Charm](https://riftdecks.com/img/cards/riftbound/OGN/ogn-043-298_full.png)](https://riftdecks.com/cards/details-charm)
+
+x3
+
+[![Defy](https://riftdecks.com/img/cards/riftbound/OGN/ogn-045-298_full.png)](https://riftdecks.com/cards/details-defy)
+
+x2
+
+[![En Garde](https://riftdecks.com/img/cards/riftbound/OGN/ogn-046-298_full.png)](https://riftdecks.com/cards/details-en-garde)
+
+x3
+
+[![Stupefy](https://riftdecks.com/img/cards/riftbound/OGN/ogn-095-298_full.png)](https://riftdecks.com/cards/details-stupefy)
+
+x3
+
+[![Battle Preparations](https://riftdecks.com/img/cards/riftbound/RAD/rad-032-167_full.png)](https://riftdecks.com/cards/details-battle-preparations)
+
+x3
+
+[![Discipline](https://riftdecks.com/img/cards/riftbound/OGN/ogn-058-298_full.png)](https://riftdecks.com/cards/details-discipline)
+
+x2
+
+[![Smoke and Mirrors](https://riftdecks.com/img/cards/riftbound/UNL/unl-083-219_full.png)](https://riftdecks.com/cards/details-smoke-and-mirrors)
+
+x1
+
+[![Smoke Screen](https://riftdecks.com/img/cards/riftbound/OGN/ogn-093-298_full.png)](https://riftdecks.com/cards/details-smoke-screen)
+
+x3
+
+[![Sprite Burst](https://riftdecks.com/img/cards/riftbound/UNL/unl-069-219_full.png)](https://riftdecks.com/cards/details-sprite-burst)
+
+x1
+
+[![Unchecked Power](https://riftdecks.com/img/cards/riftbound/OGN/ogn-123-298_full.png)](https://riftdecks.com/cards/details-unchecked-power)
+
+## Sideboard
+
+x1
+
+[![Charm](https://riftdecks.com/img/cards/riftbound/OGN/ogn-043-298_full.png)](https://riftdecks.com/cards/details-charm)
+
+x1
+
+[![Decree of Insight](https://riftdecks.com/img/cards/riftbound/VEN/ven-061-166_full.png)](https://riftdecks.com/cards/details-decree-of-insight)
+
+x1
+
+[![Twilight Shroud](https://riftdecks.com/img/cards/riftbound/VEN/ven-031-166_full.png)](https://riftdecks.com/cards/details-twilight-shroud)
+
+x1
+
+[![Lilting Lullaby](https://riftdecks.com/img/cards/riftbound/UNL/unl-190-219_full.png)](https://riftdecks.com/cards/details-lilting-lullaby)
+
+x1
+
+[![Smoke and Mirrors](https://riftdecks.com/img/cards/riftbound/UNL/unl-083-219_full.png)](https://riftdecks.com/cards/details-smoke-and-mirrors)
+
+x1
+
+[![Last Stand](https://riftdecks.com/img/cards/riftbound/OGN/ogn-069-298_full.png)](https://riftdecks.com/cards/details-last-stand)
+
+x1
+
+[![Akali, Silent](https://riftdecks.com/img/cards/riftbound/VEN/ven-038-166_full.png)](https://riftdecks.com/cards/details-akali-silent)
+
+x2
+
+[![Tomb-Raider Barbara](https://riftdecks.com/img/cards/riftbound/VEN/ven-037-166_full.png)](https://riftdecks.com/cards/details-tomb-raider-barbara)
+
+x1
+
+[![Singularity](https://riftdecks.com/img/cards/riftbound/OGN/ogn-105-298_full.png)](https://riftdecks.com/cards/details-singularity)
+
+## Deck Stats
+
+**40** cards in main deck
+
+**2.3** average energy
+
+**0.3** average power
+
+Energy cost
+
+0
+
+10
+
+1
+
+23
+
+2
+
+1
+
+3
+
+1
+
+4
+
+3
+
+5
+
+6
+
+2
+
+7
+
+Power cost
+
+No power
+
+28
+
+1 power
+
+11
+
+2 power
+
+1
+
+Domains
+
+![](https://riftdecks.com/img/symbols/riftbound/rune_calm.png) Calm
+
+22
+
+![](https://riftdecks.com/img/symbols/riftbound/rune_mind.png) Mind
+
+18
+
+Card types
+
+![](https://riftdecks.com/img/symbols/riftbound/type_spell.png) Spell
+
+23
+
+![](https://riftdecks.com/img/symbols/riftbound/type_gear.png) Gear
+
+9
+
+![](https://riftdecks.com/img/symbols/riftbound/type_unit.png) Unit
+
+8

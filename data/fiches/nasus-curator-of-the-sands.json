@@ -39,32 +39,37 @@
     },
     {
       "name": "Bellows Breath",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Scuttle Crab",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Discipline",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Find Your Center",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Scuttle Crab",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Discipline",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "The Empyrean",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Temporal Breach",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Ravenbloom Student",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "role": "Standard, 86 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -73,99 +78,103 @@
       "noyau": false
     },
     {
-      "name": "The Empyrean",
-      "role": "Standard, 77 % des listes, 2 exemplaires",
+      "name": "Time Warp",
+      "role": "Standard, 71 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Steel Paws",
-      "role": "Standard, 76 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Zhonya's Hourglass",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Time Warp",
-      "role": "Standard, 75 % des listes, 1 exemplaire",
+      "role": "Standard, 66 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Retreat",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 61 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Life from Stone",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Not So Fast",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "name": "Lonely Poro",
+      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Back Off",
+      "role": "Souple, 49 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tasty Faefolk",
-      "role": "Souple, 35 % des listes, 2 exemplaires",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Tomb-Raider Barbara",
+      "role": "Souple, 36 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Nasus, Ascended": {
-      "usage": "98 %",
+      "usage": "97 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (86 %)",
-    "Ripper's Bay (42 %)",
-    "Vilemaw's Lair (37 %)",
-    "The Papertree (33 %)"
+    "Rockfall Path (83 %)",
+    "Sigil of the Storm (49 %)",
+    "Ripper's Bay (42 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 106,
-    "coupe10": 8,
-    "titres": 0,
-    "conversion": "7.5 %",
-    "tournois": 21,
-    "listesPubliees": 84,
+    "joueursClasses": 186,
+    "coupe10": 17,
+    "titres": 1,
+    "conversion": "9.1 %",
+    "tournois": 28,
+    "listesPubliees": 77,
     "bestPlacements": [
+      {
+        "placement": "1st",
+        "player": "XXT.叶吕泡Cypher",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "6th",
+        "player": "wojtek",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
       {
         "placement": "7th",
         "player": "PLRI.伟大封印",
         "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
       },
       {
-        "placement": "16th",
-        "player": "铜钥匙-撒旦",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
+        "placement": "8th",
+        "player": "Simon Juleovenz Garnace",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "19th",
-        "player": "大都督",
-        "tournament": "S5 Chengdu City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "21th",
-        "player": "酷猫-的狗",
-        "tournament": "S5 Beijing City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "27th",
-        "player": "Azucar",
-        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
+        "placement": "9th",
+        "player": "草薙京",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 106 joueurs classés, 21 tournois, dont 84 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 186 joueurs classés, 28 tournois, dont 77 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

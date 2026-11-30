@@ -116,13 +116,23 @@
     "Forbidding Waste (36 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 41,
-    "coupe10": 0,
+    "joueursClasses": 60,
+    "coupe10": 2,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 9,
-    "listesPubliees": 28,
+    "conversion": "3.3 %",
+    "tournois": 12,
+    "listesPubliees": 8,
     "bestPlacements": [
+      {
+        "placement": "27th",
+        "player": "TDG PoroSnax",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "31th",
+        "player": "Jian Botor",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
       {
         "placement": "60th",
         "player": "Nimda",
@@ -137,20 +147,8 @@
         "placement": "92th",
         "player": "prooved",
         "tournament": "S5 Suzhou City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "116th",
-        "player": "儿童劫",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
-      },
-      {
-        "placement": "118th",
-        "player": "赤木·莱·哀奏",
-        "tournament": "S5 Shenzhen City Challenge (2026-10-31)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 41 joueurs classés, 9 tournois, dont 28 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "dataSource": "Classement complet des tournois : 60 joueurs classés, 12 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
 }

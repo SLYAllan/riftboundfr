@@ -17,22 +17,7 @@
   },
   "keyCards": [
     {
-      "name": "Doran's Shield",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Eye of the Herald",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Brutalizer",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "B.F. Sword",
+      "name": "Arise!",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -47,58 +32,63 @@
       "noyau": true
     },
     {
-      "name": "Arise!",
+      "name": "Eye of the Herald",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Doran's Shield",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Soul Sword",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Brutalizer",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "B.F. Sword",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Guards!",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Soul Sword",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Hand Hammer",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Back Off",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Hidden Blade",
-      "role": "Standard, 83 % des listes, 3 exemplaires",
-      "noyau": false
+      "name": "Hand Hammer",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Deathgrip",
-      "role": "Standard, 72 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Hidden Blade",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Battle Preparations",
+      "role": "Standard, 77 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Salvage",
-      "role": "Souple, 52 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Battle Preparations",
-      "role": "Souple, 48 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "En Garde",
-      "role": "Souple, 32 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Charm",
-      "role": "Souple, 32 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -112,12 +102,12 @@
     "Sans équipement joué dans le tour, la Légende ne fait rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 63,
-    "coupe10": 3,
+    "joueursClasses": 102,
+    "coupe10": 7,
     "titres": 0,
-    "conversion": "4.8 %",
-    "tournois": 20,
-    "listesPubliees": 60,
+    "conversion": "6.9 %",
+    "tournois": 26,
+    "listesPubliees": 26,
     "bestPlacements": [
       {
         "placement": "8th",
@@ -125,24 +115,24 @@
         "tournament": "S5 Hangzhou City Challenge (2026-11-07)"
       },
       {
+        "placement": "9th",
+        "player": "马特",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "13th",
+        "player": "飞鸟凑",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "15th",
+        "player": "FG.榴莲",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
         "placement": "18th",
         "player": "Nephox FL",
         "tournament": "S5 Shanghai City Challenge (2026-11-15)"
-      },
-      {
-        "placement": "19th",
-        "player": "XYZ-咸盐一勺半",
-        "tournament": "S5 Shenyang City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "29th",
-        "player": "PKC.光子",
-        "tournament": "S5 Shenzhen City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "30th",
-        "player": "Giovanni",
-        "tournament": "Europe Regional Championship"
       }
     ]
   },
@@ -169,21 +159,21 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "72 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "69 %",
+      "role": "1 exemplaire en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "35 %",
+      "usage": "38 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Hall of Legends (97 %)",
-    "Trifarian War Camp (92 %)",
-    "Ornn's Forge (57 %)",
-    "Seat of Power (37 %)"
+    "Hall of Legends (100 %)",
+    "Trifarian War Camp (100 %)",
+    "Seat of Power (54 %)",
+    "Ornn's Forge (38 %)"
   ],
-  "dataSource": "Classement complet des tournois : 63 joueurs classés, 20 tournois, dont 60 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 102 joueurs classés, 26 tournois, dont 26 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

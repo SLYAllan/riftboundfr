@@ -59,37 +59,25 @@ describe("cartes bannies dans les fiches Légendes", () => {
     // Le 22 novembre, avec Ningbo et Orlando, Ivern y revient (Zhonya's Hourglass
     // entre dans ses cartes), Ambessa et Vi en sortent (Star Spring quitte leurs
     // terrains), Shen aussi (Zhonya's Hourglass quitte ses cartes).
+    //
+    // Le 30 novembre, premier `maj:stats` sur des tournois d'après le 23 : seize
+    // fiches en sortent. Ekko et K'Sante restent, sous dix listes depuis le ban :
+    // leur page tait les cartes, la fiche garde les anciennes.
     const bannies = cartesDesFiches().filter((c) => isBanned(c.nom));
     const fiches = [...new Set(bannies.map((c) => c.fiche))].sort();
     expect(fiches).toEqual([
       "ahri-nine-tailed-fox.json",
-      "akali-rogue-assassin.json",
       "draven-glorious-executioner.json",
       "ekko-boy-who-shattered-time.json",
       "garen-might-of-demacia.json",
-      "irelia-blade-dancer.json",
-      "ivern-green-father.json",
-      "jayce-defender-of-tomorrow.json",
       "jinx-loose-cannon.json",
-      "kaisa-daughter-of-the-void.json",
-      "kennen-heart-of-the-tempest.json",
-      "khazix-voidreaver.json",
       "ksante-pride-of-nazumah.json",
-      "leblanc-deceiver.json",
       "lee-sin-blind-monk.json",
       "leona-radiant-dawn.json",
       "lucian-purifier.json",
-      "master-yi-wuju-bladesman.json",
-      "master-yi-wuju-master.json",
       "miss-fortune-bounty-hunter.json",
-      "nasus-curator-of-the-sands.json",
-      "orianna-lady-of-clockwork.json",
-      "poppy-keeper-of-the-hammer.json",
-      "rengar-pridestalker.json",
-      "riven-the-exile.json",
       "rumble-mechanized-menace.json",
       "sivir-battle-mistress.json",
-      "vex-gloomist.json",
       "yasuo-unforgiven.json",
     ]);
   });

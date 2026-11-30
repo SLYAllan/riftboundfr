@@ -22,33 +22,43 @@
       "noyau": true
     },
     {
+      "name": "Irresistible Faefolk",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Grim Apothecary",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Noxus Hopeful",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Punch First",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Thrill of the Hunt",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Inferna",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Irresistible Faefolk",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Grim Apothecary",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
+      "name": "Elnuk Herd",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Rampage",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -57,33 +67,18 @@
       "noyau": true
     },
     {
-      "name": "Kinkou Initiate",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Noxus Hopeful",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "name": "Inferna",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sabotage",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Elnuk Herd",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Standard, 70 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Brynhir Thundersong",
-      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "role": "Standard, 83 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -97,12 +92,12 @@
     "Le deck veut jouer beaucoup d'unités par tour : une main pauvre en unités le ralentit"
   ],
   "competitiveResults": {
-    "joueursClasses": 151,
-    "coupe10": 12,
+    "joueursClasses": 216,
+    "coupe10": 22,
     "titres": 0,
-    "conversion": "7.9 %",
-    "tournois": 22,
-    "listesPubliees": 110,
+    "conversion": "10.2 %",
+    "tournois": 28,
+    "listesPubliees": 35,
     "bestPlacements": [
       {
         "placement": "3rd",
@@ -121,13 +116,13 @@
       },
       {
         "placement": "5th",
-        "player": "氐",
-        "tournament": "S5 Shanghai City Challenge (2026-11-07)"
+        "player": "飛行艇",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "7th",
-        "player": "雷汐",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
+        "placement": "5th",
+        "player": "氐",
+        "tournament": "S5 Shanghai City Challenge (2026-11-07)"
       }
     ]
   },
@@ -154,29 +149,30 @@
       "usage": "100 %",
       "role": "3 exemplaires en moyenne"
     },
+    "Nidalee, Cat Form": {
+      "usage": "100 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Rengar, Trophy Hunter": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Nidalee, Cat Form": {
-      "usage": "96 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Pyke, Dockside Butcher": {
-      "usage": "72 %",
+      "usage": "83 %",
       "role": "1 exemplaire en moyenne"
     },
     "Darius, Trifarian": {
-      "usage": "48 %",
+      "usage": "43 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Star Spring (95 %)",
-    "Emperor's Dais (91 %)",
-    "Seat of Power (90 %)"
+    "Seat of Power (100 %)",
+    "Sunken Temple (74 %)",
+    "Hunters' Circle (63 %)",
+    "Sandswept Tomb (40 %)"
   ],
-  "dataSource": "Classement complet des tournois : 151 joueurs classés, 22 tournois, dont 110 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 216 joueurs classés, 28 tournois, dont 35 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

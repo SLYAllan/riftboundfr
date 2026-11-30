@@ -11,88 +11,93 @@
   "legendAbility": "À 6 XP, vos unités gagnent +1 Puissance. À 11 XP, elles arrivent prêtes.",
   "keyCards": [
     {
+      "name": "Wuju Apprentice",
+      "role": "Cœur du deck, Unité early, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Defy",
       "role": "Cœur du deck, Contresort, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Gemhand Hunter",
-      "role": "Cœur du deck, Unité early, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Wuju Apprentice",
-      "role": "Cœur du deck, Unité early, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Zhonya's Hourglass",
-      "role": "Cœur du deck, Protection, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Punch First",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, Buff, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, Buff, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Back Off",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Grim Resolve",
-      "role": "Standard, Staple buff + XP gain, 82 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Alpha Strike",
-      "role": "Standard, 76 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Voracious Gromp",
-      "role": "Standard, Alternative en allant second, 71 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Rampage",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Scuttle Crab",
-      "role": "Souple, 59 % des listes, 2,5 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Alpha Strike",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Gemhand Hunter",
+      "role": "Cœur du deck, Unité early, 91 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Herald of Spring",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Grim Resolve",
+      "role": "Cœur du deck, Staple buff + XP gain, 91 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Concentrate",
+      "role": "Standard, XP spell (mid-late seulement), 82 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Emperor's Divide",
-      "role": "Souple, 59 % des listes, 1 exemplaire",
+      "role": "Standard, 82 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Portable Portal",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Concentrate",
-      "role": "Souple, XP spell (mid-late seulement), 53 % des listes, 2 exemplaires",
+      "name": "Rampage",
+      "role": "Standard, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Arachnoid Horror",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "role": "Standard, 64 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Kinkou Initiate",
-      "role": "Souple, 35 % des listes, 2 exemplaires",
+      "name": "Elnuk Herd",
+      "role": "Standard, 64 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Voracious Gromp",
+      "role": "Standard, Alternative en allant second, 64 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Portable Portal",
+      "role": "Souple, 55 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -105,12 +110,12 @@
     "La Légende ne fait rien avant 6 XP"
   ],
   "competitiveResults": {
-    "joueursClasses": 57,
+    "joueursClasses": 81,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "1.8 %",
-    "tournois": 9,
-    "listesPubliees": 17,
+    "conversion": "1.2 %",
+    "tournois": 12,
+    "listesPubliees": 11,
     "bestPlacements": [
       {
         "placement": "28th",
@@ -158,29 +163,28 @@
     ],
     "note": "Paliers : niveau 6 = +1 à TOUTES les unités en permanence ; niveau 11 = tout entre ready ; niveau 16 = 13/13 untargetable. ⚠️ À NE PAS confondre avec le Master Yi mid-range/'proving grounds' (+2 en défense seul) qui, lui, gagne des events (Régional Suzhou, top cut Win-A-Box via Trophy Hunter + Vilemaw + double Zhonya's) — c'est une autre légende."
   },
-  "dataSource": "Classement complet des tournois : 57 joueurs classés, 9 tournois, dont 17 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 81 joueurs classés, 12 tournois, dont 11 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "champions": {
+    "Master Yi, Unstoppable": {
+      "usage": "100 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Master Yi, Tempered": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Master Yi, Unstoppable": {
-      "usage": "88 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Rengar, Trophy Hunter": {
-      "usage": "47 %",
-      "role": "2 exemplaires en moyenne"
+    "Poppy, Paragon": {
+      "usage": "73 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Reckoner's Arena (94 %)",
-    "Gardens of Becoming (82 %)",
-    "Targon's Peak (47 %)",
-    "Amateur Recital (41 %)"
+    "Gardens of Becoming (100 %)",
+    "Reckoner's Arena (100 %)",
+    "Targon's Peak (64 %)"
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "gameplan": {
     "earlyGame": "Gemhand Hunter et Wuju Apprentice, dans toutes les listes, coûtent deux énergie et ont Chasse : ils gagnent de l'XP en combat. Defy et Discipline répondent pendant le tour adverse.",
     "midGame": "Grim Resolve, dans 88 % des listes, donne +3 Puissance, et 2 XP si l'unité gagne son combat. Master Yi, Tempered, dans toutes les listes, a Chasse 2, puis Protection et Gank au niveau 6. À 6 XP, la Légende donne +1 Puissance à toutes vos unités.",

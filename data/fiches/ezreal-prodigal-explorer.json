@@ -17,13 +17,28 @@
   },
   "keyCards": [
     {
+      "name": "Stupefy",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Bellows Breath",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Stupefy",
+      "name": "Wages of Pain",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Gust",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -32,68 +47,58 @@
       "noyau": true
     },
     {
-      "name": "Wages of Pain",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Gust",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
+      "name": "Bewitching Spirit",
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Deadly Flourish",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Singularity",
-      "role": "Standard, 88 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Bewitching Spirit",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Pack of Wonders",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "The List",
-      "role": "Standard, 81 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Treasure Trove",
-      "role": "Standard, 81 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Sprite Fountain",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "name": "Singularity",
+      "role": "Standard, 82 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "An Offer You Can't Refuse",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Hard Bargain",
+      "role": "Souple, 55 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Sprite Fountain",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Temporal Breach",
-      "role": "Souple, 38 % des listes, 1,5 exemplaire",
+      "role": "Souple, 36 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
-      "name": "Turn to Dust",
-      "role": "Souple, 31 % des listes, 1 exemplaire",
+      "name": "Eclipse",
+      "role": "Souple, 36 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -106,17 +111,22 @@
     "Sa meilleure place est une dixième, à la City Challenge de Shenzhen"
   ],
   "competitiveResults": {
-    "joueursClasses": 18,
-    "coupe10": 1,
+    "joueursClasses": 34,
+    "coupe10": 2,
     "titres": 0,
-    "conversion": "5.6 %",
-    "tournois": 11,
-    "listesPubliees": 16,
+    "conversion": "5.9 %",
+    "tournois": 17,
+    "listesPubliees": 11,
     "bestPlacements": [
       {
         "placement": "10th",
         "player": "篱间雀",
         "tournament": "S5 Shenzhen City Challenge (2026-10-31)"
+      },
+      {
+        "placement": "39th",
+        "player": "集换社Pro·Mage·抖卡TCG·求求让我补录上",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
         "placement": "42th",
@@ -132,11 +142,6 @@
         "placement": "50th",
         "player": "好多鱼",
         "tournament": "S5 Shenyang City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "69th",
-        "player": "星河@牌客盟",
-        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
       }
     ]
   },
@@ -161,24 +166,24 @@
   "champions": {
     "Fizz, Trickster": {
       "usage": "100 %",
-      "role": "2,5 exemplaires en moyenne"
+      "role": "2 exemplaires en moyenne"
     },
     "Ezreal, Prodigy": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "75 %",
-      "role": "2,5 exemplaires en moyenne"
+      "usage": "91 %",
+      "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (94 %)",
-    "Sigil of the Storm (63 %)",
-    "Void Gate (31 %)",
-    "Heisho, Shell of the World (31 %)"
+    "Frozen Fortress (82 %)",
+    "Sigil of the Storm (73 %)",
+    "Void Gate (45 %)",
+    "Heisho, Shell of the World (36 %)"
   ],
-  "dataSource": "Classement complet des tournois : 18 joueurs classés, 11 tournois, dont 16 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
-  "cartesDepuisBan": "2026-09-15",
+  "dataSource": "Classement complet des tournois : 34 joueurs classés, 17 tournois, dont 11 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

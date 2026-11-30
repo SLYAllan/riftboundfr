@@ -112,13 +112,18 @@
     "23 listes seulement sur les 8 919 du set Vendetta : la Légende n'est presque plus jouée en tournoi."
   ],
   "competitiveResults": {
-    "joueursClasses": 11,
-    "coupe10": 0,
+    "joueursClasses": 13,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 8,
-    "listesPubliees": 11,
+    "conversion": "7.7 %",
+    "tournois": 10,
+    "listesPubliees": 2,
     "bestPlacements": [
+      {
+        "placement": "6th",
+        "player": "no大师盯狗",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
       {
         "placement": "40th",
         "player": "米缸",
@@ -138,18 +143,13 @@
         "placement": "76th",
         "player": "烟雨",
         "tournament": "S5 Shanghai City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "85th",
-        "player": "No.失月",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-15)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 11 joueurs classés, 8 tournois, dont 11 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 13 joueurs classés, 10 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -161,7 +161,5 @@
       "Sona + Jana"
     ],
     "note": "Deck Hold (conquérir 1 fois puis hold/hold). Oublier la capacité légende (-1) coûte des games."
-  },
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  }
 }

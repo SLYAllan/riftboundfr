@@ -93,7 +93,7 @@
     "titres": 0,
     "conversion": "7.7 %",
     "tournois": 9,
-    "listesPubliees": 10,
+    "listesPubliees": 0,
     "bestPlacements": [
       {
         "placement": "6th",
@@ -140,7 +140,7 @@
     ],
     "note": "Veut tenir un terrain pour poser ses hidden ; Bandle Tree son meilleur battlefield."
   },
-  "dataSource": "Classement complet des tournois : 13 joueurs classés, 9 tournois, dont 10 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 13 joueurs classés, 9 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "champions": {
     "Teemo, Scout": {
       "usage": "90 %",
@@ -171,7 +171,5 @@
     "Bandle Tree (90 %)",
     "Bandle Scouts' Academy (70 %)",
     "Packed Amphitheater (60 %)"
-  ],
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  ]
 }

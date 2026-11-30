@@ -10,140 +10,175 @@
   "keyCards": [
     {
       "name": "Curtain Call",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Deadly Flourish",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Sprite Burst",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Time Warp",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
+      "name": "Plundering Poro",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Stupefy",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Consult the Past",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Plundering Poro",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
-      "noyau": false
+      "name": "Deadly Flourish",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Rocket Barrage",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
+      "name": "Sprite Burst",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Time Warp",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Singularity",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Falling Star",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
-      "noyau": false
+      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
+      "noyau": true
     },
     {
       "name": "Unchecked Power",
-      "role": "Standard, 61 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
+      "noyau": true
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Standard, 80 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Forecaster",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Souple, 55 % des listes, 2 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Rocket Barrage",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Frigid Touch",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Downstage Dramatics",
-      "role": "Souple, 55 % des listes, 1 exemplaire",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Temporal Breach",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Progress Day",
-      "role": "Souple, 48 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Orb of Regret",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "The Empyrean",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Sprite Fountain",
+      "role": "Souple, 30 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Falling Comet",
+      "role": "Souple, 30 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Jhin, Meticulous Killer": {
-      "usage": "97 %",
+      "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (90 %)",
-    "Rockfall Path (81 %)",
-    "Sigil of the Storm (48 %)",
-    "Void Gate (48 %)"
+    "Frozen Fortress (70 %)",
+    "Rockfall Path (70 %)",
+    "Sigil of the Storm (50 %)",
+    "Void Gate (40 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 41,
-    "coupe10": 1,
+    "joueursClasses": 64,
+    "coupe10": 2,
     "titres": 0,
-    "conversion": "2.4 %",
-    "tournois": 5,
-    "listesPubliees": 31,
+    "conversion": "3.1 %",
+    "tournois": 9,
+    "listesPubliees": 10,
     "bestPlacements": [
+      {
+        "placement": "25th",
+        "player": "Kevin Puzon",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
       {
         "placement": "27th",
         "player": "Benji302080",
         "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
       },
       {
+        "placement": "38th",
+        "player": "嘉文二世",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "45th",
+        "player": "走位",
+        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
+      },
+      {
         "placement": "53th",
         "player": "茶壶",
         "tournament": "S5 Shanghai City Challenge (2026-11-15)"
-      },
-      {
-        "placement": "77th",
-        "player": "VanisHx",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
-      },
-      {
-        "placement": "81th",
-        "player": "Jonluca",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
-      {
-        "placement": "115th",
-        "player": "Mayo",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 41 joueurs classés, 5 tournois, dont 31 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 64 joueurs classés, 9 tournois, dont 10 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts à 4 énergie et plus",
   "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
   "gameplan": {

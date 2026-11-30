@@ -9,7 +9,17 @@
   "tier": 3,
   "keyCards": [
     {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Stupefy",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Hextech Ray",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -19,23 +29,8 @@
       "noyau": true
     },
     {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Brynhir Thundersong",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Temporal Breach",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Time Warp",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "name": "Bellows Breath",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -44,73 +39,98 @@
       "noyau": true
     },
     {
-      "name": "Hextech Ray",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "The Empyrean",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Lecturing Yordle",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Bellows Breath",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "name": "Time Warp",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Lecturing Yordle",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Smoke Screen",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Plundering Poro",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Temporal Breach",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Watchful Sentry",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
+      "name": "Ferrous Forerunner",
+      "role": "Standard, 74 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Lost to the Sands",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "name": "Sky Splitter",
+      "role": "Souple, 59 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Singularity",
+      "role": "Souple, 56 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Watchful Sentry",
+      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Progress Day",
       "role": "Souple, 36 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Brittle Steel",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "name": "Lost to the Sands",
+      "role": "Souple, 34 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Void Seeker",
+      "role": "Souple, 33 % des listes, 1,5 exemplaire",
       "noyau": false
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 466,
-    "coupe10": 52,
-    "titres": 1,
-    "conversion": "11.2 %",
-    "tournois": 23,
-    "listesPubliees": 390,
+    "joueursClasses": 573,
+    "coupe10": 62,
+    "titres": 2,
+    "conversion": "10.8 %",
+    "tournois": 30,
+    "listesPubliees": 61,
     "bestPlacements": [
       {
         "placement": "1st",
         "player": "泽萱.流浪巫妖",
         "tournament": "S5 Beijing City Challenge (2026-11-08)"
+      },
+      {
+        "placement": "1st",
+        "player": "燕五",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "2nd",
+        "player": "酷猫.百城",
+        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
       },
       {
         "placement": "3rd",
@@ -121,16 +141,6 @@
         "placement": "4th",
         "player": "Frosty",
         "tournament": "Riftbound Showdown Orlando (2026-11-01)"
-      },
-      {
-        "placement": "4th",
-        "player": "福州橙禄.蓝",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "4th",
-        "player": "LineKa·不堪七",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-15)"
       }
     ]
   },
@@ -142,11 +152,12 @@
     }
   },
   "topBattlefields": [
-    "Rockfall Path (99 %)",
-    "Frozen Fortress (94 %)",
-    "Void Gate (90 %)"
+    "Void Gate (92 %)",
+    "Rockfall Path (89 %)",
+    "Frozen Fortress (61 %)",
+    "Heisho, Shell of the World (36 %)"
   ],
-  "dataSource": "Classement complet des tournois : 466 joueurs classés, 23 tournois, dont 390 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 573 joueurs classés, 30 tournois, dont 61 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts et tempo, pioche massive",
   "legendAbility": "Épuisez Kai'Sa en réaction pour ajouter une Puissance, utilisable seulement pour jouer des sorts. Elle rend les contres et les retraits gratuits d'un tour à l'autre.",
   "gameplan": {
@@ -167,5 +178,5 @@
     "La Puissance de la Légende ne sert qu'aux sorts, jamais à poser une unité"
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

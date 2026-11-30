@@ -35,122 +35,92 @@
       "noyau": true
     },
     {
-      "name": "Trifarian Captain",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Last Rites",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Traveling Merchant",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Rhasa the Sunderer",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Star-Crossed",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Seal of Discord",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Ride The Wind",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Gust",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Switcheroo",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Bedeviling Stranger",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "An Offer You Can't Refuse",
-      "role": "Standard, 71 % des listes, 1 exemplaire",
+      "name": "Trifarian Captain",
+      "role": "Standard, 82 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Gust",
+      "role": "Standard, 82 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ride The Wind",
+      "role": "Standard, 82 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
+      "role": "Standard, 77 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Bedeviling Stranger",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Switcheroo",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Traveling Merchant",
+      "role": "Standard, 64 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Last Rites",
+      "role": "Standard, 64 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Reckless Innovator",
-      "role": "Standard, 66 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Edge of Night",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Hard Bargain",
-      "role": "Souple, 55 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Rebuke",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Flash",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Standard, 64 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Tail-Cloaked Matriarch",
-      "role": "Souple, 30 % des listes, 2 exemplaires",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Seal of Discord",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
-    "Nocturne, Horrifying": {
-      "usage": "97 %",
-      "role": "3 exemplaires en moyenne"
-    },
     "Fizz, Trickster": {
-      "usage": "96 %",
+      "usage": "100 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kennen, Storm of Shuriken": {
-      "usage": "96 %",
+      "usage": "86 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Vex, Apathetic": {
+      "usage": "41 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Minefield (94 %)",
-    "Zaun Warrens (94 %)",
-    "Veiled Temple (31 %)"
+    "Zaun Warrens (77 %)",
+    "Minefield (68 %)",
+    "Ruined Monastery (32 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 479,
-    "coupe10": 79,
-    "titres": 5,
-    "conversion": "16.5 %",
-    "tournois": 23,
-    "listesPubliees": 390,
+    "joueursClasses": 527,
+    "coupe10": 91,
+    "titres": 6,
+    "conversion": "17.3 %",
+    "tournois": 29,
+    "listesPubliees": 22,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -174,12 +144,12 @@
       },
       {
         "placement": "1st",
-        "player": "HBG.孜然",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
+        "player": "Snail",
+        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 479 joueurs classés, 23 tournois, dont 390 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 527 joueurs classés, 29 tournois, dont 22 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

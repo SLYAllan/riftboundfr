@@ -126,12 +126,12 @@
     "Peu d'unités qui frappent fort : le deck gagne en retirant celles d'en face"
   ],
   "competitiveResults": {
-    "joueursClasses": 45,
+    "joueursClasses": 58,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "4.4 %",
-    "tournois": 17,
-    "listesPubliees": 36,
+    "conversion": "3.4 %",
+    "tournois": 22,
+    "listesPubliees": 8,
     "bestPlacements": [
       {
         "placement": "2nd",
@@ -163,7 +163,7 @@
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 45 joueurs classés, 17 tournois, dont 36 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 58 joueurs classés, 22 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -178,7 +178,5 @@
       "Vanguard Armory (+ Veiled Temple le re-ready)"
     ],
     "note": "Combo Bellows Breath + Imperial Decree = wipe 2 battlefields + base. Faible à Moonfall (-2 vs son -1) et Pickpocket."
-  },
-  "cartesDepuisBan": "2026-09-15",
-  "setDesChiffres": "Radiance"
+  }
 }

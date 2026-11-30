@@ -17,6 +17,16 @@
   },
   "keyCards": [
     {
+      "name": "Ravenbloom Student",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Stupefy",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Defy",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
@@ -27,82 +37,82 @@
       "noyau": true
     },
     {
-      "name": "Sprite Fountain",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Ravenbloom Student",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Charm",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Stupefy",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "name": "Smoke and Mirrors",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sprite Burst",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Smoke and Mirrors",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "name": "Sprite Fountain",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Charm",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Mask of Foresight",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Unchecked Power",
-      "role": "Standard, 88 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
       "name": "Brutalizer",
-      "role": "Standard, 80 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "En Garde",
-      "role": "Standard, 78 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Battle Preparations",
-      "role": "Standard, 72 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 91 % des listes, 2,5 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "En Garde",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "name": "Unchecked Power",
+      "role": "Standard, 69 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Smoke Screen",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Lonely Poro",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "role": "Souple, 58 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
-      "name": "Scuttle Crab",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
+      "name": "Back Off",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Life from Stone",
-      "role": "Souple, 41 % des listes, 2 exemplaires",
+      "name": "Twilight Shroud",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tomb-Raider Barbara",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Blastcone Fae",
       "role": "Souple, 31 % des listes, 1 exemplaire",
       "noyau": false
     }
@@ -117,13 +127,18 @@
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {
-    "joueursClasses": 151,
-    "coupe10": 18,
-    "titres": 0,
-    "conversion": "11.9 %",
-    "tournois": 22,
-    "listesPubliees": 116,
+    "joueursClasses": 226,
+    "coupe10": 31,
+    "titres": 1,
+    "conversion": "13.7 %",
+    "tournois": 29,
+    "listesPubliees": 55,
     "bestPlacements": [
+      {
+        "placement": "1st",
+        "player": "YouR",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
       {
         "placement": "2nd",
         "player": "云居孤云",
@@ -136,18 +151,13 @@
       },
       {
         "placement": "3rd",
-        "player": "胰脏@牌客盟",
-        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
+        "player": "电气—羊笑了吗？",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
         "placement": "3rd",
-        "player": "Kuro",
-        "tournament": "S5 Wuhan City Challenge (2026-11-08)"
-      },
-      {
-        "placement": "5th",
-        "player": "MYZ",
-        "tournament": "S5 Wuhan City Challenge (2026-11-08)"
+        "player": "胰脏@牌客盟",
+        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
       }
     ]
   },
@@ -176,12 +186,11 @@
     }
   },
   "topBattlefields": [
-    "Dusk Rose Lab (97 %)",
-    "Seat of Power (90 %)",
-    "Abandoned Hall (53 %)",
-    "Black Flame Altar (35 %)"
+    "Dusk Rose Lab (100 %)",
+    "Seat of Power (93 %)",
+    "Abandoned Hall (78 %)"
   ],
-  "dataSource": "Classement complet des tournois : 151 joueurs classés, 22 tournois, dont 116 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 226 joueurs classés, 29 tournois, dont 55 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

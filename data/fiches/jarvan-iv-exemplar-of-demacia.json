@@ -9,113 +9,120 @@
   "tier": 5,
   "keyCards": [
     {
-      "name": "Pillaged Armory",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "name": "Demacian Standard",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Demacian Standard",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Concert Poster",
-      "role": "Standard, 89 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Rampage",
-      "role": "Standard, 89 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Call to Glory",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
-      "noyau": false
+      "name": "Pillaged Armory",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Trifarian Captain",
-      "role": "Standard, 82 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Skystrike Squadron",
-      "role": "Standard, 78 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Call to Glory",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Concert Poster",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Rampage",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Pit Rookie",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 75 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Hold 'Em",
+      "role": "Souple, 50 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Irresistible Faefolk",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "First Mate",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sabotage",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Overloaded Traveler",
-      "role": "Souple, 47 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Souple, 47 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Repulse",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 33 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
+    "Rengar, Trophy Hunter": {
+      "usage": "92 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Jarvan IV, Martial Paragon": {
-      "usage": "95 %",
+      "usage": "92 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Rengar, Trophy Hunter": {
-      "usage": "78 %",
+    "Vi, Peacekeeper": {
+      "usage": "83 %",
       "role": "2 exemplaires en moyenne"
     },
     "Nidalee, Cat Form": {
       "usage": "58 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Vi, Peacekeeper": {
-      "usage": "58 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Lucian, Merciless": {
-      "usage": "44 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "50 %",
+      "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Monastery of Hirana (84 %)",
-    "Hunters' Circle (58 %)",
-    "Seat of Power (35 %)"
+    "Hunters' Circle (75 %)",
+    "Monastery of Hirana (75 %)",
+    "Seat of Power (33 %)",
+    "Sunken Temple (33 %)",
+    "Ornn's Forge (33 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 68,
+    "joueursClasses": 90,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "1.5 %",
-    "tournois": 15,
-    "listesPubliees": 55,
+    "conversion": "1.1 %",
+    "tournois": 22,
+    "listesPubliees": 12,
     "bestPlacements": [
+      {
+        "placement": "18th",
+        "player": "氐",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
       {
         "placement": "24th",
         "player": "铁头-迦楼罗水镜",
@@ -135,15 +142,10 @@
         "placement": "37th",
         "player": "浅笑",
         "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "59th",
-        "player": "漂白剂不能喝？",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 68 joueurs classés, 15 tournois, dont 55 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 90 joueurs classés, 22 tournois, dont 12 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Équipements posés sur les champs de bataille, bonus de combat",
   "legendAbility": "Quand vous jouez un équipement qui se pose sur un champ de bataille, vous pouvez épuiser Jarvan IV et payer une Puissance pour déplacer une de vos unités sur ce champ de bataille.",
   "gameplan": {

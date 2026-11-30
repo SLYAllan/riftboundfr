@@ -68,8 +68,6 @@
       "noyau": false
     }
   ],
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
   "champions": {
     "Renekton, Rage Fueled": {
       "usage": "100 %",
@@ -98,17 +96,22 @@
     "Seat of Power (59 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 23,
+    "joueursClasses": 37,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 6,
-    "listesPubliees": 17,
+    "tournois": 9,
+    "listesPubliees": 5,
     "bestPlacements": [
       {
         "placement": "49th",
         "player": "LRDN",
         "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+      },
+      {
+        "placement": "53th",
+        "player": "FSW.TPQ.老登亚索🤤",
+        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
       },
       {
         "placement": "62th",
@@ -124,15 +127,10 @@
         "placement": "128th",
         "player": "殿子团",
         "tournament": "S5 Beijing City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "134th",
-        "player": "Kaicc",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 23 joueurs classés, 6 tournois, dont 17 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 37 joueurs classés, 9 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités posées plus tôt",
   "legendAbility": "En réaction, payez 2 Puissance et épuisez Renekton : gagnez 2 énergie, à dépenser seulement pour jouer des unités ou activer leurs capacités.",
   "gameplan": {

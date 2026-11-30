@@ -1,4 +1,5 @@
 # META-KNOWLEDGE.md — Riftbound Game Intelligence
+> Mis à jour le 30 novembre 2026 (v22). **Les six premiers tournois joués après le ban du 23 novembre entrent** : les Showdowns de Manille (27 novembre, 497 classés, 489 listes, vainqueur Evelynn) et de Budapest (28 novembre, 536 classés, 67 listes, vainqueur Ornn), et quatre City Challenge chinoises des 28 et 29 novembre (Shanghai, Pékin, Guangzhou, Chengdu). Entre aussi l'épreuve annexe A du Regional Open de Ningbo (22 novembre, avant le ban, vainqueur Kennen). Radiance passe de 5 135 à 6 722 joueurs classés sur 30 tournois, le cumul de 51 114 à 52 701 sur 168. **Sur les six tournois d'après le ban, Riven tombe à 3,0 % du champ et ne gagne rien** : les six titres vont à six Légendes différentes. Sur tout le set, Riven et Kennen restent les deux seuls écarts établis au-dessus. Lettres inchangées : la tier list en ligne reste celle d'avant le ban.
 > Mis à jour le 22 novembre 2026 (v21). **Le Regional Open S5 de Ningbo entre** (21 novembre, hexgate 330, 1 258 joueurs classés, 1 204 listes, vainqueur Kennen), avec **le Showdown d'Orlando** du 1er novembre (riftdecks, 526 classés, 43 listes, vainqueur Riven) et deux listes de plus pour le Regional Championship d'Europe. Radiance passe de 3 351 à 5 135 joueurs classés sur 23 tournois, le cumul de 49 330 à 51 114 sur 161. Riven monte à neuf titres, Kennen à cinq et tient maintenant le test sans ambiguïté (p < 0,001). **Neuf Légendes tiennent le test en dessous** : Evelynn revient, Master Yi Wuju Master, Ziggs, Jarvan IV, K'Sante et Zed entrent. Lettres inchangées.
 > Mis à jour le 18 novembre 2026 (v20). **Quatre City Challenge chinoises des 14 et 15 novembre entrent** (Nanjing, Shanghai, Guangzhou, Shenzhen), avec **l'Invitational CCS de Houston** (14 novembre, relayé par hexgate, tier A) et 11 listes de plus pour Sacramento. Radiance passe de 2 827 à 3 351 joueurs classés sur 21 tournois, le cumul de 48 806 à 49 330 sur 159. Riven monte à huit titres, Kennen à quatre. **Orianna rejoint Mordekaiser et Seraphine en dessous**, Evelynn en sort. Lettres inchangées.
 > Mis à jour le 13 novembre 2026 (v19). **Ban list du 23 novembre** : dix cartes annoncées le 13 (Riven, Broken Blade, Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer, Brynhir Thundersong, Dazzling Aurora, Baited Hook, Emperor's Dais, Star Spring), 72 % des listes Radiance touchées ; détail et mesure dans la section « Ban list officielle ». **Dix listes officielles du Regional Championship d'Europe** entrent (article Riot du 11 novembre, 55 listes en tout) et ses 22 best-of sont levés. Le classement ne change pas : parts, conversions et lettres sont celles du 10.
@@ -17,11 +18,17 @@
 > Mis à jour le 8 juin 2026 (v4). **≈19 330 decks sur 89 tournois** en base. Ajout v4 : **S3 Tianjin Regional Open (Unleashed, 640 joueurs, 638 decklists)** → **Unleashed 5 105 classés** (39 lég). Best of Tianjin (39 légendes, article + decks) + tier lists Unleashed/Globale recalculés. **Vainqueur : Master Yi, Wuju Bladesman** (陈千语), Diana 2e, Rek'sai 3e (surprise), Pyke 4e. ⚠️ Correction v4 : « Master Yi, Wuju Master » était une mauvaise classification (fallback set==Unleashed) — preuve par image que les champions Master Yi appartiennent à Wuju Bladesman ; ~395 decks reclassés, « Wuju Master » retiré des tier lists.
 > Mis à jour le 31 mai 2026 (v3). **18 652 decks sur 88 tournois** en base. Ajouts v3 : **25 S3 City Challenges (Unleashed)** + Hangzhou RO (Origins) + 21 anciennes City Challenges (Origins) = +6 298 decks. Répartition par set : **Origins 6 799 classés** (16 légendes), **Spiritforged 7 294** (29 lég), **Unleashed (v3) 4 501** (41 lég). DECKBUILDING-RULES.md + tier list DB (Origins/Spiritforged/Unleashed/Globale) recalculés sur ces données. Légendes en DB normalisées en virgule canonique (40 distinctes, Master Yi = 2 légendes légitimes).
 
-## Radiance (S5), le set en cours — refait le 22 novembre 2026 sur **5 135 joueurs classés**
+## Radiance (S5), le set en cours — refait le 30 novembre 2026 sur **6 722 joueurs classés**
 
-> **23 tournois au classement complet**, du 23 octobre au 21 novembre, coupe à 10 % du champ, conversion moyenne **9,97 %**. Chiffres par `npx tsx --env-file=.env scripts/tier-stats.mts Radiance`, tableaux par `npx tsx --env-file=.env scripts/tables-meta.mts Radiance`.
+> **30 tournois au classement complet**, du 23 octobre au 29 novembre, coupe à 10 % du champ, conversion moyenne **10,01 %**. Chiffres par `npx tsx --env-file=.env scripts/tier-stats.mts Radiance`, tableaux par `npx tsx --env-file=.env scripts/tables-meta.mts Radiance`.
 >
-> **D'où viennent les joueurs** : le Regional Open de Ningbo (1 258), les Showdowns de Sacramento (719), d'Orlando (526) et de Melbourne (239), le Regional Championship d'Europe (309), l'Invitational CCS de Houston (70) et dix-sept City Challenge chinoises (2 014). Le corpus est chinois à 64 %, et Ningbo en pèse un quart à lui seul.
+> **D'où viennent les joueurs** : le Regional Open de Ningbo (1 258) et son épreuve annexe A (98), les Showdowns de Sacramento (719), de Budapest (536), d'Orlando (526), de Manille (497) et de Melbourne (239), le Regional Championship d'Europe (309), l'Invitational CCS de Houston (70) et vingt et une City Challenge chinoises (2 470). Le corpus est chinois à 57 %, et Ningbo en pèse près d'un cinquième.
+>
+> **Le ban du 23 novembre coupe le set en deux.** Six tournois se sont joués après : Manille, Budapest et quatre City Challenge des 28 et 29 novembre, soit 1 489 joueurs classés (22 % du corpus). Les 24 autres se sont joués avant, Ningbo et son annexe A comprises. Les tableaux qui suivent mêlent les deux périodes ; la section « Après le ban », plus bas, les sépare.
+>
+> **Le Showdown de Manille** (27 novembre, 513 inscrits) entre par riftdecks : 497 joueurs classés, 489 listes complètes (8 incomplètes à la source, écartées). Evelynn gagne.
+>
+> **Le Showdown de Budapest** (28 novembre, 545 inscrits) entre aussi par riftdecks, mais au moment du relevé Cloudflare cachait les cartes de 469 de ses 536 pages de deck : 67 listes complètes seulement. Le classement, lui, est entier (536 joueurs avec leur Légende, lue dans l'en-tête de chaque page). Ornn gagne. Un nouveau relevé ajoutera les listes manquantes, sans doublon.
 >
 > **Le Regional Open S5 de Ningbo** (21 novembre, 1 280 inscrits) est le premier Regional Open chinois de Radiance, relevé sur hexgate (tournoi 330) : 1 258 listes relevées, 1 204 converties (54 écartées pour Champion ambigu, 22 incomplètes à la source). Kennen gagne et prend aussi la cinquième et la septième place ; Riven fait 237 des listes (20 %). C'est le dernier grand tournoi joué avant l'entrée en vigueur du ban.
 >
@@ -31,137 +38,176 @@
 >
 > **Deux tournois relayés par hexgate hors de Chine** sont entrés le 18 novembre, à la demande d'Allan : l'Invitational CCS de Houston (14 novembre, tier A) et 11 listes de Sacramento absentes de riftdecks. Le classement de Sacramento reste celui de riftdecks, compté une fois.
 >
-> **La limite : un mois de jeu.** 30 Légendes sur 56 passent le seuil de 40 joueurs. Sous ce seuil, aucun rang ne se défend par le test, et la lettre vient d'une lecture.
->
-> **Le ban du 23 novembre** (dix cartes, dont Riven, Broken Blade) ne touche pas encore ces chiffres : tous ces tournois se sont joués avant qu'il entre en vigueur.
+> **La limite : cinq semaines de jeu.** 38 Légendes sur 57 passent le seuil de 40 joueurs. Sous ce seuil, aucun rang ne se défend par le test, et la lettre vient d'une lecture.
 
 ### Écarts testés
 
 | Légende | Joueurs | Part | Coupe | Conv. | IC 95 % | p | Écart établi |
 |---|---:|---:|---:|---:|---|---:|---|
-| Riven, The Exile | 983 | 19.1 % | 180 | 18.3 % | 16.0–20.9 % | 0.000 | OUI, au-dessus |
-| Kennen, Heart of the Tempest | 479 | 9.3 % | 79 | 16.5 % | 13.4–20.1 % | 0.000 | OUI, au-dessus |
-| Diana, Scorn of the Moon | 91 | 1.8 % | 12 | 13.2 % | 7.7–21.6 % | 0.293 | non, bruit |
-| Jayce, Defender of Tomorrow | 140 | 2.7 % | 17 | 12.1 % | 7.7–18.6 % | 0.396 | non, bruit |
-| Lillia, Bashful Bloom | 151 | 2.9 % | 18 | 11.9 % | 7.7–18.1 % | 0.414 | non, bruit |
-| Kai'Sa, Daughter of the Void | 466 | 9.1 % | 52 | 11.2 % | 8.6–14.3 % | 0.395 | non, bruit |
-| Kha'Zix, Voidreaver | 64 | 1.2 % | 7 | 10.9 % | 5.4–20.9 % | 0.681 | non, bruit |
-| Vex, Gloomist | 192 | 3.7 % | 21 | 10.9 % | 7.3–16.1 % | 0.630 | non, bruit |
-| Rek'sai, Void Burrower | 172 | 3.3 % | 18 | 10.5 % | 6.7–15.9 % | 0.799 | non, bruit |
-| Akali, Rogue Assassin | 128 | 2.5 % | 11 | 8.6 % | 4.9–14.7 % | 0.767 | non, bruit |
-| LeBlanc, Deceiver | 117 | 2.3 % | 10 | 8.5 % | 4.7–15.0 % | 0.757 | non, bruit |
-| Master Yi, Wuju Bladesman | 204 | 4.0 % | 17 | 8.3 % | 5.3–12.9 % | 0.485 | non, bruit |
-| Rengar, Pridestalker | 151 | 2.9 % | 12 | 7.9 % | 4.6–13.4 % | 0.497 | non, bruit |
-| Nasus, Curator of the Sands | 106 | 2.1 % | 8 | 7.5 % | 3.9–14.2 % | 0.516 | non, bruit |
-| Pyke, Bloodharbor Ripper | 57 | 1.1 % | 4 | 7.0 % | 2.8–16.7 % | 0.657 | non, bruit |
-| Irelia, Blade Dancer | 101 | 2.0 % | 6 | 5.9 % | 2.8–12.4 % | 0.242 | non, bruit |
-| Evelynn, Agony's Embrace | 179 | 3.5 % | 9 | 5.0 % | 2.7–9.3 % | 0.024 | OUI, en dessous |
-| Azir, Emperor of the Sands | 63 | 1.2 % | 3 | 4.8 % | 1.6–13.1 % | 0.208 | non, bruit |
-| Viktor, Herald of the Arcane | 45 | 0.9 % | 2 | 4.4 % | 1.2–14.8 % | 0.317 | non, bruit |
-| Ekko, Boy Who Shattered Time | 73 | 1.4 % | 3 | 4.1 % | 1.4–11.4 % | 0.116 | non, bruit |
-| Jhin, Virtuoso | 41 | 0.8 % | 1 | 2.4 % | 0.4–12.6 % | 0.122 | non, bruit |
-| Mel, Soul's Reflection | 43 | 0.8 % | 1 | 2.3 % | 0.4–12.1 % | 0.123 | non, bruit |
-| Master Yi, Wuju Master | 57 | 1.1 % | 1 | 1.8 % | 0.3–9.3 % | 0.042 | OUI, en dessous |
-| Orianna, Lady of Clockwork | 127 | 2.5 % | 2 | 1.6 % | 0.4–5.6 % | 0.000 | OUI, en dessous |
-| Ziggs, Hexplosives Expert | 65 | 1.3 % | 1 | 1.5 % | 0.3–8.2 % | 0.020 | OUI, en dessous |
-| Jarvan IV, Exemplar of Demacia | 68 | 1.3 % | 1 | 1.5 % | 0.3–7.9 % | 0.013 | OUI, en dessous |
-| Mordekaiser, Iron Revenant | 142 | 2.8 % | 1 | 0.7 % | 0.1–3.9 % | 0.000 | OUI, en dessous |
-| K'Sante, Pride of Nazumah | 52 | 1.0 % | 0 | 0.0 % | 0.0–6.9 % | 0.009 | OUI, en dessous |
-| Seraphine, Starry-Eyed Songstress | 108 | 2.1 % | 0 | 0.0 % | 0.0–3.4 % | 0.000 | OUI, en dessous |
-| Zed, Master of Shadows | 41 | 0.8 % | 0 | 0.0 % | 0.0–8.6 % | 0.031 | OUI, en dessous |
+| Sett, The Boss | 54 | 0.8 % | 10 | 18.5 % | 10.4–30.8 % | 0.064 | non, bruit |
+| Riven, The Exile | 1048 | 15.6 % | 185 | 17.7 % | 15.5–20.1 % | 0.000 | OUI, au-dessus |
+| Kennen, Heart of the Tempest | 527 | 7.8 % | 91 | 17.3 % | 14.3–20.7 % | 0.000 | OUI, au-dessus |
+| Lillia, Bashful Bloom | 226 | 3.4 % | 31 | 13.7 % | 9.8–18.8 % | 0.075 | non, bruit |
+| Diana, Scorn of the Moon | 178 | 2.6 % | 23 | 12.9 % | 8.8–18.6 % | 0.210 | non, bruit |
+| Jayce, Defender of Tomorrow | 167 | 2.5 % | 21 | 12.6 % | 8.4–18.5 % | 0.248 | non, bruit |
+| Vex, Gloomist | 290 | 4.3 % | 36 | 12.4 % | 9.1–16.7 % | 0.171 | non, bruit |
+| Kai'Sa, Daughter of the Void | 573 | 8.5 % | 62 | 10.8 % | 8.5–13.6 % | 0.531 | non, bruit |
+| Rek'sai, Void Burrower | 205 | 3.0 % | 22 | 10.7 % | 7.2–15.7 % | 0.727 | non, bruit |
+| Rengar, Pridestalker | 216 | 3.2 % | 22 | 10.2 % | 6.8–14.9 % | 0.910 | non, bruit |
+| LeBlanc, Deceiver | 189 | 2.8 % | 19 | 10.1 % | 6.5–15.2 % | 1.000 | non, bruit |
+| Ornn, Fire Below the Mountain | 50 | 0.7 % | 5 | 10.0 % | 4.3–21.4 % | 1.000 | non, bruit |
+| Akali, Rogue Assassin | 165 | 2.5 % | 16 | 9.7 % | 6.1–15.2 % | 1.000 | non, bruit |
+| Master Yi, Wuju Bladesman | 258 | 3.8 % | 25 | 9.7 % | 6.6–13.9 % | 1.000 | non, bruit |
+| Nasus, Curator of the Sands | 186 | 2.8 % | 17 | 9.1 % | 5.8–14.1 % | 0.807 | non, bruit |
+| Kha'Zix, Voidreaver | 100 | 1.5 % | 9 | 9.0 % | 4.8–16.2 % | 0.868 | non, bruit |
+| Irelia, Blade Dancer | 146 | 2.2 % | 12 | 8.2 % | 4.8–13.8 % | 0.581 | non, bruit |
+| Evelynn, Agony's Embrace | 255 | 3.8 % | 20 | 7.8 % | 5.1–11.8 % | 0.296 | non, bruit |
+| Azir, Emperor of the Sands | 102 | 1.5 % | 7 | 6.9 % | 3.4–13.5 % | 0.407 | non, bruit |
+| Fiora, Grand Duelist | 54 | 0.8 % | 3 | 5.6 % | 1.9–15.1 % | 0.366 | non, bruit |
+| Pyke, Bloodharbor Ripper | 87 | 1.3 % | 4 | 4.6 % | 1.8–11.2 % | 0.107 | non, bruit |
+| Viktor, Herald of the Arcane | 58 | 0.9 % | 2 | 3.4 % | 1.0–11.7 % | 0.122 | non, bruit |
+| Zed, Master of Shadows | 60 | 0.9 % | 2 | 3.3 % | 0.9–11.4 % | 0.087 | non, bruit |
+| Ekko, Boy Who Shattered Time | 91 | 1.4 % | 3 | 3.3 % | 1.1–9.2 % | 0.034 | OUI, en dessous |
+| Vi, Piltover Enforcer | 62 | 0.9 % | 2 | 3.2 % | 0.9–11.0 % | 0.088 | non, bruit |
+| Jhin, Virtuoso | 64 | 1.0 % | 2 | 3.1 % | 0.9–10.7 % | 0.091 | non, bruit |
+| Mordekaiser, Iron Revenant | 190 | 2.8 % | 5 | 2.6 % | 1.1–6.0 % | 0.000 | OUI, en dessous |
+| Poppy, Keeper of the Hammer | 58 | 0.9 % | 1 | 1.7 % | 0.3–9.1 % | 0.028 | OUI, en dessous |
+| Orianna, Lady of Clockwork | 181 | 2.7 % | 3 | 1.7 % | 0.6–4.8 % | 0.000 | OUI, en dessous |
+| Mel, Soul's Reflection | 74 | 1.1 % | 1 | 1.4 % | 0.2–7.3 % | 0.006 | OUI, en dessous |
+| Ziggs, Hexplosives Expert | 78 | 1.2 % | 1 | 1.3 % | 0.2–6.9 % | 0.004 | OUI, en dessous |
+| Master Yi, Wuju Master | 81 | 1.2 % | 1 | 1.2 % | 0.2–6.7 % | 0.004 | OUI, en dessous |
+| Jarvan IV, Exemplar of Demacia | 90 | 1.3 % | 1 | 1.1 % | 0.2–6.0 % | 0.001 | OUI, en dessous |
+| Seraphine, Starry-Eyed Songstress | 141 | 2.1 % | 0 | 0.0 % | 0.0–2.7 % | 0.000 | OUI, en dessous |
+| Ivern, Green Father | 58 | 0.9 % | 0 | 0.0 % | 0.0–6.2 % | 0.004 | OUI, en dessous |
+| Ambessa, Matriarch of War | 43 | 0.6 % | 0 | 0.0 % | 0.0–8.2 % | 0.019 | OUI, en dessous |
+| K'Sante, Pride of Nazumah | 68 | 1.0 % | 0 | 0.0 % | 0.0–5.3 % | 0.002 | OUI, en dessous |
+| Shen, Eye of Twilight | 42 | 0.6 % | 0 | 0.0 % | 0.0–8.4 % | 0.019 | OUI, en dessous |
 
 ### Champ complet
 
 | Légende | Joueurs | Part | Coupe 10 % | Conversion | Titres | Tournois |
 |---|---:|---:|---:|---:|---:|---:|
-| Riven, The Exile | 983 | 19,14 % | 180 | 18,3 % | 9 | 23 |
-| Kennen, Heart of the Tempest | 479 | 9,33 % | 79 | 16,5 % | 5 | 23 |
-| Kai'Sa, Daughter of the Void | 466 | 9,07 % | 52 | 11,2 % | 1 | 23 |
-| Master Yi, Wuju Bladesman | 204 | 3,97 % | 17 | 8,3 % | 2 | 23 |
-| Vex, Gloomist | 192 | 3,74 % | 21 | 10,9 % | 2 | 21 |
-| Evelynn, Agony's Embrace | 179 | 3,49 % | 9 | 5,0 % | 0 | 22 |
-| Rek'sai, Void Burrower | 172 | 3,35 % | 18 | 10,5 % | 0 | 23 |
-| Rengar, Pridestalker | 151 | 2,94 % | 12 | 7,9 % | 0 | 22 |
-| Lillia, Bashful Bloom | 151 | 2,94 % | 18 | 11,9 % | 0 | 22 |
-| Mordekaiser, Iron Revenant | 142 | 2,77 % | 1 | 0,7 % | 0 | 20 |
-| Jayce, Defender of Tomorrow | 140 | 2,73 % | 17 | 12,1 % | 0 | 23 |
-| Akali, Rogue Assassin | 128 | 2,49 % | 11 | 8,6 % | 0 | 21 |
-| Orianna, Lady of Clockwork | 127 | 2,47 % | 2 | 1,6 % | 0 | 20 |
-| LeBlanc, Deceiver | 117 | 2,28 % | 10 | 8,5 % | 1 | 22 |
-| Seraphine, Starry-Eyed Songstress | 108 | 2,10 % | 0 | 0,0 % | 0 | 14 |
-| Nasus, Curator of the Sands | 106 | 2,06 % | 8 | 7,5 % | 0 | 21 |
-| Irelia, Blade Dancer | 101 | 1,97 % | 6 | 5,9 % | 1 | 21 |
-| Diana, Scorn of the Moon | 91 | 1,77 % | 12 | 13,2 % | 1 | 20 |
-| Ekko, Boy Who Shattered Time | 73 | 1,42 % | 3 | 4,1 % | 0 | 16 |
-| Jarvan IV, Exemplar of Demacia | 68 | 1,32 % | 1 | 1,5 % | 0 | 15 |
-| Ziggs, Hexplosives Expert | 65 | 1,27 % | 1 | 1,5 % | 0 | 18 |
-| Kha'Zix, Voidreaver | 64 | 1,25 % | 7 | 10,9 % | 1 | 17 |
-| Azir, Emperor of the Sands | 63 | 1,23 % | 3 | 4,8 % | 0 | 20 |
-| Pyke, Bloodharbor Ripper | 57 | 1,11 % | 4 | 7,0 % | 0 | 12 |
-| Master Yi, Wuju Master | 57 | 1,11 % | 1 | 1,8 % | 0 | 9 |
-| K'Sante, Pride of Nazumah | 52 | 1,01 % | 0 | 0,0 % | 0 | 13 |
-| Viktor, Herald of the Arcane | 45 | 0,88 % | 2 | 4,4 % | 0 | 17 |
-| Mel, Soul's Reflection | 43 | 0,84 % | 1 | 2,3 % | 0 | 9 |
-| Zed, Master of Shadows | 41 | 0,80 % | 0 | 0,0 % | 0 | 9 |
-| Jhin, Virtuoso | 41 | 0,80 % | 1 | 2,4 % | 0 | 5 |
-| Ivern, Green Father | 39 | 0,76 % | 0 | 0,0 % | 0 | 10 |
-| Vi, Piltover Enforcer | 39 | 0,76 % | 2 | 5,1 % | 0 | 4 |
-| Fiora, Grand Duelist | 37 | 0,72 % | 1 | 2,7 % | 0 | 17 |
-| Poppy, Keeper of the Hammer | 36 | 0,70 % | 1 | 2,8 % | 0 | 7 |
-| Sett, The Boss | 32 | 0,62 % | 5 | 15,6 % | 0 | 18 |
-| Ornn, Fire Below the Mountain | 30 | 0,58 % | 2 | 6,7 % | 0 | 16 |
-| Ambessa, Matriarch of War | 30 | 0,58 % | 0 | 0,0 % | 0 | 5 |
-| Shen, Eye of Twilight | 29 | 0,56 % | 0 | 0,0 % | 0 | 5 |
-| Volibear, Relentless Storm | 28 | 0,55 % | 0 | 0,0 % | 0 | 13 |
-| Renekton, Butcher of the Sands | 23 | 0,45 % | 0 | 0,0 % | 0 | 6 |
-| Ezreal, Prodigal Explorer | 18 | 0,35 % | 1 | 5,6 % | 0 | 11 |
-| Leona, Radiant Dawn | 14 | 0,27 % | 0 | 0,0 % | 0 | 8 |
-| Teemo, Swift Scout | 13 | 0,25 % | 1 | 7,7 % | 0 | 9 |
-| Rumble, Mechanized Menace | 13 | 0,25 % | 0 | 0,0 % | 0 | 9 |
-| Ahri, Nine-Tailed Fox | 11 | 0,21 % | 0 | 0,0 % | 0 | 8 |
-| Draven, Glorious Executioner | 8 | 0,16 % | 0 | 0,0 % | 0 | 6 |
-| Lucian, Purifier | 5 | 0,10 % | 0 | 0,0 % | 0 | 2 |
-| Miss Fortune, Bounty Hunter | 4 | 0,08 % | 1 | 25,0 % | 0 | 4 |
-| Lux, Lady of Luminosity | 4 | 0,08 % | 0 | 0,0 % | 0 | 4 |
-| Yasuo, Unforgiven | 4 | 0,08 % | 0 | 0,0 % | 0 | 4 |
-| Lee Sin, Blind Monk | 3 | 0,06 % | 1 | 33,3 % | 0 | 3 |
-| Darius, Hand of Noxus | 3 | 0,06 % | 0 | 0,0 % | 0 | 3 |
-| Sivir, Battle Mistress | 2 | 0,04 % | 0 | 0,0 % | 0 | 1 |
-| Jax, Grandmaster At Arms | 2 | 0,04 % | 0 | 0,0 % | 0 | 2 |
-| Jinx, Loose Cannon | 1 | 0,02 % | 0 | 0,0 % | 0 | 1 |
-| Annie, Dark Child | 1 | 0,02 % | 0 | 0,0 % | 0 | 1 |
+| Riven, The Exile | 1048 | 15,59 % | 185 | 17,7 % | 9 | 30 |
+| Kai'Sa, Daughter of the Void | 573 | 8,52 % | 62 | 10,8 % | 2 | 30 |
+| Kennen, Heart of the Tempest | 527 | 7,84 % | 91 | 17,3 % | 6 | 29 |
+| Vex, Gloomist | 290 | 4,31 % | 36 | 12,4 % | 2 | 28 |
+| Master Yi, Wuju Bladesman | 258 | 3,84 % | 25 | 9,7 % | 3 | 30 |
+| Evelynn, Agony's Embrace | 255 | 3,79 % | 20 | 7,8 % | 1 | 28 |
+| Lillia, Bashful Bloom | 226 | 3,36 % | 31 | 13,7 % | 1 | 29 |
+| Rengar, Pridestalker | 216 | 3,21 % | 22 | 10,2 % | 0 | 28 |
+| Rek'sai, Void Burrower | 205 | 3,05 % | 22 | 10,7 % | 0 | 29 |
+| Mordekaiser, Iron Revenant | 190 | 2,83 % | 5 | 2,6 % | 0 | 26 |
+| LeBlanc, Deceiver | 189 | 2,81 % | 19 | 10,1 % | 1 | 29 |
+| Nasus, Curator of the Sands | 186 | 2,77 % | 17 | 9,1 % | 1 | 28 |
+| Orianna, Lady of Clockwork | 181 | 2,69 % | 3 | 1,7 % | 0 | 27 |
+| Diana, Scorn of the Moon | 178 | 2,65 % | 23 | 12,9 % | 1 | 27 |
+| Jayce, Defender of Tomorrow | 167 | 2,48 % | 21 | 12,6 % | 0 | 30 |
+| Akali, Rogue Assassin | 165 | 2,45 % | 16 | 9,7 % | 0 | 28 |
+| Irelia, Blade Dancer | 146 | 2,17 % | 12 | 8,2 % | 1 | 28 |
+| Seraphine, Starry-Eyed Songstress | 141 | 2,10 % | 0 | 0,0 % | 0 | 19 |
+| Azir, Emperor of the Sands | 102 | 1,52 % | 7 | 6,9 % | 0 | 26 |
+| Kha'Zix, Voidreaver | 100 | 1,49 % | 9 | 9,0 % | 1 | 23 |
+| Ekko, Boy Who Shattered Time | 91 | 1,35 % | 3 | 3,3 % | 0 | 20 |
+| Jarvan IV, Exemplar of Demacia | 90 | 1,34 % | 1 | 1,1 % | 0 | 22 |
+| Pyke, Bloodharbor Ripper | 87 | 1,29 % | 4 | 4,6 % | 0 | 17 |
+| Master Yi, Wuju Master | 81 | 1,20 % | 1 | 1,2 % | 0 | 12 |
+| Ziggs, Hexplosives Expert | 78 | 1,16 % | 1 | 1,3 % | 0 | 23 |
+| Mel, Soul's Reflection | 74 | 1,10 % | 1 | 1,4 % | 0 | 13 |
+| K'Sante, Pride of Nazumah | 68 | 1,01 % | 0 | 0,0 % | 0 | 16 |
+| Jhin, Virtuoso | 64 | 0,95 % | 2 | 3,1 % | 0 | 9 |
+| Vi, Piltover Enforcer | 62 | 0,92 % | 2 | 3,2 % | 0 | 8 |
+| Zed, Master of Shadows | 60 | 0,89 % | 2 | 3,3 % | 0 | 12 |
+| Viktor, Herald of the Arcane | 58 | 0,86 % | 2 | 3,4 % | 0 | 22 |
+| Poppy, Keeper of the Hammer | 58 | 0,86 % | 1 | 1,7 % | 0 | 9 |
+| Ivern, Green Father | 58 | 0,86 % | 0 | 0,0 % | 0 | 14 |
+| Sett, The Boss | 54 | 0,80 % | 10 | 18,5 % | 0 | 25 |
+| Fiora, Grand Duelist | 54 | 0,80 % | 3 | 5,6 % | 0 | 22 |
+| Ornn, Fire Below the Mountain | 50 | 0,74 % | 5 | 10,0 % | 1 | 23 |
+| Ambessa, Matriarch of War | 43 | 0,64 % | 0 | 0,0 % | 0 | 8 |
+| Shen, Eye of Twilight | 42 | 0,62 % | 0 | 0,0 % | 0 | 9 |
+| Renekton, Butcher of the Sands | 37 | 0,55 % | 0 | 0,0 % | 0 | 9 |
+| Ezreal, Prodigal Explorer | 34 | 0,51 % | 2 | 5,9 % | 0 | 17 |
+| Volibear, Relentless Storm | 34 | 0,51 % | 0 | 0,0 % | 0 | 18 |
+| Leona, Radiant Dawn | 15 | 0,22 % | 0 | 0,0 % | 0 | 9 |
+| Teemo, Swift Scout | 13 | 0,19 % | 1 | 7,7 % | 0 | 9 |
+| Draven, Glorious Executioner | 13 | 0,19 % | 1 | 7,7 % | 0 | 10 |
+| Rumble, Mechanized Menace | 13 | 0,19 % | 0 | 0,0 % | 0 | 9 |
+| Ahri, Nine-Tailed Fox | 13 | 0,19 % | 1 | 7,7 % | 0 | 10 |
+| Lucian, Purifier | 5 | 0,07 % | 0 | 0,0 % | 0 | 2 |
+| Lux, Lady of Luminosity | 5 | 0,07 % | 0 | 0,0 % | 0 | 5 |
+| Yasuo, Unforgiven | 5 | 0,07 % | 0 | 0,0 % | 0 | 5 |
+| Miss Fortune, Bounty Hunter | 4 | 0,06 % | 1 | 25,0 % | 0 | 4 |
+| Annie, Dark Child | 4 | 0,06 % | 2 | 50,0 % | 0 | 4 |
+| Lee Sin, Blind Monk | 3 | 0,04 % | 1 | 33,3 % | 0 | 3 |
+| Sivir, Battle Mistress | 3 | 0,04 % | 0 | 0,0 % | 0 | 2 |
+| Darius, Hand of Noxus | 3 | 0,04 % | 0 | 0,0 % | 0 | 3 |
+| Jax, Grandmaster At Arms | 2 | 0,03 % | 0 | 0,0 % | 0 | 2 |
+| Jinx, Loose Cannon | 1 | 0,01 % | 0 | 0,0 % | 0 | 1 |
 
-Total : **5 135 joueurs classés, 512 places dans la coupe des 10 %, 23 titres**. Conversion moyenne du format : **10,0 %**.
+Total : **6 722 joueurs classés, 673 places dans la coupe des 10 %, 30 titres**. Conversion moyenne du format : **10,0 %**.
 
 ### Ce qui se détache
 
-Deux écarts au-dessus de la moyenne (9,97 %) tiennent un test binomial bilatéral, et les deux sont nets :
+Deux écarts au-dessus de la moyenne (10,01 %) tiennent un test binomial bilatéral, les mêmes que le 22 novembre :
 
-- **Riven, The Exile** : 983 joueurs, 19,1 % du champ, 18,3 % de conversion, p < 0,001. La Légende la plus jouée, et la meilleure conversion parmi les 30 qui passent le seuil. Neuf titres : les Showdowns de Sacramento et d'Orlando, l'Invitational de Houston et les City Challenge de Suzhou, de Pékin, de Guangzhou (1er et 15 novembre) et de Shenzhen (31 octobre et 14 novembre). Quatre places du Top 8 à Orlando, dont les deux premières, quatre au Regional Championship d'Europe, deux à Ningbo (troisième et huitième).
-- **Kennen, Heart of the Tempest** : 479 joueurs, 16,5 %, p < 0,001. Il tenait le test de justesse le 18 (p = 0,025) ; Ningbo l'installe. Cinq titres : le Regional Open de Ningbo, où il prend trois places du Top 8, le Regional Championship d'Europe, et les City Challenge de Chengdu (7 novembre), de Nanjing (14 novembre) et de Shanghai (15 novembre).
+- **Riven, The Exile** : 1 048 joueurs, 15,6 % du champ, 17,7 % de conversion, p < 0,001. La Légende la plus jouée du set. Neuf titres, tous avant le ban : les Showdowns de Sacramento et d'Orlando, l'Invitational de Houston et les City Challenge de Suzhou, de Pékin, de Guangzhou (1er et 15 novembre) et de Shenzhen (31 octobre et 14 novembre). Après le ban, 45 joueurs sur 1 489 et deux places en coupe.
+- **Kennen, Heart of the Tempest** : 527 joueurs, 17,3 %, p < 0,001. Six titres : le Regional Open de Ningbo et son épreuve annexe A, le Regional Championship d'Europe, et les City Challenge de Chengdu (7 novembre), de Nanjing (14 novembre) et de Shanghai (15 novembre). Après le ban, 38 joueurs et huit places en coupe (21,1 %), sans titre.
 
-Neuf écarts en dessous parmi les Légendes au-dessus du seuil : **Mordekaiser** (142 joueurs, une place en coupe, p < 0,001), **Seraphine** (108 joueurs, aucune place en coupe, p < 0,001), **Orianna** (127 joueurs, 1,6 %, p < 0,001), **Evelynn**, qui y revient (179 joueurs, 5,0 %, p = 0,024), **K'Sante** (52, aucune place en coupe, p = 0,009), **Jarvan IV** (68, p = 0,013), **Ziggs** (65, p = 0,020), **Zed** (41, aucune place en coupe, p = 0,031) et **Master Yi, Wuju Master** (57, p = 0,042). Sous le seuil de 40, **Ivern** (39 joueurs, aucune place en coupe, p = 0,030) tient aussi le test.
+Treize écarts en dessous parmi les Légendes au-dessus du seuil : **Seraphine** (141 joueurs, aucune place en coupe, p < 0,001), **Orianna** (181, 1,7 %, p < 0,001), **Mordekaiser** (190, 2,6 %, p < 0,001), **Jarvan IV** (90, p = 0,001), **K'Sante** (68, aucune place en coupe, p = 0,002), **Ziggs** (78, p = 0,004), **Master Yi, Wuju Master** (81, p = 0,004), **Ivern** (58, aucune place en coupe, p = 0,004), **Mel** (74, p = 0,006), **Ambessa** et **Shen** (43 et 42, aucune place en coupe, p = 0,019), **Poppy** (58, p = 0,028) et **Ekko** (91, 3,3 %, p = 0,034). **Evelynn et Zed en sortent** : Evelynn gagne Manille et remonte à 7,8 % (p = 0,30), Zed est à 3,3 % sur 60 joueurs (p = 0,087).
 
-**Le reste ne tient pas le test** : Diana 13,2 % sur 91 joueurs (p = 0,29), Jayce 12,1 % sur 140, Lillia 11,9 % sur 151, Kai'Sa 11,2 % sur 466, Kha'Zix et Vex 10,9 % sur 64 et 192, Rek'Sai 10,5 % sur 172, Akali 8,6 % sur 128, LeBlanc 8,5 % sur 117, Master Yi, Wuju Bladesman 8,3 % sur 204, Rengar 7,9 % sur 151. Depuis le 18 novembre, Lillia (deuxième à Ningbo) et Kha'Zix (troisième à Orlando, quatrième à Ningbo) montent ; Rengar et LeBlanc passent sous la moyenne.
+**Le reste ne tient pas le test** : Lillia 13,7 % sur 226 joueurs (p = 0,075), Diana 12,9 % sur 178, Jayce 12,6 % sur 167, Vex 12,4 % sur 290, Kai'Sa 10,8 % sur 573, Rek'Sai 10,7 % sur 205, Rengar 10,2 % sur 216, LeBlanc 10,1 % sur 189, Akali et Master Yi, Wuju Bladesman 9,7 %, Nasus 9,1 %, Kha'Zix 9,0 % sur 100. Depuis le 22 novembre, Lillia, Vex, Rengar, LeBlanc et Nasus montent, portés par les tournois d'après le ban ; Kha'Zix redescend sous la moyenne.
 
 **Les titres ne suivent pas toujours les chiffres** :
 
-- **Master Yi, Wuju Bladesman** gagne les deux City Challenge de Shanghai, du 1er et du 7 novembre, finit sixième à Ningbo, et convertit sous la moyenne.
+- **Master Yi, Wuju Bladesman** gagne trois City Challenge (Shanghai le 1er et le 7 novembre, Guangzhou le 29), finit sixième à Ningbo, et convertit sous la moyenne.
 - **Vex** gagne deux City Challenge, Fuzhou le 31 octobre et Guangzhou le 8 novembre.
-- **Diana** gagne le Showdown de Melbourne. 91 joueurs, 13,2 %, et l'écart ne tient pas le test. Son A vient d'une lecture.
-- **Kai'Sa** gagne la City Challenge de Pékin du 8 novembre, finit quatrième à Orlando et cinquième à Stuttgart. **LeBlanc** gagne celle de Wuhan du 8 novembre.
-- **Kha'Zix** gagne la City Challenge de Hangzhou du 7 novembre. 64 joueurs, 10,9 %, et toujours en C.
-- **Irelia** gagne celle de Shenyang, alors qu'elle ne convertit qu'à 5,9 % sur 101 joueurs (p = 0,24).
+- **Diana** gagne le Showdown de Melbourne. 178 joueurs, 12,9 %, et l'écart ne tient pas le test. Son A vient d'une lecture.
+- **Kai'Sa** gagne les City Challenge de Pékin du 8 et du 29 novembre, finit quatrième à Orlando et cinquième à Stuttgart. **LeBlanc** gagne celle de Wuhan du 8 novembre.
+- **Kha'Zix** gagne la City Challenge de Hangzhou du 7 novembre. 100 joueurs, 9,0 %, et toujours en C.
+- **Irelia** gagne celle de Shenyang, alors qu'elle ne convertit qu'à 8,2 % sur 146 joueurs (p = 0,58).
+- Après le ban, **Ornn** gagne Budapest (50 joueurs sur le set, 10,0 %), **Nasus** Shanghai le 28 novembre, **Lillia** Chengdu le 29.
 
-**Ce qui bouge par rapport à Vendetta**, en part de champ : Riven entre à 19,1 %. Irelia passe de 8,1 % à 2,0 %, Jayce de 5,1 % à 2,7 %, Master Yi, Wuju Bladesman de 7,8 % à 4,0 %. Kai'Sa monte de 3,2 % à 9,1 %. Kennen reste haut, de 9,9 % à 9,3 %.
+**Ce qui bouge par rapport à Vendetta**, en part de champ : Riven entre à 15,6 %. Irelia passe de 8,1 % à 2,2 %, Jayce de 5,1 % à 2,5 %, Master Yi, Wuju Bladesman de 7,8 % à 3,8 %. Kai'Sa monte de 3,2 % à 8,5 %. Kennen baisse de 9,9 % à 7,8 %.
 
-**Trop peu pour conclure** : Sett place 5 joueurs sur 32 en coupe (15,6 %), sans que l'écart tienne le test (p = 0,24). Pyke en place 4 sur 57 (7,0 %). Ce ne sont pas des signaux : Sett est en A par ses voisins de conversion, pas par un écart établi.
+**Trop peu pour conclure** : Sett place 10 joueurs sur 54 en coupe (18,5 %), la meilleure conversion du set, sans que l'écart tienne le test (p = 0,064). Pyke en place 4 sur 87 (4,6 %).
+
+### Après le ban : six tournois, 1 489 joueurs
+
+> Compté sur le corpus Radiance (`chargerCorpus` de `scripts/corpus-tournois.ts`), réduit aux tournois datés du 23 novembre ou après : Manille, Budapest et les City Challenge de Shanghai (28 novembre), de Pékin, de Guangzhou et de Chengdu (29 novembre). 151 places en coupe, conversion moyenne 10,1 %. Aucun script du dépôt ne sort encore ce tableau. Il est trop petit pour le test binomial : il se lit comme une tendance, pas comme un verdict.
+
+| Légende | Joueurs | Part | Coupe | Conv. |
+|---|---:|---:|---:|---:|
+| Vex, Gloomist | 95 | 6,4 % | 15 | 15,8 % |
+| Kai'Sa, Daughter of the Void | 85 | 5,7 % | 8 | 9,4 % |
+| Diana, Scorn of the Moon | 84 | 5,6 % | 11 | 13,1 % |
+| Nasus, Curator of the Sands | 77 | 5,2 % | 9 | 11,7 % |
+| Lillia, Bashful Bloom | 74 | 5,0 % | 13 | 17,6 % |
+| Evelynn, Agony's Embrace | 73 | 4,9 % | 11 | 15,1 % |
+| LeBlanc, Deceiver | 69 | 4,6 % | 9 | 13,0 % |
+| Rengar, Pridestalker | 63 | 4,2 % | 10 | 15,9 % |
+| Orianna, Lady of Clockwork | 52 | 3,5 % | 1 | 1,9 % |
+| Master Yi, Wuju Bladesman | 50 | 3,4 % | 7 | 14,0 % |
+| Mordekaiser, Iron Revenant | 48 | 3,2 % | 4 | 8,3 % |
+| Riven, The Exile | 45 | 3,0 % | 2 | 4,4 % |
+| Irelia, Blade Dancer | 41 | 2,8 % | 6 | 14,6 % |
+| Azir, Emperor of the Sands | 39 | 2,6 % | 4 | 10,3 % |
+| Kennen, Heart of the Tempest | 38 | 2,6 % | 8 | 21,1 % |
+| Akali, Rogue Assassin | 36 | 2,4 % | 5 | 13,9 % |
+| Kha'Zix, Voidreaver | 34 | 2,3 % | 2 | 5,9 % |
+| Rek'sai, Void Burrower | 33 | 2,2 % | 4 | 12,1 % |
+| Seraphine, Starry-Eyed Songstress | 32 | 2,1 % | 0 | 0,0 % |
+| Mel, Soul's Reflection | 30 | 2,0 % | 0 | 0,0 % |
+
+- **Riven s'effondre** : 15,6 % du champ sur tout le set, 3,0 % après le ban, et deux places en coupe sur 45 joueurs. Riven, Broken Blade est dans la liste du 23 novembre.
+- **Le champ s'étale** : aucune Légende ne dépasse 6,4 % (Vex). Les six titres vont à six Légendes : Evelynn (Manille), Ornn (Budapest), Nasus (Shanghai), Master Yi, Wuju Bladesman (Guangzhou), Lillia (Chengdu) et Kai'Sa (Pékin).
+- **Kennen garde sa conversion** (8 sur 38), mais deux fois moins de joueurs le prennent : 2,6 % du champ, contre 7,8 % sur tout le set.
+- **Orianna, Seraphine et Mel restent au plancher**, avec une place en coupe à elles trois sur 114 joueurs.
 
 Les cartes de ces Légendes, les cores et les neuf Légendes nouvelles (domaines, archétype, terrains) sont dans `DECKBUILDING-RULES.md`.
 
 ### Tier list en ligne
 
-36 Légendes, celles vues au moins 15 fois au 18 novembre, rangées par conversion dans chaque lettre (`scripts/tier-tables.ts`). Règle du 7 novembre, appliquée par Allan à tout le tableau le 10 : S pour un écart établi au-dessus, la lettre des voisins de conversion pour le reste. Le 22 novembre, les chiffres sont refaits et **les lettres ne bougent pas**. Lectures qui attendent Allan :
+36 Légendes, celles vues au moins 15 fois au 18 novembre, rangées par conversion dans chaque lettre (`scripts/tier-tables.ts`). Règle du 7 novembre, appliquée par Allan à tout le tableau le 10 : S pour un écart établi au-dessus, la lettre des voisins de conversion pour le reste. **Depuis le 30 novembre, c'est la tier list d'avant le ban** (consigne d'Allan) : ses lettres et ses commentaires restent ceux du 22 novembre, et celle d'après le ban s'écrira à part. `maj:stats` relève 36 chiffres périmés dans ses commentaires (Riven 983 joueurs pour 1 048 au corpus, Diana 91 pour 178), laissés tels quels. Les chiffres affichés en ligne, eux, sortent du corpus entier, tournois d'après le ban compris. Lectures du 22 novembre qui attendaient Allan :
 
 - **LeBlanc** est en A à 8,5 %, sous la moyenne et sous six Légendes de B.
 - **Kha'Zix** est en C à 10,9 %, au niveau de Vex (B).
@@ -181,11 +227,15 @@ Les cartes de ces Légendes, les cores et les neuf Légendes nouvelles (domaines
 |---|---:|---:|---|---:|
 | S5 Ningbo Regional Open (2026-11-21) | 1258 | 126 | Kennen, Heart of the Tempest | 1204 |
 | Riftbound Showdown Sacramento (2026-10-24) | 719 | 72 | Riven, The Exile | 706 |
+| Riftbound Showdown Budapest (2026-11-28) | 536 | 54 | Ornn, Fire Below the Mountain | 67 |
 | Riftbound Showdown Orlando (2026-11-01) | 526 | 53 | Riven, The Exile | 43 |
+| Riftbound Showdown Manila (2026-11-27) | 497 | 50 | Evelynn, Agony's Embrace | 489 |
 | Europe Regional Championship | 309 | 31 | Kennen, Heart of the Tempest | 57 |
 | Riftbound Showdown Melbourne (2026-10-23) | 239 | 24 | Diana, Scorn of the Moon | 24 |
 | S5 Shanghai City Challenge (2026-11-15) | 127 | 13 | Kennen, Heart of the Tempest | 125 |
+| S5 Guangzhou City Challenge (2026-11-29) | 126 | 13 | Master Yi, Wuju Bladesman | 124 |
 | S5 Shanghai City Challenge (2026-11-01) | 125 | 13 | Master Yi, Wuju Bladesman | 122 |
+| S5 Shanghai City Challenge (2026-11-28) | 125 | 13 | Nasus, Curator of the Sands | 121 |
 | S5 Guangzhou City Challenge (2026-11-08) | 124 | 12 | Vex, Gloomist | 121 |
 | S5 Shanghai City Challenge (2026-11-07) | 124 | 12 | Master Yi, Wuju Bladesman | 119 |
 | S5 Suzhou City Challenge (2026-10-31) | 124 | 12 | Riven, The Exile | 121 |
@@ -198,14 +248,17 @@ Les cartes de ces Légendes, les cores et les neuf Légendes nouvelles (domaines
 | S5 Wuhan City Challenge (2026-11-08) | 120 | 12 | LeBlanc, Deceiver | 116 |
 | S5 Chengdu City Challenge (2026-11-07) | 118 | 12 | Kennen, Heart of the Tempest | 116 |
 | S5 Fuzhou City Challenge (2026-10-31) | 113 | 11 | Vex, Gloomist | 107 |
+| S5 Chengdu City Challenge (2026-11-29) | 105 | 11 | Lillia, Bashful Bloom | 102 |
 | S5 Guangzhou City Challenge (2026-11-15) | 102 | 10 | Riven, The Exile | 100 |
 | S5 Nanjing City Challenge (2026-11-14) | 102 | 10 | Kennen, Heart of the Tempest | 98 |
+| S5 Beijing City Challenge (2026-11-29) | 100 | 10 | Kai'Sa, Daughter of the Void | 95 |
 | S5 Shenyang City Challenge (2026-10-31) | 100 | 10 | Irelia, Blade Dancer | 95 |
+| S5 Ningbo Regional Open Side Event A (2026-11-22) | 98 | 10 | Kennen, Heart of the Tempest | 98 |
 | CCS Houston Riftbound Invitational (2026-11-14) | 70 | 7 | Riven, The Exile | 70 |
 
 ### Ce qui manque
 
-Les mots-clés de Radiance ne sont pas dans ce doc : la section « Mots-clés » plus bas s'arrête à Vendetta. Aucun VOD Radiance n'est analysé non plus. Les listes du Regional Championship d'Europe ont été relevées de nouveau le 19 novembre : 245 sur 302 restent incomplètes chez riftdecks, deux listes nouvelles en sont sorties. hexgate relaie aussi dix tournois américains, européens et en ligne de Vendetta (319 à 328), pas importés : Barcelone, Singapour et Los Angeles sont déjà en base par riftdecks, et la règle des tournois en ligne n'est pas posée.
+Les mots-clés de Radiance ne sont pas dans ce doc : la section « Mots-clés » plus bas s'arrête à Vendetta. Aucun VOD Radiance n'est analysé non plus. Les listes du Regional Championship d'Europe ont été relevées de nouveau le 19 novembre : 245 sur 302 restent incomplètes chez riftdecks, deux listes nouvelles en sont sorties. hexgate relaie aussi dix tournois américains, européens et en ligne de Vendetta (319 à 328), pas importés : Barcelone, Singapour et Los Angeles sont déjà en base par riftdecks, et la règle des tournois en ligne n'est pas posée. hexgate relaie aussi Manille (343) et Budapest (345), entrés par riftdecks. Les cartes de 469 listes de Budapest restent à relever : Cloudflare les cachait le 30 novembre.
 
 ## Vendetta (S4), le set précédent — refait le 17 octobre 2026 sur **15 642 joueurs classés**
 
@@ -535,9 +588,9 @@ Rendus côté site dans `/guides/glossaire`. PDF des règles : voir `data/meta-r
 - **Can't beats Can** : les effets interdisant > les effets autorisant
 - Source : `data/meta-reports/riftbound-rules-rgpub.pdf` (98 pages)
 
-## 2. Tier lists par set — Radiance et cumul refaits le 22 novembre 2026
+## 2. Tier lists par set — Radiance et cumul refaits le 30 novembre 2026
 
-> Les cinq sets et le cumul toutes ères sont calculés sur **le même corpus** : 51 114 joueurs classés sur 161 tournois, dont 80 au classement complet scrapé. Radiance 5 135, Vendetta 15 642, Unleashed 13 979, Spiritforged 9 685, Origines 6 673. Radiance et Vendetta ont leur section en tête de ce doc.
+> Les cinq sets et le cumul toutes ères sont calculés sur **le même corpus** : 52 701 joueurs classés sur 168 tournois, dont 87 au classement complet scrapé. Radiance 6 722, Vendetta 15 642, Unleashed 13 979, Spiritforged 9 685, Origines 6 673. Radiance et Vendetta ont leur section en tête de ce doc.
 >
 > Ces chiffres sortent de `npm run maj:stats` et des scripts cités ici, jamais d'un calcul à la main. Leur report dans ce doc se fait à la main, à chaque tournoi importé (`AGENTS.md`). Le corpus partagé est `scripts/corpus-tournois.ts` : les joueurs CLASSÉS, pas les decklists publiées.
 >
@@ -691,68 +744,68 @@ Les titres, toutes sources confondues : Irelia 9, Master Yi Wuju Bladesman 7, Di
 | Renata Glasc, Chem-Baroness | 107 | 0.8 % | 0 | 0.0 % | 0.0–3.5 % | 0.000 | OUI, en dessous |
 | Rumble, Mechanized Menace | 108 | 0.8 % | 0 | 0.0 % | 0.0–3.4 % | 0.000 | OUI, en dessous |
 
-### Toutes ères confondues — refait le 22 novembre 2026 sur **51 114 joueurs classés**
+### Toutes ères confondues — refait le 30 novembre 2026 sur **52 701 joueurs classés**
 
-> 161 tournois d'Origines à Radiance, dont 80 au classement complet. Chiffres par `npx tsx scripts/tier-stats.mts tous 0.10 100`. Conversion moyenne : **10,1 %**.
+> 168 tournois d'Origines à Radiance, dont 87 au classement complet. Chiffres par `npx tsx scripts/tier-stats.mts tous 0.10 100`. Conversion moyenne : **10,1 %**.
 >
 > **Lire ce classement pour ce qu'il est** : un cumul de cinq formats qui n'ont ni la même liste de cartes ni les mêmes bans. Une Légende n'a pas la même puissance dans chacun, et une moyenne sur cinq ères ne remplace pas la tier list du format en cours. Pour jouer aujourd'hui, c'est la section Radiance qui compte.
 
 | Légende | Joueurs | Part | Coupe | Conv. | IC 95 % | p | Écart établi |
 |---|---:|---:|---:|---:|---|---:|---|
-| Riven, The Exile | 983 | 1.9 % | 180 | 18.3 % | 16.0–20.9 % | 0.000 | OUI, au-dessus |
-| Kennen, Heart of the Tempest | 2026 | 4.0 % | 370 | 18.3 % | 16.6–20.0 % | 0.000 | OUI, au-dessus |
-| Draven, Glorious Executioner | 2419 | 4.7 % | 381 | 15.8 % | 14.4–17.3 % | 0.000 | OUI, au-dessus |
-| Irelia, Blade Dancer | 3721 | 7.3 % | 527 | 14.2 % | 13.1–15.3 % | 0.000 | OUI, au-dessus |
-| Master Yi, Wuju Bladesman | 4832 | 9.5 % | 661 | 13.7 % | 12.7–14.7 % | 0.000 | OUI, au-dessus |
-| Diana, Scorn of the Moon | 1656 | 3.2 % | 206 | 12.4 % | 10.9–14.1 % | 0.002 | OUI, au-dessus |
-| Annie, Dark Child | 772 | 1.5 % | 95 | 12.3 % | 10.2–14.8 % | 0.048 | OUI, au-dessus |
-| LeBlanc, Deceiver | 1654 | 3.2 % | 199 | 12.0 % | 10.6–13.7 % | 0.011 | OUI, au-dessus |
-| Kai'Sa, Daughter of the Void | 4313 | 8.4 % | 503 | 11.7 % | 10.7–12.7 % | 0.001 | OUI, au-dessus |
-| Rengar, Pridestalker | 1101 | 2.2 % | 126 | 11.4 % | 9.7–13.5 % | 0.147 | non, bruit |
-| Sivir, Battle Mistress | 760 | 1.5 % | 85 | 11.2 % | 9.1–13.6 % | 0.335 | non, bruit |
+| Kennen, Heart of the Tempest | 2074 | 3.9 % | 382 | 18.4 % | 16.8–20.1 % | 0.000 | OUI, au-dessus |
+| Riven, The Exile | 1048 | 2.0 % | 185 | 17.7 % | 15.5–20.1 % | 0.000 | OUI, au-dessus |
+| Draven, Glorious Executioner | 2424 | 4.6 % | 382 | 15.8 % | 14.4–17.3 % | 0.000 | OUI, au-dessus |
+| Irelia, Blade Dancer | 3766 | 7.1 % | 533 | 14.2 % | 13.1–15.3 % | 0.000 | OUI, au-dessus |
+| Master Yi, Wuju Bladesman | 4886 | 9.3 % | 669 | 13.7 % | 12.8–14.7 % | 0.000 | OUI, au-dessus |
+| Annie, Dark Child | 775 | 1.5 % | 97 | 12.5 % | 10.4–15.0 % | 0.032 | OUI, au-dessus |
+| Diana, Scorn of the Moon | 1743 | 3.3 % | 217 | 12.4 % | 11.0–14.1 % | 0.002 | OUI, au-dessus |
+| LeBlanc, Deceiver | 1726 | 3.3 % | 208 | 12.1 % | 10.6–13.7 % | 0.008 | OUI, au-dessus |
+| Rengar, Pridestalker | 1166 | 2.2 % | 136 | 11.7 % | 9.9–13.6 % | 0.080 | non, bruit |
+| Kai'Sa, Daughter of the Void | 4420 | 8.4 % | 513 | 11.6 % | 10.7–12.6 % | 0.001 | OUI, au-dessus |
+| Sivir, Battle Mistress | 761 | 1.4 % | 85 | 11.2 % | 9.1–13.6 % | 0.336 | non, bruit |
 | Darius, Hand of Noxus | 420 | 0.8 % | 46 | 11.0 % | 8.3–14.3 % | 0.570 | non, bruit |
-| Ezreal, Prodigal Explorer | 1096 | 2.1 % | 112 | 10.2 % | 8.6–12.2 % | 0.880 | non, bruit |
-| Azir, Emperor of the Sands | 1558 | 3.0 % | 156 | 10.0 % | 8.6–11.6 % | 0.966 | non, bruit |
-| Vex, Gloomist | 1184 | 2.3 % | 118 | 10.0 % | 8.4–11.8 % | 0.923 | non, bruit |
-| Kha'Zix, Voidreaver | 770 | 1.5 % | 76 | 9.9 % | 8.0–12.2 % | 0.905 | non, bruit |
-| Rek'sai, Void Burrower | 1262 | 2.5 % | 119 | 9.4 % | 7.9–11.2 % | 0.455 | non, bruit |
-| Viktor, Herald of the Arcane | 2068 | 4.0 % | 193 | 9.3 % | 8.2–10.7 % | 0.258 | non, bruit |
+| Vex, Gloomist | 1282 | 2.4 % | 133 | 10.4 % | 8.8–12.2 % | 0.746 | non, bruit |
+| Ezreal, Prodigal Explorer | 1112 | 2.1 % | 113 | 10.2 % | 8.5–12.1 % | 0.921 | non, bruit |
+| Azir, Emperor of the Sands | 1597 | 3.0 % | 160 | 10.0 % | 8.6–11.6 % | 0.967 | non, bruit |
+| Kha'Zix, Voidreaver | 806 | 1.5 % | 78 | 9.7 % | 7.8–11.9 % | 0.726 | non, bruit |
+| Rek'sai, Void Burrower | 1295 | 2.5 % | 123 | 9.5 % | 8.0–11.2 % | 0.518 | non, bruit |
+| Jayce, Defender of Tomorrow | 958 | 1.8 % | 90 | 9.4 % | 7.7–11.4 % | 0.520 | non, bruit |
+| Sett, The Boss | 920 | 1.7 % | 86 | 9.3 % | 7.6–11.4 % | 0.477 | non, bruit |
+| Lillia, Bashful Bloom | 1087 | 2.1 % | 101 | 9.3 % | 7.7–11.2 % | 0.393 | non, bruit |
+| Viktor, Herald of the Arcane | 2081 | 3.9 % | 193 | 9.3 % | 8.1–10.6 % | 0.216 | non, bruit |
 | Miss Fortune, Bounty Hunter | 929 | 1.8 % | 86 | 9.3 % | 7.6–11.3 % | 0.414 | non, bruit |
-| Jayce, Defender of Tomorrow | 931 | 1.8 % | 86 | 9.2 % | 7.5–11.3 % | 0.415 | non, bruit |
-| Sett, The Boss | 898 | 1.8 % | 81 | 9.0 % | 7.3–11.1 % | 0.319 | non, bruit |
-| Fiora, Grand Duelist | 1562 | 3.1 % | 140 | 9.0 % | 7.6–10.5 % | 0.142 | non, bruit |
-| Lillia, Bashful Bloom | 1012 | 2.0 % | 88 | 8.7 % | 7.1–10.6 % | 0.144 | non, bruit |
+| Fiora, Grand Duelist | 1579 | 3.0 % | 142 | 9.0 % | 7.7–10.5 % | 0.156 | non, bruit |
+| Akali, Rogue Assassin | 957 | 1.8 % | 76 | 7.9 % | 6.4–9.8 % | 0.028 | OUI, en dessous |
 | Lucian, Purifier | 585 | 1.1 % | 46 | 7.9 % | 5.9–10.3 % | 0.074 | non, bruit |
-| Akali, Rogue Assassin | 920 | 1.8 % | 71 | 7.7 % | 6.2–9.6 % | 0.016 | OUI, en dessous |
-| Teemo, Swift Scout | 743 | 1.5 % | 51 | 6.9 % | 5.3–8.9 % | 0.003 | OUI, en dessous |
-| Lux, Lady of Luminosity | 473 | 0.9 % | 32 | 6.8 % | 4.8–9.4 % | 0.014 | OUI, en dessous |
-| Nasus, Curator of the Sands | 625 | 1.2 % | 37 | 5.9 % | 4.3–8.1 % | 0.000 | OUI, en dessous |
-| Ornn, Fire Below the Mountain | 939 | 1.8 % | 54 | 5.8 % | 4.4–7.4 % | 0.000 | OUI, en dessous |
-| Pyke, Bloodharbor Ripper | 619 | 1.2 % | 33 | 5.3 % | 3.8–7.4 % | 0.000 | OUI, en dessous |
-| Evelynn, Agony's Embrace | 179 | 0.4 % | 9 | 5.0 % | 2.7–9.3 % | 0.025 | OUI, en dessous |
+| Evelynn, Agony's Embrace | 255 | 0.5 % | 20 | 7.8 % | 5.1–11.8 % | 0.254 | non, bruit |
+| Teemo, Swift Scout | 743 | 1.4 % | 51 | 6.9 % | 5.3–8.9 % | 0.003 | OUI, en dessous |
+| Lux, Lady of Luminosity | 474 | 0.9 % | 32 | 6.8 % | 4.8–9.4 % | 0.014 | OUI, en dessous |
+| Nasus, Curator of the Sands | 705 | 1.3 % | 46 | 6.5 % | 4.9–8.6 % | 0.001 | OUI, en dessous |
+| Ornn, Fire Below the Mountain | 959 | 1.8 % | 57 | 5.9 % | 4.6–7.6 % | 0.000 | OUI, en dessous |
+| Pyke, Bloodharbor Ripper | 649 | 1.2 % | 33 | 5.1 % | 3.6–7.1 % | 0.000 | OUI, en dessous |
 | Lee Sin, Blind Monk | 380 | 0.7 % | 16 | 4.2 % | 2.6–6.7 % | 0.000 | OUI, en dessous |
-| Ahri, Nine-Tailed Fox | 832 | 1.6 % | 33 | 4.0 % | 2.8–5.5 % | 0.000 | OUI, en dessous |
+| Ahri, Nine-Tailed Fox | 834 | 1.6 % | 34 | 4.1 % | 2.9–5.6 % | 0.000 | OUI, en dessous |
 | Jax, Grandmaster At Arms | 456 | 0.9 % | 18 | 3.9 % | 2.5–6.2 % | 0.000 | OUI, en dessous |
-| Poppy, Keeper of the Hammer | 305 | 0.6 % | 12 | 3.9 % | 2.3–6.8 % | 0.000 | OUI, en dessous |
-| Volibear, Relentless Storm | 437 | 0.9 % | 15 | 3.4 % | 2.1–5.6 % | 0.000 | OUI, en dessous |
-| Vi, Piltover Enforcer | 379 | 0.7 % | 12 | 3.2 % | 1.8–5.5 % | 0.000 | OUI, en dessous |
-| Master Yi, Wuju Master | 391 | 0.8 % | 12 | 3.1 % | 1.8–5.3 % | 0.000 | OUI, en dessous |
-| Jhin, Virtuoso | 399 | 0.8 % | 12 | 3.0 % | 1.7–5.2 % | 0.000 | OUI, en dessous |
-| Mel, Soul's Reflection | 277 | 0.5 % | 8 | 2.9 % | 1.5–5.6 % | 0.000 | OUI, en dessous |
-| Yasuo, Unforgiven | 527 | 1.0 % | 15 | 2.8 % | 1.7–4.6 % | 0.000 | OUI, en dessous |
+| Poppy, Keeper of the Hammer | 327 | 0.6 % | 12 | 3.7 % | 2.1–6.3 % | 0.000 | OUI, en dessous |
+| Volibear, Relentless Storm | 443 | 0.8 % | 15 | 3.4 % | 2.1–5.5 % | 0.000 | OUI, en dessous |
+| Jhin, Virtuoso | 422 | 0.8 % | 13 | 3.1 % | 1.8–5.2 % | 0.000 | OUI, en dessous |
+| Vi, Piltover Enforcer | 402 | 0.8 % | 12 | 3.0 % | 1.7–5.1 % | 0.000 | OUI, en dessous |
+| Master Yi, Wuju Master | 415 | 0.8 % | 12 | 2.9 % | 1.7–5.0 % | 0.000 | OUI, en dessous |
+| Yasuo, Unforgiven | 528 | 1.0 % | 15 | 2.8 % | 1.7–4.6 % | 0.000 | OUI, en dessous |
+| Mordekaiser, Iron Revenant | 190 | 0.4 % | 5 | 2.6 % | 1.1–6.0 % | 0.000 | OUI, en dessous |
+| Mel, Soul's Reflection | 308 | 0.6 % | 8 | 2.6 % | 1.3–5.0 % | 0.000 | OUI, en dessous |
 | Jinx, Loose Cannon | 457 | 0.9 % | 11 | 2.4 % | 1.3–4.3 % | 0.000 | OUI, en dessous |
-| Renekton, Butcher of the Sands | 120 | 0.2 % | 2 | 1.7 % | 0.5–5.9 % | 0.001 | OUI, en dessous |
-| Orianna, Lady of Clockwork | 127 | 0.2 % | 2 | 1.6 % | 0.4–5.6 % | 0.000 | OUI, en dessous |
-| Zed, Master of Shadows | 211 | 0.4 % | 3 | 1.4 % | 0.5–4.1 % | 0.000 | OUI, en dessous |
-| Leona, Radiant Dawn | 505 | 1.0 % | 7 | 1.4 % | 0.7–2.8 % | 0.000 | OUI, en dessous |
-| Ivern, Green Father | 363 | 0.7 % | 4 | 1.1 % | 0.4–2.8 % | 0.000 | OUI, en dessous |
+| Zed, Master of Shadows | 230 | 0.4 % | 5 | 2.2 % | 0.9–5.0 % | 0.000 | OUI, en dessous |
+| Orianna, Lady of Clockwork | 181 | 0.3 % | 3 | 1.7 % | 0.6–4.8 % | 0.000 | OUI, en dessous |
+| Renekton, Butcher of the Sands | 134 | 0.3 % | 2 | 1.5 % | 0.4–5.3 % | 0.000 | OUI, en dessous |
+| Leona, Radiant Dawn | 506 | 1.0 % | 7 | 1.4 % | 0.7–2.8 % | 0.000 | OUI, en dessous |
+| Ivern, Green Father | 382 | 0.7 % | 4 | 1.0 % | 0.4–2.7 % | 0.000 | OUI, en dessous |
 | Rumble, Mechanized Menace | 478 | 0.9 % | 5 | 1.0 % | 0.4–2.4 % | 0.000 | OUI, en dessous |
 | Garen, Might of Demacia | 213 | 0.4 % | 2 | 0.9 % | 0.3–3.4 % | 0.000 | OUI, en dessous |
-| Mordekaiser, Iron Revenant | 142 | 0.3 % | 1 | 0.7 % | 0.1–3.9 % | 0.000 | OUI, en dessous |
-| Ambessa, Matriarch of War | 213 | 0.4 % | 1 | 0.5 % | 0.1–2.6 % | 0.000 | OUI, en dessous |
-| Renata Glasc, Chem-Baroness | 338 | 0.7 % | 0 | 0.0 % | 0.0–1.1 % | 0.000 | OUI, en dessous |
-| Shen, Eye of Twilight | 188 | 0.4 % | 0 | 0.0 % | 0.0–2.0 % | 0.000 | OUI, en dessous |
-| Seraphine, Starry-Eyed Songstress | 108 | 0.2 % | 0 | 0.0 % | 0.0–3.4 % | 0.000 | OUI, en dessous |
+| Ambessa, Matriarch of War | 226 | 0.4 % | 1 | 0.4 % | 0.1–2.5 % | 0.000 | OUI, en dessous |
+| Renata Glasc, Chem-Baroness | 338 | 0.6 % | 0 | 0.0 % | 0.0–1.1 % | 0.000 | OUI, en dessous |
+| Shen, Eye of Twilight | 201 | 0.4 % | 0 | 0.0 % | 0.0–1.9 % | 0.000 | OUI, en dessous |
+| Seraphine, Starry-Eyed Songstress | 141 | 0.3 % | 0 | 0.0 % | 0.0–2.7 % | 0.000 | OUI, en dessous |
 
 #### Lecture éditoriale de mai 2026
 

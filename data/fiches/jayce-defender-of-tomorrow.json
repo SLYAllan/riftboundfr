@@ -28,109 +28,89 @@
   "beginnerFriendly": false,
   "keyCards": [
     {
-      "name": "Platewyrm Egg",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
-      "noyau": true
+      "name": "The Empyrean",
+      "role": "Standard, 82 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
-      "name": "Elder Dragon",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
-      "noyau": true
+      "name": "Herald of Scales",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Gentle Gemdragon",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Dredge Up",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Garbage Grabber",
-      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
-      "noyau": true
+      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Bellows Breath",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
-      "name": "Catalyst of Aeons",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Dazzling Aurora",
-      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Clairvoyance",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "name": "Cloud Drake",
+      "role": "Standard, 65 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Mobilize",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Flurry of Blades",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "name": "Platewyrm Egg",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Sabotage",
-      "role": "Standard, 89 % des listes, 2 exemplaires",
+      "name": "Retreat",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Gutter Palace",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
+      "name": "Elder Dragon",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Temporal Breach",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
+      "name": "Stupefy",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Deadly Flourish",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sprite Burst",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Promising Future",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Rocket Barrage",
-      "role": "Souple, 30 % des listes, 1 exemplaire",
+      "name": "Garbage Grabber",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Jayce, Brilliant Inventor": {
-      "usage": "75 %",
+      "usage": "59 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Jayce, Man of Progress": {
+      "usage": "35 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Sigil of the Storm (97 %)",
-    "Forgotten Monument (80 %)",
-    "Dragon Roost (80 %)"
+    "Forgotten Monument (65 %)",
+    "Sigil of the Storm (65 %)",
+    "Dragon Roost (41 %)",
+    "The Papertree (35 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 140,
-    "coupe10": 17,
+    "joueursClasses": 167,
+    "coupe10": 21,
     "titres": 0,
-    "conversion": "12.1 %",
-    "tournois": 23,
-    "listesPubliees": 122,
+    "conversion": "12.6 %",
+    "tournois": 30,
+    "listesPubliees": 17,
     "bestPlacements": [
       {
         "placement": "2nd",
@@ -159,7 +139,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 140 joueurs classés, 23 tournois, dont 122 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 167 joueurs classés, 30 tournois, dont 17 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

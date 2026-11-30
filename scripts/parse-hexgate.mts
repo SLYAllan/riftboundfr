@@ -72,6 +72,9 @@ const NOMS_PARTICULIERS: Record<number, string> = {
   // Cette fois le titre porte la ville.
   287: "S4 Chengdu National Open Side Event A",
   288: "S4 Chengdu National Open Side Event B",
+  // « 第五赛季 宁波区域公开赛 城市赛特别场A », le lendemain du Regional Open (330).
+  // Sans ce nom, le gabarit l'appelait « S5 Ningbo Regional Open », comme le grand.
+  333: "S5 Ningbo Regional Open Side Event A",
   // Tournois hors de Chine relayés par hexgate (source topdeck), pris à la demande
   // d'Allan le 18 novembre. 307 porte le libellé que riftdecks a déjà mis en base :
   // seules les listes absentes de ce relevé-là entrent.

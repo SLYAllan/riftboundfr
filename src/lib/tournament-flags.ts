@@ -374,6 +374,9 @@ export const TOURNAMENTS: Record<string, TournamentInfo> = {
   "Riftbound Showdown Melbourne (2026-10-23)": { name: "Riftbound Showdown Melbourne", shortName: "Melbourne Showdown", countryCode: "AU", city: "Melbourne", location: "Melbourne, Australie", playerCount: 251, type: "regional", date: "2026-10-23", set: "Radiance", format: "Standard" },
   // Repéré le 19 novembre dans la tier list de riftbound.gg : il manquait au site.
   "Riftbound Showdown Orlando (2026-11-01)": { name: "Riftbound Showdown Orlando", shortName: "Orlando Showdown", countryCode: "US", city: "Orlando", location: "Orlando, FL, USA", playerCount: 556, type: "regional", date: "2026-11-01", set: "Radiance", format: "Standard" },
+  // Relevés le 30 novembre, les premiers Showdowns joués après le ban du 23.
+  "Riftbound Showdown Manila (2026-11-27)": { name: "Riftbound Showdown Manila", shortName: "Manila Showdown", countryCode: "PH", city: "Manila", location: "Manille, Philippines", playerCount: 513, type: "regional", date: "2026-11-27", set: "Radiance", format: "Standard" },
+  "Riftbound Showdown Budapest (2026-11-28)": { name: "Riftbound Showdown Budapest", shortName: "Budapest Showdown", countryCode: "HU", city: "Budapest", location: "Budapest, Hongrie", playerCount: 545, type: "regional", date: "2026-11-28", set: "Radiance", format: "Standard" },
   // Les quatre premières City Challenge S5 (Radiance) de hexgate, le 31 octobre.
   "S5 Shenyang City Challenge (2026-10-31)": { name: "S5 Shenyang City Challenge", shortName: "Shenyang CC", countryCode: "CN", city: "Shenyang", location: "Shenyang, Chine", playerCount: 111, type: "city_challenge", date: "2026-10-31", set: "Radiance", format: "Standard" },
   "S5 Suzhou City Challenge (2026-10-31)": { name: "S5 Suzhou City Challenge", shortName: "Suzhou CC", countryCode: "CN", city: "Suzhou", location: "Suzhou, Chine", playerCount: 128, type: "city_challenge", date: "2026-10-31", set: "Radiance", format: "Standard" },
@@ -402,6 +405,15 @@ export const TOURNAMENTS: Record<string, TournamentInfo> = {
   // Relevé du 22 novembre : 330. La JHM Cup de Ningbo (329, 212 joueurs) est une épreuve
   // de boutique (`rune_competition`), elle reste dehors.
   "S5 Ningbo Regional Open (2026-11-21)": { name: "S5 Ningbo Regional Open", shortName: "Ningbo RO S5", countryCode: "CN", city: "Ningbo", location: "Ningbo, Chine", playerCount: 1280, type: "regional", date: "2026-11-21", set: "Radiance", format: "Standard" },
+  // Relevé du 30 novembre : 331, 333, 339, 340, 344. Restent dehors l'annexe B de
+  // Ningbo (334) et Shenyang (341), 91 joueurs chacun, choix d'Allan ; l'annexe C (335),
+  // Suzhou (338) et l'annexe A « 第四赛季 » (336, trois listes publiées) ; 332, épreuve
+  // de boutique.
+  "S5 Ningbo Regional Open Side Event A (2026-11-22)": { name: "S5 Ningbo Regional Open Side Event A", shortName: "Ningbo Side Event A", countryCode: "CN", city: "Ningbo", location: "Ningbo, Chine", playerCount: 101, type: "city_challenge", date: "2026-11-22", set: "Radiance", format: "Standard" },
+  "S5 Shanghai City Challenge (2026-11-28)": { name: "S5 Shanghai City Challenge", shortName: "Shanghai CC", countryCode: "CN", city: "Shanghai", location: "Shanghai, Chine", playerCount: 128, type: "city_challenge", date: "2026-11-28", set: "Radiance", format: "Standard" },
+  "S5 Beijing City Challenge (2026-11-29)": { name: "S5 Beijing City Challenge", shortName: "Beijing CC", countryCode: "CN", city: "Beijing", location: "Beijing, Chine", playerCount: 100, type: "city_challenge", date: "2026-11-29", set: "Radiance", format: "Standard" },
+  "S5 Guangzhou City Challenge (2026-11-29)": { name: "S5 Guangzhou City Challenge", shortName: "Guangzhou CC", countryCode: "CN", city: "Guangzhou", location: "Guangzhou, Chine", playerCount: 128, type: "city_challenge", date: "2026-11-29", set: "Radiance", format: "Standard" },
+  "S5 Chengdu City Challenge (2026-11-29)": { name: "S5 Chengdu City Challenge", shortName: "Chengdu CC", countryCode: "CN", city: "Chengdu", location: "Chengdu, Chine", playerCount: 112, type: "city_challenge", date: "2026-11-29", set: "Radiance", format: "Standard" },
   // 2 224 inscrits, 2 131 classés : le compte relevé sur la page riftdecks, pas
   // le nombre de listes publiées (118 seulement, dont 88 complètes).
   "Barcelona Regional Qualifier": { name: "Barcelona Regional Qualifier 2026", shortName: "Barcelone RQ", countryCode: "ES", city: "Barcelone", location: "Barcelone, Espagne", playerCount: 2224, type: "regional", date: "2026-08-23", set: "Vendetta", format: "Standard" },

@@ -36,6 +36,14 @@ FC="bash $(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/fc.sh"
 mkdir -p "$BRUT"
 : > "$ERREURS"
 
+# Un deck acquis est un fichier de plus de 500 octets SANS le défi Turnstile.
+# Le 30 novembre, 468 pages de Budapest sont arrivées entières mais avec « Verify
+# you are human to see the cards » à la place des cartes : la taille seule les
+# comptait comme acquises, et une reprise ne les retentait jamais.
+acquis() {
+  [ -s "$1" ] && [ "$(wc -c < "$1")" -gt 500 ] && ! grep -q "Verify you are human" "$1"
+}
+
 # --- 1. Les pages de liste, d'où sortent les URL de decks ---------------------
 if [ ! -s "$URLS" ]; then
   echo "[$SLUG] collecte des URL sur $PAGES page(s)"
@@ -68,7 +76,7 @@ while IFS= read -r deck_url; do
 
   # Un fichier trop court est une page de défi Cloudflare, pas un deck : on le
   # rejette pour qu'une reprise le retente au lieu de le compter comme acquis.
-  if [ -s "$fichier" ] && [ "$(wc -c < "$fichier")" -gt 500 ]; then
+  if acquis "$fichier"; then
     caches=$((caches + 1)); ok=$((ok + 1))
   else
     # Une clé firecrawl est limitée à 18 requêtes/minute, soit 3,33 s entre deux
@@ -78,7 +86,7 @@ while IFS= read -r deck_url; do
     obtenu=0
     for essai in 1 2; do
       $FC scrape "$deck_url" -f markdown --only-main-content -o "$fichier" > /dev/null 2>&1
-      if [ -s "$fichier" ] && [ "$(wc -c < "$fichier")" -gt 500 ]; then obtenu=1; break; fi
+      if acquis "$fichier"; then obtenu=1; break; fi
       rm -f "$fichier"
       [ "$essai" -eq 1 ] && sleep 20
     done

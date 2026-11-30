@@ -10,120 +10,118 @@
   "keyCards": [
     {
       "name": "Blade of the Exile",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Defy",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Reckless Innovator",
-      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Discipline",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Zhonya's Hourglass",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Bedeviling Stranger",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Tideturner",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "name": "Reckless Innovator",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Astral Heron",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "name": "Defy",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Stellacorn Herder",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "name": "Discipline",
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Switcheroo",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Rebuke",
-      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 1 exemplaire",
+      "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
-      "noyau": true
+      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "The Good Stuff",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Astral Heron",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Rebuke",
+      "role": "Standard, 77 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Tideturner",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
       "name": "Scuttle Crab",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Battle Preparations",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Star-Crossed",
-      "role": "Standard, 76 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Standard, 74 % des listes, 1 exemplaire",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Baron Nashor",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
+      "role": "Standard, 69 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Edge of Night",
+      "role": "Standard, 66 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Traveling Merchant",
-      "role": "Souple, 36 % des listes, 2 exemplaires",
+      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Battle Preparations",
+      "role": "Souple, 54 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Riven, Broken Blade": {
-      "usage": "100 %",
+    "Vex, Apathetic": {
+      "usage": "94 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Riven, Deserter": {
+      "usage": "94 %",
       "role": "1 exemplaire en moyenne"
     },
     "Blitzcrank, Impassive": {
-      "usage": "93 %",
+      "usage": "89 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Star Spring (94 %)",
-    "Emperor's Dais (79 %)",
-    "Hunters' Circle (66 %)",
-    "Rakelstake (41 %)"
+    "Hunters' Circle (97 %)",
+    "Rakelstake (74 %)",
+    "Forge of the Fluft (54 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 983,
-    "coupe10": 180,
+    "joueursClasses": 1048,
+    "coupe10": 185,
     "titres": 9,
-    "conversion": "18.3 %",
-    "tournois": 23,
-    "listesPubliees": 770,
+    "conversion": "17.7 %",
+    "tournois": 30,
+    "listesPubliees": 35,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -152,7 +150,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 983 joueurs classés, 23 tournois, dont 770 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 1048 joueurs classés, 30 tournois, dont 35 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo et réactions, unités qui arrivent préparées",
   "legendAbility": "Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées. Une unité posée là peut servir tout de suite, sans attendre le tour suivant.",
   "gameplan": {

@@ -18,37 +18,42 @@
   "keyCards": [
     {
       "name": "Defy",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Switcheroo",
-      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Bedeviling Stranger",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Boots of Swiftness",
-      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Astral Heron",
+      "name": "Steel Paws",
       "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Zhonya's Hourglass",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "name": "Tornado Warrior",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Rebuke",
+      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
       "noyau": true
     },
     {
@@ -57,63 +62,58 @@
       "noyau": true
     },
     {
-      "name": "Steel Paws",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Tornado Warrior",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Rebuke",
-      "role": "Standard, 77 % des listes, 1 exemplaire",
+      "name": "Astral Heron",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Standard, 72 % des listes, 1 exemplaire",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Back Off",
-      "role": "Standard, 67 % des listes, 1 exemplaire",
+      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "The Good Stuff",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Edge of Night",
-      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "role": "Standard, 62 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Souple, 47 % des listes, 1 exemplaire",
+      "role": "Souple, 59 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Scuttle Crab",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
+      "role": "Souple, 56 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "An Offer You Can't Refuse",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "name": "Abandon",
+      "role": "Souple, 44 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Charm",
-      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "name": "Sneaky Deckhand",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Battle Preparations",
-      "role": "Souple, 34 % des listes, 2 exemplaires",
+      "name": "Kharox",
+      "role": "Souple, 36 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Baron Nashor",
+      "role": "Souple, 33 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -129,12 +129,12 @@
     "Sans position tenue, la Légende ne pioche plus rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 192,
-    "coupe10": 21,
+    "joueursClasses": 290,
+    "coupe10": 36,
     "titres": 2,
-    "conversion": "10.9 %",
-    "tournois": 21,
-    "listesPubliees": 159,
+    "conversion": "12.4 %",
+    "tournois": 28,
+    "listesPubliees": 66,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -148,18 +148,18 @@
       },
       {
         "placement": "2nd",
+        "player": "LD.Ly1002",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "2nd",
+        "player": "NGNL•毛豆",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "2nd",
         "player": "正月",
         "tournament": "S5 Shenyang City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "3rd",
-        "player": "电气.我家羊笑哈哈",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "7th",
-        "player": "Zlywt.不是咸鱼市区",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
       }
     ]
   },
@@ -186,20 +186,25 @@
       "role": "1 exemplaire en moyenne"
     },
     "Evelynn, Entrancing": {
-      "usage": "77 %",
+      "usage": "68 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Irelia, Fervent": {
-      "usage": "31 %",
+    "Pyke, Returned": {
+      "usage": "62 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Blitzcrank, Impassive": {
+      "usage": "44 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Bandle Scouts' Academy (82 %)",
-    "Fortified Position (61 %)",
-    "Startipped Peak (44 %)"
+    "Bandle Scouts' Academy (91 %)",
+    "Startipped Peak (61 %)",
+    "Hunters' Circle (55 %)",
+    "Fortified Position (38 %)"
   ],
-  "dataSource": "Classement complet des tournois : 192 joueurs classés, 21 tournois, dont 159 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 290 joueurs classés, 28 tournois, dont 66 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

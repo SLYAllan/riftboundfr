@@ -117,12 +117,12 @@
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 28,
+    "joueursClasses": 34,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 13,
-    "listesPubliees": 27,
+    "tournois": 18,
+    "listesPubliees": 5,
     "bestPlacements": [
       {
         "placement": "13th",
@@ -130,31 +130,31 @@
         "tournament": "S5 Chengdu City Challenge (2026-11-07)"
       },
       {
+        "placement": "18th",
+        "player": "PLRI.拍黄瓜大师",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
         "placement": "21th",
         "player": "颜艺",
         "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
       },
       {
-        "placement": "41th",
-        "player": "一条咸鱼水中游",
-        "tournament": "S5 Shenzhen City Challenge (2026-11-14)"
+        "placement": "22th",
+        "player": "幻灵卡域·枭雄",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "44th",
-        "player": "PLRI-路旁的落叶",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
-      },
-      {
-        "placement": "46th",
-        "player": "笙箫渐寒",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
+        "placement": "37th",
+        "player": "PLRI-地上的月影",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       }
     ]
   },
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 28 joueurs classés, 13 tournois, dont 27 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 34 joueurs classés, 18 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -170,8 +170,6 @@
     ],
     "note": "Tendance : on coupe de plus en plus Aurora des listes Dragons (la légende donne une rune gratuite par unité mighty)."
   },
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
   "gameplan": {
     "earlyGame": "Mobilize, dans toutes les listes, canalise une rune épuisée, ou pioche si vous ne pouvez pas. Dragonsoul Sage s'épuise en réaction pour une énergie. Herald of Scales baisse de 2 énergie le coût de vos Dragons.",
     "midGame": "Blazing Scorcher, 5 Puissance et Accélération, déclenche la Légende dès qu'il arrive. Gentle Gemdragon, dans 82 % des listes, prépare deux runes quand vous jouez un Dragon. Seraphic Wyvern ajoute une rune épuisée chaque fois que vous en canalisez.",

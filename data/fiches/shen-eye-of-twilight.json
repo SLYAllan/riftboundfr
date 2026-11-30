@@ -79,8 +79,6 @@
       "noyau": false
     }
   ],
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
   "champions": {
     "Shen, Kinkou": {
       "usage": "89 %",
@@ -108,17 +106,22 @@
     "Startipped Peak (33 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 29,
+    "joueursClasses": 42,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 5,
-    "listesPubliees": 18,
+    "tournois": 9,
+    "listesPubliees": 9,
     "bestPlacements": [
       {
         "placement": "47th",
         "player": "CBL OmniDmension",
         "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+      },
+      {
+        "placement": "54th",
+        "player": "赛高.星游.信仰.猫猫头老师",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
         "placement": "85th",
@@ -134,15 +137,10 @@
         "placement": "102th",
         "player": "VigilanteDuck",
         "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
-      {
-        "placement": "126th",
-        "player": "GAG Flynn",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 29 joueurs classés, 5 tournois, dont 18 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 42 joueurs classés, 9 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Défense et réactions",
   "legendAbility": "En Action, épuisez Shen : une de vos unités gagne Tank pour le tour.",
   "gameplan": {

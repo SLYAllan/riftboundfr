@@ -7,7 +7,7 @@ import { useT } from "@/components/i18n-provider";
 // Les emojis drapeaux ne s'affichent pas sous Windows → on utilise de vraies images SVG.
 const HAS_FLAG = new Set([
   "US", "AU", "FR", "DE", "GB", "ES", "IT", "JP", "KR", "CN", "BR", "CA",
-  "NL", "BE", "CH", "PL", "SE", "PT", "MX", "AR", "TW", "SG", "PH", "TH",
+  "NL", "BE", "CH", "PL", "SE", "PT", "MX", "AR", "TW", "SG", "PH", "TH", "HU",
 ]);
 
 export function CountryBadge({ code, className }: { code: string; className?: string }) {

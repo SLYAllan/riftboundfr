@@ -17,88 +17,73 @@
   },
   "keyCards": [
     {
-      "name": "Soaring Scout",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Sacrifice",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Glasc Mixologist",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Mirror Image",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Ruined Rex",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "name": "Soaring Scout",
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
       "noyau": true
-    },
-    {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Honest Broker",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
     },
     {
       "name": "Watchful Sentry",
-      "role": "Standard, 82 % des listes, 3 exemplaires",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Glasc Mixologist",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ruined Rex",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sacrifice",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Deathgrip",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Honest Broker",
       "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Black Rose Dignitary",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Rift Herald",
-      "role": "Standard, 60 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Harnessed Dragon",
-      "role": "Souple, 59 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Baited Hook",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Salvage",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "role": "Standard, 69 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Cull the Weak",
-      "role": "Souple, 32 % des listes, 2 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Seal of Unity",
-      "role": "Souple, 32 % des listes, 2 exemplaires",
+      "name": "Rift Herald",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Salvage",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -112,12 +97,12 @@
     "La Légende demande de défausser une carte à chaque copie"
   ],
   "competitiveResults": {
-    "joueursClasses": 117,
-    "coupe10": 10,
+    "joueursClasses": 189,
+    "coupe10": 19,
     "titres": 1,
-    "conversion": "8.5 %",
-    "tournois": 22,
-    "listesPubliees": 88,
+    "conversion": "10.1 %",
+    "tournois": 29,
+    "listesPubliees": 45,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -130,19 +115,19 @@
         "tournament": "S5 Beijing City Challenge (2026-10-31)"
       },
       {
+        "placement": "7th",
+        "player": "友友@呆鹿",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "10th",
+        "player": "集换社Pro-Wolfe2014",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
         "placement": "11th",
         "player": "Zack",
         "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
-      },
-      {
-        "placement": "11th",
-        "player": "bobo",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
-      },
-      {
-        "placement": "13th",
-        "player": "Wolfe2014",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
       }
     ]
   },
@@ -166,25 +151,29 @@
     "note": "Deck d'INÉVITABILITÉ (pas aggro). Runes 8 Ordre / 4 Esprit. Windswept Hillock = battlefield cassé (ganking gratuit). Perd vs Volibear Dragon Storm (out-value). Se contre via Challenge (tue le Karthus T2 = déni du moteur Death Knell) plutôt qu'en l'affrontant tard. Existe aussi en variante BLUE sprite-aggro (Lillia Fae Fawn, Petal Pixie, Smoke and Mirrors)."
   },
   "champions": {
+    "Vi, Peacekeeper": {
+      "usage": "89 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Karthus, Eternal": {
-      "usage": "95 %",
+      "usage": "87 %",
       "role": "3 exemplaires en moyenne"
     },
     "LeBlanc, Fragmented": {
-      "usage": "94 %",
+      "usage": "84 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Vi, Peacekeeper": {
-      "usage": "92 %",
-      "role": "2 exemplaires en moyenne"
+    "Kennen, Keeper of Balance": {
+      "usage": "42 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Windswept Hillock (98 %)",
-    "Dusk Rose Lab (77 %)",
-    "Star Spring (48 %)"
+    "Windswept Hillock (96 %)",
+    "Dusk Rose Lab (84 %)",
+    "Forbidding Waste (49 %)"
   ],
-  "dataSource": "Classement complet des tournois : 117 joueurs classés, 22 tournois, dont 88 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 189 joueurs classés, 29 tournois, dont 45 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "cartesDepuisBan": "2026-11-23"
 }

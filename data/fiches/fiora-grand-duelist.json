@@ -17,78 +17,78 @@
   },
   "keyCards": [
     {
-      "name": "Riposte",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "name": "Punch First",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Rampage",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Punch First",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
+      "name": "Riposte",
+      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "First Mate",
-      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "name": "Shepherd's Heirloom",
+      "role": "Standard, 86 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Pit Rookie",
-      "role": "Standard, 74 % des listes, 3 exemplaires",
+      "role": "Standard, 79 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Shepherd's Heirloom",
-      "role": "Standard, 74 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Call to Glory",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Harnessed Dragon",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sacrifice",
-      "role": "Souple, 47 % des listes, 3 exemplaires",
+      "name": "First Mate",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Pillaged Armory",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
+      "role": "Standard, 64 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rift Herald",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sacrifice",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Call to Glory",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Elder Dragon",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Sea Monkey",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "name": "Pillaged Armory",
+      "role": "Souple, 43 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Harnessed Dragon",
+      "role": "Souple, 43 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Trifarian Captain",
+      "role": "Souple, 36 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Grim Resolve",
+      "role": "Souple, 36 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -101,13 +101,23 @@
     "Sa meilleure place est une neuvième, à la City Challenge de Nanjing du 14 novembre"
   ],
   "competitiveResults": {
-    "joueursClasses": 37,
-    "coupe10": 1,
+    "joueursClasses": 54,
+    "coupe10": 3,
     "titres": 0,
-    "conversion": "2.7 %",
-    "tournois": 17,
-    "listesPubliees": 34,
+    "conversion": "5.6 %",
+    "tournois": 22,
+    "listesPubliees": 14,
     "bestPlacements": [
+      {
+        "placement": "2nd",
+        "player": "小猪派派",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "7th",
+        "player": "黑喵@黑白熊",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
       {
         "placement": "9th",
         "player": "nanakusa",
@@ -122,16 +132,6 @@
         "placement": "15th",
         "player": "YANG",
         "tournament": "S5 Wuhan City Challenge (2026-11-08)"
-      },
-      {
-        "placement": "25th",
-        "player": "星游·竖直凌空（已冥想）",
-        "tournament": "S5 Chengdu City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "28th",
-        "player": "ZL-孝陵公子Silence ",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
       }
     ]
   },
@@ -155,36 +155,35 @@
   },
   "champions": {
     "Fiora, Victorious": {
-      "usage": "88 %",
+      "usage": "79 %",
       "role": "1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "74 %",
+      "usage": "71 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Kayle, Justified": {
-      "usage": "62 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Kennen, Keeper of Balance": {
-      "usage": "50 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Vi, Peacekeeper": {
-      "usage": "50 %",
+      "usage": "71 %",
       "role": "2 exemplaires en moyenne"
     },
     "Mordekaiser, Dominating": {
-      "usage": "38 %",
+      "usage": "71 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Poppy, Paragon": {
+      "usage": "57 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Kayle, Justified": {
+      "usage": "43 %",
+      "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Sunken Temple (88 %)",
-    "Monastery of Hirana (41 %)",
-    "Valley of Idols (32 %)"
+    "Sunken Temple (93 %)",
+    "Monastery of Hirana (57 %)"
   ],
-  "dataSource": "Classement complet des tournois : 37 joueurs classés, 17 tournois, dont 34 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
-  "cartesDepuisBan": "2026-09-15",
+  "dataSource": "Classement complet des tournois : 54 joueurs classés, 22 tournois, dont 14 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

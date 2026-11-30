@@ -14,115 +14,135 @@
       "noyau": true
     },
     {
+      "name": "Trifarian Captain",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Gem Jammer",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Long Sword",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Deathgrip",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Falling Star",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Trifarian Captain",
-      "role": "Standard, 67 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Ferrous Forerunner",
-      "role": "Souple, 58 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Salvage",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
-      "noyau": false
+      "name": "Long Sword",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Honest Broker",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Noxus Hopeful",
-      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "name": "Cleave",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Deathgrip",
+      "role": "Cœur du deck, 92 % des listes, 1 exemplaire",
+      "noyau": true
+    },
+    {
+      "name": "Falling Star",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Carrion Dredger",
-      "role": "Souple, 38 % des listes, 3 exemplaires",
+      "name": "Grim Apothecary",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Vault Breaker",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Salvage",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Vi, Peacekeeper": {
-      "usage": "96 %",
-      "role": "1 exemplaire en moyenne"
-    },
     "Kai'Sa, Survivor": {
-      "usage": "71 %",
+      "usage": "100 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Pyke, Dockside Butcher": {
-      "usage": "63 %",
-      "role": "2 exemplaires en moyenne"
+    "Vi, Peacekeeper": {
+      "usage": "100 %",
+      "role": "1 exemplaire en moyenne"
     },
     "Jhin, Murderous Artist": {
-      "usage": "63 %",
+      "usage": "92 %",
+      "role": "3 exemplaires en moyenne"
+    },
+    "Kennen, Keeper of Balance": {
+      "usage": "92 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Pyke, Dockside Butcher": {
+      "usage": "85 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Unseen": {
-      "usage": "54 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Kennen, Keeper of Balance": {
-      "usage": "54 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Fiora, Victorious": {
-      "usage": "38 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "85 %",
+      "role": "1 exemplaire en moyenne"
     },
     "Rek'Sai, Breacher": {
-      "usage": "33 %",
-      "role": "1,5 exemplaire en moyenne"
+      "usage": "77 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Rengar, Pouncing": {
+      "usage": "77 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Shen, Kinkou": {
+      "usage": "62 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Vilemaw's Lair (54 %)",
-    "Forge of the Fluft (50 %)",
-    "Sunken Temple (33 %)"
+    "Vilemaw's Lair (85 %)",
+    "Packed Amphitheater (69 %)",
+    "The Candlelit Sanctum (46 %)",
+    "Sunken Temple (31 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 39,
+    "joueursClasses": 62,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "5.1 %",
-    "tournois": 4,
-    "listesPubliees": 24,
+    "conversion": "3.2 %",
+    "tournois": 8,
+    "listesPubliees": 13,
     "bestPlacements": [
+      {
+        "placement": "24th",
+        "player": "逆转 懒人疗程",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "37th",
+        "player": "白银锐雯（分低且犟嘴）",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "53th",
+        "player": "Dionne Pascua",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
       {
         "placement": "57th",
         "player": "Violetexe",
@@ -132,25 +152,10 @@
         "placement": "64th",
         "player": "BallRizudo",
         "tournament": "Riftbound Showdown Orlando (2026-11-01)"
-      },
-      {
-        "placement": "65th",
-        "player": "SirKibble42",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
-      },
-      {
-        "placement": "77th",
-        "player": "Hour",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
-      {
-        "placement": "90th",
-        "player": "JasperSnail",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 39 joueurs classés, 4 tournois, dont 24 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 62 joueurs classés, 8 tournois, dont 13 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités équipées, conquêtes en série",
   "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
   "gameplan": {

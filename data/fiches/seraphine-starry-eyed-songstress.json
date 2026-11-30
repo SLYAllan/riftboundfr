@@ -10,99 +10,105 @@
   "keyCards": [
     {
       "name": "Encore",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Imperial Decree",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Concert Poster",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Imperial Decree",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Bellows Breath",
-      "role": "Standard, 80 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Standard, 66 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Raucous Anthem",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Vanguard Armory",
-      "role": "Standard, 60 % des listes, 3 exemplaires",
+      "role": "Standard, 74 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Wages of Pain",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
+      "name": "Hidden Blade",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Stupefy",
-      "role": "Souple, 56 % des listes, 3 exemplaires",
+      "name": "Raucous Anthem",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Plundering Poro",
-      "role": "Souple, 55 % des listes, 3 exemplaires",
+      "name": "Shadow's Call",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sprite Burst",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Cull the Weak",
-      "role": "Souple, 55 % des listes, 2 exemplaires",
+      "role": "Souple, 58 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Carrion Dredger",
-      "role": "Souple, 51 % des listes, 3 exemplaires",
+      "name": "Stupefy",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sprite Fountain",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Plundering Poro",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Seraphine, Inspiring": {
-      "usage": "60 %",
-      "role": "1 exemplaire en moyenne"
-    },
     "Jayce, Man of Progress": {
-      "usage": "53 %",
-      "role": "3 exemplaires en moyenne"
+      "usage": "68 %",
+      "role": "2 exemplaires en moyenne"
     },
     "Seraphine, Not Alone": {
-      "usage": "40 %",
+      "usage": "58 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Seraphine, Inspiring": {
+      "usage": "47 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Trifarian War Camp (53 %)",
-    "Forbidding Waste (51 %)",
-    "Vilemaw's Lair (31 %)",
-    "Treasure Hoard (31 %)"
+    "Forbidding Waste (63 %)",
+    "Trifarian War Camp (58 %)",
+    "Rockfall Path (47 %)",
+    "Treasure Hoard (32 %)",
+    "Dusk Rose Lab (32 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 108,
+    "joueursClasses": 141,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 14,
-    "listesPubliees": 80,
+    "tournois": 19,
+    "listesPubliees": 19,
     "bestPlacements": [
       {
         "placement": "51th",
@@ -125,13 +131,13 @@
         "tournament": "S5 Beijing City Challenge (2026-11-08)"
       },
       {
-        "placement": "62th",
-        "player": "亚当当当当",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
+        "placement": "60th",
+        "player": "阳子",
+        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 108 joueurs classés, 14 tournois, dont 80 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 141 joueurs classés, 19 tournois, dont 19 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Jetons Recrue et sorts moins chers",
   "legendAbility": "Pour jouer un sort, vous pouvez en plus épuiser Seraphine et trois de vos unités : le sort coûte alors 2 énergie de moins.",
   "gameplan": {

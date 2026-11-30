@@ -8,94 +8,117 @@
   "set": "Unleashed",
   "keyCards": [
     {
-      "name": "Elder Dragon",
-      "role": "Standard, 72 % des listes, 3 exemplaires",
+      "name": "Punch First",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Shepherd's Heirloom",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Rampage",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "First Mate",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Forge of the Future",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
+      "name": "Keeper's Verdict",
+      "role": "Standard, 87 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Dazzling Aurora",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
+      "name": "Grim Resolve",
+      "role": "Standard, 80 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Flurry of Blades",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
+      "name": "Irresistible Faefolk",
+      "role": "Standard, 67 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Catalyst of Aeons",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
+      "name": "Demacian Diplomat",
+      "role": "Standard, 67 % des listes, 2,5 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Mobilize",
-      "role": "Standard, 64 % des listes, 3 exemplaires",
+      "name": "Trifarian Captain",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Sacrifice",
-      "role": "Standard, 64 % des listes, 3 exemplaires",
+      "name": "Repulse",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Confront",
-      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "name": "Onslaught",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "The Ruination",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "name": "Enthralling Protector",
+      "role": "Souple, 47 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Salvage",
-      "role": "Souple, 52 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Rift Herald",
-      "role": "Souple, 48 % des listes, 2 exemplaires",
+      "name": "Portable Portal",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15",
+  "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Poppy, Paragon": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Mordekaiser, Dominating": {
-      "usage": "52 %",
-      "role": "2 exemplaires en moyenne"
+    "Master Yi, Tempered": {
+      "usage": "80 %",
+      "role": "3 exemplaires en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "32 %",
+      "usage": "80 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Vi, Peacekeeper": {
+      "usage": "67 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Kennen, Keeper of Balance": {
+      "usage": "67 %",
+      "role": "1,5 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Sigil of the Storm (64 %)",
-    "Forgotten Monument (52 %)",
-    "Gardens of Becoming (32 %)"
+    "Gardens of Becoming (53 %)",
+    "Amateur Recital (40 %)",
+    "Sandswept Tomb (33 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 36,
+    "joueursClasses": 58,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "2.8 %",
-    "tournois": 7,
-    "listesPubliees": 25,
+    "conversion": "1.7 %",
+    "tournois": 9,
+    "listesPubliees": 15,
     "bestPlacements": [
       {
         "placement": "39th",
@@ -114,17 +137,17 @@
       },
       {
         "placement": "63th",
-        "player": "Tankstaah",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
+        "player": "Bryan Pocholo Miguel Illana",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "82th",
-        "player": "inyourmind",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+        "placement": "63th",
+        "player": "Tankstaah",
+        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 36 joueurs classés, 7 tournois, dont 25 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 58 joueurs classés, 9 tournois, dont 15 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Champs de bataille tenus, XP et pioche",
   "legendAbility": "Quand vous tenez un champ de bataille, gagnez 1 XP. Dépensez 3 XP et épuisez Poppy : piochez une carte.",
   "gameplan": {

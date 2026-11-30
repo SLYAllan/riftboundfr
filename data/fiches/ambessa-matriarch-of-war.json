@@ -124,12 +124,12 @@
     "Sunken Temple (30 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 30,
+    "joueursClasses": 43,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 5,
-    "listesPubliees": 23,
+    "tournois": 8,
+    "listesPubliees": 8,
     "bestPlacements": [
       {
         "placement": "64th",
@@ -142,6 +142,11 @@
         "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       },
       {
+        "placement": "81th",
+        "player": "一包",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
         "placement": "98th",
         "player": "一包",
         "tournament": "S5 Shanghai City Challenge (2026-11-15)"
@@ -150,15 +155,8 @@
         "placement": "162th",
         "player": "energizer",
         "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
-      {
-        "placement": "172th",
-        "player": "Archy18",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 30 joueurs classés, 5 tournois, dont 23 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  "dataSource": "Classement complet des tournois : 43 joueurs classés, 8 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
 }

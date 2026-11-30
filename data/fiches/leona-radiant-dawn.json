@@ -129,12 +129,12 @@
     "24 listes seulement sur les 8 919 du set Vendetta : la Légende n'est presque plus jouée en tournoi."
   ],
   "competitiveResults": {
-    "joueursClasses": 14,
+    "joueursClasses": 15,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 8,
-    "listesPubliees": 12,
+    "tournois": 9,
+    "listesPubliees": 0,
     "bestPlacements": [
       {
         "placement": "35th",
@@ -166,7 +166,7 @@
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 14 joueurs classés, 8 tournois, dont 12 listes publiées d’où viennent les cartes, depuis la ban list du 15 septembre 2026. Relevé du 22 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois : 15 joueurs classés, 9 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -180,7 +180,5 @@
       "Back Off (stun)"
     ],
     "note": "Support de stun ; honeyfruit jugée mauvaise (n'aide pas quand on perd le tempo)."
-  },
-  "setDesChiffres": "Radiance",
-  "cartesDepuisBan": "2026-09-15"
+  }
 }
