@@ -24,7 +24,8 @@ import type { Metadata } from "next";
 import { metaTraduite, tr, langueCourante } from "@/lib/i18n-server";
 import { etiquetteLocale } from "@/lib/i18n";
 import { construireWhere, lireFiltresDecks, listerDecks, modifierParametresDecks, setParDefaut } from "@/lib/deck-listing";
-import { afficherPlacement } from "@/lib/deck-listing-params";
+import { afficherPlacement, type PeriodeBan } from "@/lib/deck-listing-params";
+import { DERNIER_BAN } from "@/lib/apres-ban";
 
 import { ORDRE_SETS } from "@/lib/tournament-order";
 import { DecksProgressifs } from "./decks-progressifs";
@@ -65,6 +66,12 @@ const eurosCourts = new Intl.NumberFormat("fr-FR", { style: "currency", currency
 // d'un clic.
 const DETAILS_OUVERT_SM = "sm:[&::details-content]:[content-visibility:visible]";
 
+const PERIODES_BAN: { valeur: PeriodeBan; libelle: string }[] = [
+  { valeur: "apres", libelle: "Depuis le ban" },
+  { valeur: "avant", libelle: "Avant le ban" },
+  { valeur: "tout", libelle: "Tout" },
+];
+
 const CATEGORIES = [
   { key: "community", label: "Communautaires", href: "/decks?cat=community", icon: Users, isLink: false },
   { key: "bestof", label: "Best of", href: "/decks?cat=bestof", icon: Star, isLink: false },
@@ -76,6 +83,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
   const t = await tr();
   const langue = await langueCourante();
   const locale = etiquetteLocale(langue);
+  const jourDuBan = formatDate(DERNIER_BAN, locale);
   const params = await searchParams;
   const parametresCourants = new URLSearchParams(
     Object.entries(params).filter((entree): entree is [string, string] => typeof entree[1] === "string"),
@@ -473,14 +481,14 @@ export default async function DecksPage({ searchParams }: PageProps) {
           le premier écran. Il s'ouvre seul quand un filtre est posé dans l'adresse,
           sinon on ne verrait pas pourquoi la liste est courte. */}
       <details
-        open={Boolean(params.legend || (params.set && params.set !== "all") || params.tournament || filtres.legales)}
+        open={Boolean(params.legend || (params.set && params.set !== "all") || params.tournament || filtres.legales || params.ban)}
         className={cn("group mt-4 rounded-card border border-hairline bg-surface p-3", DETAILS_OUVERT_SM)}
       >
         <summary className="flex min-h-11 list-none items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted group-open:mb-3 sm:pointer-events-none sm:mb-3 sm:min-h-6 [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 items-center gap-2">
             <SlidersHorizontal size={14} className="shrink-0" /> {t("Affiner les résultats")}
             <span className="truncate font-normal normal-case tracking-normal text-ink-secondary sm:hidden">
-              {[filtres.legend, filtres.set, filtres.tournament && TOURNAMENT_FILTERS.find((tf) => tf.ctx === filtres.tournament)?.label, filtres.legales && t("Sans carte interdite")].filter(Boolean).join(" · ")}
+              {[filtres.legend, filtres.set, filtres.tournament && TOURNAMENT_FILTERS.find((tf) => tf.ctx === filtres.tournament)?.label, filtres.legales && t("Sans carte interdite"), filtres.ban !== "tout" && t(PERIODES_BAN.find((p) => p.valeur === filtres.ban)!.libelle)].filter(Boolean).join(" · ")}
             </span>
           </span>
           <ChevronDown size={16} aria-hidden="true" className="shrink-0 transition-transform group-open:rotate-180 sm:hidden" />
@@ -503,14 +511,20 @@ export default async function DecksPage({ searchParams }: PageProps) {
         <Suspense>
           <DeckTournamentFilter options={TOURNAMENT_FILTERS.map((tf) => ({ valeur: tf.ctx, libelle: tf.label, pays: tf.countryCode }))} />
         </Suspense>
-        {/* Un filtre et pas un défaut : une liste de tournoi reste un résultat à
-            consulter, même quand elle ne se joue plus. */}
-        <Link
-          href={hrefDecks({ legales: filtres.legales ? null : "1" })}
-          className={cn("inline-flex min-h-11 items-center rounded-full px-3 text-xs font-semibold transition-colors",
-            filtres.legales ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
-          )}
-        >{t("Sans carte interdite")}</Link>
+        {/* Remplace « Sans carte interdite » : une liste d'avant le ban sans carte
+            interdite restait affichée, alors qu'elle vient d'un méta qui n'existe plus. */}
+        <div role="group" aria-label={t("Période")} className="flex items-center gap-1">
+          {PERIODES_BAN.map((p) => (
+            <Link
+              key={p.valeur}
+              href={hrefDecks({ ban: p.valeur })}
+              aria-current={filtres.ban === p.valeur ? "true" : undefined}
+              className={cn("inline-flex min-h-11 items-center rounded-full px-3 text-xs font-semibold transition-colors",
+                filtres.ban === p.valeur ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
+              )}
+            >{t(p.libelle)}</Link>
+          ))}
+        </div>
 
         <div className="flex w-full flex-wrap items-center gap-1.5 sm:ml-auto sm:w-auto">
           <span className="text-xs text-ink-muted">{t("Tri")}</span>
@@ -560,6 +574,8 @@ export default async function DecksPage({ searchParams }: PageProps) {
         {setFilter && <span> &middot; <strong>{setFilter}</strong></span>}
         {tournamentFilter && <span> &middot; <strong>{TOURNAMENT_FILTERS.find((t) => t.ctx === tournamentFilter)?.label ?? tournamentFilter}</strong></span>}
         {filtres.legales && <span> &middot; {t("sans carte interdite")}</span>}
+        {filtres.ban === "apres" && <span> &middot; {t("depuis le ban du")} {jourDuBan}</span>}
+        {filtres.ban === "avant" && <span> &middot; {t("avant le ban du")} {jourDuBan}</span>}
       </div>
 
       {lotInitial.total === 0 ? (

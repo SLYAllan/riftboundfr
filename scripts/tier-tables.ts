@@ -350,6 +350,9 @@ export const vendettaTier: TierEntry[] = [
 ];
 
 export const radianceTier: TierEntry[] = [
+  // AVANT le ban du 23 novembre 2026, gelée telle quelle (choix d'Allan, 30 novembre).
+  // Changer la date du relevé ici oblige à changer `RELEVES_TIER_LIST`
+  // (src/lib/apres-ban.ts), qui la date sur la page.
   // Relevé du 10 novembre 2026, sur le CLASSEMENT COMPLET des seize premiers
   // tournois Radiance : les Showdowns de Sacramento (719 classés) et de Melbourne
   // (239), le Regional Championship d'Europe (309), et les treize City Challenge

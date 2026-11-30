@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { construireWhere, lireFiltresDecks, modifierParametresDecks, palierAccessibilite, PALIERS_ACCESSIBILITE, parametresDecks, type FiltresDecks } from "./deck-listing-params";
+import { banParDefaut, construireWhere, lireFiltresDecks, tournoisDepuisBan, modifierParametresDecks, palierAccessibilite, PALIERS_ACCESSIBILITE, parametresDecks, type FiltresDecks } from "./deck-listing-params";
 import { SET_EN_COURS } from "./tournament-order";
 
-const base: FiltresDecks = { q: "", owned: false, offset: 0 };
+const base: FiltresDecks = { q: "", owned: false, ban: "tout", offset: 0 };
 
 describe("construireWhere", () => {
   it("filtre le set en cours quand aucun set n'est demandé", () => {
@@ -158,5 +158,53 @@ describe("palierAccessibilite", () => {
 
   it("a un libellé par palier", () => {
     expect(PALIERS_ACCESSIBILITE).toHaveLength(5);
+  });
+});
+
+describe("avant et après le ban", () => {
+  it("range un tournoi du jour du ban dans l'après", () => {
+    const depuis = tournoisDepuisBan("2026-10-10");
+    expect(depuis).toContain("S4 Chengdu National Open (2026-10-10)");
+    expect(depuis).not.toContain("S4 Shanghai City Challenge (2026-10-07)");
+  });
+
+  it("part de l'après-ban sur le set en cours, s'il a déjà joué depuis", () => {
+    expect(banParDefaut({}, "2000-01-01")).toBe("apres");
+    expect(banParDefaut({ set: SET_EN_COURS }, "2000-01-01")).toBe("apres");
+  });
+
+  // Au lendemain d'un ban, aucun tournoi encore : la page se serait ouverte vide.
+  it("montre tout tant que le set n'a pas joué depuis le ban", () => {
+    expect(banParDefaut({}, "2999-01-01")).toBe("tout");
+  });
+
+  it("montre tout quand le lien porte une intention ou un autre set", () => {
+    expect(banParDefaut({ legend: "Ahri" }, "2000-01-01")).toBe("tout");
+    expect(banParDefaut({ cat: "bestof" }, "2000-01-01")).toBe("tout");
+    expect(banParDefaut({ set: "Origins" }, "2000-01-01")).toBe("tout");
+    expect(banParDefaut({ set: "all" }, "2000-01-01")).toBe("tout");
+  });
+
+  it("garde le choix écrit dans l'adresse", () => {
+    expect(banParDefaut({ ban: "avant" }, "2000-01-01")).toBe("avant");
+    expect(banParDefaut({ ban: "tout" }, "2000-01-01")).toBe("tout");
+    expect(banParDefaut({ legend: "Ahri", ban: "apres" }, "2000-01-01")).toBe("apres");
+  });
+
+  it("filtre sur la période sans toucher aux autres filtres", () => {
+    expect(construireWhere(base).OR).toBeUndefined();
+    const apres = construireWhere({ ...base, ban: "apres" }).OR!;
+    const avant = construireWhere({ ...base, ban: "avant" }).OR!;
+    expect(apres).toHaveLength(2);
+    expect(avant).toHaveLength(2);
+    // Un deck sans tournoi n'est rangé que par sa date de création, des deux côtés.
+    expect(apres[1]).toMatchObject({ tournamentContext: null });
+    expect(avant[1]).toMatchObject({ tournamentContext: null });
+    expect(avant[0]).toMatchObject({ tournamentContext: { not: null } });
+  });
+
+  it("garde la période affichée quand on choisit une Légende", () => {
+    if (banParDefaut({}) !== "apres") return;
+    expect(modifierParametresDecks(new URLSearchParams(), { legend: "Ahri" }).get("ban")).toBe("apres");
   });
 });

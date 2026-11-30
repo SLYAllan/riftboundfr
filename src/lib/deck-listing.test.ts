@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { afficherPlacement, comparerPlacements, lireFiltresDecks, modifierParametresDecks, parametresDecks } from "./deck-listing-params";
+import { afficherPlacement, banParDefaut, comparerPlacements, lireFiltresDecks, modifierParametresDecks, parametresDecks } from "./deck-listing-params";
 import { SET_EN_COURS } from "./tournament-order";
 
 describe("lireFiltresDecks", () => {
@@ -23,6 +23,7 @@ describe("lireFiltresDecks", () => {
       sort: "popular",
       owned: true,
       legales: true,
+      ban: "tout",
       offset: 0,
     });
   });
@@ -37,6 +38,7 @@ describe("lireFiltresDecks", () => {
       sort: undefined,
       owned: false,
       legales: false,
+      ban: banParDefaut({}),
       offset: 0,
     });
   });
@@ -52,8 +54,9 @@ describe("parametresDecks", () => {
       q: "Fox-Fire",
       sort: "popular",
       owned: true,
+      ban: "tout",
       offset: 50,
-    }).toString()).toBe("cat=guide&legend=Ahri&set=Origins&q=Fox-Fire&sort=popular&owned=1&offset=50");
+    }).toString()).toBe("cat=guide&legend=Ahri&set=Origins&q=Fox-Fire&sort=popular&owned=1&ban=tout&offset=50");
   });
 });
 

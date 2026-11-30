@@ -1,6 +1,8 @@
 import type { Prisma } from "@prisma/client";
 import { BANNED_CARD_NAMES } from "./banned-cards";
 import { SET_EN_COURS } from "./tournament-order";
+import { TOURNAMENTS } from "./tournament-flags";
+import { DERNIER_BAN } from "./apres-ban";
 
 export interface FiltresDecks {
   cat?: "bestof" | "guide" | "all";
@@ -15,7 +17,29 @@ export interface FiltresDecks {
   owned: boolean;
   /** Écarte les listes qui jouent une carte interdite aujourd'hui. */
   legales?: boolean;
+  /** Listes jouées depuis le dernier ban, avant lui, ou toutes. */
+  ban: PeriodeBan;
   offset: number;
+}
+
+export type PeriodeBan = "apres" | "avant" | "tout";
+
+/** Les tournois joués le jour du dernier ban ou après. */
+export function tournoisDepuisBan(ban: string = DERNIER_BAN): string[] {
+  return Object.entries(TOURNAMENTS).filter(([, t]) => t.date && t.date >= ban).map(([cle]) => cle);
+}
+
+/**
+ * Depuis le ban par défaut, sur le set en cours seulement, et seulement s'il a déjà
+ * un tournoi d'après le ban : sinon /decks s'ouvrait sur une page vide au
+ * lendemain de chaque ban. Même règle d'intention que `setParDefaut` : un lien venu
+ * de /legendes demande les listes d'une Légende, pas celles d'une période.
+ */
+export function banParDefaut(params: Record<string, string | undefined>, ban: string = DERNIER_BAN): PeriodeBan {
+  if (params.ban === "apres" || params.ban === "avant" || params.ban === "tout") return params.ban;
+  if (setParDefaut(params) !== SET_EN_COURS || intentionDejaPosee(params)) return "tout";
+  const setAJoueApres = Object.values(TOURNAMENTS).some((t) => t.set === SET_EN_COURS && t.date && t.date >= ban);
+  return setAJoueApres ? "apres" : "tout";
 }
 
 export interface DeckListe {
@@ -109,13 +133,17 @@ export function comparerPlacements(a: string | null, b: string | null): number {
 export function setParDefaut(params: Record<string, string | undefined>): string | undefined {
   if (params.set === "all") return undefined;
   if (params.set) return params.set;
-  const intentionDejaPosee =
+  return intentionDejaPosee(params) ? undefined : SET_EN_COURS;
+}
+
+function intentionDejaPosee(params: Record<string, string | undefined>): boolean {
+  return (
     params.cat === "community" ||
     params.cat === "bestof" ||
     Boolean(params.legend) ||
     Boolean(params.tournament) ||
-    Boolean((params.q ?? "").trim());
-  return intentionDejaPosee ? undefined : SET_EN_COURS;
+    Boolean((params.q ?? "").trim())
+  );
 }
 
 export function lireFiltresDecks(params: Record<string, string | undefined>): FiltresDecks {
@@ -132,6 +160,7 @@ export function lireFiltresDecks(params: Record<string, string | undefined>): Fi
         : undefined,
     owned: params.owned === "1",
     legales: params.legales === "1",
+    ban: banParDefaut(params),
     offset: Number.isFinite(offset) && offset > 0 ? offset : 0,
   };
 }
@@ -146,6 +175,9 @@ export function parametresDecks(filtres: FiltresDecks): URLSearchParams {
   if (filtres.sort) params.set("sort", filtres.sort);
   if (filtres.owned) params.set("owned", "1");
   if (filtres.legales) params.set("legales", "1");
+  // Toujours écrit, « tout » compris : absent, la page suivante retombait sur
+  // le défaut « depuis le ban ».
+  params.set("ban", filtres.ban);
   if (filtres.offset) params.set("offset", String(filtres.offset));
   return params;
 }
@@ -166,6 +198,10 @@ export function modifierParametresDecks(
     const affiche = setParDefaut(Object.fromEntries(courants));
     if (affiche) suivants.set("set", affiche);
   }
+  // Même piège pour la période : choisir une Légende la faisait passer à « tout ».
+  if (!("ban" in changements) && !courants.get("ban") && banParDefaut(Object.fromEntries(courants)) === "apres") {
+    suivants.set("ban", "apres");
+  }
   for (const [nom, valeur] of Object.entries(changements)) {
     if (valeur) suivants.set(nom, valeur);
     else suivants.delete(nom);
@@ -185,6 +221,15 @@ export function construireWhere(filtres: FiltresDecks): Prisma.DeckWhereInput {
   // Hors de `AND` : la recherche y pose déjà son `cards: { some }`, les deux
   // conditions portent sur la même relation sans se gêner.
   if (filtres.legales) where.cards = { none: { card: { name: { in: [...BANNED_CARD_NAMES] } } } };
+  if (filtres.ban !== "tout") {
+    const depuis = tournoisDepuisBan();
+    const jourDuBan = new Date(DERNIER_BAN);
+    // Un deck sans tournoi se date à sa création. « Avant » s'écrit en clair plutôt
+    // qu'en NOT : en SQL, `NULL IN (…)` vaut NULL, et le NOT écartait aussi ces decks.
+    where.OR = filtres.ban === "apres"
+      ? [{ tournamentContext: { in: depuis } }, { tournamentContext: null, createdAt: { gte: jourDuBan } }]
+      : [{ tournamentContext: { not: null, notIn: depuis } }, { tournamentContext: null, createdAt: { lt: jourDuBan } }];
+  }
   if (filtres.q) {
     const like = { contains: filtres.q, mode: "insensitive" as const };
     where.AND = [{ OR: [

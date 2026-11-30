@@ -5,6 +5,7 @@ import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { getLegendIconUrl } from "@/lib/banners";
 import { TierListTabs } from "./tier-list-tabs";
+import { banIgnoreParTierList, RELEVES_TIER_LIST } from "@/lib/apres-ban";
 import { legendsWithDecks } from "@/lib/legend-fiche";
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -116,6 +117,10 @@ export default async function TierListPage() {
         deckSlugMap={deckSlugMap}
         defaultTab={defaultTab}
         slugsAvecPage={(await legendsWithDecks()).map((l) => l.slug)}
+        avisBan={Object.fromEntries(Object.keys(RELEVES_TIER_LIST).flatMap((set) => {
+          const ban = banIgnoreParTierList(set);
+          return ban ? [[set, { releve: RELEVES_TIER_LIST[set], ban }]] : [];
+        }))}
       />
     </div>
   );
