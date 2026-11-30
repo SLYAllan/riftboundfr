@@ -21,6 +21,7 @@
  */
 import { readFileSync } from "node:fs";
 import { PrismaClient } from "@prisma/client";
+import { joueDepuisBan, tournoisDepuisBan } from "../src/lib/deck-listing-params";
 
 export interface Place {
   contexte: string;
@@ -58,8 +59,12 @@ const rangDe = (placement: string | null): number => {
   return Number.isFinite(n) ? n : Number.POSITIVE_INFINITY;
 };
 
-/** `set` à `null` pour toutes les ères confondues. */
-export async function chargerCorpus(set: string | null): Promise<Corpus> {
+/**
+ * `set` à `null` pour toutes les ères confondues. `periode` coupe au dernier ban :
+ * la tier list Radiance d'après le ban se mesure sur ses seuls tournois, et celle
+ * d'avant, gelée, sur les autres.
+ */
+export async function chargerCorpus(set: string | null, periode?: "apres" | "avant"): Promise<Corpus> {
   let corpus: Place[] = [];
   try {
     corpus = JSON.parse(readFileSync("data/tournaments/classements.json", "utf8"));
@@ -114,7 +119,11 @@ export async function chargerCorpus(set: string | null): Promise<Corpus> {
         ? `${releves.size} tournois au classement complet`
         : `${gardes.size} tournois publiés à plus de 90 % (aucun classement relevé pour ce set)`;
 
-  return { places: [...duCorpus, ...desListes], source, ecartes, releves: releves.size, publies: gardes.size };
+  const depuis = tournoisDepuisBan();
+  const places = [...duCorpus, ...desListes].filter(
+    (p) => !periode || joueDepuisBan(p.contexte, depuis) === (periode === "apres"),
+  );
+  return { places, source, ecartes, releves: releves.size, publies: gardes.size };
 }
 
 /**

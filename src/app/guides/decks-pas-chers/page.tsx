@@ -29,18 +29,19 @@ const donnees = unstable_cache(
     const listes = await listesClassees(SET_EN_COURS);
     return {
       releveLe: chargerPrix()?.fetchedAt ?? null,
-      decks: decksPasChers(listes, (c) => chiffrerDeck(c)).map(({ liste, prix }) => ({
+      decks: decksPasChers(listes, (c) => chiffrerDeck(c)).map(({ liste, prix, avantBan }) => ({
         slug: liste.slug,
         placement: liste.placement,
         legende: liste.legende,
         joueur: liste.joueur,
         tournoi: liste.tournoi,
         prix,
+        avantBan,
         lienAchat: lienAchatDeck(liste.cartes),
       })),
     };
   },
-  ["guide-decks-pas-chers-v1"],
+  ["guide-decks-pas-chers-v2"],
   { revalidate: 3600, tags: ["decks"] },
 );
 
@@ -81,7 +82,7 @@ export default async function DecksPasChersPage() {
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Petit budget")}</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={rubik}>{t("Decks Riftbound pas chers qui gagnent en tournoi")}</h1>
         <p className="mt-3 text-ink-secondary">
-          {`Pour chaque Légende, la liste la moins chère qui a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS}, sans aucune carte interdite. Le prix compte la réserve et prend, pour chaque carte, l'impression la moins chère chez CardNexus. La page se met à jour seule, à chaque tournoi et à chaque relevé de prix.`}
+          {`Pour chaque Légende, la liste la moins chère qui a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS}, sans aucune carte interdite. Les listes jouées depuis le dernier ban passent d'abord ; une Légende qui n'en a pas encore garde sa liste d'avant, signalée. Le prix compte la réserve et prend, pour chaque carte, l'impression la moins chère chez CardNexus. La page se met à jour seule, à chaque tournoi et à chaque relevé de prix.`}
         </p>
         {releveLe && <p className="mt-2 text-xs text-ink-muted">{`Prix relevés le ${formatDate(releveLe)}.`}</p>}
       </div>
@@ -155,6 +156,7 @@ export default async function DecksPasChersPage() {
                   <span className="truncate">{d.tournoi}</span>
                 </div>
                 {d.joueur && <div className="truncate text-white/75">{`par ${d.joueur}`}</div>}
+                {d.avantBan && <div className="font-semibold text-amber-300">{t("Jouée avant le ban")}</div>}
               </CarteBanniere>
             );
           })}

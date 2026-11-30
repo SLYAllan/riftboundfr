@@ -8,6 +8,7 @@
  *   npx tsx --env-file=.env scripts/tier-stats.mts [set] [coupe] [minJoueurs]
  *   npx tsx scripts/tier-stats.mts Vendetta 0.10 40
  *   npx tsx scripts/tier-stats.mts tous 0.10 100   # tous sets confondus
+ *   npx tsx scripts/tier-stats.mts Radiance 0.10 15 --apres-ban   # tournois d'après le dernier ban (--avant-ban : d'avant)
  *   npx tsx scripts/tier-stats.mts --autotest
  *
  * DEUX SOURCES, et le script dit laquelle il emploie :
@@ -33,6 +34,7 @@
 import { chargerCorpus, seuilsDeCoupe } from "./corpus-tournois";
 import { wilson, pBinomial } from "./stats-binomial";
 import { SET_EN_COURS } from "../src/lib/tournament-order";
+import { DERNIER_BAN } from "../src/lib/apres-ban";
 
 if (process.argv.includes("--autotest")) {
   // La densité en 0 vaut 0,929^74 ; le p bilatéral l'englobe et lui ajoute la
@@ -55,7 +57,9 @@ const coupe = Number(args[1] ?? 0.10);
 const minJoueurs = Number(args[2] ?? 40);
 
 
-const { places, source, ecartes } = await chargerCorpus(tousSets ? null : setDemande);
+const periode = process.argv.includes("--apres-ban") ? "apres" : process.argv.includes("--avant-ban") ? "avant" : undefined;
+const { places, source, ecartes } = await chargerCorpus(tousSets ? null : setDemande, periode);
+if (periode) console.log(`Tournois ${periode === "apres" ? "d'après" : "d'avant"} le ban du ${DERNIER_BAN} seulement.`);
 
 
 if (!places.length) {

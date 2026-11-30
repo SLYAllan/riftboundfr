@@ -1,4 +1,4 @@
-import { tournoisApresBan } from "./apres-ban";
+import { DERNIER_BAN, tournoisApresBan } from "./apres-ban";
 import { BAN_ENTRIES } from "./bans";
 import { DATES_BANS, cartesInterdites } from "./banned-cards";
 import { rangPlacement } from "./card-play";
@@ -89,19 +89,27 @@ export const RANG_MAX_PAS_CHER = 16;
  * ne joue aucune carte interdite (annoncée comprise : elle doit rester jouable).
  * Une liste dont une carte n'a pas de prix est écartée : son total serait faux, et
  * c'est elle qui passerait en tête du classement.
+ *
+ * Une liste jouée depuis le dernier ban passe avant une moins chère d'avant (choix
+ * d'Allan, 30 novembre 2026) : sans carte interdite, celle d'avant joue quand même
+ * un méta qui n'existe plus. Une Légende sans liste d'après garde celle d'avant,
+ * marquée `avantBan`.
  */
 export function decksPasChers<T extends ListeClassee>(
   listes: T[],
   chiffrer: (cartes: Carte[]) => { total: number; exemplairesSansPrix: number },
-): Array<{ liste: T; prix: number }> {
-  const meilleure = new Map<string, { liste: T; prix: number }>();
+  ban: string = DERNIER_BAN,
+): Array<{ liste: T; prix: number; avantBan: boolean }> {
+  const meilleure = new Map<string, { liste: T; prix: number; avantBan: boolean }>();
   for (const l of listes) {
     if (rangPlacement(l.placement) > RANG_MAX_PAS_CHER) continue;
     if (cartesInterdites(l.noms).length > 0) continue;
     const { total, exemplairesSansPrix } = chiffrer(l.cartes);
     if (exemplairesSansPrix > 0 || total <= 0) continue;
+    const avantBan = !l.date || l.date < ban;
     const deja = meilleure.get(l.legende);
-    if (!deja || total < deja.prix) meilleure.set(l.legende, { liste: l, prix: total });
+    const mieux = !deja || (deja.avantBan !== avantBan ? !avantBan : total < deja.prix);
+    if (mieux) meilleure.set(l.legende, { liste: l, prix: total, avantBan });
   }
   return [...meilleure.values()].sort((a, b) => a.prix - b.prix);
 }

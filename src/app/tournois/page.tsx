@@ -5,7 +5,8 @@ export const dynamic = "force-dynamic";
 
 import { prisma, safeQuery } from "@/lib/prisma";
 import { rangPlacement } from "@/lib/card-play";
-import { slugify } from "@/lib/utils";
+import { formatDate, slugify } from "@/lib/utils";
+import { DERNIER_BAN } from "@/lib/apres-ban";
 import { getTournamentCountryCode, getTournamentInfo, getTournamentTier, isTournamentHidden } from "@/lib/tournament-flags";
 import { getLegendIconUrl } from "@/lib/banners";
 import { TournamentList } from "@/components/tournament-list";
@@ -269,6 +270,8 @@ export default async function TournoisPage({ searchParams }: { searchParams: Pro
         <TournamentList
           tournaments={affiches}
           setChoisi={setChoisi}
+          ban={DERNIER_BAN}
+          jourDuBan={formatDate(DERNIER_BAN, locale)}
           comptesParSet={Object.fromEntries([...new Set(tournaments.map((tournoi) => tournoi.set ?? ""))].map((s) => [s, tournaments.filter((tournoi) => (tournoi.set ?? "") === s).length]))}
         />
       )}

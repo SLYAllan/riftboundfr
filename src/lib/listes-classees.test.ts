@@ -61,4 +61,13 @@ describe("decksPasChers", () => {
     expect(decksPasChers([liste({ noms: ["Zhonya's Hourglass"] })], prix(10))).toEqual([]);
     expect(decksPasChers([liste({})], prix(10, 2))).toEqual([]);
   });
+
+  it("préfère une liste d'après le ban, même plus chère, et marque celle d'avant", () => {
+    const avant = liste({ slug: "avant", date: "2026-11-20", cartes: [] });
+    const apres = liste({ slug: "apres", date: "2026-11-28" });
+    const seule = liste({ slug: "seule", legende: "Vex", date: "2026-11-01", cartes: [] });
+    const chiffrer = (c: unknown[]) => ({ total: c.length ? 200 : 50, exemplairesSansPrix: 0 });
+    const r = decksPasChers([avant, apres, seule], chiffrer, "2026-11-23");
+    expect(r.map((x) => [x.liste.slug, x.avantBan])).toEqual([["seule", true], ["apres", false]]);
+  });
 });

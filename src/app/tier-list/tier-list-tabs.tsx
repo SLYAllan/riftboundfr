@@ -38,8 +38,8 @@ interface Props {
   legendMap: Record<string, CardData>;
   deckSlugMap: Record<string, string>;
   defaultTab: string;
-  /** Par set : la tier list a été relevée avant le dernier ban. */
-  avisBan: Record<string, { releve: string; ban: string }>;
+  /** Par `setContext` : ce que la page dit de la tier list sous sa date. */
+  avis: Record<string, string>;
   /**
    * Les Légendes qui ont une page. Une entrée de tier list peut nommer une Légende
    * sans un seul deck publié : sa page n'existe pas, et le lien tomberait sur un 404.
@@ -53,6 +53,7 @@ const SET_LABELS: Record<string, string> = {
   Unleashed: "Unleashed",
   Vendetta: "Vendetta",
   Radiance: "Radiance",
+  "Radiance avant le ban": "Radiance avant le ban",
   Global: "Globale",
 };
 
@@ -64,7 +65,7 @@ export function TierListTabs({
   deckSlugMap,
   defaultTab,
   slugsAvecPage,
-  avisBan,
+  avis,
 }: Props) {
   const avecPage = new Set(slugsAvecPage);
   const t = useT();
@@ -72,8 +73,13 @@ export function TierListTabs({
   const [activeTab, setActiveTab] = useState(defaultTab);
   const [toucheEntry, setToucheEntry] = useState<string | null>(null);
   const activeTierList = tierLists.find((tl) => tl.id === activeTab)!;
-  const avis = activeTierList.setContext ? avisBan[activeTierList.setContext] : undefined;
-  const setOnglet = !activeTierList.setContext || activeTierList.setContext === "Global" ? "all" : activeTierList.setContext;
+  const avisOnglet = activeTierList.setContext ? avis[activeTierList.setContext] : undefined;
+  // « Radiance avant le ban » n'est pas un set : son lien vers /decks garde Radiance
+  // et la période d'avant le ban.
+  const avantBan = activeTierList.setContext?.endsWith(" avant le ban") ?? false;
+  const setOnglet = !activeTierList.setContext || activeTierList.setContext === "Global"
+    ? "all"
+    : `${activeTierList.setContext.replace(/ avant le ban$/, "")}${avantBan ? "&ban=avant" : ""}`;
 
   const grouped = activeTierList.entries.reduce(
     (acc, entry) => {
@@ -97,7 +103,7 @@ export function TierListTabs({
               aria-pressed={activeTab === tl.id}
               className={classePastilleSet(activeTab === tl.id)}
             >
-              {SET_LABELS[tl.setContext ?? ""] ?? tl.title}
+              {t(SET_LABELS[tl.setContext ?? ""] ?? tl.title)}
               {tl.current && (
                 <>
                   <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-gold" aria-hidden="true" />
@@ -113,14 +119,9 @@ export function TierListTabs({
           dans l'onglet Origins tombait sur les listes du set par défaut. */}
       <p className="mt-4 text-center text-sm text-ink-muted">
         {t("Dernière mise à jour")} : {formatDate(activeTierList.updatedAt, etiquetteLocale(langue))}
-        {activeTierList.setContext && ` - Set ${activeTierList.setContext}`}
+        {activeTierList.setContext && ` - Set ${activeTierList.setContext.replace(/ avant le ban$/, "")}`}
       </p>
-      {avis && (
-        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-ink-secondary">
-          {t("Relevée le")} {formatDate(avis.releve, etiquetteLocale(langue))}, {t("avant le ban du")} {formatDate(avis.ban, etiquetteLocale(langue))}.{" "}
-          {t("Celle d’après le ban attend plus de tournois.")}
-        </p>
-      )}
+      {avisOnglet && <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-ink-secondary">{t(avisOnglet)}</p>}
 
       <div className="mt-8 rounded-card border border-hairline overflow-visible">
         {tierOrder.map((tier, tierIdx) => {
@@ -170,7 +171,7 @@ export function TierListTabs({
                       href={
                         avecPage.has(legendFicheSlug(entry.legendName))
                           ? `/legendes/${legendFicheSlug(entry.legendName)}`
-                          : `/decks?legend=${encodeURIComponent(entry.legendName)}&set=${encodeURIComponent(setOnglet)}`
+                          : `/decks?legend=${encodeURIComponent(entry.legendName)}&set=${setOnglet}`
                       }
                       aria-label={`${t("Voir les decks")} ${nom}`}
                       aria-describedby={entry.comment ? `tier-comment-${entry.id}` : undefined}

@@ -5,12 +5,15 @@ import { unstable_cache } from "next/cache";
 import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { getLegendIconUrl } from "@/lib/banners";
-import { displayLegendName } from "@/lib/utils";
+import { displayLegendName, formatDate } from "@/lib/utils";
+import { joueDepuisBan, tournoisDepuisBan } from "@/lib/deck-listing-params";
+import { DERNIER_BAN } from "@/lib/apres-ban";
+import { etiquetteLocale } from "@/lib/i18n";
 import { MetaFilters } from "./meta-filters";
 import partsDeClassement from "../../../data/tournaments/meta-parts.json";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { BoutonLien } from "@/components/bouton";
-import { metaTraduite, tr } from "@/lib/i18n-server";
+import { langueCourante, metaTraduite, tr } from "@/lib/i18n-server";
 import { rangSet } from "@/lib/tournament-order";
 
 const getMetaData = unstable_cache(
@@ -29,11 +32,13 @@ const getMetaData = unstable_cache(
     // que le corpus écarte, et /meta annonçait alors 10 470 joueurs en
     // Spiritforged là où la tier list en comptait 9 685. Deux pages du site
     // donnaient deux chiffres pour le même set.
+    const depuis = tournoisDepuisBan();
     const tranches = partsDeClassement.map((p) => ({
       legendName: p.legendName,
       tournament: p.tournament,
       set: p.set,
       count: p.joueurs,
+      apresBan: joueDepuisBan(p.tournament, depuis),
     }));
 
     return { tranches, tierList, tournoisClasses: new Set(partsDeClassement.map((p) => p.tournament)).size };
@@ -99,7 +104,7 @@ export default async function MetaSnapshotPage() {
         </BoutonLien>
       </header>
 
-      <MetaFilters tranches={data.tranches} legendes={legendes} sets={sets} />
+      <MetaFilters tranches={data.tranches} legendes={legendes} sets={sets} jourDuBan={formatDate(DERNIER_BAN, etiquetteLocale(await langueCourante()))} />
 
       <footer className="mt-8 border-t border-hairline pt-5">
         <p className="max-w-4xl text-sm leading-relaxed text-ink-muted">

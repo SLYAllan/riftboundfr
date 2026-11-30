@@ -30,6 +30,16 @@ export function tournoisDepuisBan(ban: string = DERNIER_BAN): string[] {
 }
 
 /**
+ * Un nom de tournoi qui n'est pas exactement une clé de `tournament-flags.ts`
+ * (« Sydney RQ 2026 » contre « RQ Sydney 2026 ») : on retombe sur l'inclusion, comme
+ * le corpus des stats. Sert à /meta et aux tier lists.
+ */
+export function joueDepuisBan(tournoi: string, depuis: string[] = tournoisDepuisBan()): boolean {
+  const bas = tournoi.toLowerCase();
+  return depuis.some((k) => bas.includes(k.toLowerCase()));
+}
+
+/**
  * Depuis le ban par défaut, sur le set en cours seulement, et seulement s'il a déjà
  * un tournoi d'après le ban : sinon /decks s'ouvrait sur une page vide au
  * lendemain de chaque ban. Même règle d'intention que `setParDefaut` : un lien venu

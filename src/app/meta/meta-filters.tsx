@@ -1,14 +1,14 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Info } from "lucide-react";
 import Image from "next/image";
 import Link from "@/components/lien";
 import { useLangue, useT } from "@/components/i18n-provider";
 import { legendHref } from "@/lib/legend-fiche";
 import { cn } from "@/lib/utils";
 import { classePastilleSet } from "@/components/pastille-set";
-import { calculerMeta, type TrancheMeta } from "@/lib/meta-stats";
+import { calculerMeta, type FiltresMeta, type TrancheMeta } from "@/lib/meta-stats";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 
 interface LegendeMeta {
@@ -21,9 +21,11 @@ interface Props {
   tranches: TrancheMeta[];
   legendes: LegendeMeta[];
   sets: string[];
+  /** Le dernier ban, déjà formaté dans la langue de la page. */
+  jourDuBan: string;
 }
 
-export function MetaFilters({ tranches, legendes, sets }: Props) {
+export function MetaFilters({ tranches, legendes, sets, jourDuBan }: Props) {
   const t = useT();
   // « 11.1% » sur une page française : /tournois écrit déjà « 11,1 % ».
   const anglais = useLangue() === "en";
@@ -32,24 +34,39 @@ export function MetaFilters({ tranches, legendes, sets }: Props) {
   const setInitial = sets.includes(SET_EN_COURS) ? SET_EN_COURS : "all";
   const [selectedTournament, setSelectedTournament] = useState("all");
   const [selectedSet, setSelectedSet] = useState(setInitial);
+  // Le set en cours s'ouvre sur l'après-ban, comme /decks, dès qu'il a un tournoi
+  // joué depuis : mêlés, les deux métas donnaient une Riven jouée par un joueur sur
+  // cinq, quand elle ne l'est plus que par un sur trente.
+  const banJoue = tranches.some((tranche) => tranche.set === SET_EN_COURS && tranche.apresBan);
+  const periodeDuSet = (set: string): FiltresMeta["periode"] => (set === SET_EN_COURS && banJoue ? "apres" : "tout");
+  const [periode, setPeriode] = useState(periodeDuSet(setInitial));
+  const dansPeriode = (tranche: TrancheMeta) => periode === "tout" || tranche.apresBan === (periode === "apres");
 
   const tournoisDisponibles = useMemo(
     () => [...new Set(
       tranches
         .filter((tranche) => selectedSet === "all" || tranche.set === selectedSet)
+        .filter(dansPeriode)
         .map((tranche) => tranche.tournament),
     )].sort(),
-    [tranches, selectedSet],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dansPeriode ne dépend que de `periode`
+    [tranches, selectedSet, periode],
   );
 
   function choisirSet(set: string) {
     setSelectedSet(set);
     setSelectedTournament("all");
+    setPeriode(periodeDuSet(set));
+  }
+
+  function choisirPeriode(p: FiltresMeta["periode"]) {
+    setPeriode(p);
+    setSelectedTournament("all");
   }
 
   const meta = useMemo(
-    () => calculerMeta(tranches, { tournoi: selectedTournament, set: selectedSet }),
-    [tranches, selectedTournament, selectedSet],
+    () => calculerMeta(tranches, { tournoi: selectedTournament, set: selectedSet, periode }),
+    [tranches, selectedTournament, selectedSet, periode],
   );
   const details = useMemo(
     () => new Map(legendes.map((legende) => [legende.legendName, legende])),
@@ -60,9 +77,11 @@ export function MetaFilters({ tranches, legendes, sets }: Props) {
       tranches
         .filter((tranche) => selectedSet === "all" || tranche.set === selectedSet)
         .filter((tranche) => selectedTournament === "all" || tranche.tournament === selectedTournament)
+        .filter(dansPeriode)
         .map((tranche) => tranche.tournament),
     ).size,
-    [tranches, selectedSet, selectedTournament],
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- dansPeriode ne dépend que de `periode`
+    [tranches, selectedSet, selectedTournament, periode],
   );
   const maximum = meta.legendes[0]?.deckCount ?? 0;
 
@@ -124,6 +143,18 @@ export function MetaFilters({ tranches, legendes, sets }: Props) {
             </span>
           </label>
         </div>
+        {selectedSet === SET_EN_COURS && banJoue && (
+          <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-hairline pt-3 text-sm text-ink-secondary">
+            <span>
+              <Info size={15} aria-hidden="true" className="mr-1.5 inline align-[-2px] text-arcane" />
+              {t(periode === "apres" ? "Tournois joués depuis le ban du" : periode === "avant" ? "Tournois joués avant le ban du" : "Tournois joués avant et après le ban du")}{" "}
+              {jourDuBan}.
+            </span>
+            {periode !== "avant" && <button type="button" onClick={() => choisirPeriode("avant")} className="inline-flex min-h-11 items-center font-semibold text-arcane hover:underline sm:min-h-0">{t("Voir ceux d’avant le ban")}</button>}
+            {periode !== "apres" && <button type="button" onClick={() => choisirPeriode("apres")} className="inline-flex min-h-11 items-center font-semibold text-arcane hover:underline sm:min-h-0">{t("Voir ceux d’après le ban")}</button>}
+            {periode !== "tout" && <button type="button" onClick={() => choisirPeriode("tout")} className="inline-flex min-h-11 items-center font-semibold text-arcane hover:underline sm:min-h-0">{t("Tout voir")}</button>}
+          </p>
+        )}
       </section>
 
       <section className="mt-8" aria-labelledby="classement-meta">

@@ -19,7 +19,7 @@
  */
 import { chargerCorpus, bilanParLegende } from "./corpus-tournois";
 import { pBinomial } from "./stats-binomial";
-import { globalTier, radianceTier, vendettaTier, originsTier, spiritforgedTier, unleashedTier, type TierEntry } from "./tier-tables";
+import { globalTier, radianceApresBanTier, vendettaTier, originsTier, spiritforgedTier, unleashedTier, type TierEntry } from "./tier-tables";
 
 const SEUIL_P = 0.05;
 /** Sous 40 joueurs, aucun test ne tranche : on ne dit rien. */
@@ -33,8 +33,8 @@ function effectifCite(commentaire: string | undefined): number | null {
   return m ? parseInt(m[1].replace(/[\s  ]/g, ""), 10) : null;
 }
 
-async function controler(titre: string, set: string | null, table: TierEntry[]) {
-  const corpus = await chargerCorpus(set);
+async function controler(titre: string, set: string | null, table: TierEntry[], periode?: "apres" | "avant") {
+  const corpus = await chargerCorpus(set, periode);
   const bilans = bilanParLegende(corpus.places);
   const total = [...bilans.values()].reduce((s, b) => s + b.joueurs, 0);
   const totalCoupe = [...bilans.values()].reduce((s, b) => s + b.coupe, 0);
@@ -92,8 +92,11 @@ async function controler(titre: string, set: string | null, table: TierEntry[]) 
   return contradictions.length + aRegarder.length + perimes.length;
 }
 
-const listes: [string, string | null, TierEntry[]][] = [
-  ["Tier List Radiance", "Radiance", radianceTier],
+const listes: [string, string | null, TierEntry[], ("apres" | "avant")?][] = [
+  // « Radiance avant le ban » (`radianceTier`) n'y est plus : gelée au ban du
+  // 23 novembre, elle ne bouge plus, et l'épreuve de Ningbo du 22, importée après son
+  // relevé, la faisait déclarer périmée vingt-trois fois à chaque passage.
+  ["Tier List Radiance", "Radiance", radianceApresBanTier, "apres"],
   ["Tier List Vendetta", "Vendetta", vendettaTier],
   ["Tier List Globale", null, globalTier],
   ["Tier List Unleashed", "Unleashed", unleashedTier],
@@ -102,7 +105,7 @@ const listes: [string, string | null, TierEntry[]][] = [
 ];
 
 let n = 0;
-for (const [titre, set, table] of listes) n += await controler(titre, set, table);
+for (const [titre, set, table, periode] of listes) n += await controler(titre, set, table, periode);
 
 console.log(
   n === 0

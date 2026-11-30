@@ -3,17 +3,21 @@ export interface TrancheMeta {
   tournament: string;
   set: string;
   count: number;
+  /** Tournoi joué depuis le dernier ban. */
+  apresBan: boolean;
 }
 
 export interface FiltresMeta {
   tournoi: string;
   set: string;
+  periode: "apres" | "avant" | "tout";
 }
 
 export function calculerMeta(tranches: TrancheMeta[], filtres: FiltresMeta) {
   const selection = tranches.filter((tranche) => {
     if (filtres.tournoi !== "all" && tranche.tournament !== filtres.tournoi) return false;
     if (filtres.set !== "all" && tranche.set !== filtres.set) return false;
+    if (filtres.periode !== "tout" && tranche.apresBan !== (filtres.periode === "apres")) return false;
     return true;
   });
 

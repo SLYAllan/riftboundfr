@@ -7,6 +7,7 @@ import {
   globalTier,
   vendettaTier,
   radianceTier,
+  radianceApresBanTier,
   type TierEntry,
 } from "./tier-tables";
 
@@ -81,8 +82,11 @@ async function main() {
   await seedTierList("Tier List Spiritforged", "Spiritforged", spiritforgedTier, false);
   await seedTierList("Tier List Unleashed", "Unleashed", unleashedTier, false);
   await seedTierList("Tier List Vendetta", "Vendetta", vendettaTier, false);
+  // Gelée au ban du 23 novembre 2026. Son `setContext` à part la tient hors de
+  // l'accueil, qui prend la tier list du set en cours.
+  await seedTierList("Tier List Radiance avant le ban", "Radiance avant le ban", radianceTier, false);
   // Radiance = format actuel → liste « courante » affichée par défaut (/meta + /tier-list).
-  await seedTierList("Tier List Radiance", "Radiance", radianceTier, true);
+  await seedTierList("Tier List Radiance", "Radiance", radianceApresBanTier, true);
   await seedTierList("Tier List Globale", "Global", globalTier, false);
 
   console.log("\n✅ All tier lists seeded.");

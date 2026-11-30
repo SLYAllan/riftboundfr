@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import Link from "@/components/lien";
 import { cn, formatDate, displayLegendName } from "@/lib/utils";
 import { getBannerUrl } from "@/lib/banners";
@@ -199,12 +199,35 @@ export function TournamentList({
   tournaments,
   setChoisi,
   comptesParSet,
+  ban,
+  jourDuBan,
 }: {
   tournaments: TournamentData[];
   setChoisi: string;
   comptesParSet: Record<string, number>;
+  /** Le dernier ban en vigueur, en date ISO, et le même déjà formaté. */
+  ban: string;
+  jourDuBan: string;
 }) {
   const t = useT();
+  const apresBan = (tournoi: TournamentData) => Boolean(tournoi.date && tournoi.date >= ban);
+  // Un intertitre là où la liste passe le ban, et seulement si elle le passe : la
+  // liste est triée par date, les tournois d'après le ban arrivent d'abord.
+  const lignes = (liste: TournamentData[], featured: boolean) => {
+    const coupe = liste.some(apresBan) && !liste.every(apresBan);
+    return liste.map((tournoi, i) => {
+      const titre = !coupe ? null
+        : i === 0 && apresBan(tournoi) ? `${t("Depuis le ban du")} ${jourDuBan}`
+        : !apresBan(tournoi) && (i === 0 || apresBan(liste[i - 1])) ? `${t("Avant le ban du")} ${jourDuBan}`
+        : null;
+      return (
+        <Fragment key={tournoi.slug}>
+          {titre && <p className="pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted first:pt-0">{titre}</p>}
+          <TournamentRow tournament={tournoi} featured={featured} />
+        </Fragment>
+      );
+    });
+  };
   const [query, setQuery] = useState("");
 
   const filtered = useMemo(() => {
@@ -274,7 +297,7 @@ export function TournamentList({
                     <div>
                       <TierHeader tier="S" label={t("Tournois régionaux et qualifications")} count={sTier.length} />
                       <div className="space-y-3">
-                        {sTier.map((tournoi) => <TournamentRow key={tournoi.slug} tournament={tournoi} featured />)}
+                        {lignes(sTier, true)}
                       </div>
                     </div>
                   )}
@@ -282,7 +305,7 @@ export function TournamentList({
                     <div>
                       <TierHeader tier="A" label={t("City Challenges et autres tournois")} count={aTier.length} />
                       <div className="space-y-2">
-                        {aTier.map((tournoi) => <TournamentRow key={tournoi.slug} tournament={tournoi} />)}
+                        {lignes(aTier, false)}
                       </div>
                     </div>
                   )}

@@ -15,19 +15,16 @@ export const dernierBan = (jour: string) =>
 export const DERNIER_BAN = dernierBan(AUJOURDHUI);
 
 /**
- * Jour du relevé de chaque tier list, tenu à la main avec ses lettres dans
- * `scripts/tier-tables.ts`. La date affichée sur la page est celle du dernier seed :
- * reseedée le 25 novembre, la tier list Radiance du 10 passait pour une lecture
- * de l'après-ban.
+ * Ce que /tier-list dit d'une tier list sous sa date, par `setContext`. Tenu à la
+ * main avec ses lettres dans `scripts/tier-tables.ts` : la date affichée sur la page
+ * est celle du dernier seed, et reseedée le 25 novembre, la tier list Radiance du 10
+ * passait pour une lecture de l'après-ban.
  */
-export const RELEVES_TIER_LIST: Record<string, string> = { Radiance: "2026-11-10" };
-
-/** Le jour du ban que la tier list du set ne connaît pas encore, sinon null. */
-export function banIgnoreParTierList(set: string, jour: string = AUJOURDHUI): string | null {
-  const releve = RELEVES_TIER_LIST[set];
-  const ban = dernierBan(jour);
-  return releve && releve < ban ? ban : null;
-}
+export const AVIS_TIER_LIST: Record<string, string> = {
+  Radiance:
+    "Mesurée sur les six tournois joués depuis le ban du 23 novembre 2026 (1 489 joueurs). Aucune Légende ne s’y détache encore assez pour un S : la liste bougera à chaque tournoi.",
+  "Radiance avant le ban": "Relevée avant le ban du 23 novembre 2026, sur 23 tournois et 5 135 joueurs. Gardée telle quelle.",
+};
 
 /** Le set du tournoi le plus récent de `tournament-flags.ts`. */
 export function setEnCours(): string {

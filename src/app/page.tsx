@@ -29,7 +29,9 @@ const getHomeData = unstable_cache(
   async () => {
     const [tierLists, legends, latestArticles, cardCount, derniersTournoisRaw] = await Promise.all([
       prisma.tierList.findMany({
-        where: { published: true },
+        // La tier list gelée au dernier ban reste sur /tier-list ; l'accueil, qui
+        // n'a pas la place de dire pourquoi, montrerait deux onglets Radiance.
+        where: { published: true, NOT: { setContext: { endsWith: " avant le ban" } } },
         include: { entries: { orderBy: { position: "asc" } } },
         orderBy: { createdAt: "asc" },
       }),

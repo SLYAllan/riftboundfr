@@ -42,6 +42,7 @@ import type { DecklistCard, DeckSection } from "@/types";
 import { tr, metaTraduite, langueCourante } from "@/lib/i18n-server";
 import { jsonLdHtml, langueSchema } from "@/lib/json-ld";
 import { rangSet } from "@/lib/tournament-order";
+import { tournoisDepuisBan } from "@/lib/deck-listing-params";
 import { cache } from "react";
 import { ancreDeckDeDepart } from "@/lib/decks-de-depart";
 import decksDeDepart from "../../../../data/decks-de-depart.json";
@@ -258,8 +259,10 @@ async function fetchLegendDecks(legendName: string) {
   try {
     const keys = await prisma.deck.findMany({
       where: { published: true, legendName: { contains: legendName, mode: "insensitive" } },
-      select: { id: true, featured: true, tournamentTier: true, placement: true, createdAt: true, setTag: true },
+      select: { id: true, featured: true, tournamentTier: true, placement: true, createdAt: true, setTag: true, tournamentContext: true },
     });
+    const depuisBan = new Set(tournoisDepuisBan());
+    const apresBan = (k: (typeof keys)[number]) => (k.tournamentContext && depuisBan.has(k.tournamentContext) ? 0 : 1);
     keys.sort((a, b) => {
       // Le SET d'abord : la première liste proposée doit être jouable dans le
       // format en cours. Un best-of d'Origines reste un beau résultat, il n'aide
@@ -267,6 +270,9 @@ async function fetchLegendDecks(legendName: string) {
       const sa = rangSet(a.setTag);
       const sb = rangSet(b.setTag);
       if (sa !== sb) return sa - sb;
+      // Puis les listes d'après le dernier ban (demande d'Allan, 30 novembre 2026) :
+      // un best-of d'avant le ban joue un méta qui n'existe plus.
+      if (apresBan(a) !== apresBan(b)) return apresBan(a) - apresBan(b);
       // Puis `featured` : ce sont les best-of, la meilleure liste retenue par tournoi
       // pour cette Légende. Le classer après le niveau de tournoi remontait un 48e
       // d'Utrecht devant eux, parce que `tournamentTier` n'est renseigné que sur 193
@@ -1058,7 +1064,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
           <Section id="meilleurs-decks" title={`Meilleurs decks ${name}`} icon={<Layers size={20} />}>
             {deckCount > 0 && (
               <p className="mb-3 text-sm text-ink-secondary">
-                {`${deckCount.toLocaleString("fr-FR")} decklist${deckCount > 1 ? "s" : ""} ${name} relevée${deckCount > 1 ? "s" : ""} en tournoi. Les meilleures d'abord : niveau du tournoi, puis classement du joueur.`}
+                {`${deckCount.toLocaleString("fr-FR")} decklist${deckCount > 1 ? "s" : ""} ${name} relevée${deckCount > 1 ? "s" : ""} en tournoi. Les meilleures d'abord : celles d'après le dernier ban, puis le niveau du tournoi et le classement du joueur.`}
               </p>
             )}
             {/* Les recherches « vex champion deck card list » arrivent ici : la liste du
