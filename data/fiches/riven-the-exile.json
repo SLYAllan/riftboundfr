@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Radiance",
-  "tier": 1,
+  "tier": 4,
   "keyCards": [
     {
       "name": "Blade of the Exile",
@@ -116,41 +116,41 @@
     "Forge of the Fluft (54 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 1048,
-    "coupe10": 185,
-    "titres": 9,
-    "conversion": "17.7 %",
-    "tournois": 30,
+    "joueursClasses": 45,
+    "coupe10": 2,
+    "titres": 0,
+    "conversion": "4.4 %",
+    "tournois": 6,
     "listesPubliees": 35,
     "bestPlacements": [
       {
-        "placement": "1st",
-        "player": "Brandon Blakeborough",
-        "tournament": "CCS Houston Riftbound Invitational (2026-11-14)"
+        "placement": "4th",
+        "player": "Rey Andrian Perez",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "1st",
-        "player": "MERC Koopastar",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
+        "placement": "13th",
+        "player": "Kristijan Mašić",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "1st",
-        "player": "Nam Dang",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
+        "placement": "42th",
+        "player": "khsora",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "1st",
-        "player": "向神迈进的人",
-        "tournament": "S5 Beijing City Challenge (2026-10-31)"
+        "placement": "47th",
+        "player": "XXT.FG-给我吃一口",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "1st",
-        "player": "YYP·今今抽卡",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
+        "placement": "53th",
+        "player": "幻灵·牌王贤",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 1048 joueurs classés, 30 tournois, dont 35 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 45 joueurs classés, 6 tournois, dont 35 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo et réactions, unités qui arrivent préparées",
   "legendAbility": "Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées. Une unité posée là peut servir tout de suite, sans attendre le tour suivant.",
   "gameplan": {

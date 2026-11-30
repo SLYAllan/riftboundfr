@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Spiritforged",
-  "tier": 2,
+  "tier": 4,
   "archetype": "Sorts en chaîne, pioche conditionnelle",
   "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
   "gameplan": {
@@ -111,37 +111,37 @@
     "Sa meilleure place est une dixième, à la City Challenge de Shenzhen"
   ],
   "competitiveResults": {
-    "joueursClasses": 34,
-    "coupe10": 2,
+    "joueursClasses": 16,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "5.9 %",
-    "tournois": 17,
+    "conversion": "6.3 %",
+    "tournois": 6,
     "listesPubliees": 11,
     "bestPlacements": [
-      {
-        "placement": "10th",
-        "player": "篱间雀",
-        "tournament": "S5 Shenzhen City Challenge (2026-10-31)"
-      },
       {
         "placement": "39th",
         "player": "集换社Pro·Mage·抖卡TCG·求求让我补录上",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "42th",
-        "player": "Watch",
-        "tournament": "S5 Beijing City Challenge (2026-11-08)"
+        "placement": "51th",
+        "player": "Mateusz Gadzina",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "42th",
-        "player": "BKM-咲夜",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
+        "placement": "57th",
+        "player": "黑喵@No.seafood",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "50th",
-        "player": "好多鱼",
-        "tournament": "S5 Shenyang City Challenge (2026-10-31)"
+        "placement": "71th",
+        "player": "卡牌大师",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "79th",
+        "player": "星河@牌客盟",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
@@ -183,7 +183,7 @@
     "Void Gate (45 %)",
     "Heisho, Shell of the World (36 %)"
   ],
-  "dataSource": "Classement complet des tournois : 34 joueurs classés, 17 tournois, dont 11 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 16 joueurs classés, 6 tournois, dont 11 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

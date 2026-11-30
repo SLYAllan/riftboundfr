@@ -30,6 +30,8 @@ export type StatsLegende = {
   depuisBan?: string;
   /** Jouée dans le set, mais moins de `minDecks` listes depuis le ban : résultats seuls. */
   cartesNonComptees?: boolean;
+  /** Date du dernier ban quand les RÉSULTATS ne viennent que des tournois joués depuis. */
+  resultatsDepuisBan?: string;
   /** Vrai quand les résultats portent sur toutes les ères et non sur le set demandé. */
   toutesEres?: boolean;
   /** Joueurs classés, listes publiées ou non : ce sur quoi les RÉSULTATS le sont. */
@@ -120,6 +122,13 @@ type Compte = { listes: number; copies: number[]; type: string; supertype: strin
  * fiche restait sinon figée sur un ancien relevé, sans le dire.
  */
 const classement = bilanParLegende((await chargerCorpus(set)).places);
+// Le set en cours compte aussi ses RÉSULTATS depuis le dernier ban, comme la tier
+// list (demande d'Allan, 30 novembre 2026) : la fiche de Riven annonçait 983 joueurs
+// et 18 % de conversion quand la tier list la mettait en C sur l'après-ban. Une
+// Légende que personne n'a jouée depuis garde ceux du set entier.
+const classementApresBan = !ancienSet && apresBan.depuisBan && apresBan.retenus.size > 0
+  ? bilanParLegende((await chargerCorpus(set, "apres")).places)
+  : null;
 const classementToutesEres = bilanParLegende((await chargerCorpus(null)).places);
 
 const parLegende = new Map<string, typeof decks>();
@@ -195,7 +204,8 @@ for (const [legende, lot] of [...parLegende].sort((a, b) => b[1].length - a[1].l
   // performent qui publient. Sur Barcelone, 106 listes pour 2 127 classés. Les
   // CARTES, elles, restent comptées sur `lot` : on ne peut pas lire le deck d'un
   // joueur qui n'a pas envoyé sa liste.
-  const cl = classement.get(legende);
+  const clApresBan = classementApresBan?.get(legende);
+  const cl = clApresBan ?? classement.get(legende);
   const joueurs = cl?.joueurs ?? lot.length;
   const coupe = cl?.coupe ?? 0;
   const titres = cl?.titres ?? lot.filter((d) => place(d.placement) === 1).length;
@@ -205,6 +215,7 @@ for (const [legende, lot] of [...parLegende].sort((a, b) => b[1].length - a[1].l
     decks: lotCartes.length,
     ...(apresBan.depuisBan ? { depuisBan: DERNIER_BAN } : {}),
     ...(sousSeuil ? { cartesNonComptees: true } : {}),
+    ...(clApresBan ? { resultatsDepuisBan: DERNIER_BAN } : {}),
     joueurs,
     coupe,
     titres,

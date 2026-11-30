@@ -6,7 +6,6 @@
     "Order"
   ],
   "set": "Vendetta",
-  "tier": 5,
   "keyCards": [
     {
       "name": "Defy",
@@ -106,41 +105,41 @@
     "Startipped Peak (33 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 42,
+    "joueursClasses": 13,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 9,
+    "tournois": 4,
     "listesPubliees": 9,
     "bestPlacements": [
-      {
-        "placement": "47th",
-        "player": "CBL OmniDmension",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
       {
         "placement": "54th",
         "player": "赛高.星游.信仰.猫猫头老师",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "85th",
-        "player": "Zerø",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+        "placement": "108th",
+        "player": "No.猫岛巡礼-阿界",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "96th",
-        "player": "Gambit-不吃糖-勾",
-        "tournament": "S5 Shenzhen City Challenge (2026-11-14)"
+        "placement": "240th",
+        "player": "Maciej Bereza",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "102th",
-        "player": "VigilanteDuck",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+        "placement": "244th",
+        "player": "Mark Katigbak",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "249th",
+        "player": "Floyd Paul Fortaleza",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 42 joueurs classés, 9 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Défense et réactions",
   "legendAbility": "En Action, épuisez Shen : une de vos unités gagne Tank pour le tour.",
   "gameplan": {

@@ -132,41 +132,41 @@
     "Forgotten Monument (41 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 165,
-    "coupe10": 16,
+    "joueursClasses": 36,
+    "coupe10": 5,
     "titres": 0,
-    "conversion": "9.7 %",
-    "tournois": 28,
+    "conversion": "13.9 %",
+    "tournois": 6,
     "listesPubliees": 17,
     "bestPlacements": [
-      {
-        "placement": "3rd",
-        "player": "Alex Gorica",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
-      },
       {
         "placement": "6th",
         "player": "lovestorm",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "6th",
-        "player": "猫岛巡礼.绯红",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-15)"
-      },
-      {
-        "placement": "7th",
-        "player": "啊飞",
-        "tournament": "S5 Beijing City Challenge (2026-10-31)"
-      },
-      {
         "placement": "9th",
         "player": "adambazikaMTG",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "11th",
+        "player": "YBE Chciwy",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "14th",
+        "player": "LØREN",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "14th",
+        "player": "avalonqq",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 165 joueurs classés, 28 tournois, dont 17 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 36 joueurs classés, 6 tournois, dont 17 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

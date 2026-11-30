@@ -113,41 +113,41 @@
     "Sandswept Tomb (33 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 58,
-    "coupe10": 1,
+    "joueursClasses": 22,
+    "coupe10": 0,
     "titres": 0,
-    "conversion": "1.7 %",
-    "tournois": 9,
+    "conversion": "0 %",
+    "tournois": 2,
     "listesPubliees": 15,
     "bestPlacements": [
-      {
-        "placement": "39th",
-        "player": "ZL-某种蘑菇",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
-      },
-      {
-        "placement": "44th",
-        "player": "Uniicorny",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
-      {
-        "placement": "45th",
-        "player": "TSwizz",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
-      },
       {
         "placement": "63th",
         "player": "Bryan Pocholo Miguel Illana",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "63th",
-        "player": "Tankstaah",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
+        "placement": "104th",
+        "player": "Mikko Pena",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "123th",
+        "player": "Kevin Pilapil",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "128th",
+        "player": "Ethan Limkakeng",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "160th",
+        "player": "Nikola",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 58 joueurs classés, 9 tournois, dont 15 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 22 joueurs classés, 2 tournois, dont 15 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Champs de bataille tenus, XP et pioche",
   "legendAbility": "Quand vous tenez un champ de bataille, gagnez 1 XP. Dépensez 3 XP et épuisez Poppy : piochez une carte.",
   "gameplan": {

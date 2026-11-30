@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { classerParts, ecartEnPoints, type PartClassement } from "./parts-classement";
+import { classerParts, ecartEnPoints, partsDuSet, type PartClassement } from "./parts-classement";
+import { tournoisDepuisBan } from "./deck-listing-params";
+import { SET_EN_COURS } from "./tournament-order";
 
 const part = (legendName: string, tournament: string, set: string, joueurs: number, coupe: number): PartClassement =>
   ({ legendName, tournament, set, joueurs, coupe });
@@ -46,5 +48,25 @@ describe("ecartEnPoints", () => {
     expect(ecartEnPoints(0.183, 0.099)).toBe("+8,4 pts");
     expect(ecartEnPoints(0.074, 0.099)).toBe("−2,5 pts");
     expect(ecartEnPoints(0.1, 0.1)).toBe("+0 pts");
+  });
+});
+
+describe("partsDuSet", () => {
+  const apres = tournoisDepuisBan()[0];
+  const parts: PartClassement[] = [
+    { legendName: "Riven, The Exile", tournament: "Un tournoi d'avant", set: SET_EN_COURS, joueurs: 90, coupe: 9 },
+    { legendName: "Vex, Gloomist", tournament: apres, set: SET_EN_COURS, joueurs: 10, coupe: 2 },
+  ];
+
+  it("compte le set en cours depuis le dernier ban, dès qu'il a un tournoi d'après", () => {
+    const r = partsDuSet(SET_EN_COURS, parts);
+    expect(r.depuisBan).toBe(true);
+    expect(r.lignes.map((l) => [l.legendName, l.joueurs])).toEqual([["Vex, Gloomist", 10]]);
+  });
+
+  it("compte tout le set sans tournoi d'après le ban", () => {
+    const r = partsDuSet(SET_EN_COURS, parts.slice(0, 1));
+    expect(r.depuisBan).toBe(false);
+    expect(r.total).toBe(90);
   });
 });

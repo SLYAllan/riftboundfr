@@ -21,7 +21,7 @@ import { etiquetteLocale, traduire } from "@/lib/i18n";
 import { langueCourante, metaTraduite } from "@/lib/i18n-server";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 import { tournoiLePlusRecent, vainqueur } from "@/lib/card-play";
-import { partsDuSet } from "@/lib/parts-classement";
+import { partsDuSet, partsDuSetEntier } from "@/lib/parts-classement";
 import { afficherPlacement } from "@/lib/deck-listing-params";
 import { TIER_TEXT_CLASS } from "@/lib/tier-colors";
 
@@ -158,7 +158,9 @@ const getHomeData = unstable_cache(
 
     return {
       tierLists, topLegends, legendEntries, latestArticles, derniersTournois, cardCount, pagesLegendes, une,
-      chiffres: { joueurs: parts.total, tournois: parts.tournois, tierListLe: tierListDuSet?.updatedAt ?? null },
+      // Le bandeau dit tout ce que le site a compté sur le set ; le classement des
+      // Légendes, lui, part du dernier ban (`partsDuSet`).
+      chiffres: { joueurs: partsDuSetEntier(SET_EN_COURS).total, tournois: partsDuSetEntier(SET_EN_COURS).tournois, tierListLe: tierListDuSet?.updatedAt ?? null },
     };
   },
   ["home-data"],

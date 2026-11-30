@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Unleashed",
-  "tier": 2,
+  "tier": 3,
   "archetype": "Copies et morts rentables",
   "legendAbility": "Quand vous conquérez ou contrôlez, défaussez une carte et épuisez LeBlanc pour poser un jeton Reflet, copie d'une unité présente, temporaire.",
   "gameplan": {
@@ -97,23 +97,13 @@
     "La Légende demande de défausser une carte à chaque copie"
   ],
   "competitiveResults": {
-    "joueursClasses": 189,
-    "coupe10": 19,
-    "titres": 1,
-    "conversion": "10.1 %",
-    "tournois": 29,
+    "joueursClasses": 69,
+    "coupe10": 9,
+    "titres": 0,
+    "conversion": "13 %",
+    "tournois": 6,
     "listesPubliees": 45,
     "bestPlacements": [
-      {
-        "placement": "1st",
-        "player": "No.Sensai",
-        "tournament": "S5 Wuhan City Challenge (2026-11-08)"
-      },
-      {
-        "placement": "4th",
-        "player": "宝库卡牌.LD.凯瑞",
-        "tournament": "S5 Beijing City Challenge (2026-10-31)"
-      },
       {
         "placement": "7th",
         "player": "友友@呆鹿",
@@ -126,8 +116,18 @@
       },
       {
         "placement": "11th",
-        "player": "Zack",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
+        "player": "聪",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "12th",
+        "player": "猫岛巡礼.Dryus",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "15th",
+        "player": "MtyAlley Angelo",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
@@ -173,7 +173,7 @@
     "Dusk Rose Lab (84 %)",
     "Forbidding Waste (49 %)"
   ],
-  "dataSource": "Classement complet des tournois : 189 joueurs classés, 29 tournois, dont 45 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 69 joueurs classés, 6 tournois, dont 45 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

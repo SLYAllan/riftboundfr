@@ -117,37 +117,37 @@
     "Quatre places dans un Top 8 sur 17 tournois, pour un seul titre"
   ],
   "competitiveResults": {
-    "joueursClasses": 100,
-    "coupe10": 9,
-    "titres": 1,
-    "conversion": "9 %",
-    "tournois": 23,
+    "joueursClasses": 34,
+    "coupe10": 2,
+    "titres": 0,
+    "conversion": "5.9 %",
+    "tournois": 5,
     "listesPubliees": 19,
     "bestPlacements": [
-      {
-        "placement": "1st",
-        "player": "梦之星.河道蟹🐦‍🔥",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "3rd",
-        "player": "LURK xSimo",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
-      },
-      {
-        "placement": "4th",
-        "player": "信仰.Rui",
-        "tournament": "S5 Ningbo Regional Open (2026-11-21)"
-      },
       {
         "placement": "5th",
         "player": "joyspace.PKU.柒盏清玖",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "7th",
-        "player": "LineKa·qie·爱",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-15)"
+        "placement": "21th",
+        "player": "言清涯",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "23th",
+        "player": "ASC JUN",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "28th",
+        "player": "Mach马赫",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "29th",
+        "player": "天气预报",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
@@ -201,7 +201,7 @@
     "Packed Amphitheater (74 %)",
     "Zaun Warrens (37 %)"
   ],
-  "dataSource": "Classement complet des tournois : 100 joueurs classés, 23 tournois, dont 19 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 34 joueurs classés, 5 tournois, dont 19 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

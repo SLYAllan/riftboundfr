@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Radiance",
-  "tier": 5,
+  "tier": 2,
   "keyCards": [
     {
       "name": "Edge of Night",
@@ -122,11 +122,11 @@
     "Startipped Peak (53 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 255,
-    "coupe10": 20,
+    "joueursClasses": 73,
+    "coupe10": 11,
     "titres": 1,
-    "conversion": "7.8 %",
-    "tournois": 28,
+    "conversion": "15.1 %",
+    "tournois": 5,
     "listesPubliees": 34,
     "bestPlacements": [
       {
@@ -145,18 +145,18 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "6th",
-        "player": "彬",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
+        "placement": "8th",
+        "player": "彷徨",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "6th",
-        "player": "一只花园",
-        "tournament": "S5 Shanghai City Challenge (2026-11-07)"
+        "placement": "12th",
+        "player": "Lazyplayer117",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 255 joueurs classés, 28 tournois, dont 34 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 73 joueurs classés, 5 tournois, dont 34 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Cartes cachées et pioche",
   "legendAbility": "Une fois par tour, quand vous jouez une carte depuis face cachée, piochez une carte. Si ce n'est pas votre tour, défaussez-en une ensuite.",
   "gameplan": {

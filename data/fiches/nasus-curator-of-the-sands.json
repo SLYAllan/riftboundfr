@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Vendetta",
-  "tier": 4,
+  "tier": 3,
   "archetype": "Grosses unités payées deux fois",
   "legendAbility": "Quand vous jouez une unité, un équipement ou une capacité qui coûte 7 énergie ou plus, épuisez Nasus pour préparer jusqu'à deux runes. Le gros coup se rembourse.",
   "gameplan": {
@@ -140,11 +140,11 @@
     "Ripper's Bay (42 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 186,
-    "coupe10": 17,
+    "joueursClasses": 77,
+    "coupe10": 9,
     "titres": 1,
-    "conversion": "9.1 %",
-    "tournois": 28,
+    "conversion": "11.7 %",
+    "tournois": 6,
     "listesPubliees": 77,
     "bestPlacements": [
       {
@@ -158,11 +158,6 @@
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "7th",
-        "player": "PLRI.伟大封印",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
-      },
-      {
         "placement": "8th",
         "player": "Simon Juleovenz Garnace",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
@@ -171,10 +166,15 @@
         "placement": "9th",
         "player": "草薙京",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "12th",
+        "player": "酷猫-的狗",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 186 joueurs classés, 28 tournois, dont 77 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 77 joueurs classés, 6 tournois, dont 77 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

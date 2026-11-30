@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Origins",
-  "tier": 3,
+  "tier": 4,
   "keyCards": [
     {
       "name": "Thousand-Tailed Watcher",
@@ -110,37 +110,37 @@
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 573,
-    "coupe10": 62,
-    "titres": 2,
-    "conversion": "10.8 %",
-    "tournois": 30,
+    "joueursClasses": 85,
+    "coupe10": 8,
+    "titres": 1,
+    "conversion": "9.4 %",
+    "tournois": 6,
     "listesPubliees": 61,
     "bestPlacements": [
-      {
-        "placement": "1st",
-        "player": "泽萱.流浪巫妖",
-        "tournament": "S5 Beijing City Challenge (2026-11-08)"
-      },
       {
         "placement": "1st",
         "player": "燕五",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "2nd",
-        "player": "酷猫.百城",
-        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
+        "placement": "8th",
+        "player": "CC Jey",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "3rd",
-        "player": "ARBD-鬼鬼喵",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-15)"
+        "placement": "9th",
+        "player": "酷猫.特特",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "4th",
-        "player": "Frosty",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
+        "placement": "10th",
+        "player": "gonkra",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "12th",
+        "player": "抽不到铁毡",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
@@ -157,7 +157,7 @@
     "Frozen Fortress (61 %)",
     "Heisho, Shell of the World (36 %)"
   ],
-  "dataSource": "Classement complet des tournois : 573 joueurs classés, 30 tournois, dont 61 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 85 joueurs classés, 6 tournois, dont 61 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts et tempo, pioche massive",
   "legendAbility": "Épuisez Kai'Sa en réaction pour ajouter une Puissance, utilisable seulement pour jouer des sorts. Elle rend les contres et les retraits gratuits d'un tour à l'autre.",
   "gameplan": {

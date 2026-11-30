@@ -144,11 +144,11 @@
     "Void Gate (40 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 64,
-    "coupe10": 2,
+    "joueursClasses": 22,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "3.1 %",
-    "tournois": 9,
+    "conversion": "4.5 %",
+    "tournois": 3,
     "listesPubliees": 10,
     "bestPlacements": [
       {
@@ -157,28 +157,28 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "27th",
-        "player": "Benji302080",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
-      },
-      {
         "placement": "38th",
         "player": "嘉文二世",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "45th",
-        "player": "走位",
-        "tournament": "S5 Ningbo Regional Open Side Event A (2026-11-22)"
+        "placement": "185th",
+        "player": "Dwight Giron",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "53th",
-        "player": "茶壶",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
+        "placement": "222th",
+        "player": "Arkeyan",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "228th",
+        "player": "Máté Kapás",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 64 joueurs classés, 9 tournois, dont 10 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 22 joueurs classés, 3 tournois, dont 10 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts à 4 énergie et plus",
   "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
   "gameplan": {

@@ -114,11 +114,11 @@
     "Deux titres sur 23 tournois, mais une conversion sous la moyenne du format (8,3 %) : 204 joueurs classés ne suffisent pas à trancher"
   ],
   "competitiveResults": {
-    "joueursClasses": 258,
-    "coupe10": 25,
-    "titres": 3,
-    "conversion": "9.7 %",
-    "tournois": 30,
+    "joueursClasses": 50,
+    "coupe10": 7,
+    "titres": 1,
+    "conversion": "14 %",
+    "tournois": 6,
     "listesPubliees": 39,
     "bestPlacements": [
       {
@@ -127,24 +127,24 @@
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "1st",
-        "player": "真是PCQ！",
-        "tournament": "S5 Shanghai City Challenge (2026-11-01)"
-      },
-      {
-        "placement": "1st",
-        "player": "XXT·∀‌·雷公",
-        "tournament": "S5 Shanghai City Challenge (2026-11-07)"
-      },
-      {
-        "placement": "2nd",
-        "player": "ARBD-lay",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
-      },
-      {
         "placement": "3rd",
         "player": "Viktor",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "13th",
+        "player": "TAC LeTequila",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "13th",
+        "player": "1001.蓝发小队.咕嘎秀秀",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "13th",
+        "player": "Anna（训练有素版",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
@@ -185,7 +185,7 @@
     "Vilemaw's Lair (49 %)",
     "Grove of the God-Willow (46 %)"
   ],
-  "dataSource": "Classement complet des tournois : 258 joueurs classés, 30 tournois, dont 39 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 50 joueurs classés, 6 tournois, dont 39 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

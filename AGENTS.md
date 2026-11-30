@@ -191,8 +191,13 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   d'Allan, 17 octobre 2026) : daté après la dernière entrée de `DATES_BANS`, et sans
   AUCUNE liste qui joue une carte bannie (la Chine jouait encore Stacked Deck le
   19 septembre). La règle vaut pour tout set joué après le ban, en cours ou non :
-  Vendetta, devenu le set de repli, la garde. Les résultats restent comptés sur tout
-  le set, comme la tier list.
+  Vendetta, devenu le set de repli, la garde. **Les résultats du set en cours se
+  comptent aussi depuis le dernier ban**, dès qu'il a joué un tournoi d'après (demande
+  d'Allan, 30 novembre 2026), comme la tier list, `/meta` et les parts de l'accueil et
+  des fiches (`partsDuSet`) : la fiche de Riven annonçait 983 joueurs quand la tier
+  list d'après le ban la mettait en C. Une Légende que personne n'a jouée depuis garde
+  ceux du set entier. Les lettres des fiches suivent `radianceApresBanTier` ; une
+  Légende absente de celle-ci perd la sienne.
   Sous dix listes depuis le ban, la fiche garde ses résultats et tait ses cartes.
   Au lendemain d'un nouveau ban, avant tout tournoi importé, toutes les fiches du set
   en cours (celui du tournoi le plus récent de `tournament-flags.ts`) taisent leurs

@@ -6,7 +6,6 @@
     "Fury"
   ],
   "set": "Unleashed",
-  "tier": 5,
   "archetype": "Rune canalisée sur chaque grosse unité",
   "legendAbility": "Quand vous jouez une unité Puissante, cinq Puissance ou plus, épuisez Volibear pour canaliser une rune épuisée.",
   "keyCards": [
@@ -117,27 +116,17 @@
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 34,
+    "joueursClasses": 5,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 18,
+    "tournois": 4,
     "listesPubliees": 5,
     "bestPlacements": [
-      {
-        "placement": "13th",
-        "player": "信仰.🐺big卫戴",
-        "tournament": "S5 Chengdu City Challenge (2026-11-07)"
-      },
       {
         "placement": "18th",
         "player": "PLRI.拍黄瓜大师",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "21th",
-        "player": "颜艺",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
       },
       {
         "placement": "22th",
@@ -148,13 +137,23 @@
         "placement": "37th",
         "player": "PLRI-地上的月影",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "56th",
+        "player": "蟹堡王的黄方块",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "211th",
+        "player": "VT Herrivols",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 34 joueurs classés, 18 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 5 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

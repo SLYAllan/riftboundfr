@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Unleashed",
-  "tier": 3,
+  "tier": 2,
   "archetype": "Équipements, ressources en réaction",
   "legendAbility": "Épuisez Ornn en réaction pour ajouter une Puissance, utilisable seulement pour jouer un équipement ou activer sa capacité.",
   "gameplan": {
@@ -129,11 +129,11 @@
     "Ornn, Blacksmith n'est que dans 74 % des listes : la liste n'est pas fixée"
   ],
   "competitiveResults": {
-    "joueursClasses": 50,
-    "coupe10": 5,
+    "joueursClasses": 18,
+    "coupe10": 3,
     "titres": 1,
-    "conversion": "10 %",
-    "tournois": 23,
+    "conversion": "16.7 %",
+    "tournois": 6,
     "listesPubliees": 16,
     "bestPlacements": [
       {
@@ -142,31 +142,31 @@
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "11th",
-        "player": "加粗中括号",
-        "tournament": "S5 Wuhan City Challenge (2026-11-08)"
-      },
-      {
-        "placement": "16th",
-        "player": "兔角",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
-      },
-      {
         "placement": "21th",
         "player": "MVG KhủngLongXinhXắn",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "27th",
-        "player": "ZL-希洛库玛🐻‍❄️",
-        "tournament": "S5 Nanjing City Challenge (2026-11-14)"
+        "placement": "46th",
+        "player": "Arne Huschenbeth",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "47th",
+        "player": "韩百万",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "62th",
+        "player": "tcc_车娘",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 50 joueurs classés, 23 tournois, dont 16 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 6 tournois, dont 16 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

@@ -1,5 +1,7 @@
 import partsDeClassement from "../../data/tournaments/meta-parts.json";
 import { legendFicheSlug } from "./legend-fiche";
+import { joueDepuisBan } from "./deck-listing-params";
+import { SET_EN_COURS } from "./tournament-order";
 
 // Les parts d'un set, comptées sur les joueurs CLASSÉS (`meta-parts.json`, écrit par
 // `npm run maj:stats`), pas sur les listes publiées. L'accueil faisait ce compte dans
@@ -29,11 +31,11 @@ export interface LigneParts {
   conversion: number;
 }
 
-export function classerParts(parts: PartClassement[], set: string) {
+export function classerParts(parts: PartClassement[], set: string, garder: (tournoi: string) => boolean = () => true) {
   const parSlug = new Map<string, { slug: string; legendName: string; joueurs: number; coupe: number }>();
   const tournois = new Set<string>();
   for (const p of parts) {
-    if (p.set !== set) continue;
+    if (p.set !== set || !garder(p.tournament)) continue;
     tournois.add(p.tournament);
     // Le slug réunit les écritures d'une même Légende (« Rek'sai » et « Rek'Sai »).
     const slug = legendFicheSlug(p.legendName);
@@ -54,7 +56,19 @@ export function classerParts(parts: PartClassement[], set: string) {
   return { lignes, total, tournois: tournois.size, conversionFormat: total ? coupeTotale / total : 0 };
 }
 
-export const partsDuSet = (set: string) => classerParts(partsDeClassement as PartClassement[], set);
+/**
+ * Le set en cours se compte depuis le dernier ban, dès qu'il a joué un tournoi
+ * d'après (demande d'Allan, 30 novembre 2026) : la fiche de Riven la disait la plus
+ * jouée du set, quand elle ne l'est plus que par un joueur sur trente. `depuisBan`
+ * le dit à la page.
+ */
+export function partsDuSet(set: string, parts = partsDeClassement as PartClassement[]) {
+  const depuisBan = set === SET_EN_COURS && parts.some((p) => p.set === set && joueDepuisBan(p.tournament));
+  return { ...classerParts(parts, set, depuisBan ? (t) => joueDepuisBan(t) : undefined), depuisBan };
+}
+
+/** Tout le set, ban ou pas : ce que l'accueil annonce avoir compté. */
+export const partsDuSetEntier = (set: string) => classerParts(partsDeClassement as PartClassement[], set);
 
 /** Écart entre un taux et celui du format, en points : « +8,4 pts », « −2,5 pts ». */
 export function ecartEnPoints(taux: number, reference: number, locale = "fr-FR"): string {

@@ -6,7 +6,7 @@
     "Fury"
   ],
   "set": "Origins",
-  "tier": 3,
+  "tier": 2,
   "archetype": "Embuscades, unités posées en combat",
   "legendAbility": "Quand vous jouez une unité, donnez +1 Puissance à une unité pour le tour. Chaque arrivée fait pencher un combat.",
   "gameplan": {
@@ -92,37 +92,37 @@
     "Le deck veut jouer beaucoup d'unités par tour : une main pauvre en unités le ralentit"
   ],
   "competitiveResults": {
-    "joueursClasses": 216,
-    "coupe10": 22,
+    "joueursClasses": 63,
+    "coupe10": 10,
     "titres": 0,
-    "conversion": "10.2 %",
-    "tournois": 28,
+    "conversion": "15.9 %",
+    "tournois": 5,
     "listesPubliees": 35,
     "bestPlacements": [
-      {
-        "placement": "3rd",
-        "player": "福州橙逯·漓泱",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
-      },
-      {
-        "placement": "3rd",
-        "player": "古方.MH",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
-      },
-      {
-        "placement": "3rd",
-        "player": "SD.不喝冷饮",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-08)"
-      },
       {
         "placement": "5th",
         "player": "飛行艇",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "5th",
-        "player": "氐",
-        "tournament": "S5 Shanghai City Challenge (2026-11-07)"
+        "placement": "10th",
+        "player": "Justin Cu",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "21th",
+        "player": "旋木时光.三哥",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "24th",
+        "player": "John Barrion",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+      },
+      {
+        "placement": "25th",
+        "player": "DWT-集換社Pro-杰（恩师啦啦啦）",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       }
     ]
   },
@@ -172,7 +172,7 @@
     "Hunters' Circle (63 %)",
     "Sandswept Tomb (40 %)"
   ],
-  "dataSource": "Classement complet des tournois : 216 joueurs classés, 28 tournois, dont 35 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 63 joueurs classés, 5 tournois, dont 35 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

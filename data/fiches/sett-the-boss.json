@@ -91,37 +91,37 @@
     "Aucun titre sur Radiance"
   ],
   "competitiveResults": {
-    "joueursClasses": 54,
-    "coupe10": 10,
+    "joueursClasses": 21,
+    "coupe10": 5,
     "titres": 0,
-    "conversion": "18.5 %",
-    "tournois": 25,
+    "conversion": "23.8 %",
+    "tournois": 6,
     "listesPubliees": 13,
     "bestPlacements": [
-      {
-        "placement": "2nd",
-        "player": "Joyspace.吨吨一拳一个",
-        "tournament": "S5 Beijing City Challenge (2026-10-31)"
-      },
       {
         "placement": "4th",
         "player": "酷猫.LX",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "7th",
-        "player": "Ai.空待",
-        "tournament": "S5 Shanghai City Challenge (2026-11-01)"
-      },
-      {
-        "placement": "8th",
-        "player": "优极客-奇迹魔法都会有的",
-        "tournament": "S5 Shanghai City Challenge (2026-11-01)"
-      },
-      {
         "placement": "11th",
         "player": "树懒.松鼠🐿",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "11th",
+        "player": "Cas1e",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "23th",
+        "player": "JSTR Batz",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "39th",
+        "player": "MICE ColaKaKAO",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
@@ -174,7 +174,7 @@
     "Packed Amphitheater (62 %)",
     "Sunken Temple (31 %)"
   ],
-  "dataSource": "Classement complet des tournois : 54 joueurs classés, 25 tournois, dont 13 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 21 joueurs classés, 6 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "gameplan": {

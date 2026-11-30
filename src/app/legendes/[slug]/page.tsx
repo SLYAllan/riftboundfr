@@ -877,7 +877,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
     tuiles.push(
       {
         valeur: langue === "fr" ? (lignePart.rang === 1 ? "1re" : `${lignePart.rang}e`) : `#${lignePart.rang}`,
-        libelle: `${t("Légende la plus jouée en")} ${setDesChiffres}`,
+        libelle: `${t("Légende la plus jouée en")} ${setDesChiffres}${partsSet.depuisBan ? `, ${t("depuis le dernier ban")}` : ""}`,
       },
       { valeur: lignePart.joueurs.toLocaleString(locale), libelle: `${t("joueurs classés")}, ${pourcent(lignePart.part)} ${t("du champ")}` },
       {

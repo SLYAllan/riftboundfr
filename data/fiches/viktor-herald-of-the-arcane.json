@@ -6,7 +6,6 @@
     "Order"
   ],
   "set": "Unleashed",
-  "tier": 4,
   "archetype": "Contrôle par le retrait, jetons en défense",
   "legendAbility": "Une énergie et épuiser Viktor jouent un jeton Recrue de 1 Puissance. Un bloqueur gratuit à chaque tour.",
   "gameplan": {
@@ -126,44 +125,44 @@
     "Peu d'unités qui frappent fort : le deck gagne en retirant celles d'en face"
   ],
   "competitiveResults": {
-    "joueursClasses": 58,
-    "coupe10": 2,
+    "joueursClasses": 13,
+    "coupe10": 0,
     "titres": 0,
-    "conversion": "3.4 %",
-    "tournois": 22,
+    "conversion": "0 %",
+    "tournois": 5,
     "listesPubliees": 8,
     "bestPlacements": [
       {
-        "placement": "2nd",
-        "player": "Calvin Jin",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
+        "placement": "39th",
+        "player": "幽贝@帝防士",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "13th",
-        "player": "Shan-Uzal",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
+        "placement": "64th",
+        "player": "Beat",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "13th",
-        "player": "雪风",
-        "tournament": "S5 Shenyang City Challenge (2026-10-31)"
+        "placement": "83th",
+        "player": "Luneil Garcia Bayawa",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "21th",
-        "player": "花",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-01)"
+        "placement": "91th",
+        "player": "暗",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "21th",
-        "player": "Liu",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-07)"
+        "placement": "96th",
+        "player": "Hoang Xuan Phu",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois : 58 joueurs classés, 22 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 5 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

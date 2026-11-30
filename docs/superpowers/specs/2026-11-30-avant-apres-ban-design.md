@@ -60,11 +60,19 @@ affichée est celle du seed. (`RELEVES_TIER_LIST` le soir même remplacé par
 - **Decks pas chers** : la liste d'après le ban d'abord, même plus chère ; une Légende
   sans liste d'après garde celle d'avant, marquée « Jouée avant le ban » (choix d'Allan).
 
+## Troisième passe : les fiches (30 novembre, demande d'Allan)
+
+- Lettres : `fiches-maj.mts` suit `radianceApresBanTier`. Une Légende de la liste
+  d'avant le ban absente de celle d'après (moins de 15 joueurs) perd sa lettre.
+- Résultats : `fiches-stats.mts` compte le set en cours depuis le ban
+  (`chargerCorpus(set, "apres")`), sauf pour une Légende que personne n'a jouée
+  depuis. `partsDuSet` (rang, part du champ et conversion des fiches, de /legendes et
+  de l'accueil) coupe aussi au ban ; le bandeau de l'accueil garde le set entier.
+
 ## Plus tard
 
-- Les fiches Légendes gardent leur lettre d'avant le ban (`fiches-maj.mts` lit
-  `radianceTier`) et leurs résultats comptés sur tout le set. Les deux passeront sur
-  l'après-ban le même jour, dans `maj:stats`.
+- La prose des fiches (`data/fiches-prose.json`) et des guides (`legend-guides.ts`)
+  cite encore des chiffres d'avant le ban : à relire, par lots.
 
 ## Hors champ
 

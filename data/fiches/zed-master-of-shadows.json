@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Vendetta",
-  "tier": 5,
+  "tier": 3,
   "archetype": "Bannissement et rotation de main",
   "legendAbility": "Chaque carte bannie de votre côté amplifie Zed. Désamplifiez-le et épuisez-le pour défausser une carte puis en piocher une.",
   "gameplan": {
@@ -116,11 +116,11 @@
     "Forbidding Waste (36 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 60,
+    "joueursClasses": 19,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "3.3 %",
-    "tournois": 12,
+    "conversion": "10.5 %",
+    "tournois": 3,
     "listesPubliees": 8,
     "bestPlacements": [
       {
@@ -134,21 +134,21 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "60th",
-        "player": "Nimda",
-        "tournament": "Riftbound Showdown Melbourne (2026-10-23)"
+        "placement": "115th",
+        "player": "皇马",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "71th",
-        "player": "拯救周末@老翁",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-07)"
+        "placement": "125th",
+        "player": "INFINITY Subkay",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "92th",
-        "player": "prooved",
-        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
+        "placement": "147th",
+        "player": "CATL Kedji",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 60 joueurs classés, 12 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 19 joueurs classés, 3 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
 }

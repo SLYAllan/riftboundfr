@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Unleashed",
-  "tier": 3,
+  "tier": 5,
   "keyCards": [
     {
       "name": "Hextech Gauntlets",
@@ -121,11 +121,11 @@
     "Sunken Temple (31 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 62,
-    "coupe10": 2,
+    "joueursClasses": 23,
+    "coupe10": 0,
     "titres": 0,
-    "conversion": "3.2 %",
-    "tournois": 8,
+    "conversion": "0 %",
+    "tournois": 4,
     "listesPubliees": 13,
     "bestPlacements": [
       {
@@ -144,18 +144,18 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "57th",
-        "player": "Violetexe",
-        "tournament": "Riftbound Showdown Sacramento (2026-10-24)"
+        "placement": "80th",
+        "player": "Val Alegro",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "64th",
-        "player": "BallRizudo",
-        "tournament": "Riftbound Showdown Orlando (2026-11-01)"
+        "placement": "124th",
+        "player": "Crokyx",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 62 joueurs classés, 8 tournois, dont 13 listes publiées d’où viennent les cartes, depuis la ban list du 23 novembre 2026. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 23 joueurs classés, 4 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités équipées, conquêtes en série",
   "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
   "gameplan": {

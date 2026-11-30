@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Radiance",
-  "tier": 4,
+  "tier": 5,
   "keyCards": [
     {
       "name": "Thousand-Tailed Watcher",
@@ -114,41 +114,41 @@
     "Vilemaw's Lair (30 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 91,
-    "coupe10": 3,
+    "joueursClasses": 18,
+    "coupe10": 0,
     "titres": 0,
-    "conversion": "3.3 %",
-    "tournois": 20,
+    "conversion": "0 %",
+    "tournois": 4,
     "listesPubliees": 9,
     "bestPlacements": [
       {
-        "placement": "4th",
-        "player": "虹社-赛符豪低手",
-        "tournament": "S5 Wuhan City Challenge (2026-11-08)"
+        "placement": "62th",
+        "player": "小狗龙",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "27th",
-        "player": "Yuuj",
-        "tournament": "S5 Shanghai City Challenge (2026-11-15)"
+        "placement": "69th",
+        "player": "黄先生",
+        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "32th",
-        "player": "卓卡-懒大块头",
-        "tournament": "S5 Suzhou City Challenge (2026-10-31)"
+        "placement": "97th",
+        "player": "鲁智深",
+        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "33th",
-        "player": "鱼人桌游-比港老船长",
-        "tournament": "S5 Shanghai City Challenge (2026-11-01)"
+        "placement": "109th",
+        "player": "Moses Addai",
+        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "41th",
-        "player": "箬殇",
-        "tournament": "S5 Fuzhou City Challenge (2026-10-31)"
+        "placement": "109th",
+        "player": "Richmond Santos",
+        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois : 91 joueurs classés, 20 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo, unités payées moins cher",
   "legendAbility": "Pour une énergie, épuisez Ekko pour l'amplifier, s'il ne l'est pas déjà. Plus tard, désamplifiez-le et épuisez-le : la prochaine unité que vous jouez ce tour coûte 2 énergie et 1 Puissance de moins, mais elle meurt à la fin du tour.",
   "gameplan": {

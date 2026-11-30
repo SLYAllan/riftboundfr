@@ -18,7 +18,7 @@ import { promises as fs } from "fs";
 import path from "path";
 import type { StatsLegende } from "./fiches-stats.mts";
 import { estNoyau, role, roleChampion } from "./fiches-roles";
-import { radianceTier } from "./tier-tables";
+import { radianceApresBanTier, radianceTier } from "./tier-tables";
 import { legendFicheSlug } from "../src/lib/legend-fiche";
 import { DERNIER_BAN } from "./apres-ban";
 
@@ -80,6 +80,10 @@ const dateFr = (iso: string) => {
   return `${j} ${MOIS_FR[m - 1]} ${a}`;
 };
 
+const classementTexte = (s: StatsLegende) =>
+  `Classement complet des tournois${s.resultatsDepuisBan ? ` joués depuis la ban list du ${dateFr(s.resultatsDepuisBan)}` : ""} : ` +
+  `${s.joueurs} joueurs classés, ${s.tournois} tournois`;
+
 // « Rek'Sai » dans la fiche, « Rek'sai » en base : sans ça, la fiche la plus jouée passe à la trappe.
 const cle = (n: string) => n.toLowerCase().replace(/['’,.\s-]/g, "");
 const parCle = new Map(Object.entries(stats).map(([n, s]) => [cle(n), s]));
@@ -114,7 +118,7 @@ if (aCreer.length) {
       process.exitCode = 1;
       continue;
     }
-    const lettre = radianceTier.find((e) => cle(e.legendName) === cle(nom))?.tier;
+    const lettre = radianceApresBanTier.find((e) => cle(e.legendName) === cle(nom))?.tier;
     const fiche = { legendName: nom, legendId: nom, domains: carte.domains, set: carte.setName, ...(lettre ? { tier: CHIFFRE[lettre] } : {}) };
     const fichier = `${legendFicheSlug(nom)}.json`;
     console.log(`  ${fichier} : fiche créée${ecrire ? "" : " (essai à blanc)"}`);
@@ -173,7 +177,7 @@ for (const f of fichiers) {
   if (s.cartesNonComptees) {
     fiche.competitiveResults = resultats(s);
     fiche.dataSource =
-      `Classement complet des tournois : ${s.joueurs} joueurs classés, ${s.tournois} tournois. ` +
+      `${classementTexte(s)}. ` +
       `Moins de dix listes publiées depuis la ban list du ${dateFr(s.depuisBan!)} : cartes non recomptées. ` +
       `Relevé du ${AUJOURDHUI}, calcul par scripts/fiches-stats.mts.`;
     delete fiche.setDesChiffres;
@@ -217,9 +221,8 @@ for (const f of fichiers) {
   // La date était codée en dur : toutes les fiches annonçaient « 17 août 2026 »
   // quel que soit le jour du relevé, et /legendes affichait cette date.
   fiche.dataSource =
-    `Classement complet des tournois : ${s.joueurs} joueurs classés, ${s.tournois} tournois, ` +
-    `dont ${s.decks} listes publiées d\u2019où viennent les cartes` +
-    (s.depuisBan ? `, depuis la ban list du ${dateFr(s.depuisBan)}. ` : ". ") +
+    `${classementTexte(s)}, dont ${s.decks} listes publiées d’où viennent les cartes` +
+    (s.depuisBan && !s.resultatsDepuisBan ? `, depuis la ban list du ${dateFr(s.depuisBan)}. ` : ". ") +
     `Relevé du ${AUJOURDHUI}, calcul par scripts/fiches-stats.mts.`;
 
   const change = JSON.stringify([fiche.keyCards, fiche.champions, fiche.topBattlefields]) !== avant;
@@ -240,13 +243,25 @@ const LETTRE: Record<number, string> = { 1: "S", 2: "A", 3: "B", 4: "C", 5: "D" 
 // à l'expression régulière lisait `seed-tier-lists.ts`, et le jour où les tableaux
 // ont déménagé dans `tier-tables.ts` elle n'a plus rien trouvé — sans une erreur,
 // en laissant les rangs des fiches là où ils étaient.
-const tiers = new Map(radianceTier.map((e) => [cle(e.legendName), e.tier]));
+// La tier list d'après le ban fait foi depuis le 30 novembre 2026. Une Légende qui
+// figurait dans celle d'avant mais pas dans celle-ci (moins de 15 joueurs depuis le
+// ban) perd sa lettre : la garder montrait sur sa fiche un rang qui n'existe plus.
+const tiers = new Map(radianceApresBanTier.map((e) => [cle(e.legendName), e.tier]));
+const avantBan = new Set(radianceTier.map((e) => cle(e.legendName)));
 const ecarts: string[] = [];
 for (const f of fichiers) {
   const chemin = path.join(FICHES, f);
   const fiche = JSON.parse(await fs.readFile(chemin, "utf-8"));
   const attendu = tiers.get(cle(fiche.legendName ?? ""));
   const pose = LETTRE[fiche.tier as number];
+  if (!attendu && pose && avantBan.has(cle(fiche.legendName ?? ""))) {
+    ecarts.push(`  ${f} : fiche ${pose}, absente de la tier list d'après le ban, lettre retirée`);
+    if (ecrire) {
+      delete fiche.tier;
+      await fs.writeFile(chemin, JSON.stringify(fiche, null, 2) + "\n", "utf-8");
+    }
+    continue;
+  }
   if (!attendu || !pose || attendu === pose) continue;
   ecarts.push(`  ${f} : fiche ${pose}, tier list ${attendu}`);
   // Le rang de la tier list fait foi : il se calcule sur le classement complet
