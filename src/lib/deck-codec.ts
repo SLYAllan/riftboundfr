@@ -24,11 +24,31 @@ function fromBase64Url(str: string): string {
   return atob(b64);
 }
 
+// Garde-fou, pas une règle du jeu : des listes Teemo de tournoi jouent jusqu'à
+// 39 Spiderling (data/decklists/teemo/), un plafond à 12 les rendait illisibles.
+const QUANTITE_MAX = 99;
+
+/**
+ * Un code forgé passait la règle de publication : `parseInt("x")` rend NaN, qui
+ * échoue aux deux tests « < 40 » et « > 40 », et un -30 compensait un 200. Toute
+ * quantité hors de 1 à QUANTITE_MAX rend donc le code illisible, pour tous les
+ * lecteurs (publication, /d, image, panier).
+ */
+function quantiteValide(n: number): boolean {
+  return Number.isInteger(n) && n >= 1 && n <= QUANTITE_MAX;
+}
+
+// Strict : parseInt("3abc") rendait 3.
+function lireQuantite(texte: string | undefined): number {
+  if (texte === undefined || texte === "") return 1;
+  return /^\d+$/.test(texte) ? Number(texte) : NaN;
+}
+
 function decodeEntries(str: string): DeckCodeEntry[] {
   if (!str) return [];
   return str.split(",").map((part) => {
     const [cardId, qtyStr] = part.split(".");
-    return { cardId, quantity: qtyStr ? parseInt(qtyStr, 10) : 1 };
+    return { cardId, quantity: lireQuantite(qtyStr) };
   });
 }
 
@@ -51,7 +71,7 @@ function decodeLegacyBase64(code: string): DeckCodeData | null {
       else if (key === "C") {
         // Rétro-compat : "C:cardId" => qty 1 ; "C:cardId.3" => 3 copies du champion.
         const [cid, qtyStr] = value.split(".");
-        deck.champion = { cardId: cid, quantity: qtyStr ? parseInt(qtyStr, 10) : 1 };
+        deck.champion = { cardId: cid, quantity: lireQuantite(qtyStr) };
       }
       else if (key === "M") deck.main = decodeEntries(value);
       else if (key === "R") deck.rune = decodeEntries(value);
@@ -118,9 +138,9 @@ export function decodeDeck(code: string): DeckCodeData | null {
   if (!code || !code.trim()) return null;
   const trimmed = code.trim();
 
-  if (isTextFormat(trimmed)) {
-    return decodeTextFormat(trimmed);
-  }
+  const deck = isTextFormat(trimmed) ? decodeTextFormat(trimmed) : decodeLegacyBase64(trimmed);
+  if (!deck) return null;
 
-  return decodeLegacyBase64(trimmed);
+  const entrees = [deck.legend, deck.champion, ...deck.main, ...deck.rune, ...deck.battlefield, ...deck.side];
+  return entrees.every((e) => !e || quantiteValide(e.quantity)) ? deck : null;
 }
