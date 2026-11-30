@@ -30,7 +30,11 @@ qu'ils décrivent un méta qui n'existe plus. Allan veut un bouton pour choisir.
   tournoi de ce set est daté du jour du ban ou après. Sinon `tout`, pour ne pas
   ouvrir /decks sur une page vide. Un lien qui porte déjà une intention (Légende,
   tournoi, best-of, recherche) garde `tout`, comme `setParDefaut`.
-- Le bouton « Sans carte interdite » cède la place au choix en trois boutons. `legales=1` reste lu, pour les anciens liens.
+- Le bouton « Sans carte interdite » cède la place à une phrase sous le nombre de
+  decks (« Listes jouées depuis le ban du 23 novembre 2026. ») avec deux liens vers
+  les autres périodes. Trois pastilles dans les filtres ont d'abord été mises en
+  ligne le 30 novembre : sans étiquette et collées au tri, Allan les a jugées peu
+  claires le jour même. `legales=1` reste lu, pour les anciens liens.
 
 **Tier list.** La tier list Radiance d'aujourd'hui a été relevée le 10 novembre,
 avant le ban. Elle reste telle quelle. La page dit en clair qu'elle date d'avant
