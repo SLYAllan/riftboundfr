@@ -61,17 +61,17 @@ Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les li
   },
   "nasus-curator-of-the-sands": {
     slug: "nasus-curator-of-the-sands",
-    bref: `Nasus est un deck **Calme/Esprit** de **gros coûts remboursés** : chaque carte à 7 énergie ou plus lui rend deux runes. Depuis le ban du 23 novembre, 77 joueurs classés sur 6 tournois, 9 dans les 10 % de tête (11,7 %), et un titre, la City Challenge de Shanghai du 28 novembre. Le deck est de difficulté Moyenne.`,
+    bref: `Nasus est un deck **Calme/Esprit** de **gros coûts remboursés** : chaque carte à 7 énergie ou plus lui rend deux runes. Depuis le ban du 23 novembre, 80 joueurs classés sur 7 tournois, 10 dans les 10 % de tête (12,5 %), et un titre, la City Challenge de Shanghai du 28 novembre. Le deck est de difficulté Moyenne.`,
     gagne: `Quand vous jouez une unité, un équipement ou une capacité qui coûte 7 énergie ou plus, la Légende prépare jusqu'à deux runes. **[[Thousand-Tailed Watcher]]**, dans toutes les listes, coûte 7 et retire 3 Puissance à toutes les unités adverses. **[[The Empyrean]]** en coûte 8 et pioche deux cartes. **[[Steel Paws]]** s'amplifie pour 7 énergie et gagne +7 Puissance.
 
-Au bout, **[[Nasus, Ascended]]**, dans 97 % des listes, a Protection 2. Amplifié pour 8 énergie, il marque un point à chaque conquête.`,
+Au bout, **[[Nasus, Ascended]]**, dans 98 % des listes, a Protection 2. Amplifié pour 8 énergie, il marque un point à chaque conquête.`,
     plan: `**Début de partie.** **[[Scuttle Crab]]** pioche en arrivant. **[[Defy]]**, **[[Stupefy]]** et **[[Discipline]]** répondent pendant le tour adverse.
 
 **Milieu de partie.** **[[Find Your Center]]** pioche et canalise une rune. **[[Steel Paws]]**, amplifié, gagne 7 Puissance, et la Légende vous rend deux runes.
 
 **Fin de partie.** **[[Thousand-Tailed Watcher]]** affaiblit tout le terrain adverse. **[[Nasus, Ascended]]** marque à chaque conquête. **[[Time Warp]]** donne un tour de plus.
 
-**Ce qui le bat.** Les premiers tours : le deck attend ses cartes à 7 énergie. Depuis le ban, 11,7 % de conversion, un peu au-dessus de la moyenne, et un titre à Shanghai.`,
+**Ce qui le bat.** Les premiers tours : le deck attend ses cartes à 7 énergie. Depuis le ban, 12,5 % de conversion, un peu au-dessus de la moyenne, et un titre à Shanghai.`,
   },
   "akali-rogue-assassin": {
     slug: "akali-rogue-assassin",
@@ -247,7 +247,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
   },
   "rengar-pridestalker": {
     slug: "rengar-pridestalker",
-    bref: `Rengar est un deck **Corps/Furie** d'**embuscades** : il pose ses unités en plein combat et gagne les échanges d'un point de Puissance. Depuis le ban du 23 novembre, 63 joueurs classés sur 5 tournois, 10 dans les 10 % de tête (15,9 %, contre 10,1 % pour le format), aucun titre.`,
+    bref: `Rengar est un deck **Corps/Furie** d'**embuscades** : il pose ses unités en plein combat et gagne les échanges d'un point de Puissance. Depuis le ban du 23 novembre, 65 joueurs classés sur 6 tournois, 10 dans les 10 % de tête (15,4 %, contre 10,2 % pour le format), aucun titre.`,
     gagne: `Chaque unité que vous jouez donne +1 Puissance à une unité pour le tour. Le deck en joue beaucoup, et souvent là où l'adversaire ne les attend pas : **[[Inferna]]** et **[[Grim Apothecary]]** arrivent en Embuscade, **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé par l'adversaire.
 
 **[[Thrill of the Hunt]]**, dans toutes les listes, bannit une de vos unités et la rejoue gratuitement sur le champ de bataille de votre choix, en réaction. Elle compte comme une unité jouée : la Légende donne son bonus une fois de plus.`,
@@ -257,7 +257,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
 
 **Fin de partie.** **[[Rengar, Trophy Hunter]]** frappe là où l'adversaire se croyait tranquille. **[[Kai'Sa, Survivor]]**, avec Accélération, pioche à chaque conquête.
 
-**Ce qui le bat.** Une main sans unités : la Légende ne donne rien. Depuis le ban, 15,9 % de conversion, au-dessus de la moyenne, mais aucun titre : sa meilleure place est une cinquième, à Guangzhou.`,
+**Ce qui le bat.** Une main sans unités : la Légende ne donne rien. Depuis le ban, 15,4 % de conversion, au-dessus de la moyenne, mais aucun titre : sa meilleure place est une cinquième, à Guangzhou.`,
   },
   "khazix-voidreaver": {
     slug: "khazix-voidreaver",
@@ -343,7 +343,7 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "ornn-fire-below-the-mountain": {
     slug: "ornn-fire-below-the-mountain",
-    bref: `Ornn est un deck **Calme/Esprit** centré sur les **équipements**, le plus dense en gear du jeu. Depuis le ban du 23 novembre, il a gagné le Showdown de Budapest, mais sur 18 joueurs classés seulement. Exigeant mais consistant grâce à son large noyau, c'est une Légende pour qui aime bâtir une machine.`,
+    bref: `Ornn est un deck **Calme/Esprit** centré sur les **équipements**, le plus dense en gear du jeu. Depuis le ban du 23 novembre, il a gagné le Showdown de Budapest, mais sur 21 joueurs classés seulement. Exigeant mais consistant grâce à son large noyau, c'est une Légende pour qui aime bâtir une machine.`,
     gagne: `Le plan, c'est l'accumulation. Vos équipements bon marché, **[[Poro Snax]]**, **[[Seal of Focus]]**, **[[Brutalizer]]**, posent les bases tout en piochant et en générant des ressources. **[[Pit Crew]]** se prépare à chaque équipement joué et devient une présence constante. **[[Ornn, Blacksmith]]** va chercher l'équipement suivant dans le deck, et **[[Aspiring Engineer]]** ramène celui qui est tombé.`,
     plan: `**Début de partie.** Posez vos équipements bon marché pour installer le plateau, piocher et accumuler des ressources. **[[Sprite Fountain]]** pose un Esprit de 3 Puissance en même temps.
 
@@ -431,7 +431,7 @@ Vous ne cherchez pas à survivre longtemps, vous cherchez à poser plus de corps
   },
   "reksai-void-burrower": {
     slug: "reksai-void-burrower",
-    bref: `Rek'Sai est un deck **Furie/Ordre** d'**agression large** : beaucoup de petites unités, et des cartes tirées du deck à chaque conquête. Depuis le ban du 23 novembre, 33 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (12,1 %, contre 10,1 % pour le format), aucun titre.`,
+    bref: `Rek'Sai est un deck **Furie/Ordre** d'**agression large** : beaucoup de petites unités, et des cartes tirées du deck à chaque conquête. Depuis le ban du 23 novembre, 38 joueurs classés sur 7 tournois, 4 dans les 10 % de tête (10,5 %, contre 10,2 % pour le format), aucun titre.`,
     gagne: `Quand vous conquérez, la Légende révèle les deux cartes du dessus de votre deck : vous en jouez une, le reste repart sous le deck. **[[Rek'Sai, Breacher]]**, dans toutes les listes, donne Accélération à ces unités-là, qui arrivent prêtes à combattre. Et **[[Undertitan]]** rend 2 énergie quand il est révélé ainsi.
 
 Le reste du deck sert à conquérir. **[[Cull the Weak]]** oblige chaque joueur à tuer une de ses unités : avec vos jetons, vous y perdez peu. **[[Falling Star]]** inflige 3 dégâts deux fois.`,
@@ -623,17 +623,17 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
   },
   "riven-the-exile": {
     slug: "riven-the-exile",
-    bref: `Riven est un deck **Calme/Chaos** de **tempo et de réactions** : ses unités arrivent prêtes sur les champs de bataille qu'elle tient. Le ban du 23 novembre l'a frappée : depuis, 45 joueurs classés sur 6 tournois, 2 dans les 10 % de tête (4,4 %, contre 10,1 % pour le format), aucun titre.`,
+    bref: `Riven est un deck **Calme/Chaos** de **tempo et de réactions** : ses unités arrivent prêtes sur les champs de bataille qu'elle tient. Le ban du 23 novembre l'a frappée : depuis, 46 joueurs classés sur 7 tournois, 2 dans les 10 % de tête (4,3 %, contre 10,2 % pour le format), aucun titre.`,
     gagne: `Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées : elles attaquent ou défendent tout de suite. Autour, le deck répond pendant le tour adverse : **[[Defy]]**, dans toutes les listes, contre un sort jusqu'à 4 énergie, **[[Discipline]]** donne +2 Puissance et pioche, **[[Gust]]** renvoie en main une petite unité.
 
-**[[Riven, Deserter]]**, dans 94 % des listes, gagne +1 Puissance chaque fois qu'une autre unité alliée s'épuise, et prépare une unité une fois par tour.`,
+**[[Riven, Deserter]]**, dans 93 % des listes, gagne +1 Puissance chaque fois qu'une autre unité alliée s'épuise, et prépare une unité une fois par tour.`,
     plan: `**Début de partie.** **[[Bedeviling Stranger]]** attend caché. **[[Scuttle Crab]]** pioche en arrivant et peut conquérir malgré ses 0 Puissance.
 
 **Milieu de partie.** **[[Reckless Innovator]]** pose un équipement Gold ou fait piocher quand il s'épuise. **[[Blade of the Exile]]** s'équipe en épuisant une unité alliée. **[[Vex, Apathetic]]** étourdit chaque unité que l'adversaire pose sur son champ de bataille.
 
 **Fin de partie.** **[[Astral Heron]]**, posé sur un champ de bataille, baisse le coût de la deuxième carte du tour. **[[Baron Nashor]]** donne +2 Puissance à toutes vos autres unités.
 
-**Ce qui le bat.** La Légende n'aide que sur un champ de bataille déjà tenu. Depuis le ban, 4,4 % de conversion et une quatrième place au Showdown de Manille pour meilleur résultat.`,
+**Ce qui le bat.** La Légende n'aide que sur un champ de bataille déjà tenu. Depuis le ban, 4,3 % de conversion et une quatrième place au Showdown de Manille pour meilleur résultat.`,
   },
   "jhin-virtuoso": {
     slug: "jhin-virtuoso",
@@ -665,17 +665,17 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
   },
   "poppy-keeper-of-the-hammer": {
     slug: "poppy-keeper-of-the-hammer",
-    bref: `Poppy est un deck **Corps/Ordre** de **champs de bataille tenus** : chaque terrain tenu rapporte de l'XP, et l'XP rapporte des cartes. Depuis le ban du 23 novembre, 22 joueurs classés sur 2 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    bref: `Poppy est un deck **Corps/Ordre** de **champs de bataille tenus** : chaque terrain tenu rapporte de l'XP, et l'XP rapporte des cartes. Depuis le ban du 23 novembre, 23 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre.`,
     gagne: `Quand vous tenez un champ de bataille, la Légende gagne 1 XP. Dépensez 3 XP et épuisez-la : vous piochez une carte. Le deck donne de l'XP partout : **[[Shepherd's Heirloom]]** et **[[Demacian Diplomat]]** en arrivant, **[[Grim Resolve]]** quand l'unité qu'il renforce gagne son combat, **[[Master Yi, Tempered]]** à chaque conquête.
 
-**[[Poppy, Paragon]]**, dans toutes les listes, a Protection, et arrive préparée avec 3 XP quand un adversaire approche de la victoire.`,
+**[[Poppy, Paragon]]**, dans 95 % des listes, a Protection, et arrive préparée avec 3 XP quand un adversaire approche de la victoire.`,
     plan: `**Début de partie.** **[[Shepherd's Heirloom]]** donne 1 XP et s'équipe en dépensant 1 XP. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace.
 
 **Milieu de partie.** Tenez les champs de bataille pour l'XP. **[[Keeper's Verdict]]** renvoie une unité adverse sur le dessus ou le dessous de son deck. **[[Punch First]]** et **[[Rampage]]** gagnent les combats serrés.
 
 **Fin de partie.** **[[Poppy, Paragon]]** arrive prête quand l'adversaire touche au but. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
 
-**Ce qui le bat.** Un adversaire qui vous empêche de tenir : sans terrain tenu, ni XP ni pioche. Depuis le ban, 22 joueurs sur deux tournois seulement : trop peu pour juger.`,
+**Ce qui le bat.** Un adversaire qui vous empêche de tenir : sans terrain tenu, ni XP ni pioche. Depuis le ban, 23 joueurs sur trois tournois seulement : trop peu pour juger.`,
   },
   "seraphine-starry-eyed-songstress": {
     slug: "seraphine-starry-eyed-songstress",
