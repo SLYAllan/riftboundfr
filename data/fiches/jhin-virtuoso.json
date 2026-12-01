@@ -14,22 +14,7 @@
       "noyau": true
     },
     {
-      "name": "Plundering Poro",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Noxus Hopeful",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Stupefy",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Consult the Past",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -49,83 +34,78 @@
       "noyau": true
     },
     {
-      "name": "Time Warp",
-      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "name": "Stupefy",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
+    },
+    {
+      "name": "Consult the Past",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Time Warp",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Plundering Poro",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Singularity",
-      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Falling Star",
-      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Unchecked Power",
-      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Ferrous Forerunner",
-      "role": "Standard, 80 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Forecaster",
-      "role": "Standard, 60 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Bilgewater Tracker",
-      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rocket Barrage",
-      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Unchecked Power",
+      "role": "Standard, 74 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Bilgewater Tracker",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Frigid Touch",
-      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "role": "Standard, 68 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Downstage Dramatics",
-      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "name": "Forecaster",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Temporal Breach",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Progress Day",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Orb of Regret",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "name": "Falling Star",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "The Empyrean",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Souple, 58 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Sprite Fountain",
-      "role": "Souple, 30 % des listes, 3 exemplaires",
+      "name": "Progress Day",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Falling Comet",
-      "role": "Souple, 30 % des listes, 1 exemplaire",
+      "name": "Temporal Breach",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -138,10 +118,10 @@
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (70 %)",
-    "Rockfall Path (70 %)",
-    "Sigil of the Storm (50 %)",
-    "Void Gate (40 %)"
+    "Frozen Fortress (79 %)",
+    "Rockfall Path (79 %)",
+    "Sigil of the Storm (53 %)",
+    "Void Gate (37 %)"
   ],
   "competitiveResults": {
     "joueursClasses": 22,
@@ -149,7 +129,7 @@
     "titres": 0,
     "conversion": "4.5 %",
     "tournois": 3,
-    "listesPubliees": 10,
+    "listesPubliees": 19,
     "bestPlacements": [
       {
         "placement": "25th",
@@ -178,7 +158,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 22 joueurs classés, 3 tournois, dont 10 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 22 joueurs classés, 3 tournois, dont 19 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts à 4 énergie et plus",
   "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
   "gameplan": {

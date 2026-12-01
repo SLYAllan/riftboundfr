@@ -14,119 +14,124 @@
       "noyau": true
     },
     {
-      "name": "Trifarian Captain",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Gem Jammer",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Long Sword",
       "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Honest Broker",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "name": "Gem Jammer",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Cleave",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "name": "Hidden Blade",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Deathgrip",
-      "role": "Cœur du deck, 92 % des listes, 1 exemplaire",
+      "name": "Trifarian Captain",
+      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Falling Star",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Honest Broker",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Deathgrip",
+      "role": "Standard, 87 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Cleave",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "role": "Souple, 48 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Grim Apothecary",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Vault Breaker",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 43 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Salvage",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Souple, 35 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Vault Breaker",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Kai'Sa, Survivor": {
-      "usage": "100 %",
-      "role": "3 exemplaires en moyenne"
-    },
     "Vi, Peacekeeper": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Jhin, Murderous Artist": {
-      "usage": "92 %",
+    "Kai'Sa, Survivor": {
+      "usage": "91 %",
       "role": "3 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "92 %",
+      "usage": "91 %",
       "role": "2 exemplaires en moyenne"
     },
+    "Jhin, Murderous Artist": {
+      "usage": "87 %",
+      "role": "3 exemplaires en moyenne"
+    },
     "Pyke, Dockside Butcher": {
-      "usage": "85 %",
+      "usage": "78 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Unseen": {
-      "usage": "85 %",
+      "usage": "74 %",
       "role": "1 exemplaire en moyenne"
     },
     "Rek'Sai, Breacher": {
-      "usage": "77 %",
+      "usage": "70 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Pouncing": {
-      "usage": "77 %",
+      "usage": "65 %",
       "role": "1 exemplaire en moyenne"
     },
     "Shen, Kinkou": {
-      "usage": "62 %",
+      "usage": "57 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Vilemaw's Lair (85 %)",
-    "Packed Amphitheater (69 %)",
-    "The Candlelit Sanctum (46 %)",
-    "Sunken Temple (31 %)"
+    "Vilemaw's Lair (74 %)",
+    "Packed Amphitheater (74 %)",
+    "The Candlelit Sanctum (39 %)",
+    "Forge of the Fluft (30 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 23,
+    "joueursClasses": 24,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 13,
+    "tournois": 5,
+    "listesPubliees": 23,
     "bestPlacements": [
       {
         "placement": "24th",
@@ -149,13 +154,13 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "124th",
-        "player": "Crokyx",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+        "placement": "85th",
+        "player": "华蓝-SnowaNiuBro",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 23 joueurs classés, 4 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 24 joueurs classés, 5 tournois, dont 23 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités équipées, conquêtes en série",
   "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
   "gameplan": {

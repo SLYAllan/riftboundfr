@@ -410,6 +410,7 @@ export const TOURNAMENTS: Record<string, TournamentInfo> = {
   // Suzhou (338) et l'annexe A « 第四赛季 » (336, trois listes publiées) ; 332, épreuve
   // de boutique.
   "S5 Ningbo Regional Open Side Event A (2026-11-22)": { name: "S5 Ningbo Regional Open Side Event A", shortName: "Ningbo Side Event A", countryCode: "CN", city: "Ningbo", location: "Ningbo, Chine", playerCount: 101, type: "city_challenge", date: "2026-11-22", set: "Radiance", format: "Standard" },
+  "S5 Hangzhou City Challenge (2026-11-28)": { name: "S5 Hangzhou City Challenge", shortName: "Hangzhou CC", countryCode: "CN", city: "Hangzhou", location: "Hangzhou, Chine", playerCount: 99, type: "city_challenge", date: "2026-11-28", set: "Radiance", format: "Standard" },
   "S5 Shanghai City Challenge (2026-11-28)": { name: "S5 Shanghai City Challenge", shortName: "Shanghai CC", countryCode: "CN", city: "Shanghai", location: "Shanghai, Chine", playerCount: 128, type: "city_challenge", date: "2026-11-28", set: "Radiance", format: "Standard" },
   "S5 Beijing City Challenge (2026-11-29)": { name: "S5 Beijing City Challenge", shortName: "Beijing CC", countryCode: "CN", city: "Beijing", location: "Beijing, Chine", playerCount: 100, type: "city_challenge", date: "2026-11-29", set: "Radiance", format: "Standard" },
   "S5 Guangzhou City Challenge (2026-11-29)": { name: "S5 Guangzhou City Challenge", shortName: "Guangzhou CC", countryCode: "CN", city: "Guangzhou", location: "Guangzhou, Chine", playerCount: 128, type: "city_challenge", date: "2026-11-29", set: "Radiance", format: "Standard" },

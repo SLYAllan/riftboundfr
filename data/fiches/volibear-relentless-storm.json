@@ -116,13 +116,18 @@
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 5,
-    "coupe10": 0,
+    "joueursClasses": 7,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 5,
+    "conversion": "14.3 %",
+    "tournois": 5,
+    "listesPubliees": 7,
     "bestPlacements": [
+      {
+        "placement": "9th",
+        "player": "华蓝-KOD_N1úBro",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
       {
         "placement": "18th",
         "player": "PLRI.拍黄瓜大师",
@@ -139,21 +144,16 @@
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "56th",
-        "player": "蟹堡王的黄方块",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "211th",
-        "player": "VT Herrivols",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+        "placement": "44th",
+        "player": "木头是一条狗@猫岛卡牌",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 5 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 7 joueurs classés, 5 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

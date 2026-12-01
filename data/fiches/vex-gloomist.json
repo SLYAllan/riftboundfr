@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Unleashed",
-  "tier": 2,
+  "tier": 3,
   "archetype": "Contrôle d'un seul champ de bataille",
   "legendAbility": "Quand vous ou un allié contrôlez un champ de bataille, épuisez Vex pour piocher. Tenir rapporte une carte par tour.",
   "gameplan": {
@@ -33,47 +33,47 @@
     },
     {
       "name": "Boots of Swiftness",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Steel Paws",
       "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Tornado Warrior",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Rebuke",
-      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Star-Crossed",
-      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Astral Heron",
       "role": "Standard, 89 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
+      "name": "Steel Paws",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Standard, 88 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Astral Heron",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
       "name": "Gust",
-      "role": "Standard, 89 % des listes, 2 exemplaires",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Rebuke",
+      "role": "Standard, 88 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Back Off",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -93,27 +93,12 @@
     },
     {
       "name": "Scuttle Crab",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Abandon",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Sneaky Deckhand",
-      "role": "Souple, 42 % des listes, 3 exemplaires",
+      "role": "Souple, 55 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Kharox",
-      "role": "Souple, 36 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Baron Nashor",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -129,12 +114,12 @@
     "Sans position tenue, la Légende ne pioche plus rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 95,
+    "joueursClasses": 105,
     "coupe10": 15,
     "titres": 0,
-    "conversion": "15.8 %",
-    "tournois": 6,
-    "listesPubliees": 66,
+    "conversion": "14.3 %",
+    "tournois": 7,
+    "listesPubliees": 104,
     "bestPlacements": [
       {
         "placement": "2nd",
@@ -186,12 +171,12 @@
       "role": "1 exemplaire en moyenne"
     },
     "Evelynn, Entrancing": {
-      "usage": "68 %",
+      "usage": "69 %",
       "role": "2 exemplaires en moyenne"
     },
     "Pyke, Returned": {
-      "usage": "62 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "58 %",
+      "role": "1,5 exemplaire en moyenne"
     },
     "Blitzcrank, Impassive": {
       "usage": "44 %",
@@ -200,11 +185,11 @@
   },
   "topBattlefields": [
     "Bandle Scouts' Academy (91 %)",
-    "Startipped Peak (61 %)",
-    "Hunters' Circle (55 %)",
-    "Fortified Position (38 %)"
+    "Startipped Peak (67 %)",
+    "Hunters' Circle (53 %)",
+    "Fortified Position (33 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 95 joueurs classés, 6 tournois, dont 66 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 105 joueurs classés, 7 tournois, dont 104 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

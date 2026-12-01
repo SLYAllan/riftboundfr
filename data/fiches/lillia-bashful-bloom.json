@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Unleashed",
-  "tier": 2,
+  "tier": 1,
   "archetype": "Jetons temporaires, tempo à répétition",
   "legendAbility": "Quatre énergie et épuiser Lillia posent un jeton Esprit de 3 Puissance, temporaire. La capacité coûte une énergie de moins par unité temporaire déjà en jeu.",
   "gameplan": {
@@ -18,11 +18,6 @@
   "keyCards": [
     {
       "name": "Ravenbloom Student",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Stupefy",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -42,78 +37,78 @@
       "noyau": true
     },
     {
-      "name": "Sprite Burst",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Sprite Fountain",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
+      "name": "Stupefy",
+      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Charm",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Sprite Burst",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Mask of Foresight",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Brutalizer",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Battle Preparations",
-      "role": "Cœur du deck, 91 % des listes, 2,5 exemplaires",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Brutalizer",
+      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "En Garde",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Unchecked Power",
-      "role": "Standard, 69 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Smoke Screen",
-      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "role": "Standard, 65 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Lonely Poro",
-      "role": "Souple, 58 % des listes, 1,5 exemplaire",
+      "role": "Souple, 59 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Back Off",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "name": "Smoke Screen",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Twilight Shroud",
-      "role": "Souple, 40 % des listes, 1 exemplaire",
+      "role": "Souple, 41 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Back Off",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tomb-Raider Barbara",
-      "role": "Souple, 35 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Blastcone Fae",
-      "role": "Souple, 31 % des listes, 1 exemplaire",
+      "role": "Souple, 32 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -128,17 +123,22 @@
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {
-    "joueursClasses": 74,
-    "coupe10": 13,
-    "titres": 1,
-    "conversion": "17.6 %",
-    "tournois": 6,
-    "listesPubliees": 55,
+    "joueursClasses": 80,
+    "coupe10": 14,
+    "titres": 2,
+    "conversion": "17.5 %",
+    "tournois": 7,
+    "listesPubliees": 79,
     "bestPlacements": [
       {
         "placement": "1st",
         "player": "YouR",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "1st",
+        "player": "卡噜噜-凌晨小",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
         "placement": "3rd",
@@ -153,11 +153,6 @@
       {
         "placement": "5th",
         "player": "椰球酥酥酥",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "6th",
-        "player": "布尔",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
@@ -182,16 +177,16 @@
   },
   "champions": {
     "Lillia, Fae Fawn": {
-      "usage": "100 %",
+      "usage": "99 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Dusk Rose Lab (100 %)",
-    "Seat of Power (93 %)",
-    "Abandoned Hall (78 %)"
+    "Seat of Power (95 %)",
+    "Abandoned Hall (80 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 74 joueurs classés, 6 tournois, dont 55 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 80 joueurs classés, 7 tournois, dont 79 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

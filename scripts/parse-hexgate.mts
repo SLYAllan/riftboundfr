@@ -80,6 +80,10 @@ const NOMS_PARTICULIERS: Record<number, string> = {
   // seules les listes absentes de ce relevé-là entrent.
   307: "Riftbound Showdown Sacramento",
   317: "CCS Houston Riftbound Invitational",
+  // Même cas que Sacramento, le 1er décembre 2026 : riftdecks n'avait livré que 67
+  // listes sur 536 (Cloudflare). Le libellé est celui déjà en base, pour que seules
+  // les listes absentes de riftdecks entrent.
+  345: "Riftbound Showdown Budapest",
 };
 
 interface CarteBrute {

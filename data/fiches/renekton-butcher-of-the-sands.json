@@ -8,92 +8,102 @@
   "set": "Vendetta",
   "keyCards": [
     {
-      "name": "Noxus Hopeful",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sabotage",
-      "role": "Standard, 88 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
       "name": "Punch First",
-      "role": "Standard, 82 % des listes, 2,5 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Falling Star",
-      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "role": "Standard, 85 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 71 % des listes, 3 exemplaires",
+      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sabotage",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rampage",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Pit Rookie",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Coalesced Energy",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Inferna",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "name": "Noxus Hopeful",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Ferrous Forerunner",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "name": "Pit Rookie",
+      "role": "Souple, 54 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Souple, 47 % des listes, 3 exemplaires",
+      "role": "Souple, 54 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Bilgewater Tracker",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
+      "name": "Inferna",
+      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Irresistible Faefolk",
+      "role": "Souple, 46 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Souple, 46 % des listes, 1,5 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Mischievous Marai",
+      "role": "Souple, 38 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
+    "Kai'Sa, Survivor": {
+      "usage": "100 %",
+      "role": "3 exemplaires en moyenne"
+    },
     "Renekton, Rage Fueled": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Kai'Sa, Survivor": {
-      "usage": "76 %",
+    "Rengar, Trophy Hunter": {
+      "usage": "85 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Rengar, Trophy Hunter": {
-      "usage": "65 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Nidalee, Cat Form": {
-      "usage": "41 %",
+      "usage": "62 %",
       "role": "2 exemplaires en moyenne"
     },
     "Pyke, Dockside Butcher": {
-      "usage": "35 %",
+      "usage": "38 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Darius, Trifarian": {
+      "usage": "31 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Black Market (71 %)",
-    "Protective Sands (71 %)",
-    "Seat of Power (59 %)"
+    "Black Market (69 %)",
+    "Protective Sands (69 %)",
+    "Sigil of the Storm (31 %)",
+    "Seat of Power (31 %)"
   ],
   "competitiveResults": {
     "joueursClasses": 13,
@@ -101,7 +111,7 @@
     "titres": 0,
     "conversion": "0 %",
     "tournois": 2,
-    "listesPubliees": 5,
+    "listesPubliees": 13,
     "bestPlacements": [
       {
         "placement": "177th",
@@ -130,7 +140,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 2 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 2 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités posées plus tôt",
   "legendAbility": "En réaction, payez 2 Puissance et épuisez Renekton : gagnez 2 énergie, à dépenser seulement pour jouer des unités ou activer leurs capacités.",
   "gameplan": {
@@ -147,5 +157,7 @@
     "Sur Vendetta, 97 joueurs classés sur 16 tournois, 2 dans les 10 % de tête : 2,1 % de conversion contre 9,9 % pour le format, aucun titre",
     "Moins de dix listes publiées en Radiance : ces cartes et ces chiffres viennent de Vendetta",
     "Renekton, Rage Fueled ne blesse les unités adverses que si vous contrôlez 4 runes ou moins"
-  ]
+  ],
+  "setDesChiffres": "Radiance",
+  "cartesDepuisBan": "2026-11-23"
 }

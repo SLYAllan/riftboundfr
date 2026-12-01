@@ -17,53 +17,43 @@
   },
   "keyCards": [
     {
-      "name": "Punch First",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Rampage",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
+      "name": "Punch First",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Riposte",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Shepherd's Heirloom",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Pit Rookie",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "role": "Standard, 75 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 75 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 64 % des listes, 2 exemplaires",
+      "role": "Standard, 69 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rift Herald",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sacrifice",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Call to Glory",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "role": "Souple, 56 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -72,23 +62,33 @@
       "noyau": false
     },
     {
-      "name": "Pillaged Armory",
-      "role": "Souple, 43 % des listes, 3 exemplaires",
+      "name": "Sacrifice",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Harnessed Dragon",
-      "role": "Souple, 43 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Trifarian Captain",
-      "role": "Souple, 36 % des listes, 3 exemplaires",
+      "name": "Call to Glory",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Grim Resolve",
-      "role": "Souple, 36 % des listes, 2 exemplaires",
+      "role": "Souple, 44 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Harnessed Dragon",
+      "role": "Souple, 44 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Hidden Blade",
+      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Pillaged Armory",
+      "role": "Souple, 38 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -101,12 +101,12 @@
     "Depuis le ban, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
   ],
   "competitiveResults": {
-    "joueursClasses": 17,
+    "joueursClasses": 19,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "11.8 %",
-    "tournois": 5,
-    "listesPubliees": 14,
+    "conversion": "10.5 %",
+    "tournois": 6,
+    "listesPubliees": 16,
     "bestPlacements": [
       {
         "placement": "2nd",
@@ -155,35 +155,35 @@
   },
   "champions": {
     "Fiora, Victorious": {
-      "usage": "79 %",
+      "usage": "81 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Rengar, Trophy Hunter": {
-      "usage": "71 %",
-      "role": "3 exemplaires en moyenne"
-    },
     "Vi, Peacekeeper": {
-      "usage": "71 %",
+      "usage": "75 %",
       "role": "2 exemplaires en moyenne"
     },
+    "Rengar, Trophy Hunter": {
+      "usage": "69 %",
+      "role": "3 exemplaires en moyenne"
+    },
     "Mordekaiser, Dominating": {
-      "usage": "71 %",
+      "usage": "63 %",
       "role": "2 exemplaires en moyenne"
     },
     "Poppy, Paragon": {
-      "usage": "57 %",
+      "usage": "56 %",
       "role": "1 exemplaire en moyenne"
     },
     "Kayle, Justified": {
-      "usage": "43 %",
+      "usage": "44 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Sunken Temple (93 %)",
-    "Monastery of Hirana (57 %)"
+    "Sunken Temple (94 %)",
+    "Monastery of Hirana (50 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 17 joueurs classés, 5 tournois, dont 14 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 19 joueurs classés, 6 tournois, dont 16 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

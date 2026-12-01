@@ -48,57 +48,52 @@
     },
     {
       "name": "Bewitching Spirit",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Deadly Flourish",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Pack of Wonders",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "The List",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
-      "noyau": true
+      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
       "name": "Treasure Trove",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
-      "noyau": true
+      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
       "name": "Singularity",
-      "role": "Standard, 82 % des listes, 1 exemplaire",
+      "role": "Standard, 83 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "An Offer You Can't Refuse",
-      "role": "Standard, 73 % des listes, 1 exemplaire",
+      "role": "Souple, 56 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Hard Bargain",
-      "role": "Souple, 55 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sprite Fountain",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Temporal Breach",
-      "role": "Souple, 36 % des listes, 1,5 exemplaire",
+      "role": "Souple, 44 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Eclipse",
-      "role": "Souple, 36 % des listes, 1 exemplaire",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -110,13 +105,18 @@
     "Depuis le ban, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Shanghai"
   ],
   "competitiveResults": {
-    "joueursClasses": 16,
+    "joueursClasses": 18,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "6.3 %",
-    "tournois": 6,
-    "listesPubliees": 11,
+    "conversion": "5.6 %",
+    "tournois": 7,
+    "listesPubliees": 18,
     "bestPlacements": [
+      {
+        "placement": "27th",
+        "player": "N1uBro_李无言",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
       {
         "placement": "39th",
         "player": "集换社Pro·Mage·抖卡TCG·求求让我补录上",
@@ -135,11 +135,6 @@
       {
         "placement": "71th",
         "player": "卡牌大师",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "79th",
-        "player": "星河@牌客盟",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
@@ -165,24 +160,23 @@
   "champions": {
     "Fizz, Trickster": {
       "usage": "100 %",
-      "role": "2 exemplaires en moyenne"
+      "role": "3 exemplaires en moyenne"
     },
     "Ezreal, Prodigy": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "91 %",
+      "usage": "89 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (82 %)",
-    "Sigil of the Storm (73 %)",
-    "Void Gate (45 %)",
-    "Heisho, Shell of the World (36 %)"
+    "Frozen Fortress (89 %)",
+    "Sigil of the Storm (72 %)",
+    "Void Gate (50 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 16 joueurs classés, 6 tournois, dont 11 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 7 tournois, dont 18 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

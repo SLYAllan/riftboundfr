@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Spiritforged",
-  "tier": 3,
+  "tier": 2,
   "archetype": "Tempo et mouvement, une unité préparée deux fois",
   "legendAbility": "Quand vous choisissez une de vos unités, vous pouvez épuiser Irelia et payer une Puissance pour la préparer. Et quand vous conquérez, une énergie la prépare elle-même.",
   "gameplan": {
@@ -42,63 +42,68 @@
       "noyau": true
     },
     {
-      "name": "Ride The Wind",
-      "role": "Cœur du deck, 97 % des listes, 1,5 exemplaire",
-      "noyau": true
-    },
-    {
       "name": "Tideturner",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Scuttle Crab",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Reckless Innovator",
-      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "The Good Stuff",
-      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
       "noyau": true
+    },
+    {
+      "name": "Ride The Wind",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Star-Crossed",
-      "role": "Standard, 84 % des listes, 1 exemplaire",
+      "role": "Standard, 88 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Not So Fast",
-      "role": "Standard, 81 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "En Garde",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Gust",
-      "role": "Standard, 71 % des listes, 1 exemplaire",
+      "name": "Reckless Innovator",
+      "role": "Standard, 81 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Edge of Night",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Standard, 76 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
+      "role": "Standard, 76 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "En Garde",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Gust",
+      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Twilight Shroud",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Battle Preparations",
-      "role": "Souple, 55 % des listes, 1 exemplaire",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -107,13 +112,8 @@
       "noyau": false
     },
     {
-      "name": "Twilight Shroud",
-      "role": "Souple, 48 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
       "name": "Flash",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -141,12 +141,12 @@
     ]
   },
   "competitiveResults": {
-    "joueursClasses": 41,
-    "coupe10": 6,
+    "joueursClasses": 42,
+    "coupe10": 7,
     "titres": 0,
-    "conversion": "14.6 %",
-    "tournois": 6,
-    "listesPubliees": 31,
+    "conversion": "16.7 %",
+    "tournois": 7,
+    "listesPubliees": 42,
     "bestPlacements": [
       {
         "placement": "2nd",
@@ -159,6 +159,11 @@
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
+        "placement": "4th",
+        "player": "小多",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
+      {
         "placement": "7th",
         "player": "HXN TEMPETEDELANEIGE",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
@@ -166,11 +171,6 @@
       {
         "placement": "7th",
         "player": "Trails",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "17th",
-        "player": "落水法师搓不出🔥球",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
@@ -211,20 +211,16 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "87 %",
+      "usage": "88 %",
       "role": "2 exemplaires en moyenne"
-    },
-    "Akali, Silent": {
-      "usage": "32 %",
-      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Abandoned Hall (100 %)",
-    "Sunken Temple (94 %)",
-    "Targon's Peak (87 %)"
+    "Sunken Temple (93 %)",
+    "Targon's Peak (83 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 41 joueurs classés, 6 tournois, dont 31 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 42 joueurs classés, 7 tournois, dont 42 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

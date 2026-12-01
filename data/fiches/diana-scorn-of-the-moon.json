@@ -43,67 +43,67 @@
     },
     {
       "name": "Star-Crossed",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Ravenbloom Student",
-      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Hard Bargain",
-      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Ravenbloom Student",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Flash",
-      "role": "Standard, 87 % des listes, 1 exemplaire",
+      "role": "Standard, 88 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Eclipse",
-      "role": "Standard, 85 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Patched Porobot",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Retreat",
-      "role": "Souple, 55 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "The Empyrean",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Acceptable Losses",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "An Offer You Can't Refuse",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Smoke Screen",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "role": "Souple, 52 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Traveling Merchant",
-      "role": "Souple, 37 % des listes, 2 exemplaires",
+      "name": "Patched Porobot",
+      "role": "Souple, 50 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "An Offer You Can't Refuse",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sprite Fountain",
-      "role": "Souple, 35 % des listes, 2 exemplaires",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Retreat",
+      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "The Empyrean",
+      "role": "Souple, 43 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Traveling Merchant",
+      "role": "Souple, 41 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Acceptable Losses",
+      "role": "Souple, 37 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -118,17 +118,22 @@
     "L'énergie de la Légende ne sert que pendant un combat"
   ],
   "competitiveResults": {
-    "joueursClasses": 84,
-    "coupe10": 11,
+    "joueursClasses": 91,
+    "coupe10": 12,
     "titres": 0,
-    "conversion": "13.1 %",
-    "tournois": 6,
-    "listesPubliees": 62,
+    "conversion": "13.2 %",
+    "tournois": 7,
+    "listesPubliees": 90,
     "bestPlacements": [
       {
         "placement": "2nd",
         "player": "树懒.辰枫",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "2nd",
+        "player": "酷猫.emo顾守",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
         "placement": "3rd",
@@ -144,11 +149,6 @@
         "placement": "9th",
         "player": "16s",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "10th",
-        "player": "友友.刺猬刺猬！",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
@@ -178,28 +178,24 @@
       "role": "1 exemplaire en moyenne"
     },
     "Hwei, Brooding Painter": {
-      "usage": "98 %",
+      "usage": "99 %",
       "role": "3 exemplaires en moyenne"
     },
     "Fizz, Trickster": {
-      "usage": "92 %",
+      "usage": "94 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "84 %",
+      "usage": "86 %",
       "role": "2 exemplaires en moyenne"
-    },
-    "Kha'Zix, Mutating Horror": {
-      "usage": "31 %",
-      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Abandoned Hall (84 %)",
-    "Targon's Peak (79 %)",
-    "Ravenbloom Conservatory (56 %)"
+    "Abandoned Hall (89 %)",
+    "Targon's Peak (82 %)",
+    "Ravenbloom Conservatory (52 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 84 joueurs classés, 6 tournois, dont 62 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 91 joueurs classés, 7 tournois, dont 90 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

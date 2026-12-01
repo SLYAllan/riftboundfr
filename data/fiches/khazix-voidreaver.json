@@ -32,78 +32,78 @@
       "noyau": true
     },
     {
+      "name": "Reckless Innovator",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Star-Crossed",
-      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Irresistible Faefolk",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Reckless Innovator",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Switcheroo",
-      "role": "Cœur du deck, 95 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "The Good Stuff",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Sabotage",
-      "role": "Standard, 79 % des listes, 1 exemplaire",
+      "name": "Switcheroo",
+      "role": "Standard, 89 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 77 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sabotage",
+      "role": "Standard, 77 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Traveling Merchant",
-      "role": "Souple, 58 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hard Bargain",
-      "role": "Souple, 58 % des listes, 1 exemplaire",
+      "role": "Standard, 69 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Shadow Order Disciple",
-      "role": "Souple, 53 % des listes, 2,5 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Grim Resolve",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "role": "Souple, 57 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Onslaught",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Hard Bargain",
+      "role": "Souple, 49 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Grim Resolve",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Bedeviling Stranger",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Ride The Wind",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Bedeviling Stranger",
+      "role": "Souple, 37 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -117,17 +117,22 @@
     "Un adversaire qui ne laisse jamais une unité seule le prive de son meilleur combat"
   ],
   "competitiveResults": {
-    "joueursClasses": 34,
+    "joueursClasses": 36,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "5.9 %",
-    "tournois": 5,
-    "listesPubliees": 19,
+    "conversion": "5.6 %",
+    "tournois": 6,
+    "listesPubliees": 35,
     "bestPlacements": [
       {
         "placement": "5th",
         "player": "joyspace.PKU.柒盏清玖",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "19th",
+        "player": "猫大哥的木小弟",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
         "placement": "21th",
@@ -142,11 +147,6 @@
       {
         "placement": "28th",
         "player": "Mach马赫",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "29th",
-        "player": "天气预报",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
@@ -183,25 +183,25 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "95 %",
+      "usage": "97 %",
       "role": "2 exemplaires en moyenne"
     },
     "Zed, Without a Sound": {
-      "usage": "63 %",
+      "usage": "71 %",
       "role": "2 exemplaires en moyenne"
     },
     "Evelynn, Entrancing": {
-      "usage": "58 %",
+      "usage": "57 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Sandswept Tomb (95 %)",
-    "Forbidding Waste (74 %)",
-    "Packed Amphitheater (74 %)",
-    "Zaun Warrens (37 %)"
+    "Sandswept Tomb (97 %)",
+    "Forbidding Waste (80 %)",
+    "Packed Amphitheater (66 %)",
+    "Zaun Warrens (43 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 34 joueurs classés, 5 tournois, dont 19 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 36 joueurs classés, 6 tournois, dont 35 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

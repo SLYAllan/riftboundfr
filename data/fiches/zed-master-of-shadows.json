@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Vendetta",
-  "tier": 3,
+  "tier": 4,
   "archetype": "Bannissement et rotation de main",
   "legendAbility": "Chaque carte bannie de votre côté amplifie Zed. Désamplifiez-le et épuisez-le pour défausser une carte puis en piocher une.",
   "gameplan": {
@@ -28,100 +28,97 @@
   "beginnerFriendly": false,
   "keyCards": [
     {
-      "name": "Ride The Wind",
-      "role": "Standard, 89 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Runeblade Anvil",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Tideturner",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Traveling Merchant",
-      "role": "Standard, 75 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Star-Crossed",
-      "role": "Standard, 75 % des listes, 1 exemplaire",
+      "role": "Standard, 89 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 71 % des listes, 3 exemplaires",
+      "role": "Standard, 79 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Perfect Execution",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Switcheroo",
-      "role": "Standard, 64 % des listes, 1 exemplaire",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Baron Nashor",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
+      "name": "Ride The Wind",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Falling Star",
-      "role": "Souple, 57 % des listes, 1,5 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Shadow Order Disciple",
-      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "name": "Reckless Innovator",
+      "role": "Standard, 68 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Up from the Deep",
-      "role": "Souple, 50 % des listes, 2 exemplaires",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Traveling Merchant",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Runeblade Anvil",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Bedeviling Stranger",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Gust",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Falling Star",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Zed, Without a Sound": {
-      "usage": "68 %",
+      "usage": "89 %",
       "role": "1 exemplaire en moyenne"
-    },
-    "Fizz, Trickster": {
-      "usage": "64 %",
-      "role": "1 exemplaire en moyenne"
-    },
-    "Kai'Sa, Survivor": {
-      "usage": "43 %",
-      "role": "2,5 exemplaires en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "32 %",
+      "usage": "68 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Zed, From the Shadows": {
-      "usage": "32 %",
+    "Kai'Sa, Survivor": {
+      "usage": "47 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Fizz, Trickster": {
+      "usage": "47 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Zaun Warrens (86 %)",
-    "Minefield (68 %)",
-    "Forbidding Waste (36 %)"
+    "Zaun Warrens (89 %)",
+    "Forbidding Waste (63 %)",
+    "Minefield (42 %)",
+    "Rockfall Path (37 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 19,
+    "joueursClasses": 20,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "10.5 %",
-    "tournois": 3,
-    "listesPubliees": 8,
+    "conversion": "10 %",
+    "tournois": 4,
+    "listesPubliees": 19,
     "bestPlacements": [
       {
         "placement": "27th",
@@ -134,6 +131,11 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
+        "placement": "45th",
+        "player": "拯救周末@老翁",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
+      {
         "placement": "115th",
         "player": "皇马",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
@@ -142,13 +144,10 @@
         "placement": "125th",
         "player": "INFINITY Subkay",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "147th",
-        "player": "CATL Kedji",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 19 joueurs classés, 3 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 20 joueurs classés, 4 tournois, dont 19 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "setDesChiffres": "Radiance",
+  "cartesDepuisBan": "2026-11-23"
 }

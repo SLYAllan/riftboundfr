@@ -27,101 +27,106 @@
   "beginnerFriendly": false,
   "keyCards": [
     {
-      "name": "Rampage",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "name": "Legion Marauder",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Legion Marauder",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
-      "noyau": false
+      "name": "Punch First",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
-      "name": "Punch First",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
-      "noyau": false
+      "name": "Rampage",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Public Execution",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Guttural Roar",
-      "role": "Standard, 78 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sabotage",
-      "role": "Standard, 74 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Noxian Emissary",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Repulse",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
+      "name": "Guttural Roar",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Hidden Blade",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
+      "name": "Noxian Emissary",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Tactical Retreat",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "role": "Standard, 62 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Irresistible Faefolk",
-      "role": "Souple, 48 % des listes, 3 exemplaires",
+      "name": "Repulse",
+      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Sabotage",
+      "role": "Standard, 62 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Pit Rookie",
-      "role": "Souple, 48 % des listes, 2 exemplaires",
+      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Hidden Blade",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Onslaught",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Souple, 46 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Irresistible Faefolk",
+      "role": "Souple, 38 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
+    "Kayle, Justified": {
+      "usage": "100 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Ambessa, The Wolf": {
-      "usage": "96 %",
+      "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Kayle, Justified": {
-      "usage": "87 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Vi, Peacekeeper": {
-      "usage": "83 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Rengar, Trophy Hunter": {
-      "usage": "65 %",
+      "usage": "85 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "61 %",
+      "usage": "69 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Lucian, Merciless": {
-      "usage": "35 %",
+    "Vi, Peacekeeper": {
+      "usage": "69 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Risen Altar (87 %)",
-    "Sandswept Tomb (61 %)",
-    "Sunken Temple (30 %)"
+    "Risen Altar (100 %)",
+    "Sandswept Tomb (54 %)"
   ],
   "competitiveResults": {
     "joueursClasses": 13,
@@ -129,7 +134,7 @@
     "titres": 0,
     "conversion": "0 %",
     "tournois": 3,
-    "listesPubliees": 8,
+    "listesPubliees": 13,
     "bestPlacements": [
       {
         "placement": "81th",
@@ -158,5 +163,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 3 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 3 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "setDesChiffres": "Radiance",
+  "cartesDepuisBan": "2026-11-23"
 }

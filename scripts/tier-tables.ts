@@ -442,55 +442,57 @@ export const radianceApresBanTier: TierEntry[] = [
   //
   // Changer ce relevé oblige à changer son avis, `AVIS_TIER_LIST` (src/lib/apres-ban.ts).
   //
-  // Relevé du 30 novembre 2026 sur les six tournois Radiance joués depuis le ban :
+  // Relevé du 1er décembre 2026 sur les sept tournois Radiance joués depuis le ban :
   // les Showdowns de Manille (497 classés) et de Budapest (536), et les City
-  // Challenge S5 de Shanghai (125), Pékin (100), Guangzhou (126) et Chengdu (105),
-  // 1 489 joueurs. Chiffres par `scripts/tier-stats.mts Radiance 0.10 15 --apres-ban`.
+  // Challenge S5 de Shanghai (125), Hangzhou (95), Pékin (100), Guangzhou (126) et
+  // Chengdu (105), 1 584 joueurs. Chiffres par
+  // `scripts/tier-stats.mts Radiance 0.10 15 --apres-ban`.
   //
-  // Conversion moyenne du format : 10,1 %.
+  // Conversion moyenne du format : 10,2 %.
   //
-  // Aucune Légende ne tient le test : pas de S, règle validée par Allan le 30 novembre
-  // (S pour un écart établi au-dessus, la lettre des voisins de conversion pour le
-  // reste). Kennen, Lillia et Sett en sont tout près (p = 0,05). A au-dessus de 15 %,
-  // B de la moyenne à 15 %, C sous la moyenne, D sans place en coupe. Toute la liste
-  // est une lecture, à refaire à chaque tournoi.
+  // Règle validée par Allan le 30 novembre : S pour un écart établi au-dessus, la
+  // lettre des voisins de conversion pour le reste. A au-dessus de 15 %, B de la
+  // moyenne à 15 %, C sous la moyenne, D sans place en coupe ou écart établi en
+  // dessous. Le 1er décembre, Hangzhou entre : Sett, Kennen et Lillia tiennent le
+  // test (p = 0,036 et 0,040) et passent en S ; Vex et Ornn descendent en B (14,3 %),
+  // Irelia monte en A ; Zed, Kai'Sa et Azir passent sous la moyenne, en C.
   //
-  // Sous le seuil de 15 joueurs, absentes : Viktor, Ziggs, Ambessa, Renekton et Shen
-  // (13 chacun), Volibear, Draven, Ahri, Annie, Leona, Lux, Sivir.
+  // Sous le seuil de 15 joueurs, absentes : Ziggs (14), Viktor, Ambessa, Renekton et
+  // Shen (13 chacun), Volibear, Draven, Ahri, Annie, Leona, Lux, Sivir, Rumble.
 
-  { legendName: "Sett, The Boss", tier: "A", comment: "23,8 % sur 21 joueurs, sans que l'écart tienne le test (p = 0,055). Deuxième à la City Challenge de Shanghai du 28 novembre." },
-  { legendName: "Kennen, Heart of the Tempest", tier: "A", comment: "21,1 % sur 38 joueurs (p = 0,051). Troisième au Showdown de Manille, quatrième à la City Challenge de Chengdu. Avant le ban, il était joué douze fois plus." },
-  { legendName: "Lillia, Bashful Bloom", tier: "A", comment: "17,6 % sur 74 joueurs (p = 0,050). A gagné la City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste. Cinquième au Showdown de Budapest." },
-  { legendName: "Ornn, Fire Below the Mountain", tier: "A", comment: "A gagné le Showdown de Budapest. 16,7 % sur 18 joueurs, trop peu pour en tirer plus." },
+  { legendName: "Sett, The Boss", tier: "S", comment: "24,0 % sur 25 joueurs (p = 0,036) : l'écart tient le test, sur peu de monde. Quatrième à la City Challenge de Shanghai, septième à celle de Hangzhou." },
+  { legendName: "Kennen, Heart of the Tempest", tier: "S", comment: "20,5 % sur 44 joueurs (p = 0,040). Troisième au Showdown de Manille, quatrième à la City Challenge de Chengdu, sixième à celle de Hangzhou. Avant le ban, il était joué dix fois plus." },
+  { legendName: "Lillia, Bashful Bloom", tier: "S", comment: "17,5 % sur 80 joueurs (p = 0,040), et deux titres : les City Challenge de Chengdu et de Hangzhou. Cinquième au Showdown de Budapest." },
+  { legendName: "Irelia, Blade Dancer", tier: "A", comment: "16,7 % sur 42 joueurs. Trois places du Top 8 au Showdown de Budapest, dont la deuxième, et quatrième à Hangzhou." },
   { legendName: "Jayce, Defender of Tomorrow", tier: "A", comment: "16,0 % sur 25 joueurs. Sixième à la City Challenge de Guangzhou." },
-  { legendName: "Rengar, Pridestalker", tier: "A", comment: "15,9 % sur 63 joueurs. Cinquième à la City Challenge de Guangzhou." },
-  { legendName: "Vex, Gloomist", tier: "A", comment: "La Légende la plus jouée depuis le ban (95 joueurs) et la plus présente en Top 8 : huit places, dont trois à la City Challenge de Pékin. 15,8 %, sans titre." },
-  { legendName: "Evelynn, Agony's Embrace", tier: "A", comment: "Première et deuxième au Showdown de Manille. 15,1 % sur 73 joueurs. Elle était en D avant le ban." },
-  { legendName: "Irelia, Blade Dancer", tier: "B", comment: "14,6 % sur 41 joueurs. Trois places du Top 8 au Showdown de Budapest, dont la deuxième." },
-  { legendName: "Master Yi, Wuju Bladesman", tier: "B", comment: "A gagné la City Challenge de Guangzhou, troisième au Showdown de Budapest. 14,0 % sur 50 joueurs." },
+  { legendName: "Evelynn, Agony's Embrace", tier: "A", comment: "Première et deuxième au Showdown de Manille, huitième à Hangzhou. 15,8 % sur 76 joueurs. Elle était en D avant le ban." },
+  { legendName: "Rengar, Pridestalker", tier: "A", comment: "15,4 % sur 65 joueurs. Cinquième à la City Challenge de Guangzhou." },
+  { legendName: "Ornn, Fire Below the Mountain", tier: "B", comment: "A gagné le Showdown de Budapest. 14,3 % sur 21 joueurs, trop peu pour en tirer plus." },
+  { legendName: "Vex, Gloomist", tier: "B", comment: "La Légende la plus jouée depuis le ban (105 joueurs), et huit places en Top 8, dont trois à la City Challenge de Pékin. 14,3 %, sans titre." },
   { legendName: "Akali, Rogue Assassin", tier: "B", comment: "13,9 % sur 36 joueurs. Sixième au Showdown de Manille." },
-  { legendName: "Diana, Scorn of the Moon", tier: "B", comment: "13,1 % sur 84 joueurs. Deuxième à la City Challenge de Chengdu, troisième à celle de Guangzhou." },
-  { legendName: "LeBlanc, Deceiver", tier: "B", comment: "13,0 % sur 69 joueurs. Septième à la City Challenge de Chengdu." },
-  { legendName: "Rek'Sai, Void Burrower", tier: "B", comment: "12,1 % sur 33 joueurs. Septième à Shanghai, huitième à Pékin." },
-  { legendName: "Fiora, Grand Duelist", tier: "B", comment: "11,8 % sur 17 joueurs. Deuxième à la City Challenge de Shanghai." },
-  { legendName: "Nasus, Curator of the Sands", tier: "B", comment: "A gagné la City Challenge de Shanghai, sixième à Budapest et huitième à Manille. 11,7 % sur 77 joueurs." },
-  { legendName: "Zed, Master of Shadows", tier: "B", comment: "10,5 % sur 19 joueurs, la moyenne du format." },
-  { legendName: "Azir, Emperor of the Sands", tier: "B", comment: "10,3 % sur 39 joueurs, la moyenne du format." },
-  { legendName: "Kai'Sa, Daughter of the Void", tier: "C", comment: "A gagné la City Challenge de Pékin, huitième à Budapest, mais 9,4 % sur 85 joueurs." },
-  { legendName: "Mordekaiser, Iron Revenant", tier: "C", comment: "8,3 % sur 48 joueurs." },
-  { legendName: "Ezreal, Prodigal Explorer", tier: "C", comment: "6,3 % sur 16 joueurs." },
-  { legendName: "Kha'Zix, Voidreaver", tier: "C", comment: "5,9 % sur 34 joueurs. Cinquième à la City Challenge de Pékin." },
+  { legendName: "Diana, Scorn of the Moon", tier: "B", comment: "13,2 % sur 91 joueurs. Deuxième aux City Challenge de Chengdu et de Hangzhou, troisième à celle de Guangzhou." },
+  { legendName: "Master Yi, Wuju Bladesman", tier: "B", comment: "A gagné la City Challenge de Guangzhou, troisième au Showdown de Budapest. 13,0 % sur 54 joueurs." },
+  { legendName: "Nasus, Curator of the Sands", tier: "B", comment: "A gagné la City Challenge de Shanghai, troisième à celle de Hangzhou, sixième à Budapest et huitième à Manille. 12,5 % sur 80 joueurs." },
+  { legendName: "LeBlanc, Deceiver", tier: "B", comment: "12,5 % sur 72 joueurs. Septième à la City Challenge de Chengdu." },
+  { legendName: "Rek'Sai, Void Burrower", tier: "B", comment: "10,5 % sur 38 joueurs. Septième à Shanghai, huitième à Pékin." },
+  { legendName: "Fiora, Grand Duelist", tier: "B", comment: "10,5 % sur 19 joueurs. Deuxième à la City Challenge de Shanghai." },
+  { legendName: "Zed, Master of Shadows", tier: "C", comment: "10,0 % sur 20 joueurs, à peine sous la moyenne du format." },
+  { legendName: "Kai'Sa, Daughter of the Void", tier: "C", comment: "A gagné la City Challenge de Pékin, huitième à Budapest, mais 9,5 % sur 95 joueurs." },
+  { legendName: "Azir, Emperor of the Sands", tier: "C", comment: "9,3 % sur 43 joueurs." },
+  { legendName: "Mordekaiser, Iron Revenant", tier: "C", comment: "8,2 % sur 49 joueurs." },
+  { legendName: "Kha'Zix, Voidreaver", tier: "C", comment: "5,6 % sur 36 joueurs. Cinquième à la City Challenge de Pékin." },
+  { legendName: "Ezreal, Prodigal Explorer", tier: "C", comment: "5,6 % sur 18 joueurs." },
   { legendName: "Jhin, Virtuoso", tier: "C", comment: "4,5 % sur 22 joueurs." },
-  { legendName: "Riven, The Exile", tier: "C", comment: "Le ban l'a frappée : 45 joueurs depuis le 23 novembre, contre près d'un sur cinq avant, et 4,4 % de conversion. Quatrième au Showdown de Manille." },
+  { legendName: "Riven, The Exile", tier: "C", comment: "Le ban l'a frappée : 46 joueurs depuis le 23 novembre, contre près d'un sur cinq avant, et 4,3 % de conversion. Quatrième au Showdown de Manille." },
   { legendName: "Orianna, Lady of Clockwork", tier: "C", comment: "1,9 % sur 52 joueurs, une place en coupe." },
-  { legendName: "Seraphine, Starry-Eyed Songstress", tier: "D", comment: "32 joueurs, aucune place en coupe." },
-  { legendName: "Mel, Soul's Reflection", tier: "D", comment: "30 joueurs, aucune place en coupe." },
+  { legendName: "Seraphine, Starry-Eyed Songstress", tier: "D", comment: "34 joueurs, aucune place en coupe : l'écart en dessous tient le test (p = 0,045)." },
+  { legendName: "Mel, Soul's Reflection", tier: "D", comment: "32 joueurs, aucune place en coupe." },
   { legendName: "Pyke, Bloodharbor Ripper", tier: "D", comment: "29 joueurs, aucune place en coupe." },
   { legendName: "Master Yi, Wuju Master", tier: "D", comment: "24 joueurs, aucune place en coupe." },
-  { legendName: "Vi, Piltover Enforcer", tier: "D", comment: "23 joueurs, aucune place en coupe." },
-  { legendName: "Poppy, Keeper of the Hammer", tier: "D", comment: "22 joueurs, aucune place en coupe." },
-  { legendName: "Jarvan IV, Exemplar of Demacia", tier: "D", comment: "21 joueurs, aucune place en coupe." },
-  { legendName: "Ivern, Green Father", tier: "D", comment: "19 joueurs, aucune place en coupe." },
+  { legendName: "Vi, Piltover Enforcer", tier: "D", comment: "24 joueurs, aucune place en coupe." },
+  { legendName: "Poppy, Keeper of the Hammer", tier: "D", comment: "23 joueurs, aucune place en coupe." },
+  { legendName: "Jarvan IV, Exemplar of Demacia", tier: "D", comment: "23 joueurs, aucune place en coupe." },
+  { legendName: "Ivern, Green Father", tier: "D", comment: "20 joueurs, aucune place en coupe." },
   { legendName: "Ekko, Boy Who Shattered Time", tier: "D", comment: "18 joueurs, aucune place en coupe." },
   { legendName: "K'Sante, Pride of Nazumah", tier: "D", comment: "16 joueurs, aucune place en coupe." },
 ];

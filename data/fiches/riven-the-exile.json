@@ -39,13 +39,8 @@
       "noyau": false
     },
     {
-      "name": "Gust",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "The Good Stuff",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -54,74 +49,79 @@
       "noyau": false
     },
     {
+      "name": "Gust",
+      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
       "name": "Rebuke",
-      "role": "Standard, 77 % des listes, 1 exemplaire",
+      "role": "Standard, 78 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Scuttle Crab",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Baron Nashor",
-      "role": "Standard, 69 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Edge of Night",
-      "role": "Standard, 66 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Star-Crossed",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
+      "role": "Standard, 70 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Traveling Merchant",
-      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "role": "Standard, 61 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Battle Preparations",
-      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Souple, 59 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Edge of Night",
+      "role": "Souple, 59 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Vex, Apathetic": {
-      "usage": "94 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Riven, Deserter": {
-      "usage": "94 %",
+      "usage": "93 %",
       "role": "1 exemplaire en moyenne"
     },
+    "Vex, Apathetic": {
+      "usage": "91 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Blitzcrank, Impassive": {
-      "usage": "89 %",
+      "usage": "87 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Hunters' Circle (97 %)",
-    "Rakelstake (74 %)",
-    "Forge of the Fluft (54 %)"
+    "Hunters' Circle (98 %)",
+    "Rakelstake (78 %)",
+    "Forge of the Fluft (48 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 45,
+    "joueursClasses": 46,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "4.4 %",
-    "tournois": 6,
-    "listesPubliees": 35,
+    "conversion": "4.3 %",
+    "tournois": 7,
+    "listesPubliees": 46,
     "bestPlacements": [
       {
         "placement": "4th",
@@ -150,7 +150,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 45 joueurs classés, 6 tournois, dont 35 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 46 joueurs classés, 7 tournois, dont 46 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo et réactions, unités qui arrivent préparées",
   "legendAbility": "Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées. Une unité posée là peut servir tout de suite, sans attendre le tour suivant.",
   "gameplan": {

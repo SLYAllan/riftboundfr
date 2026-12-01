@@ -38,18 +38,18 @@
       "noyau": true
     },
     {
-      "name": "Falling Star",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Discipline",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
+      "name": "Falling Star",
+      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Long Sword",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -59,76 +59,86 @@
     },
     {
       "name": "Scuttle Crab",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Guardian Angel",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Lonely Poro",
-      "role": "Souple, 59 % des listes, 3 exemplaires",
+      "role": "Standard, 66 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Sterak's Gage",
-      "role": "Souple, 59 % des listes, 1 exemplaire",
+      "name": "Guardian Angel",
+      "role": "Souple, 52 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Souple, 47 % des listes, 1 exemplaire",
+      "role": "Souple, 52 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Mournful Witness",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "role": "Souple, 45 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sterak's Gage",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
+      "role": "Souple, 41 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Charm",
+      "role": "Souple, 38 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Astral Heron",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "role": "Souple, 34 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Mischievous Marai",
-      "role": "Souple, 35 % des listes, 1,5 exemplaire",
+      "name": "Noxus Hopeful",
+      "role": "Souple, 34 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Kai'Sa, Survivor": {
-      "usage": "94 %",
+      "usage": "93 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Blitzcrank, Impassive": {
-      "usage": "76 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Akali, Deadly Weapon": {
-      "usage": "71 %",
+      "usage": "83 %",
       "role": "1 exemplaire en moyenne"
     },
+    "Blitzcrank, Impassive": {
+      "usage": "72 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Jhin, Murderous Artist": {
-      "usage": "65 %",
+      "usage": "59 %",
       "role": "3 exemplaires en moyenne"
     },
     "Irelia, Fervent": {
-      "usage": "41 %",
+      "usage": "48 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Darius, Trifarian": {
+      "usage": "38 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Void Gate (76 %)",
-    "Sigil of the Storm (47 %)",
-    "Forgotten Monument (41 %)"
+    "Void Gate (72 %)",
+    "Forgotten Monument (31 %)",
+    "Sigil of the Storm (31 %)",
+    "Packed Amphitheater (31 %)"
   ],
   "competitiveResults": {
     "joueursClasses": 36,
@@ -136,7 +146,7 @@
     "titres": 0,
     "conversion": "13.9 %",
     "tournois": 6,
-    "listesPubliees": 17,
+    "listesPubliees": 29,
     "bestPlacements": [
       {
         "placement": "6th",
@@ -165,7 +175,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 36 joueurs classés, 6 tournois, dont 17 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 36 joueurs classés, 6 tournois, dont 29 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

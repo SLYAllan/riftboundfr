@@ -50,12 +50,12 @@
     },
     {
       "name": "Scuttle Crab",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -65,13 +65,8 @@
     },
     {
       "name": "Temporal Breach",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
-    },
-    {
-      "name": "Ravenbloom Student",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
-      "noyau": false
     },
     {
       "name": "Stupefy",
@@ -79,13 +74,18 @@
       "noyau": false
     },
     {
+      "name": "Ravenbloom Student",
+      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
       "name": "Time Warp",
-      "role": "Standard, 71 % des listes, 1 exemplaire",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Steel Paws",
-      "role": "Standard, 66 % des listes, 3 exemplaires",
+      "role": "Standard, 68 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -95,17 +95,17 @@
     },
     {
       "name": "Life from Stone",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "role": "Souple, 55 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Lonely Poro",
-      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -115,7 +115,7 @@
     },
     {
       "name": "Tasty Faefolk",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 43 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -125,33 +125,38 @@
     },
     {
       "name": "Tomb-Raider Barbara",
-      "role": "Souple, 36 % des listes, 1 exemplaire",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Nasus, Ascended": {
-      "usage": "97 %",
+      "usage": "98 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (83 %)",
+    "Rockfall Path (81 %)",
     "Sigil of the Storm (49 %)",
-    "Ripper's Bay (42 %)"
+    "Ripper's Bay (43 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 77,
-    "coupe10": 9,
+    "joueursClasses": 80,
+    "coupe10": 10,
     "titres": 1,
-    "conversion": "11.7 %",
-    "tournois": 6,
-    "listesPubliees": 77,
+    "conversion": "12.5 %",
+    "tournois": 7,
+    "listesPubliees": 80,
     "bestPlacements": [
       {
         "placement": "1st",
         "player": "XXT.叶吕泡Cypher",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "3rd",
+        "player": "白衣",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
         "placement": "6th",
@@ -167,15 +172,10 @@
         "placement": "9th",
         "player": "草薙京",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "12th",
-        "player": "酷猫-的狗",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 77 joueurs classés, 6 tournois, dont 77 listes publiées d’où viennent les cartes. Relevé du 30 novembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 80 joueurs classés, 7 tournois, dont 80 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }
