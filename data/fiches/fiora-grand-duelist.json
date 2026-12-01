@@ -10,9 +10,9 @@
   "archetype": "Duel : une grosse unité, protégée",
   "legendAbility": "Quand une de vos unités devient Puissante (5 Puissance ou plus), vous pouvez épuiser Fiora pour canaliser une rune épuisée. Grossir rapporte des ressources.",
   "gameplan": {
-    "earlyGame": "Pit Rookie, dans 68 % des listes, donne un bonus à une autre unité en arrivant. Pillaged Armory en donne un à son arrivée puis à chaque conquête.",
-    "midGame": "Fiora, Victorious, dans 88 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans 92 % des listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans toutes les listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
-    "lateGame": "Harnessed Dragon tue une unité adverse en arrivant. Rengar, Trophy Hunter, dans 76 % des listes, se pose sur un champ de bataille occupé par l'adversaire.",
+    "earlyGame": "Pit Rookie, dans 79 % des listes, donne un bonus à une autre unité en arrivant. Shepherd's Heirloom, dans 86 % des listes, donne 1 XP en arrivant et s'équipe en dépensant 1 XP. First Mate prépare une autre unité.",
+    "midGame": "Fiora, Victorious, dans 79 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans toutes les listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans 93 % des listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
+    "lateGame": "Rengar, Trophy Hunter, dans 71 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Mordekaiser, Dominating, dans 71 % aussi, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque.",
     "winCondition": "Rendre une unité Puissante, la protéger, et gagner ses combats un par un."
   },
   "keyCards": [
@@ -93,12 +93,12 @@
     }
   ],
   "strengths": [
-    "Riposte dans toutes les listes, Rampage, Punch First et Fiora, Victorious dans 94 %",
-    "Chaque unité qui devient Puissante rapporte une rune"
+    "Punch First et Rampage dans toutes les listes, Riposte dans 93 %",
+    "Chaque unité qui devient Puissante rapporte une rune",
+    "Deuxième à la City Challenge de Shanghai, septième à celle de Guangzhou"
   ],
   "weaknesses": [
-    "37 joueurs classés sur 17 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure",
-    "Sa meilleure place est une neuvième, à la City Challenge de Nanjing du 14 novembre"
+    "Depuis le ban, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
   ],
   "competitiveResults": {
     "joueursClasses": 17,

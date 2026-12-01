@@ -105,18 +105,18 @@
     "archetype": "Duel : une grosse unité, protégée",
     "legendAbility": "Quand une de vos unités devient Puissante (5 Puissance ou plus), vous pouvez épuiser Fiora pour canaliser une rune épuisée. Grossir rapporte des ressources.",
     "gameplan": {
-      "earlyGame": "Pit Rookie, dans 68 % des listes, donne un bonus à une autre unité en arrivant. Pillaged Armory en donne un à son arrivée puis à chaque conquête.",
-      "midGame": "Fiora, Victorious, dans 88 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans 92 % des listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans toutes les listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
-      "lateGame": "Harnessed Dragon tue une unité adverse en arrivant. Rengar, Trophy Hunter, dans 76 % des listes, se pose sur un champ de bataille occupé par l'adversaire.",
+      "earlyGame": "Pit Rookie, dans 79 % des listes, donne un bonus à une autre unité en arrivant. Shepherd's Heirloom, dans 86 % des listes, donne 1 XP en arrivant et s'équipe en dépensant 1 XP. First Mate prépare une autre unité.",
+      "midGame": "Fiora, Victorious, dans 79 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans toutes les listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans 93 % des listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
+      "lateGame": "Rengar, Trophy Hunter, dans 71 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Mordekaiser, Dominating, dans 71 % aussi, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque.",
       "winCondition": "Rendre une unité Puissante, la protéger, et gagner ses combats un par un."
     },
     "strengths": [
-      "Riposte dans toutes les listes, Rampage, Punch First et Fiora, Victorious dans 94 %",
-      "Chaque unité qui devient Puissante rapporte une rune"
+      "Punch First et Rampage dans toutes les listes, Riposte dans 93 %",
+      "Chaque unité qui devient Puissante rapporte une rune",
+      "Deuxième à la City Challenge de Shanghai, septième à celle de Guangzhou"
     ],
     "weaknesses": [
-      "37 joueurs classés sur 17 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure",
-      "Sa meilleure place est une neuvième, à la City Challenge de Nanjing du 14 novembre"
+      "Depuis le ban, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
     ]
   },
   "draven-glorious-executioner.json": {
@@ -221,18 +221,17 @@
     "archetype": "Sorts en chaîne, pioche conditionnelle",
     "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
     "gameplan": {
-      "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant.",
-      "midGame": "Wages of Pain et Deadly Flourish, dans 92 % des listes, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse.",
-      "lateGame": "Thousand-Tailed Watcher, dans 93 % des listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue gratuitement depuis la défausse un sort de 3 énergie ou moins. Singularity inflige 6 dégâts à deux unités.",
+      "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 91 % des listes, fait défausser une carte au joueur de votre choix.",
+      "midGame": "Wages of Pain, dans toutes les listes, et Deadly Flourish, dans 91 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
+      "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 82 % des listes, inflige 6 dégâts à deux unités.",
       "winCondition": "Répondre deux fois par tour pour piocher, et ne rien laisser en face."
     },
     "strengths": [
-      "Sept cartes dans au moins 90 % des listes : la liste est fixée",
+      "Onze cartes dans au moins 91 % des listes : la liste est fixée",
       "Beaucoup de sorts à une énergie : la Légende pioche presque chaque tour"
     ],
     "weaknesses": [
-      "18 joueurs classés sur 11 tournois, 1 dans les 10 % de tête : 5,6 % de conversion, sous la moyenne du format, sur trop peu de joueurs pour conclure",
-      "Sa meilleure place est une dixième, à la City Challenge de Shenzhen"
+      "Depuis le ban, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Shanghai"
     ]
   },
   "ornn-fire-below-the-mountain.json": {
@@ -458,17 +457,17 @@
     "archetype": "Montée en niveau",
     "legendAbility": "À 6 XP, vos unités gagnent +1 Puissance. À 11 XP, elles arrivent prêtes.",
     "gameplan": {
-      "earlyGame": "Gemhand Hunter et Wuju Apprentice, dans toutes les listes, coûtent deux énergie et ont Chasse : ils gagnent de l'XP en combat. Defy et Discipline répondent pendant le tour adverse.",
-      "midGame": "Grim Resolve, dans 88 % des listes, donne +3 Puissance, et 2 XP si l'unité gagne son combat. Master Yi, Tempered, dans toutes les listes, a Chasse 2, puis Protection et Gank au niveau 6. À 6 XP, la Légende donne +1 Puissance à toutes vos unités.",
-      "lateGame": "Master Yi, Unstoppable, dans 94 % des listes, coûte 12 énergie, mais moins à chaque palier d'XP. À 11 XP, la Légende fait arriver vos unités préparées. Alpha Strike répartit des dégâts et donne 1 XP par unité tuée.",
+      "earlyGame": "Wuju Apprentice, dans toutes les listes, et Gemhand Hunter, dans 91 %, coûtent deux énergie et ont Chasse : ils gagnent de l'XP quand ils conquièrent ou contrôlent. Scuttle Crab pioche en arrivant. Defy et Discipline répondent pendant le tour adverse.",
+      "midGame": "Herald of Spring, dans 91 % des listes, donne 2 XP en arrivant. Grim Resolve donne +3 Puissance, et 2 XP si l'unité gagne son combat. Master Yi, Tempered, dans toutes les listes, a Chasse 2, puis Protection et Gank au niveau 6. À 6 XP, la Légende donne +1 Puissance à toutes vos unités.",
+      "lateGame": "Master Yi, Unstoppable, dans toutes les listes, coûte 12 énergie, mais moins à chaque palier d'XP. À 11 XP, la Légende fait arriver vos unités préparées. Alpha Strike, dans toutes les listes, répartit des dégâts et donne 1 XP par unité tuée.",
       "winCondition": "Gagner des combats pour monter en XP, puis jouer Master Yi, Unstoppable à prix réduit."
     },
     "strengths": [
-      "Six cartes dans toutes les listes : la liste est fixée",
-      "Master Yi, Tempered dans toutes les listes, Master Yi, Unstoppable dans 94 %"
+      "Dix cartes dans au moins 91 % des listes : la liste est fixée",
+      "Master Yi, Tempered et Master Yi, Unstoppable dans toutes les listes"
     ],
     "weaknesses": [
-      "57 joueurs classés sur 9 tournois, 1 dans les 10 % de tête : 1,8 % de conversion contre 10,0 % pour le format, aucun titre",
+      "Depuis le ban, 24 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une centième, à la City Challenge de Chengdu",
       "La Légende ne fait rien avant 6 XP"
     ]
   },
@@ -811,18 +810,17 @@
     "archetype": "Sorts à 4 énergie et plus",
     "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
     "gameplan": {
-      "earlyGame": "Plundering Poro, dans 77 % des listes, laisse un jeton d'or épuisé à chaque conquête. Stupefy affaiblit une unité et pioche pour une énergie.",
-      "midGame": "Curtain Call, Deadly Flourish et Sprite Burst, dans toutes les listes, coûtent 4 énergie ou plus et nourrissent la Légende. Jhin, Meticulous Killer, dans 92 % des listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort. Consult the Past pioche deux cartes en réaction.",
+      "earlyGame": "Plundering Poro, dans toutes les listes, laisse un jeton d'or épuisé à chaque conquête. Stupefy affaiblit une unité et pioche pour une énergie. Noxus Hopeful coûte 2 énergie de moins si vous avez déjà joué une carte ce tour.",
+      "midGame": "Curtain Call, Deadly Flourish, Consult the Past et Sprite Burst, dans toutes les listes, coûtent 4 énergie ou plus et nourrissent la Légende. Jhin, Meticulous Killer, dans toutes les listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort. Consult the Past pioche deux cartes en réaction.",
       "lateGame": "Au quatrième sort banni, la Légende canalise 4 runes d'un coup. Singularity inflige 6 dégâts à deux unités, Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses, Time Warp donne un tour de plus.",
       "winCondition": "Enchaîner les gros sorts jusqu'à ce que la Légende rende quatre runes, puis s'en servir pour les sorts les plus chers."
     },
     "strengths": [
-      "Neuf cartes dans au moins 92 % des listes : la liste est fixée",
+      "Douze cartes dans au moins 90 % des listes : la liste est fixée",
       "La Légende rend quatre runes d'un coup, de quoi lancer les sorts les plus chers"
     ],
     "weaknesses": [
-      "41 joueurs classés sur 5 tournois, 1 dans les 10 % de tête : 2,4 % de conversion contre 10,0 % pour le format, trop peu pour conclure",
-      "Sa meilleure place est une vingt-septième, au Showdown de Sacramento",
+      "Depuis le ban, 22 joueurs classés sur 3 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-cinquième, au Showdown de Manille",
       "Beaucoup de sorts à 4 énergie ou plus : les premiers tours sont lents"
     ]
   },
@@ -963,18 +961,18 @@
     "archetype": "Amplification et sorts pris à l'adversaire",
     "legendAbility": "Chaque fois que vous amplifiez autre chose, Mel s'amplifie aussi. Désamplifiez-la et épuisez-la pour retirer 2 Puissance à une unité au combat.",
     "gameplan": {
-      "earlyGame": "Rebuttal, dans toutes les listes, et Stupefy, dans 92 %, coûtent une énergie : le premier prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon ; le second affaiblit une unité et pioche. Traveling Merchant trie la main à chaque déplacement.",
-      "midGame": "Applied Researchers, dans 60 % des listes, s'amplifie pour 3 énergie et baisse ensuite le coût de vos sorts : Mel s'amplifie avec lui. Shock Blast inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié.",
-      "lateGame": "Mel, Defiant Soul, dans 60 % des listes, s'amplifie en défaussant un sort et bannit alors une unité adverse de 3 Puissance ou moins. Time Warp, dans 60 % des listes, donne un tour de plus.",
-      "winCondition": "Amplifier ses cartes pour charger Mel, répondre à chaque sort adverse, et prendre un tour d'avance avec Time Warp."
+      "earlyGame": "Rebuttal, dans toutes les listes, et Stupefy, dans 86 %, coûtent une énergie : le premier prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon ; le second affaiblit une unité et pioche. Traveling Merchant trie la main à chaque déplacement.",
+      "midGame": "Applied Researchers, dans 79 % des listes, s'amplifie pour 3 énergie et baisse ensuite le coût de vos sorts : Mel s'amplifie avec lui. Shock Blast inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié. Dredge Up pioche, puis se rejoue depuis la défausse grâce à Flux.",
+      "lateGame": "Mel, Defiant Soul, dans 86 % des listes, s'amplifie en défaussant un sort et bannit alors une unité adverse de 3 Puissance ou moins. Hwei, Brooding Painter pioche puis défausse en se déplaçant.",
+      "winCondition": "Amplifier ses cartes pour charger Mel, et répondre à chaque sort adverse."
     },
     "strengths": [
-      "Rebuttal dans toutes les listes, Stupefy dans 92 %",
+      "Rebuttal et Star-Crossed dans toutes les listes, Stupefy dans 86 %",
       "Chaque carte amplifiée charge aussi la Légende"
     ],
     "weaknesses": [
-      "43 joueurs classés sur 9 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure",
-      "Sa meilleure place est une trente-cinquième, à la City Challenge de Pékin du 8 novembre"
+      "Depuis le ban, 30 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une quarante et unième, à la City Challenge de Guangzhou",
+      "Deux cartes seulement dans toutes les listes : personne n'a encore fixé la liste"
     ]
   },
   "ambessa-matriarch-of-war.json": {

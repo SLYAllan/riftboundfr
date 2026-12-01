@@ -10,9 +10,9 @@
   "archetype": "Sorts en chaîne, pioche conditionnelle",
   "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
   "gameplan": {
-    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant.",
-    "midGame": "Wages of Pain et Deadly Flourish, dans 92 % des listes, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse.",
-    "lateGame": "Thousand-Tailed Watcher, dans 93 % des listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue gratuitement depuis la défausse un sort de 3 énergie ou moins. Singularity inflige 6 dégâts à deux unités.",
+    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 91 % des listes, fait défausser une carte au joueur de votre choix.",
+    "midGame": "Wages of Pain, dans toutes les listes, et Deadly Flourish, dans 91 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
+    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 82 % des listes, inflige 6 dégâts à deux unités.",
     "winCondition": "Répondre deux fois par tour pour piocher, et ne rien laisser en face."
   },
   "keyCards": [
@@ -103,12 +103,11 @@
     }
   ],
   "strengths": [
-    "Sept cartes dans au moins 90 % des listes : la liste est fixée",
+    "Onze cartes dans au moins 91 % des listes : la liste est fixée",
     "Beaucoup de sorts à une énergie : la Légende pioche presque chaque tour"
   ],
   "weaknesses": [
-    "18 joueurs classés sur 11 tournois, 1 dans les 10 % de tête : 5,6 % de conversion, sous la moyenne du format, sur trop peu de joueurs pour conclure",
-    "Sa meilleure place est une dixième, à la City Challenge de Shenzhen"
+    "Depuis le ban, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Shanghai"
   ],
   "competitiveResults": {
     "joueursClasses": 16,

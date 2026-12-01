@@ -19,7 +19,7 @@ export interface LegendGuide {
 export const LEGEND_GUIDES: Record<string, LegendGuide> = {
   "mel-souls-reflection": {
     slug: "mel-souls-reflection",
-    bref: `Mel est un deck **Esprit/Chaos** d'**amplification et de sorts pris à l'adversaire**. Sur Radiance, 43 joueurs classés sur 9 tournois, 1 dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Mel est un deck **Esprit/Chaos** d'**amplification et de sorts pris à l'adversaire**. Depuis le ban du 23 novembre, 30 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
     gagne: `Chaque fois que vous amplifiez une autre carte, Mel s'amplifie aussi. Vous pouvez ensuite la désamplifier et l'épuiser pour retirer 2 Puissance à une unité au combat. **[[Applied Researchers]]** s'amplifie pour 3 énergie et baisse le coût de vos sorts ; **[[Mel, Defiant Soul]]** s'amplifie en défaussant un sort et bannit une unité adverse de 3 Puissance ou moins.
 
 Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les listes, prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon.`,
@@ -27,9 +27,9 @@ Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les li
 
 **Milieu de partie.** **[[Applied Researchers]]** amplifié baisse le coût de vos sorts. **[[Shock Blast]]** inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié.
 
-**Fin de partie.** **[[Mel, Defiant Soul]]** bannit une unité adverse. **[[Time Warp]]** donne un tour de plus.
+**Fin de partie.** **[[Mel, Defiant Soul]]** bannit une unité adverse. **[[Hwei, Brooding Painter]]** pioche à chaque déplacement.
 
-**Ce qui le bat.** Sur Radiance, 43 joueurs seulement et une place dans les 10 % de tête : la liste ne s'est pas encore montrée, il faut d'autres tournois pour en juger.`,
+**Ce qui le bat.** Depuis le ban, 30 joueurs et aucune place dans les 10 % de tête : la liste ne s'est pas encore montrée, il faut d'autres tournois pour en juger.`,
   },
   "zed-master-of-shadows": {
     slug: "zed-master-of-shadows",
@@ -195,31 +195,31 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "ezreal-prodigal-explorer": {
     slug: "ezreal-prodigal-explorer",
-    bref: `Ezreal est un deck **Chaos/Esprit** de **sorts en chaîne** : chaque tour où il répond deux fois, il pioche. Sur Radiance, 18 joueurs classés sur 11 tournois, 1 dans les 10 % de tête (5,6 %), aucun titre. Le deck est Très Difficile à piloter.`,
+    bref: `Ezreal est un deck **Chaos/Esprit** de **sorts en chaîne** : chaque tour où il répond deux fois, il pioche. Depuis le ban du 23 novembre, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre. Le deck est Très Difficile à piloter.`,
     gagne: `La Légende pioche une carte si vous avez choisi deux fois des unités ou des équipements adverses dans le tour. Le deck est fait pour ça : **[[Bellows Breath]]**, **[[Stupefy]]** et **[[Gust]]**, dans toutes les listes, coûtent une énergie et visent l'adversaire.
 
 **[[Ezreal, Prodigy]]** remplit la main en arrivant, **[[Wages of Pain]]** et **[[Deadly Flourish]]** retirent une unité et laissent de l'or.`,
-    plan: `**Début de partie.** **[[Bellows Breath]]** et **[[Stupefy]]** gênent les premières unités adverses, et la Légende pioche.
+    plan: `**Début de partie.** **[[Bellows Breath]]** et **[[Stupefy]]** gênent les premières unités adverses, et la Légende pioche. **[[Bewitching Spirit]]** fait défausser une carte.
 
 **Milieu de partie.** **[[Ezreal, Prodigy]]** défausse une carte puis en pioche deux. **[[Wages of Pain]]** et **[[Star-Crossed]]** répondent aux menaces.
 
 **Fin de partie.** **[[Thousand-Tailed Watcher]]** affaiblit tout le terrain adverse. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse. **[[Singularity]]** inflige 6 dégâts à deux unités.
 
-**Ce qui le bat.** Un adversaire qui pose peu d'unités : sans cibles, la Légende ne pioche pas. Sur Radiance, 18 joueurs seulement, trop peu pour juger.`,
+**Ce qui le bat.** Un adversaire qui pose peu d'unités : sans cibles, la Légende ne pioche pas. Depuis le ban, 16 joueurs seulement, trop peu pour juger.`,
   },
   "fiora-grand-duelist": {
     slug: "fiora-grand-duelist",
-    bref: `Fiora est un deck **Ordre/Corps** de **duel** : une grosse unité, protégée, qui gagne ses combats un par un. Sur Radiance, 37 joueurs classés sur 17 tournois, 1 dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Quand une de vos unités atteint 5 Puissance, la Légende canalise une rune épuisée. **[[Punch First]]** et **[[Rampage]]** y suffisent en un sort. **[[Fiora, Victorious]]**, dans 88 % des listes, en tire le plus : tant qu'elle est Puissante, elle a Protection, Gank et Bouclier.
+    bref: `Fiora est un deck **Ordre/Corps** de **duel** : une grosse unité, protégée, qui gagne ses combats un par un. Depuis le ban du 23 novembre, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Quand une de vos unités atteint 5 Puissance, la Légende canalise une rune épuisée. **[[Punch First]]** et **[[Rampage]]** y suffisent en un sort. **[[Fiora, Victorious]]**, dans 79 % des listes, en tire le plus : tant qu'elle est Puissante, elle a Protection, Gank et Bouclier.
 
-**[[Riposte]]**, dans toutes les listes, protège l'ensemble : elle contre un sort adverse et donne à votre unité autant de Puissance que le coût de ce sort.`,
-    plan: `**Début de partie.** **[[Pit Rookie]]** et **[[Pillaged Armory]]** donnent les premiers bonus. **[[First Mate]]** prépare une autre unité.
+**[[Riposte]]**, dans 93 % des listes, protège l'ensemble : elle contre un sort adverse et donne à votre unité autant de Puissance que le coût de ce sort.`,
+    plan: `**Début de partie.** **[[Pit Rookie]]** et **[[Shepherd's Heirloom]]** donnent les premiers bonus. **[[First Mate]]** prépare une autre unité.
 
 **Milieu de partie.** **[[Punch First]]** rend **[[Fiora, Victorious]]** Puissante pour une énergie. **[[Riposte]]** répond au sort qui devait l'abattre.
 
-**Fin de partie.** **[[Harnessed Dragon]]** tue une unité adverse en arrivant. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
+**Fin de partie.** **[[Mordekaiser, Dominating]]** tue une unité ou un équipement en arrivant. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
 
-**Ce qui le bat.** Tout repose sur peu d'unités : un retrait au bon moment coûte cher. Sur Radiance, 37 joueurs seulement, et une neuvième place à Nanjing le 14 novembre pour meilleur résultat.`,
+**Ce qui le bat.** Tout repose sur peu d'unités : un retrait au bon moment coûte cher. Depuis le ban, 17 joueurs seulement, avec une deuxième place à Shanghai pour meilleur résultat : trop peu pour juger.`,
   },
   "vex-gloomist": {
     slug: "vex-gloomist",
@@ -377,8 +377,8 @@ Au bout, **[[Elder Dragon]]**, dans toutes les listes, rend mortel le moindre d�
   },
   "master-yi-wuju-master": {
     slug: "master-yi-wuju-master",
-    bref: `Master Yi, Wuju Master est un deck **Corps/Calme** de **montée en niveau** : chaque combat gagné rapporte de l'XP, et l'XP rend toute l'armée plus forte. Sur Radiance, 57 joueurs classés sur 9 tournois, 1 dans les 10 % de tête (1,8 %), aucun titre. Le deck est Difficile à piloter.`,
-    gagne: `La Légende ne fait rien au début. À 6 XP, toutes vos unités gagnent +1 Puissance ; à 11 XP, elles arrivent prêtes. L'XP vient des combats : **[[Gemhand Hunter]]** et **[[Wuju Apprentice]]** ont Chasse, **[[Grim Resolve]]** donne 2 XP quand l'unité qu'il renforce gagne son combat.
+    bref: `Master Yi, Wuju Master est un deck **Corps/Calme** de **montée en niveau** : chaque combat gagné rapporte de l'XP, et l'XP rend toute l'armée plus forte. Depuis le ban du 23 novembre, 24 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
+    gagne: `La Légende ne fait rien au début. À 6 XP, toutes vos unités gagnent +1 Puissance ; à 11 XP, elles arrivent prêtes. L'XP vient des combats : **[[Gemhand Hunter]]** et **[[Wuju Apprentice]]** ont Chasse, **[[Herald of Spring]]** donne 2 XP en arrivant, **[[Grim Resolve]]** en donne 2 quand l'unité qu'il renforce gagne son combat.
 
 Au bout, **[[Master Yi, Unstoppable]]** coûte 12 énergie, mais de moins en moins à chaque palier d'XP.`,
     plan: `**Début de partie.** **[[Gemhand Hunter]]** et **[[Wuju Apprentice]]** se posent pour deux énergie et cherchent le combat. **[[Defy]]** et **[[Discipline]]** les protègent.
@@ -387,7 +387,7 @@ Au bout, **[[Master Yi, Unstoppable]]** coûte 12 énergie, mais de moins en moi
 
 **Fin de partie.** À 11 XP, vos unités arrivent prêtes. **[[Master Yi, Unstoppable]]** arrive à prix réduit.
 
-**Ce qui le bat.** Un adversaire qui refuse les combats vous prive d'XP, et la Légende reste muette. Sur Radiance, 1,8 % de conversion, et une vingt-huitième place pour meilleur résultat.`,
+**Ce qui le bat.** Un adversaire qui refuse les combats vous prive d'XP, et la Légende reste muette. Depuis le ban, 24 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
   },
   // ── Legendes ajoutees le 22 juillet 2026 ──────────────────────────────────
   // Ecrits a partir de la capacite reelle de chaque Legende et des cartes coeur
