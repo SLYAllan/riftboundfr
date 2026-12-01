@@ -1,5 +1,6 @@
 # DECKBUILDING-RULES.md — Regles de construction de decks Riftbound
 
+> Mis à jour le 1er décembre 2026 (v22). **Budapest complété et la City Challenge de Hangzhou du 28 novembre entrent** : 433 listes de plus pour le Showdown de Budapest, lues sur hexgate (500 en tout), et 95 pour Hangzhou. Les tableaux Radiance passent de 5 151 à 5 679 listes, dont 52 % jouent une carte aujourd'hui bannie. Les cores d'après le ban passent de 998 à 1 526 listes : dix-neuf Légendes au-dessus du seuil de trente, contre douze. Les sections globales et le tableau des paires toutes ères restent ceux du 30 novembre.
 > Mis à jour le 30 novembre 2026 (v21). **Les six premiers tournois d'après le ban du 23 novembre entrent** (Showdowns de Manille et de Budapest, City Challenge de Shanghai, Pékin, Guangzhou et Chengdu, 998 listes), avec l'épreuve annexe A de Ningbo (98 listes, avant le ban). Les tableaux Radiance passent de 4 055 à 5 151 listes, dont 57 % jouent une carte bannie le 23. **Les cores Radiance ne se comptent plus que sur l'après-ban** : 998 listes, aucune carte bannie, douze Légendes au-dessus du seuil de trente. Sections globales et tableau des paires sur 36 463 listes, titres de section recalés.
 > Mis à jour le 22 novembre 2026 (v20). **Le Regional Open S5 de Ningbo (1 204 listes), le Showdown d'Orlando (43) et deux listes de plus du Regional Championship d'Europe entrent** : les tableaux Radiance passent de 2 806 à 4 055 listes, à 70 % touchées par le ban du 23 novembre. K'Sante, Pyke, Fiora, Jhin et Mel passent le seuil de trente listes et reçoivent un core. Sections globales et tableau des paires sur 35 365 listes, titres de section recalés.
 > Mis à jour le 18 novembre 2026 (v19). **Quatre City Challenge chinoises des 14 et 15 novembre, l'Invitational CCS de Houston et 11 listes de plus pour Sacramento entrent** : les tableaux Radiance passent de 2 282 à 2 806 listes, toujours à 72 % touchées par le ban du 23 novembre. Viktor, Ziggs et Kha'Zix passent le seuil de trente listes et reçoivent un core. Sections globales sur 34 116 listes, titres de section recalés.
@@ -136,94 +137,94 @@ en réserve**. Toute autre composition est incomplète et doit être exclue en e
 des imports, même si Riftdecks la publie ainsi. On conserve le Markdown brut comme
 preuve, sans compléter ni deviner les cartes manquantes.
 
-### Ce que jouent les decks sur Radiance, le set en cours (30 novembre 2026)
+### Ce que jouent les decks sur Radiance, le set en cours (1er décembre 2026)
 
-> Par `npx tsx --env-file=.env scripts/stats-deckbuilding.mts Radiance`, sur **5 151 listes publiées** de 30 tournois : 1 204 au Regional Open de Ningbo et 98 à son épreuve annexe A, 706 à Sacramento, 489 à Manille, 67 à Budapest, 43 à Orlando, 24 à Melbourne, 57 au Regional Championship d'Europe (dont dix lues dans l'article officiel de Riot), 70 à l'Invitational CCS de Houston, 2 393 dans vingt et une City Challenge chinoises. **57 % de ces listes jouent une des dix cartes bannies le 23 novembre**, Zhonya's Hourglass, Stellacorn Herder, Star Spring et Emperor's Dais en tête des tableaux ci-dessous : ils décrivent surtout le format d'avant le ban. Les 998 listes jouées après le 23 n'en contiennent aucune.
+> Par `npx tsx --env-file=.env scripts/stats-deckbuilding.mts Radiance`, sur **5 679 listes publiées** de 31 tournois : 1 204 au Regional Open de Ningbo et 98 à son épreuve annexe A, 706 à Sacramento, 500 à Budapest, 489 à Manille, 43 à Orlando, 24 à Melbourne, 57 au Regional Championship d'Europe (dont dix lues dans l'article officiel de Riot), 70 à l'Invitational CCS de Houston, 2 488 dans vingt-deux City Challenge chinoises. **52 % de ces listes jouent une carte aujourd'hui bannie**, Zhonya's Hourglass, Star Spring et Emperor's Dais en tête des tableaux ci-dessous : ils décrivent encore surtout le format d'avant le ban. Les 1 526 listes jouées après le 23 novembre n'en contiennent aucune.
 >
-> **Ce qui change** : plus d'unités et moins de sorts que la moyenne depuis Origines (18,1 unités et 15,7 sorts par deck, contre 16,5 et 18,1). Defy et Discipline restent en tête. Calm/Chaos, la paire de Riven, de Vex et d'Irelia, recule de 25,2 % à 23,0 % des listes ; Calm/Mind (Lillia, Orianna) monte de 8,2 % à 10,5 %. Ningbo fait encore près d'un quart de ces listes. Budapest, Orlando et le Regional Championship d'Europe pèsent peu, faute de listes complètes. **Pour construire un deck aujourd'hui, les cores d'après le ban, plus bas, priment** sur ces tableaux comme sur les tableaux globaux qui suivent.
+> **Ce qui change** : plus d'unités et moins de sorts que la moyenne depuis Origines (18,2 unités et 15,7 sorts par deck, contre 16,5 et 18,1). Defy et Discipline restent en tête. Calm/Chaos, la paire de Riven, de Vex et d'Irelia, recule encore, de 23,0 % à 21,9 % des listes ; Fury/Mind et Calm/Mind suivent à 11,1 % et 10,1 %. Ningbo fait encore plus d'un cinquième de ces listes, Budapest en fait désormais 500 ; Orlando et le Regional Championship d'Europe pèsent peu, faute de listes complètes. **Pour construire un deck aujourd'hui, les cores d'après le ban, plus bas, priment** sur ces tableaux comme sur les tableaux globaux qui suivent.
 
-#### Ratio unités / sorts / équipements (moyenne sur 5151 listes)
+#### Ratio unités / sorts / équipements (moyenne sur 5679 listes)
 
 | Type | Moyenne par deck | Part |
 |---|---:|---:|
-| Unités | 18,1 | 46,5 % |
-| Sorts | 15,7 | 40,3 % |
-| Équipements | 5,2 | 13,2 % |
+| Unités | 18,2 | 46,8 % |
+| Sorts | 15,7 | 40,2 % |
+| Équipements | 5,1 | 13,0 % |
 
-#### Les 30 cartes les plus jouées (toutes Légendes, 5151 listes)
+#### Les 30 cartes les plus jouées (toutes Légendes, 5679 listes)
 
 | Carte | Listes | Part | Copies moyennes |
 |---|---:|---:|---:|
-| Defy | 2288 | 44,4 % | 2,77 |
-| Discipline | 2214 | 43,0 % | 2,92 |
-| Star-Crossed | 1870 | 36,3 % | 1,41 |
-| Gust | 1841 | 35,7 % | 1,83 |
-| Switcheroo | 1800 | 34,9 % | 1,67 |
-| Bedeviling Stranger | 1631 | 31,7 % | 2,18 |
-| Tideturner | 1618 | 31,4 % | 2,16 |
-| Scuttle Crab | 1583 | 30,7 % | 2,44 |
-| Zhonya's Hourglass | 1501 | 29,1 % | 2,62 |
-| Reckless Innovator | 1389 | 27,0 % | 2,29 |
-| Stupefy | 1312 | 25,5 % | 2,89 |
-| Rebuke | 1306 | 25,4 % | 1,24 |
-| Astral Heron | 1254 | 24,3 % | 2,86 |
-| Thousand-Tailed Watcher | 1225 | 23,8 % | 2,41 |
-| Falling Star | 1177 | 22,8 % | 2,70 |
-| Not So Fast | 1167 | 22,7 % | 1,07 |
-| Vex, Apathetic | 1077 | 20,9 % | 1,68 |
-| Ride The Wind | 1056 | 20,5 % | 1,87 |
-| Battle Preparations | 1054 | 20,5 % | 1,76 |
-| Bellows Breath | 1023 | 19,9 % | 2,03 |
-| Noxus Hopeful | 1010 | 19,6 % | 2,70 |
-| Bilgewater Tracker | 994 | 19,3 % | 2,60 |
-| Kai'Sa, Survivor | 991 | 19,2 % | 1,94 |
-| Blitzcrank, Impassive | 979 | 19,0 % | 1,69 |
-| Charm | 973 | 18,9 % | 2,00 |
-| Stellacorn Herder | 966 | 18,8 % | 2,89 |
-| Traveling Merchant | 899 | 17,5 % | 2,46 |
-| Punch First | 896 | 17,4 % | 2,69 |
-| Fizz, Trickster | 890 | 17,3 % | 1,66 |
-| Temporal Breach | 889 | 17,3 % | 2,41 |
+| Defy | 2440 | 43,0 % | 2,77 |
+| Discipline | 2357 | 41,5 % | 2,91 |
+| Star-Crossed | 2057 | 36,2 % | 1,42 |
+| Gust | 2012 | 35,4 % | 1,83 |
+| Switcheroo | 1945 | 34,2 % | 1,66 |
+| Bedeviling Stranger | 1754 | 30,9 % | 2,18 |
+| Tideturner | 1727 | 30,4 % | 2,16 |
+| Scuttle Crab | 1665 | 29,3 % | 2,45 |
+| Zhonya's Hourglass | 1501 | 26,4 % | 2,62 |
+| Reckless Innovator | 1498 | 26,4 % | 2,30 |
+| Stupefy | 1463 | 25,8 % | 2,89 |
+| Rebuke | 1380 | 24,3 % | 1,24 |
+| Thousand-Tailed Watcher | 1350 | 23,8 % | 2,40 |
+| Astral Heron | 1311 | 23,1 % | 2,85 |
+| Falling Star | 1303 | 22,9 % | 2,68 |
+| Vex, Apathetic | 1264 | 22,3 % | 1,73 |
+| Not So Fast | 1210 | 21,3 % | 1,07 |
+| Ride The Wind | 1137 | 20,0 % | 1,88 |
+| Noxus Hopeful | 1134 | 20,0 % | 2,71 |
+| Battle Preparations | 1114 | 19,6 % | 1,76 |
+| Bellows Breath | 1112 | 19,6 % | 2,03 |
+| Kai'Sa, Survivor | 1103 | 19,4 % | 1,98 |
+| Bilgewater Tracker | 1092 | 19,2 % | 2,58 |
+| Charm | 1042 | 18,3 % | 2,01 |
+| Punch First | 1039 | 18,3 % | 2,69 |
+| Fizz, Trickster | 1021 | 18,0 % | 1,66 |
+| Blitzcrank, Impassive | 1021 | 18,0 % | 1,67 |
+| Rampage | 979 | 17,2 % | 2,12 |
+| Traveling Merchant | 973 | 17,1 % | 2,47 |
+| Stellacorn Herder | 966 | 17,0 % | 2,89 |
 
-#### Les 15 champs de bataille les plus joués (5151 listes)
+#### Les 15 champs de bataille les plus joués (5679 listes)
 
 | Champ de bataille | Listes | Part |
 |---|---:|---:|
-| Star Spring | 1103 | 21,4 % |
-| Rockfall Path | 1097 | 21,3 % |
-| Emperor's Dais | 893 | 17,3 % |
-| Hunters' Circle | 872 | 16,9 % |
-| Void Gate | 704 | 13,7 % |
-| Seat of Power | 672 | 13,0 % |
-| Zaun Warrens | 636 | 12,3 % |
-| Frozen Fortress | 578 | 11,2 % |
-| Sigil of the Storm | 507 | 9,8 % |
-| Minefield | 506 | 9,8 % |
-| Forbidding Waste | 451 | 8,8 % |
-| Rakelstake | 439 | 8,5 % |
-| Bandle Scouts' Academy | 395 | 7,7 % |
-| Abandoned Hall | 386 | 7,5 % |
-| Ruined Monastery | 365 | 7,1 % |
+| Rockfall Path | 1173 | 20,7 % |
+| Star Spring | 1103 | 19,4 % |
+| Hunters' Circle | 943 | 16,6 % |
+| Emperor's Dais | 893 | 15,7 % |
+| Void Gate | 773 | 13,6 % |
+| Seat of Power | 771 | 13,6 % |
+| Zaun Warrens | 690 | 12,2 % |
+| Frozen Fortress | 637 | 11,2 % |
+| Sigil of the Storm | 544 | 9,6 % |
+| Forbidding Waste | 543 | 9,6 % |
+| Minefield | 533 | 9,4 % |
+| Bandle Scouts' Academy | 473 | 8,3 % |
+| Rakelstake | 468 | 8,2 % |
+| Abandoned Hall | 455 | 8,0 % |
+| Ruined Monastery | 396 | 7,0 % |
 
 #### Paires de domaines
 
 | Paire | Listes | Part |
 |---|---:|---:|
-| Calm/Chaos | 1182 | 23,0 % |
-| Fury/Mind | 578 | 11,2 % |
-| Calm/Mind | 541 | 10,5 % |
-| Chaos/Order | 417 | 8,1 % |
-| Fury/Order | 356 | 6,9 % |
-| Body/Calm | 300 | 5,8 % |
-| Mind/Order | 284 | 5,5 % |
-| Body/Chaos | 254 | 4,9 % |
-| Body/Order | 229 | 4,5 % |
-| Chaos/Mind | 217 | 4,2 % |
-| Body/Fury | 205 | 4,0 % |
-| Chaos/Fury | 164 | 3,2 % |
-| Calm/Order | 159 | 3,1 % |
-| Body/Mind | 141 | 2,7 % |
-| Calm/Fury | 119 | 2,3 % |
+| Calm/Chaos | 1242 | 21,9 % |
+| Fury/Mind | 628 | 11,1 % |
+| Calm/Mind | 572 | 10,1 % |
+| Chaos/Order | 437 | 7,7 % |
+| Fury/Order | 394 | 6,9 % |
+| Mind/Order | 331 | 5,8 % |
+| Body/Calm | 319 | 5,6 % |
+| Body/Chaos | 309 | 5,4 % |
+| Chaos/Mind | 269 | 4,7 % |
+| Body/Order | 265 | 4,7 % |
+| Body/Fury | 243 | 4,3 % |
+| Chaos/Fury | 195 | 3,4 % |
+| Calm/Order | 189 | 3,3 % |
+| Body/Mind | 149 | 2,6 % |
+| Calm/Fury | 131 | 2,3 % |
 
 ### Ce que jouent les decks, toutes ères, recalculé le 30 novembre 2026
 
@@ -310,28 +311,35 @@ preuve, sans compléter ni deviner les cartes manquantes.
 
 Classification : **core** (90%+), **standard** (60-89%), **flex** (30-59%), **tech** (10-29%)
 
-### Cores observés — Radiance après le ban (30 novembre 2026)
+### Cores observés — Radiance après le ban (1er décembre 2026)
 
-> Par `npx tsx scripts/cores-vendetta.mts Radiance 30`, sur les listes validées contre leur scrape brut. Le script ne compte que les tournois d'après le dernier ban (règle d'Allan du 17 octobre) : depuis le 30 novembre, les six tournois joués après le 23, soit 998 listes, aucune avec une carte bannie. « Core » = présent dans 90 % et plus des listes de la Légende, « standard » = 60 à 89 %, copies médianes. Aucune carte n'est déduite ni ajoutée. Seules les Légendes vues au moins trente fois sont listées : 12 sur 46.
+> Par `npx tsx scripts/cores-vendetta.mts Radiance 30`, sur les listes validées contre leur scrape brut. Le script ne compte que les tournois d'après le dernier ban (règle d'Allan du 17 octobre) : depuis le 1er décembre, les sept tournois joués après le 23, soit 1 526 listes, aucune avec une carte bannie. « Core » = présent dans 90 % et plus des listes de la Légende, « standard » = 60 à 89 %, copies médianes. Aucune carte n'est déduite ni ajoutée. Seules les Légendes vues au moins trente fois sont listées : 19 sur 47.
 >
-> **Une semaine de jeu, sur deux terrains** : 442 listes de quatre City Challenge chinoises, 489 de Manille, 67 de Budapest. Sous cinquante listes, un core tient à peu de joueurs.
+> **Un week-end de jeu, sur deux terrains** : 537 listes de cinq City Challenge chinoises, 500 de Budapest, 489 de Manille. Sous cinquante listes, un core tient à peu de joueurs.
 >
-> **Une Légende absente d'ici n'a pas de core d'après le ban.** Kennen (38 joueurs classés depuis le 23), Rek'Sai, Akali, Jayce, Mordekaiser ou Azir passent sous le seuil. Les cores du 22 novembre décrivaient des listes qui jouaient Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer ou Dazzling Aurora (Kennen, Jayce, Akali) : ne pas les reprendre sans retirer les cartes bannies et sans le dire. Ils restent dans l'historique Git de ce fichier (v20). Les conversions et les parts de champ sont dans `META-KNOWLEDGE.md`, sur le classement complet.
+> **Une Légende absente d'ici n'a pas de core d'après le ban.** Sett (25 joueurs classés depuis le 23, en S), Jayce ou Akali passent sous le seuil. Kennen, Rek'Sai, Mordekaiser et Azir le passent depuis Budapest. Les cores du 22 novembre décrivaient des listes qui jouaient Zhonya's Hourglass, Stellacorn Herder, Nocturne, Horrifying, Rhasa the Sunderer ou Dazzling Aurora (Kennen, Jayce, Akali) : ne pas les reprendre sans retirer les cartes bannies et sans le dire. Ils restent dans l'historique Git de ce fichier (v20). Les conversions et les parts de champ sont dans `META-KNOWLEDGE.md`, sur le classement complet.
 
-- **Nasus, Curator of the Sands** (77 listes) — core : Thousand-Tailed Watcher 3x (100 %), Bellows Breath 2x (100 %), Defy 3x (100 %), Find Your Center 3x (99 %), Scuttle Crab 3x (97 %), Discipline 3x (97 %), The Empyrean 3x (96 %), Temporal Breach 3x (96 %). Standard : Ravenbloom Student 3x (86 %), Stupefy 3x (86 %), Time Warp 1x (71 %), Steel Paws 3x (66 %), Retreat 3x (61 %).
-- **Vex, Gloomist** (66 listes) — core : Defy 3x (100 %), Switcheroo 2x (100 %), Bedeviling Stranger 3x (98 %), Boots of Swiftness 2x (98 %), Discipline 3x (95 %), Steel Paws 3x (92 %), Tornado Warrior 3x (92 %), Rebuke 1x (91 %), Star-Crossed 1x (91 %). Standard : Gust 2x (89 %), Astral Heron 3x (89 %), Back Off 2x (83 %), The Good Stuff 2x (74 %), Evelynn, Entrancing 2x (68 %), Pyke, Returned 2x (62 %), Edge of Night 1x (62 %).
-- **Diana, Scorn of the Moon** (62 listes) — core : Moonfall 3x (100 %), Tideturner 3x (100 %), Stupefy 3x (100 %), Gust 3x (100 %), Hwei, Brooding Painter 3x (98 %), Star-Crossed 2x (97 %), Fizz, Trickster 1x (92 %), Ravenbloom Student 3x (90 %), Hard Bargain 2x (90 %). Standard : Flash 1x (87 %), Eclipse 1x (85 %), Vex, Apathetic 2x (84 %), Ride The Wind 3x (63 %), Patched Porobot 2x (61 %).
-- **Kai'Sa, Daughter of the Void** (61 listes) — core : Thousand-Tailed Watcher 3x (100 %), Stupefy 3x (100 %), Hextech Ray 3x (100 %), Bellows Breath 2x (100 %), Falling Star 3x (100 %), Bilgewater Tracker 3x (98 %), The Empyrean 2x (98 %), Time Warp 2x (98 %), Lecturing Yordle 2x (95 %), Noxus Hopeful 3x (95 %), Smoke Screen 2x (93 %), Plundering Poro 3x (92 %). Standard : Temporal Breach 2x (84 %), Ferrous Forerunner 1x (74 %).
-- **Lillia, Bashful Bloom** (55 listes) — core : Ravenbloom Student 3x (100 %), Stupefy 3x (100 %), Defy 3x (100 %), Discipline 3x (100 %), Smoke and Mirrors 3x (100 %), Sprite Burst 3x (100 %), Sprite Fountain 3x (100 %), Charm 2x (98 %), Mask of Foresight 3x (95 %), Brutalizer 2x (93 %), Battle Preparations 3x (91 %). Standard : En Garde 2x (84 %), Unchecked Power 1x (69 %), Smoke Screen 1x (60 %).
+- **Vex, Gloomist** (104 listes) — core : Defy 3x (100 %), Switcheroo 2x (100 %), Bedeviling Stranger 3x (98 %), Boots of Swiftness 2x (97 %), Discipline 3x (92 %). Standard : Tornado Warrior 3x (89 %), Steel Paws 3x (88 %), Star-Crossed 1x (88 %), Gust 2x (88 %), Rebuke 1x (88 %), Astral Heron 3x (88 %), Back Off 2x (79 %), The Good Stuff 2x (74 %), Evelynn, Entrancing 2x (69 %), Edge of Night 1x (62 %).
+- **Kai'Sa, Daughter of the Void** (95 listes) — core : Thousand-Tailed Watcher 3x (100 %), Stupefy 3x (100 %), Hextech Ray 3x (100 %), Bellows Breath 2x (100 %), Falling Star 3x (100 %), Bilgewater Tracker 3x (99 %), The Empyrean 2x (99 %), Time Warp 2x (98 %), Lecturing Yordle 2x (96 %), Noxus Hopeful 3x (96 %), Smoke Screen 2x (96 %), Plundering Poro 3x (93 %). Standard : Temporal Breach 2x (85 %), Ferrous Forerunner 1x (75 %), Sky Splitter 2x (67 %).
+- **Diana, Scorn of the Moon** (90 listes) — core : Moonfall 3x (100 %), Tideturner 3x (100 %), Stupefy 3x (100 %), Gust 3x (100 %), Hwei, Brooding Painter 3x (99 %), Star-Crossed 2x (98 %), Fizz, Trickster 1x (94 %), Hard Bargain 2x (93 %), Ravenbloom Student 3x (92 %). Standard : Flash 1x (88 %), Eclipse 2x (86 %), Vex, Apathetic 2x (86 %), Ride The Wind 3x (74 %).
+- **Nasus, Curator of the Sands** (80 listes) — core : Thousand-Tailed Watcher 3x (100 %), Bellows Breath 2x (100 %), Defy 3x (100 %), Find Your Center 3x (99 %), Scuttle Crab 3x (98 %), Discipline 3x (98 %), The Empyrean 3x (96 %), Temporal Breach 3x (95 %). Standard : Stupefy 3x (86 %), Ravenbloom Student 3x (85 %), Time Warp 1x (73 %), Steel Paws 3x (68 %), Retreat 3x (61 %).
+- **Lillia, Bashful Bloom** (79 listes) — core : Ravenbloom Student 3x (100 %), Defy 3x (100 %), Discipline 3x (100 %), Smoke and Mirrors 3x (100 %), Sprite Fountain 3x (100 %), Stupefy 3x (99 %), Charm 2x (99 %), Sprite Burst 3x (97 %), Mask of Foresight 3x (94 %), Battle Preparations 2x (91 %). Standard : Brutalizer 2x (90 %), En Garde 2x (86 %), Unchecked Power 1x (65 %).
+- **Evelynn, Agony's Embrace** (73 listes) — core : Pyke, Returned 3x (100 %), Edge of Night 2x (100 %), Hold 'Em 3x (99 %), Rampage 2x (97 %), Vex, Apathetic 3x (97 %), Rengar, Trophy Hunter 3x (97 %), Boots of Swiftness 2x (95 %), Gutter Guardian 3x (95 %), Punch First 2x (92 %). Standard : Switcheroo 1x (89 %), Bedeviling Stranger 2x (84 %), Star-Crossed 1x (82 %), Gust 2x (79 %), K'Sante, Courageous 2x (79 %), The Good Stuff 2x (78 %), Reckless Innovator 2x (77 %).
+- **LeBlanc, Deceiver** (72 listes) — core : Watchful Sentry 3x (92 %), Mirror Image 2x (90 %). Standard : Soaring Scout 3x (89 %), Vi, Peacekeeper 2x (88 %), Sacrifice 3x (86 %), Deathgrip 2x (86 %), Glasc Mixologist 3x (85 %), Ruined Rex 3x (85 %), Karthus, Eternal 3x (85 %), Thousand-Tailed Watcher 2x (83 %), Honest Broker 3x (82 %), Hidden Blade 2x (79 %), Black Rose Dignitary 2x (72 %).
+- **Rengar, Pridestalker** (63 listes) — core : Thrill of the Hunt 3x (100 %), Pit Rookie 3x (100 %), Irresistible Faefolk 3x (100 %), Kinkou Initiate 3x (100 %), Grim Apothecary 3x (100 %), Noxus Hopeful 3x (100 %), Punch First 3x (100 %), Nidalee, Cat Form 2x (100 %), Kai'Sa, Survivor 3x (100 %), First Mate 2x (98 %), Elnuk Herd 2x (98 %), Rampage 2x (98 %), Inferna 3x (94 %). Standard : Ferrous Forerunner 1x (87 %), Sabotage 2x (86 %), Pyke, Dockside Butcher 1x (75 %).
+- **Master Yi, Wuju Bladesman** (53 listes) — core : Punch First 3x (100 %), Defy 3x (100 %), Charm 3x (100 %), Discipline 3x (100 %), Lonely Poro 3x (98 %), Scuttle Crab 3x (98 %), First Mate 2x (96 %), Rengar, Trophy Hunter 3x (92 %), En Garde 2x (91 %). Standard : Pit Rookie 2x (87 %), Rampage 2x (87 %), Ruin Runner 2x (85 %), Onslaught 1x (72 %), Sabotage 2x (70 %).
 - **Orianna, Lady of Clockwork** (51 listes) — core : Defy 3x (100 %), Discipline 3x (98 %), Cloth Armor 3x (94 %), Charm 3x (90 %). Standard : Mask of Foresight 3x (88 %), Patched Porobot 3x (82 %), Brutalizer 3x (80 %), Blossoming Dreamroot 3x (76 %), Sprite Fountain 3x (75 %), Sterak's Gage 2x (75 %), Pit Crew 3x (67 %), Sprite Burst 2x (63 %).
-- **LeBlanc, Deceiver** (45 listes) — core : Mirror Image 2x (96 %), Soaring Scout 3x (91 %). Standard : Watchful Sentry 3x (89 %), Vi, Peacekeeper 2x (89 %), Glasc Mixologist 3x (87 %), Ruined Rex 3x (87 %), Sacrifice 3x (87 %), Karthus, Eternal 3x (87 %), Deathgrip 2x (84 %), Thousand-Tailed Watcher 2x (84 %), Honest Broker 2x (78 %), Hidden Blade 2x (78 %), Black Rose Dignitary 2x (69 %), Cull the Weak 2x (60 %).
-- **Master Yi, Wuju Bladesman** (39 listes) — core : Punch First 3x (100 %), Defy 3x (100 %), Charm 3x (100 %), Discipline 3x (100 %), Lonely Poro 3x (97 %), Scuttle Crab 3x (97 %), First Mate 2x (95 %). Standard : Rengar, Trophy Hunter 3x (90 %), Pit Rookie 2x (87 %), En Garde 2x (87 %), Rampage 2x (87 %), Ruin Runner 2x (79 %), Sabotage 2x (67 %), Onslaught 1x (67 %).
-- **Rengar, Pridestalker** (35 listes) — core : Thrill of the Hunt 2x (100 %), Pit Rookie 3x (100 %), Irresistible Faefolk 3x (100 %), Kinkou Initiate 3x (100 %), Grim Apothecary 3x (100 %), Noxus Hopeful 3x (100 %), Elnuk Herd 2x (100 %), Punch First 3x (100 %), Rampage 2x (100 %), Nidalee, Cat Form 2x (100 %), Kai'Sa, Survivor 3x (100 %), First Mate 2x (97 %), Inferna 3x (94 %). Standard : Sabotage 2x (89 %), Ferrous Forerunner 1x (83 %), Pyke, Dockside Butcher 1x (83 %).
-- **Riven, The Exile** (35 listes) — core : Blade of the Exile 3x (100 %), Bedeviling Stranger 3x (100 %), Reckless Innovator 3x (100 %), Defy 3x (100 %), Vex, Apathetic 2x (94 %), Discipline 3x (91 %). Standard : Switcheroo 1x (89 %), Blitzcrank, Impassive 2x (89 %), Gust 2x (86 %), The Good Stuff 2x (86 %), Astral Heron 3x (83 %), Rebuke 1x (77 %), Tideturner 2x (74 %), Scuttle Crab 2x (74 %), Baron Nashor 1x (69 %), Edge of Night 1x (66 %).
-- **Evelynn, Agony's Embrace** (34 listes) — core : Pyke, Returned 3x (100 %), Edge of Night 2x (100 %), Hold 'Em 3x (97 %), Rengar, Trophy Hunter 3x (97 %), Rampage 2x (94 %), Vex, Apathetic 3x (94 %), Boots of Swiftness 2x (94 %), Punch First 2x (91 %). Standard : Gutter Guardian 3x (88 %), Switcheroo 2x (85 %), Gust 2x (82 %), Star-Crossed 1x (79 %), The Good Stuff 2x (79 %), Reckless Innovator 2x (76 %), K'Sante, Courageous 2x (76 %), Bedeviling Stranger 2x (74 %).
-- **Irelia, Blade Dancer** (31 listes) — core : Defiant Dance 3x (100 %), Defy 3x (100 %), Discipline 3x (100 %), Guardian Angel 3x (100 %), Boots of Swiftness 3x (100 %), Tideturner 3x (94 %), Scuttle Crab 3x (94 %), Reckless Innovator 3x (90 %), The Good Stuff 2x (90 %), Charm 1x (90 %). Standard : Vex, Apathetic 2x (87 %), Star-Crossed 1x (84 %), Not So Fast 1x (81 %), En Garde 2x (74 %), Gust 1x (71 %), Edge of Night 2x (68 %).
+- **Riven, The Exile** (46 listes) — core : Blade of the Exile 3x (100 %), Bedeviling Stranger 3x (100 %), Reckless Innovator 3x (100 %), Defy 3x (100 %), Discipline 3x (91 %), Vex, Apathetic 2x (91 %). Standard : Switcheroo 1x (89 %), Blitzcrank, Impassive 2x (87 %), The Good Stuff 2x (85 %), Astral Heron 3x (83 %), Gust 2x (83 %), Rebuke 1x (78 %), Tideturner 2x (72 %), Scuttle Crab 2x (72 %), Baron Nashor 1x (70 %), Traveling Merchant 2x (61 %).
+- **Mordekaiser, Iron Revenant** (44 listes) — core : Realm of Death 3x (100 %). Standard : Kai'Sa, Survivor 3x (86 %), Long Sword 2x (84 %), Bilgewater Tracker 2x (82 %), Falling Star 2x (80 %), Carrion Dredger 3x (80 %), Vi, Peacekeeper 2x (75 %), Trifarian Captain 3x (73 %), Hidden Blade 2x (68 %), Honest Broker 3x (68 %), Imperial Decree 2x (66 %), Vanguard Captain 3x (61 %), Ferrous Forerunner 2x (61 %).
+- **Kennen, Heart of the Tempest** (43 listes) — core : Lightning Rush 3x (95 %), Fizz, Trickster 2x (93 %). Standard : Gust 2x (81 %), Star-Crossed 2x (81 %), Trifarian Captain 3x (79 %), Tideturner 1x (70 %), Bedeviling Stranger 2x (67 %), Switcheroo 2x (67 %), Reckless Innovator 2x (60 %).
+- **Azir, Emperor of the Sands** (42 listes) — core : Arise! 3x (100 %), Defy 3x (100 %), Discipline 3x (100 %), Eye of the Herald 3x (100 %), Doran's Shield 3x (100 %), Soul Sword 3x (100 %), Brutalizer 3x (100 %), B.F. Sword 3x (100 %), Guards! 3x (98 %), Deathgrip 2x (95 %), Back Off 2x (95 %), Hand Hammer 2x (95 %). Standard : Hidden Blade 2x (88 %), Battle Preparations 2x (81 %), Vi, Peacekeeper 1x (79 %).
+- **Irelia, Blade Dancer** (42 listes) — core : Defiant Dance 3x (100 %), Defy 3x (100 %), Discipline 3x (100 %), Guardian Angel 3x (100 %), Boots of Swiftness 3x (100 %), Tideturner 3x (95 %), Scuttle Crab 3x (93 %), The Good Stuff 2x (93 %). Standard : Vex, Apathetic 2x (88 %), Charm 1x (88 %), Reckless Innovator 3x (81 %), Star-Crossed 1x (76 %), Not So Fast 1x (76 %), Edge of Night 2x (76 %), En Garde 2x (71 %), Gust 1x (62 %).
+- **Rek'sai, Void Burrower** (38 listes) — core : Inferna 3x (100 %), Noxus Hopeful 3x (100 %), Falling Star 3x (100 %), Cull the Weak 3x (100 %), Carrion Dredger 3x (97 %), Faithful Manufactor 3x (97 %), Bilgewater Tracker 3x (97 %), Undertitan 3x (97 %). Standard : Concert Poster 3x (89 %), Shimmering Swimmer 3x (82 %), Trifarian Captain 3x (71 %), Rengar, Pouncing 2x (71 %), Imperial Decree 2x (63 %).
+- **Kha'Zix, Voidreaver** (35 listes) — core : Void Assault 3x (100 %), Punch First 3x (100 %), Rampage 2x (100 %), Fizz, Trickster 2x (100 %), Rengar, Trophy Hunter 2x (100 %), Reckless Innovator 3x (97 %), Star-Crossed 2x (97 %), Vex, Apathetic 2x (97 %), Irresistible Faefolk 3x (94 %), The Good Stuff 2x (91 %). Standard : Switcheroo 1x (89 %), Sabotage 1x (77 %), Gust 2x (77 %), Zed, Without a Sound 2x (71 %), Traveling Merchant 2x (69 %).
+- **Seraphine, Starry-Eyed Songstress** (34 listes) — core : Imperial Decree 2x (97 %), Encore 3x (94 %). Standard : Bellows Breath 2x (88 %), Concert Poster 3x (88 %), Vanguard Armory 3x (76 %), Raucous Anthem 2x (74 %), Hidden Blade 2x (71 %), Jayce, Man of Progress 2x (71 %), Thousand-Tailed Watcher 2x (65 %), Shadow's Call 2x (65 %), Stupefy 3x (62 %).
+- **Mel, Soul's Reflection** (31 listes) — core : Rebuttal 3x (100 %), Star-Crossed 1x (97 %), Stupefy 3x (90 %). Standard : Applied Researchers 3x (81 %), Dredge Up 3x (81 %), Gust 2x (77 %), Shock Blast 3x (77 %), Switcheroo 1x (71 %), Traveling Merchant 3x (71 %), Thousand-Tailed Watcher 2x (68 %), Up from the Deep 3x (68 %), Smoke Screen 1x (68 %), Time Warp 2x (61 %), Vex, Apathetic 2x (61 %), Singularity 2x (61 %).
 
-12 Légendes avec au moins 30 listes, sur 46 vues en set Radiance.
+19 Légendes avec au moins 30 listes, sur 47 vues en set Radiance.
 
 #### Les neuf Légendes nouvelles de Radiance
 
