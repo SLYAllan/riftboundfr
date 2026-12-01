@@ -166,19 +166,18 @@
   "archetype": "Bouclier qui devient Assaut",
   "legendAbility": "Pour une énergie, épuisez K'Sante : une de vos unités gagne ce tour un Assaut égal à son Bouclier.",
   "gameplan": {
-    "earlyGame": "Scuttle Crab, dans 86 % des listes, pioche en arrivant. Stalwart Poro et Mutated Mouser ont Bouclier. Defy, dans 95 % des listes, contre un sort adverse jusqu'à 4 énergie.",
-    "midGame": "Ntofo Strikes, dans 76 % des listes, donne Bouclier 2 à une de vos unités, puis inflige à une unité adverse autant de dégâts que son Bouclier. Block donne Bouclier 3 et Tank pour le tour. Avec la Légende, ce Bouclier devient aussi de l'Assaut.",
-    "lateGame": "K'Sante, Courageous, dans 62 % des listes, a Accélération et Bouclier 2, et canalise une rune quand il tient un champ de bataille. K'Sante, Dauntless double le Bouclier d'une de vos unités quand il attaque ou défend.",
-    "winCondition": "Empiler du Bouclier sur une unité, puis l'envoyer attaquer avec autant d'Assaut."
+    "earlyGame": "Scuttle Crab, dans 85 % des listes, pioche en arrivant. Mutated Mouser, dans 92 % des listes, a Bouclier 2 et Tank. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
+    "midGame": "Ntofo Strikes, dans toutes les listes, donne Bouclier 2 à une de vos unités, puis inflige à une unité adverse autant de dégâts que son Bouclier. Block donne Bouclier 3 et Tank pour le tour. Avec la Légende, ce Bouclier devient aussi de l'Assaut.",
+    "lateGame": "K'Sante, Courageous, dans 69 % des listes, a Bouclier 2 et canalise une rune quand il tient. K'Sante, Dauntless double le Bouclier d'une de vos unités quand il attaque ou défend. Rengar, Trophy Hunter se pose sur un champ de bataille occupé par l'adversaire.",
+    "winCondition": "Empiler le Bouclier pour défendre, puis le convertir en Assaut avec la Légende."
   },
   "strengths": [
-    "Defy dans 95 % des listes, Punch First et Discipline dans 90 %",
-    "Ntofo Strikes, Block, Consult the Heavens et K'Sante, Dauntless donnent ou doublent le Bouclier"
+    "Ntofo Strikes, Defy et Discipline dans toutes les listes",
+    "La même unité défend avec son Bouclier et attaque avec la Légende"
   ],
   "weaknesses": [
-    "52 joueurs classés sur 13 tournois, aucun dans les 10 % de tête, aucun titre : l'écart avec la moyenne du format tient le test (p = 0,009)",
-    "Sa meilleure place est une quarante-cinquième, à la City Challenge de Fuzhou",
-    "La Légende coûte une énergie et ne sert que sur une unité qui a déjà du Bouclier"
+    "Depuis le ban, 16 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-septième, à la City Challenge de Pékin",
+    "Sans Bouclier, la Légende ne donne rien"
   ],
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"

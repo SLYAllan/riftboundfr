@@ -9,10 +9,10 @@
   "archetype": "Contrôle par le retrait, jetons en défense",
   "legendAbility": "Une énergie et épuiser Viktor jouent un jeton Recrue de 1 Puissance. Un bloqueur gratuit à chaque tour.",
   "gameplan": {
-    "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Carrion Dredger laisse un Oiseau à Protection en mourant. Chaque tour, la Légende pose un jeton Recrue pour une énergie.",
-    "midGame": "Cull the Weak, dans 91 % des listes, oblige chaque joueur à tuer une de ses unités : vous donnez une Recrue, l'adversaire perd une vraie unité. Hidden Blade et Wages of Pain retirent une unité adverse. Viktor, Leader, dans 88 % des listes, pose une Recrue chaque fois qu'une de vos autres unités meurt, sauf une Recrue.",
-    "lateGame": "Imperial Decree, dans toutes les listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, il vide un champ de bataille. Sprite Burst pose deux Esprits de 3 Puissance.",
-    "winCondition": "Tout retirer en face, et garder assez de Recrues pour tenir les champs de bataille."
+    "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Sprite Fountain, dans 92 % des listes, pose un Esprit de 3 Puissance, temporaire, et un autre quand il meurt. La Légende pose un jeton Recrue chaque tour.",
+    "midGame": "Cull the Weak, dans toutes les listes, oblige chaque joueur à tuer une de ses unités : vous perdez un jeton, l'adversaire une vraie unité. Viktor, Leader, dans 92 % des listes, pose une Recrue chaque fois qu'une autre de vos unités meurt. Hidden Blade et Wages of Pain retirent des unités adverses.",
+    "lateGame": "Imperial Decree, dans toutes les listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, le terrain adverse se vide. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
+    "winCondition": "Retirer chaque menace adverse, et tenir le terrain avec des jetons qui ne coûtent presque rien."
   },
   "keyCards": [
     {
@@ -121,13 +121,12 @@
     "Treasure Hoard (31 %)"
   ],
   "strengths": [
-    "Deuxième au Showdown de Sacramento",
-    "Bellows Breath, Hidden Blade et Imperial Decree dans toutes les listes, Cull the Weak dans 93 %",
-    "La Légende pose un jeton chaque tour, à donner à Cull the Weak"
+    "Bellows Breath, Hidden Blade, Cull the Weak et Imperial Decree dans toutes les listes",
+    "La Légende pose un bloqueur à chaque tour pour une énergie"
   ],
   "weaknesses": [
-    "45 joueurs classés sur 17 tournois, 2 dans les 10 % de tête : 4,4 % de conversion contre 10,0 % pour le format, aucun titre",
-    "Peu d'unités qui frappent fort : le deck gagne en retirant celles d'en face"
+    "Depuis le ban, 13 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Guangzhou",
+    "Les jetons Recrue n'ont qu'une Puissance : le deck ne gagne qu'en retirant tout en face"
   ],
   "competitiveResults": {
     "joueursClasses": 13,

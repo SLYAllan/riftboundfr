@@ -10,19 +10,18 @@
   "archetype": "Bannissement et rotation de main",
   "legendAbility": "Chaque carte bannie de votre côté amplifie Zed. Désamplifiez-le et épuisez-le pour défausser une carte puis en piocher une.",
   "gameplan": {
-    "earlyGame": "Traveling Merchant, dans 87 % des listes, défausse puis pioche à chaque déplacement. Runeblade Anvil bannit la carte du dessus de votre deck en arrivant et en partant, et vous laisse la jouer : chaque bannissement amplifie Zed. Tideturner se joue caché.",
-    "midGame": "Ride The Wind, dans 93 % des listes, déplace une de vos unités et la prépare. Zed, Without a Sound, dans 73 % des listes, pose un Clone d'Ombre de 0 Puissance à chaque conquête, puis échange sa place avec lui pour une énergie et une Puissance de Chaos.",
-    "lateGame": "Fizz, Trickster rejoue gratuitement depuis la défausse un sort de 3 énergie ou moins. Baron Nashor, dans 60 % des listes, donne +2 Puissance à vos autres unités et ne peut pas être choisi par les sorts adverses.",
-    "winCondition": "Bannir pour amplifier Zed, trier sa main chaque tour, et frapper là où l'adversaire ne l'attend pas avec les Clones d'Ombre."
+    "earlyGame": "Traveling Merchant défausse puis pioche à chaque déplacement. Runeblade Anvil bannit la carte du dessus de votre deck en arrivant et en partant, et vous laisse la jouer : chaque bannissement amplifie Zed.",
+    "midGame": "La Légende amplifiée se désamplifie pour défausser une carte et en piocher une. Zed, Without a Sound, dans 89 % des listes, pose un Clone d'Ombre à chaque conquête, puis échange sa place avec lui. Perfect Execution, dans 79 % des listes, prépare une unité et lui donne Assaut 3.",
+    "lateGame": "Star-Crossed, dans 89 % des listes, renvoie en main une de vos unités et une unité adverse. Vex, Apathetic, dans 68 % des listes, étourdit les unités que l'adversaire pose.",
+    "winCondition": "Bannir pour amplifier Zed, trier sa main à chaque tour, et frapper où l'adversaire ne l'attend pas."
   },
   "strengths": [
-    "Ride The Wind dans 93 % des listes",
-    "La Légende trie la main à chaque tour où elle est amplifiée"
+    "Depuis le ban, 20 joueurs classés sur 4 tournois, 2 dans les 10 % de tête : 10,0 % de conversion, à peine sous la moyenne du format (10,2 %)",
+    "Vingt-septième et trente et unième au Showdown de Manille"
   ],
   "weaknesses": [
-    "41 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre : l'écart avec la moyenne du format tient le test (p = 0,031)",
-    "Sa meilleure place est une soixantième, au Showdown de Melbourne",
-    "Une seule carte au-dessus de 90 % : personne n'a fixé la liste"
+    "20 joueurs seulement, et aucun titre : trop peu pour conclure",
+    "Aucune carte dans plus de 89 % des listes : personne n'a fixé la liste"
   ],
   "difficulty": "Difficile",
   "beginnerFriendly": false,

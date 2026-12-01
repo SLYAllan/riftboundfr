@@ -223,8 +223,8 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   prose et dans les guides (`src/lib/legend-guides.ts`) se relisent dans la fiche à
   chaque `maj:stats` : moyenne du format, joueurs classés, 10 % de tête, titres.
   **L'étape 7 (`prose-ecarts.mts`) dit lesquelles relire** : un nombre de joueurs qui
-  n'est plus celui de la fiche, une carte qui n'est plus jouée, une Légende sans
-  guide. Le 30 novembre 2026, 32 fiches citaient les chiffres d'avant le ban sans que
+  n'est plus celui de la fiche, une carte qui n'est plus jouée, une part de carte qui
+  a bougé, une Légende sans guide. Le 30 novembre 2026, 32 fiches citaient les chiffres d'avant le ban sans que
   rien ne le signale. La réécriture reste à la main, par lots de cinq.
 - **Tournois hexgate** → `scrape-hexgate.mts`, `parse-hexgate.mts`, `tournois-hexgate.mts`
   (détail dans `HANDOFF.md`). Une City Challenge entre à partir d'une centaine de joueurs

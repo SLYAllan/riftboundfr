@@ -33,31 +33,31 @@ Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les li
   },
   "zed-master-of-shadows": {
     slug: "zed-master-of-shadows",
-    bref: `Zed est un deck **Furie/Chaos** de **bannissement et de rotation de main** : chaque carte bannie l'amplifie, et il s'en sert pour trier sa main. Sur Radiance, 41 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Zed est un deck **Furie/Chaos** de **bannissement et de rotation de main** : chaque carte bannie l'amplifie, et il s'en sert pour trier sa main. Depuis le ban du 23 novembre, 20 joueurs classés sur 4 tournois, 2 dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
     gagne: `Chaque carte que vous bannissez amplifie Zed. Vous pouvez ensuite le désamplifier et l'épuiser pour défausser une carte, puis en piocher une. **[[Runeblade Anvil]]** bannit la carte du dessus de votre deck en arrivant et en partant, et vous laisse la jouer : deux bannissements pour une carte.
 
-**[[Zed, Without a Sound]]**, dans 73 % des listes, pose un Clone d'Ombre à chaque conquête, puis échange sa place avec lui pour frapper ailleurs.`,
+**[[Zed, Without a Sound]]**, dans 89 % des listes, pose un Clone d'Ombre à chaque conquête, puis échange sa place avec lui pour frapper ailleurs.`,
     plan: `**Début de partie.** **[[Traveling Merchant]]** échange une carte à chacun de ses déplacements. **[[Runeblade Anvil]]** commence à amplifier Zed.
 
-**Milieu de partie.** **[[Ride The Wind]]**, dans 93 % des listes, déplace une de vos unités et la prépare. La Légende trie votre main à chaque tour.
+**Milieu de partie.** **[[Zed, Without a Sound]]** conquiert et laisse son Clone. **[[Perfect Execution]]** prépare une unité et lui donne Assaut 3.
 
-**Fin de partie.** **[[Zed, Without a Sound]]** et ses Clones d'Ombre frappent là où l'adversaire ne les attend pas. **[[Baron Nashor]]** donne +2 Puissance à vos autres unités.
+**Fin de partie.** **[[Star-Crossed]]** renvoie en main une unité de chaque camp, **[[Falling Star]]** inflige 3 dégâts deux fois.
 
-**Ce qui le bat.** Une seule carte est fixée : chaque liste est différente. Sur Radiance, 41 joueurs, aucun dans les 10 % de tête.`,
+**Ce qui le bat.** Depuis le ban, 20 joueurs seulement : la liste ne s'est pas encore montrée.`,
   },
   "ambessa-matriarch-of-war": {
     slug: "ambessa-matriarch-of-war",
-    bref: `Ambessa est un deck **Corps/Ordre** d'**amplification** : chaque unité amplifiée la charge, et elle prépare une unité pour un second combat. Sur Radiance, 30 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
+    bref: `Ambessa est un deck **Corps/Ordre** d'**amplification** : chaque unité amplifiée la charge, et elle prépare une unité pour un second combat. Depuis le ban du 23 novembre, 13 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
     gagne: `Chaque fois que vous amplifiez une autre carte, Ambessa s'amplifie aussi. Vous pouvez ensuite la désamplifier, payer une Puissance et l'épuiser pour préparer une unité. Le deck amplifie beaucoup : **[[Legion Marauder]]** pour une énergie, **[[Ambessa, The Wolf]]** pour 3 énergie et une Puissance de Corps, **[[Kayle, Justified]]** jusqu'à trois fois.
 
-**[[Guttural Roar]]** donne +4 Puissance à une unité amplifiée, +2 sinon.`,
-    plan: `**Début de partie.** **[[Legion Marauder]]** se pose et s'amplifie tôt. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace.
+**[[Guttural Roar]]** donne +4 Puissance à une unité amplifiée, et **[[Public Execution]]** tue une unité adverse moins forte qu'une des vôtres.`,
+    plan: `**Début de partie.** **[[Legion Marauder]]** et **[[Noxian Emissary]]** s'amplifient tôt et chargent la Légende.
 
-**Milieu de partie.** **[[Ambessa, The Wolf]]** amplifiée gagne +3 Puissance et ne subit de dégâts qu'en combat. **[[Rampage]]** et **[[Punch First]]** gagnent les combats serrés.
+**Milieu de partie.** **[[Ambessa, The Wolf]]** amplifiée gagne +3 Puissance et ne subit de dégâts qu'en combat. **[[Punch First]]** et **[[Rampage]]** gagnent les combats.
 
-**Fin de partie.** **[[Kayle, Justified]]**, amplifiée trois fois, a Protection 3 et Gank. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
+**Fin de partie.** La Légende prépare l'unité qui vient de gagner pour un second combat. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
 
-**Ce qui le bat.** Sur Radiance, 30 joueurs seulement, sur cinq tournois : trop peu pour juger la liste.`,
+**Ce qui le bat.** Depuis le ban, 13 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
   },
   "nasus-curator-of-the-sands": {
     slug: "nasus-curator-of-the-sands",
@@ -78,10 +78,10 @@ Au bout, **[[Nasus, Ascended]]**, dans 98 % des listes, a Protection 2. Amplifi�
     bref: `Akali joue en Furie et en Calme. Son archétype : mouvement et retrait ciblé. Le deck est Difficile à piloter. Depuis le ban du 23 novembre, 36 joueurs classés sur 6 tournois, 5 dans les 10 % de tête (13,9 %), aucun titre.`,
     gagne: `La Légende s'épuise pendant votre tour pour ramener une de vos unités engagées à la base, et la remettre prête si elle est amplifiée. En clair : vous retirez votre unité d'un combat perdu avant qu'il ne se résolve. L'unité survit et peut attaquer ailleurs.
 
-Les cartes qui font tourner ce plan : **[[Shuriken Flip]]** (100 % des listes) inflige 2 dégâts et déplace une unité pour une énergie. **[[Defy]]** (100 % des listes) annule le sort adverse. **[[Kai'Sa, Survivor]]** (94 % des listes) pioche à chaque conquête. **[[Akali, Deadly Weapon]]** (71 % des listes) inflige des dégâts à chaque déplacement. Le but : garder la main pleine et ne rien perdre dans un combat perdu.`,
-    plan: `**Début de partie.** **[[Scuttle Crab]]** (65 % des listes) occupe le terrain en piochant. **[[Shuriken Flip]]** inflige 2 dégâts et déplace une unité pour une énergie. Vous posez des unités et vous gardez les retraits pour les combats qui comptent.
+Les cartes qui font tourner ce plan : **[[Shuriken Flip]]** (100 % des listes) inflige 2 dégâts et déplace une unité pour une énergie. **[[Defy]]** (100 % des listes) annule le sort adverse. **[[Kai'Sa, Survivor]]** (93 % des listes) pioche à chaque conquête. **[[Akali, Deadly Weapon]]** (83 % des listes) inflige des dégâts à chaque déplacement. Le but : garder la main pleine et ne rien perdre dans un combat perdu.`,
+    plan: `**Début de partie.** **[[Scuttle Crab]]** (72 % des listes) occupe le terrain en piochant. **[[Shuriken Flip]]** inflige 2 dégâts et déplace une unité pour une énergie. Vous posez des unités et vous gardez les retraits pour les combats qui comptent.
 
-**Milieu de partie.** **[[Kai'Sa, Survivor]]** pioche à chaque conquête, ce qui garde votre main pleine. La Légende sort votre unité du combat perdu avant qu'il ne se résolve. **[[Long Sword]]** (88 % des listes) s'attache en réaction.
+**Milieu de partie.** **[[Kai'Sa, Survivor]]** pioche à chaque conquête, ce qui garde votre main pleine. La Légende sort votre unité du combat perdu avant qu'il ne se résolve. **[[Long Sword]]** (86 % des listes) s'attache en réaction.
 
 **Fin de partie.** **[[Falling Star]]** inflige 3 dégâts deux fois, et **[[Blitzcrank, Impassive]]** attire une unité adverse sur son champ de bataille. C'est maintenant que le deck doit gagner.
 
@@ -233,17 +233,17 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "viktor-herald-of-the-arcane": {
     slug: "viktor-herald-of-the-arcane",
-    bref: `Viktor est un deck **Esprit/Ordre** de **contrôle** : il retire tout en face et tient le terrain avec des jetons Recrue. Sur Radiance, 45 joueurs classés sur 17 tournois, 2 dans les 10 % de tête (4,4 %), aucun titre, mais une deuxième place au Showdown de Sacramento. Le deck est d'un niveau Élevé.`,
-    gagne: `Pour une énergie, la Légende pose un jeton Recrue de 1 Puissance, chaque tour. Ces jetons tiennent le terrain et nourrissent **[[Cull the Weak]]**, dans 91 % des listes, qui oblige chaque joueur à tuer une de ses unités : vous donnez une Recrue, l'adversaire perd une vraie unité.
+    bref: `Viktor est un deck **Esprit/Ordre** de **contrôle** : il retire toutes les unités adverses et tient le terrain avec des jetons. Depuis le ban du 23 novembre, 13 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est difficile à piloter.`,
+    gagne: `Pour une énergie, la Légende pose un jeton Recrue de 1 Puissance chaque tour. **[[Viktor, Leader]]** en pose un de plus chaque fois qu'une autre de vos unités meurt. Ces jetons servent de bloqueurs, et de monnaie pour **[[Cull the Weak]]**, qui oblige chaque joueur à tuer une de ses unités.
 
-Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inflige 1 à trois unités, et **[[Imperial Decree]]** tue toute unité blessée ce tour-là.`,
-    plan: `**Début de partie.** **[[Bellows Breath]]** et **[[Stupefy]]** gênent les premières unités adverses. La Légende pose sa première Recrue.
+Le reste du deck retire : **[[Hidden Blade]]** tue une unité, **[[Imperial Decree]]** tue toute unité blessée ce tour-là, et **[[Bellows Breath]]** blesse trois unités d'un coup.`,
+    plan: `**Début de partie.** **[[Sprite Fountain]]** pose un Esprit de 3 Puissance. La Légende pose une Recrue par tour.
 
-**Milieu de partie.** **[[Cull the Weak]]**, **[[Hidden Blade]]** et **[[Wages of Pain]]** retirent une unité à chaque tour. **[[Viktor, Leader]]** pose une Recrue chaque fois qu'une de vos autres unités meurt.
+**Milieu de partie.** **[[Cull the Weak]]** coûte un jeton à vous et une vraie unité à l'adversaire. **[[Wages of Pain]]** inflige 3 dégâts et laisse un jeton d'or.
 
-**Fin de partie.** **[[Imperial Decree]]**, suivi de **[[Bellows Breath]]**, vide un champ de bataille. **[[Sprite Burst]]** pose deux Esprits pour conclure.
+**Fin de partie.** **[[Bellows Breath]]** puis **[[Imperial Decree]]** vident le terrain adverse.
 
-**Ce qui le bat.** Les decks qui posent plus d'unités que vous n'en retirez. Sur Radiance, 45 joueurs seulement, 4,4 % de conversion, mais une deuxième place à Sacramento.`,
+**Ce qui le bat.** Depuis le ban, 13 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
   },
   "rengar-pridestalker": {
     slug: "rengar-pridestalker",
@@ -446,7 +446,7 @@ Le reste du deck sert à conquérir. **[[Cull the Weak]]** oblige chaque joueur 
   "pyke-bloodharbor-ripper": {
     slug: "pyke-bloodharbor-ripper",
     bref: `Pyke est un deck **Furie/Chaos** de **retours en main** : il rejoue ses unités pour en tirer deux fois l'effet, et récupère de l'or au passage. Depuis le ban du 23 novembre, 29 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
-    gagne: `Pour une énergie, la Légende renvoie une de vos unités en main et pose un jeton d'or épuisé. Une unité condamnée est sauvée, et une unité qui fait quelque chose en arrivant peut le refaire. **[[Bewitching Spirit]]**, dans toutes les listes, fait défausser une carte à chaque arrivée. **[[Pyke, Dockside Butcher]]**, dans 94 % des listes, rejoué en payant une Puissance de Furie de plus, arrive préparé avec +2 Puissance.
+    gagne: `Pour une énergie, la Légende renvoie une de vos unités en main et pose un jeton d'or épuisé. Une unité condamnée est sauvée, et une unité qui fait quelque chose en arrivant peut le refaire. **[[Bewitching Spirit]]**, dans 97 % des listes, fait défausser une carte à chaque arrivée. **[[Pyke, Dockside Butcher]]**, dans 97 % des listes, rejoué en payant une Puissance de Furie de plus, arrive préparé avec +2 Puissance.
 
 Autour, **[[Falling Star]]** et **[[Star-Crossed]]** nettoient le terrain adverse.`,
     plan: `**Début de partie.** **[[Bewitching Spirit]]** vide la main adverse. **[[Amateur Demolitionist]]** pose une Bombe sur un champ de bataille.
@@ -638,7 +638,7 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
   "jhin-virtuoso": {
     slug: "jhin-virtuoso",
     bref: `Jhin est un deck **Furie/Esprit** de **gros sorts** : chaque sort à 4 énergie ou plus le rapproche d'un coup de quatre runes. Depuis le ban du 23 novembre, 22 joueurs classés sur 3 tournois, 1 dans les 10 % de tête, aucun titre.`,
-    gagne: `Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous la Légende. Au quatrième, ils retournent tous dans la défausse, vous canalisez 4 runes et piochez une carte. **[[Curtain Call]]**, **[[Deadly Flourish]]**, **[[Consult the Past]]** et **[[Sprite Burst]]**, dans toutes les listes, coûtent tous 4 énergie ou plus.
+    gagne: `Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous la Légende. Au quatrième, ils retournent tous dans la défausse, vous canalisez 4 runes et piochez une carte. **[[Curtain Call]]**, **[[Deadly Flourish]]** et **[[Sprite Burst]]**, dans toutes les listes, et **[[Consult the Past]]**, dans 95 %, coûtent tous 4 énergie ou plus.
 
 **[[Jhin, Meticulous Killer]]**, dans toutes les listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort.`,
     plan: `**Début de partie.** **[[Plundering Poro]]** laisse un jeton d'or à chaque conquête. **[[Stupefy]]** affaiblit une unité et pioche pour une énergie.
@@ -704,5 +704,75 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
 **Fin de partie.** Chaque conquête large prépare une unité. **[[Deathgrip]]** tue une de vos unités pour donner sa Puissance à une autre, et pioche.
 
 **Ce qui le bat.** La Légende ne sert que sur une conquête avec 3 dégâts en excès. Depuis le ban, 24 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+  },
+  "ekko-boy-who-shattered-time": {
+    slug: "ekko-boy-who-shattered-time",
+    bref: `Ekko est un deck **Furie/Esprit** de **tempo** : des sorts bon marché pour nettoyer, et une Légende qui baisse le coût d'une unité. Depuis le ban du 23 novembre, 18 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour une énergie, la Légende s'amplifie. Plus tard, désamplifiez-la et épuisez-la : la prochaine unité du tour coûte 2 énergie et 1 Puissance de moins, mais meurt à la fin du tour. Tant qu'elle est amplifiée, **[[Shock Blast]]** coûte aussi 2 énergie de moins.
+
+Autour, le deck nettoie : **[[Falling Star]]** inflige 3 dégâts deux fois, **[[Thousand-Tailed Watcher]]** retire 3 Puissance à toutes les unités adverses.`,
+    plan: `**Début de partie.** **[[Stupefy]]** et **[[Bellows Breath]]** gênent les premières unités adverses. **[[Bilgewater Tracker]]** blesse deux unités en arrivant.
+
+**Milieu de partie.** Amplifiez la Légende. **[[Shock Blast]]** devient moins cher, et **[[Ekko, Ingenious]]** se déplace de champ de bataille en champ de bataille.
+
+**Fin de partie.** **[[Thousand-Tailed Watcher]]** affaiblit tout le terrain adverse.
+
+**Ce qui le bat.** Depuis le ban, 18 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+  },
+  "ksante-pride-of-nazumah": {
+    slug: "ksante-pride-of-nazumah",
+    bref: `K'Sante est un deck **Calme/Corps** de **Bouclier** : ses unités défendent bien, et la Légende transforme ce Bouclier en Assaut. Depuis le ban du 23 novembre, 16 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour une énergie, la Légende donne à une de vos unités un Assaut égal à son Bouclier pour le tour. **[[Ntofo Strikes]]**, dans toutes les listes, donne Bouclier 2 et inflige autant de dégâts à une unité adverse, **[[Block]]** donne Bouclier 3 et Tank.
+
+**[[K'Sante, Dauntless]]** double le Bouclier d'une de vos unités quand il attaque ou défend : avec la Légende, l'Assaut double aussi.`,
+    plan: `**Début de partie.** **[[Mutated Mouser]]** et **[[Scuttle Crab]]** tiennent le terrain. **[[Defy]]** et **[[Discipline]]** répondent.
+
+**Milieu de partie.** **[[Ntofo Strikes]]** blesse une unité adverse en renforçant une des vôtres. La Légende fait attaquer vos défenseurs.
+
+**Fin de partie.** **[[K'Sante, Courageous]]** canalise une rune à chaque champ de bataille tenu. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
+
+**Ce qui le bat.** Depuis le ban, 16 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+  },
+  "renekton-butcher-of-the-sands": {
+    slug: "renekton-butcher-of-the-sands",
+    bref: `Renekton est un deck **Furie/Corps** de **grosses unités posées plus tôt**. Depuis le ban du 23 novembre, 13 joueurs classés sur 2 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `En réaction, la Légende transforme 2 Puissance en 2 énergie, à dépenser pour jouer des unités ou leurs capacités. Vos unités arrivent donc un tour plus tôt. **[[Renekton, Rage Fueled]]**, dans toutes les listes, inflige 2 à toutes les unités adverses de son champ de bataille quand il attaque, tant que vous contrôlez 4 runes ou moins.
+
+**[[Punch First]]** et **[[Rampage]]** gagnent les combats serrés.`,
+    plan: `**Début de partie.** **[[Kinkou Initiate]]** pioche si vos autres unités réunissent 5 Puissance. **[[Sabotage]]** vous montre la main adverse.
+
+**Milieu de partie.** **[[Kai'Sa, Survivor]]** pioche à chaque conquête. La Légende paie l'unité suivante plus tôt.
+
+**Fin de partie.** **[[Renekton, Rage Fueled]]** blesse tout un champ de bataille en attaquant. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
+
+**Ce qui le bat.** Depuis le ban, 13 joueurs sur deux tournois seulement : trop peu pour juger.`,
+  },
+  "shen-eye-of-twilight": {
+    slug: "shen-eye-of-twilight",
+    bref: `Shen est un deck **Calme/Ordre** de **défense et de réactions**. Depuis le ban du 23 novembre, 13 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `En Action, la Légende donne Tank à une de vos unités pour le tour : elle prend les coups à la place des autres. **[[Disciple of Shen]]** a Bouclier 3 quand il partage un champ de bataille avec exactement une autre de vos unités.
+
+Autour, **[[Defy]]**, **[[Discipline]]** et **[[Back Off]]** répondent pendant le tour adverse, et **[[Hidden Blade]]** tue une unité adverse.`,
+    plan: `**Début de partie.** **[[Disciple of Shen]]** se pose caché. **[[Defy]]** contre le premier sort qui compte.
+
+**Milieu de partie.** La Légende désigne l'unité qui encaisse. **[[Back Off]]** étourdit un attaquant et pioche. **[[Mournful Witness]]** grossit après son premier combat.
+
+**Fin de partie.** **[[Hidden Blade]]** retire l'unité qui menace votre position.
+
+**Ce qui le bat.** Depuis le ban, 13 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+  },
+  "ziggs-hexplosives-expert": {
+    slug: "ziggs-hexplosives-expert",
+    bref: `Ziggs est un deck **Furie/Chaos** d'**équipements sacrifiés et de Bombes**. Depuis le ban du 23 novembre, 14 joueurs classés sur 6 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour une énergie et une Puissance, la Légende pose une Bombe sur un champ de bataille : quand elle meurt, elle inflige 2 à une unité adverse là-bas. **[[Ziggs, Explosive]]**, dans toutes les listes, en pose aussi, et sacrifie un de vos équipements quand il défend pour gagner +2 Puissance.
+
+Les équipements sacrifiés rapportent : **[[Treasure Trove]]** pioche et canalise une rune en quittant le jeu.`,
+    plan: `**Début de partie.** **[[Seal of Rage]]** accélère vos ressources. **[[Bilgewater Tracker]]** blesse deux unités en arrivant.
+
+**Milieu de partie.** La Légende et **[[Ziggs, Explosive]]** posent des Bombes. **[[Bewitching Spirit]]** fait défausser une carte.
+
+**Fin de partie.** **[[Falling Star]]** inflige 3 dégâts deux fois. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse.
+
+**Ce qui le bat.** Les grosses unités, que 2 dégâts n'abattent pas. Depuis le ban, 14 joueurs seulement : trop peu pour juger.`,
   },
 };

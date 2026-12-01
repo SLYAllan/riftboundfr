@@ -10,9 +10,10 @@
  * routine le signale : AGENTS.md disait de les relire « à chaque maj:stats », et
  * personne ne savait lesquelles.
  *
- * Trois signaux, chacun lu sur la fiche que `fiches-maj` vient d'écrire :
+ * Quatre signaux, chacun lu sur la fiche que `fiches-maj` vient d'écrire :
  *   - un « N joueurs classés » qui n'est pas celui de la fiche ;
  *   - une carte nommée qui n'est plus dans les cartes, champions ou terrains comptés ;
+ *   - une part citée (« dans 94 % des listes ») qui n'est plus celle de la fiche ;
  *   - une Légende comptée sans guide.
  * Il n'écrit rien et sort toujours en 0 : c'est un rapport, comme `tier-ecarts`.
  */
@@ -24,7 +25,7 @@ import { prisma } from "../src/lib/prisma";
 type Fiche = {
   legendName?: string;
   setDesChiffres?: string;
-  keyCards?: { name: string }[];
+  keyCards?: { name: string; role?: string }[];
   champions?: Record<string, unknown>;
   topBattlefields?: string[];
   competitiveResults?: { joueursClasses?: number };
@@ -63,6 +64,25 @@ for (const f of readdirSync("data/fiches").filter((x) => x.endsWith(".json")).so
   ]);
   const mortes = noms.filter((n) => !jouees.has(n) && cite(texte, n));
   if (mortes.length) raisons.push(`cartes plus jouées : ${[...new Set(mortes)].join(", ")}`);
+
+  // Les parts citées carte par carte (« X, dans 94 % des listes », « dans toutes les
+  // listes »). Le 1er décembre 2026, Budapest a ajouté 433 listes : les parts ont bougé
+  // dans des fiches dont le nombre de joueurs, lui, n'avait pas changé.
+  const parts = new Map<string, number>();
+  for (const k of fiche.keyCards ?? []) parts.set(k.name, Number((k as { role?: string }).role?.match(/(\d+) %/)?.[1] ?? NaN));
+  for (const [n, v] of Object.entries(fiche.champions ?? {})) parts.set(n, Number(String((v as { usage?: string }).usage).match(/\d+/)?.[0] ?? NaN));
+  for (const t of fiche.topBattlefields ?? []) { const m = String(t).match(/^(.*) \((\d+) %\)$/); if (m) parts.set(m[1], Number(m[2])); }
+  const brut = texte.replace(/\*\*|\[\[|\]\]/g, "");
+  const ecartsParts = new Set<string>();
+  for (const [nom, part] of parts) {
+    // Une phrase qui groupe plusieurs cartes (« X et Y, dans 70 % et 56 % ») n'est
+    // pas lue : seule la carte qui précède directement la part l'est.
+    for (const m of brut.matchAll(new RegExp(`${echapper(nom)}(?:\\s*\\(|,)\\s*dans (toutes les listes|(\\d+) %)(?! et \\d)`, "g"))) {
+      const citee = m[1] === "toutes les listes" ? 100 : Number(m[2]);
+      if (citee !== part) ecartsParts.add(`${nom} ${citee} → ${part} %`);
+    }
+  }
+  if (ecartsParts.size) raisons.push(`parts : ${[...ecartsParts].join(", ")}`);
 
   if (!guide) raisons.push("pas de guide dans legend-guides.ts");
   if (raisons.length) aRelire.push(`  ${slug.padEnd(36)} ${raisons.join(" ; ")}`);

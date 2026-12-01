@@ -11,17 +11,17 @@
   "legendAbility": "Chaque fois que vous amplifiez autre chose, Ambessa s'amplifie aussi. Désamplifiez-la, payez une Puissance et épuisez-la pour préparer une unité.",
   "gameplan": {
     "earlyGame": "Legion Marauder, dans toutes les listes, s'amplifie pour une énergie ou une Puissance de Corps et gagne +1 Puissance : Ambessa s'amplifie avec lui. Noxian Emissary s'amplifie lui aussi, et laisse deux jetons Recrue en mourant une fois amplifié.",
-    "midGame": "Guttural Roar, dans 92 % des listes, donne +2 Puissance, ou +4 à une unité amplifiée. Ambessa, The Wolf, dans toutes les listes, s'amplifie pour 3 énergie et une Puissance de Corps : elle gagne alors +3 Puissance et ne subit de dégâts qu'en combat. La Légende, désamplifiée, prépare une unité qui a déjà combattu.",
-    "lateGame": "Kayle, Justified, dans toutes les listes, s'amplifie jusqu'à trois fois et gagne +2 Puissance à chaque fois ; à trois, elle a Protection 3 et Gank. Rengar, Trophy Hunter, dans 92 % des listes, se pose sur un champ de bataille occupé par l'adversaire.",
-    "winCondition": "Amplifier ses unités pour charger Ambessa, et préparer la meilleure pour un second combat."
+    "midGame": "Guttural Roar, dans 85 % des listes, donne +2 Puissance, ou +4 à une unité amplifiée. Ambessa, The Wolf et Kayle, Justified, dans toutes les listes, s'amplifient pour 3 énergie : la première gagne +3 Puissance et ne subit de dégâts qu'en combat, la seconde gagne +2 Puissance à chaque fois, jusqu'à trois.",
+    "lateGame": "La Légende, une fois amplifiée, prépare une unité pour un second combat. Public Execution, dans 85 % des listes, tue une unité adverse moins forte qu'une des vôtres. Rengar, Trophy Hunter se pose sur un champ de bataille occupé par l'adversaire.",
+    "winCondition": "Amplifier ses unités pour charger Ambessa, puis combattre deux fois avec la même unité."
   },
   "strengths": [
-    "Legion Marauder, Rampage, Kayle, Justified et Ambessa, The Wolf dans toutes les listes",
-    "Chaque amplification charge aussi la Légende"
+    "Legion Marauder, Ambessa, The Wolf et Kayle, Justified dans toutes les listes : la Légende se charge presque à chaque tour",
+    "Punch First, Rampage et Guttural Roar gagnent les combats serrés"
   ],
   "weaknesses": [
-    "30 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure",
-    "Sa meilleure place est une soixante-quatrième, au Showdown de Melbourne"
+    "Depuis le ban, 13 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une quatre-vingt-unième, à la City Challenge de Shanghai",
+    "Sans carte amplifiée, la Légende ne prépare rien"
   ],
   "difficulty": "Moyenne",
   "beginnerFriendly": false,

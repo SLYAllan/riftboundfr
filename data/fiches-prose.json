@@ -144,19 +144,18 @@
     "archetype": "Contrôle par le retrait, jetons en défense",
     "legendAbility": "Une énergie et épuiser Viktor jouent un jeton Recrue de 1 Puissance. Un bloqueur gratuit à chaque tour.",
     "gameplan": {
-      "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Carrion Dredger laisse un Oiseau à Protection en mourant. Chaque tour, la Légende pose un jeton Recrue pour une énergie.",
-      "midGame": "Cull the Weak, dans 91 % des listes, oblige chaque joueur à tuer une de ses unités : vous donnez une Recrue, l'adversaire perd une vraie unité. Hidden Blade et Wages of Pain retirent une unité adverse. Viktor, Leader, dans 88 % des listes, pose une Recrue chaque fois qu'une de vos autres unités meurt, sauf une Recrue.",
-      "lateGame": "Imperial Decree, dans toutes les listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, il vide un champ de bataille. Sprite Burst pose deux Esprits de 3 Puissance.",
-      "winCondition": "Tout retirer en face, et garder assez de Recrues pour tenir les champs de bataille."
+      "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Sprite Fountain, dans 92 % des listes, pose un Esprit de 3 Puissance, temporaire, et un autre quand il meurt. La Légende pose un jeton Recrue chaque tour.",
+      "midGame": "Cull the Weak, dans toutes les listes, oblige chaque joueur à tuer une de ses unités : vous perdez un jeton, l'adversaire une vraie unité. Viktor, Leader, dans 92 % des listes, pose une Recrue chaque fois qu'une autre de vos unités meurt. Hidden Blade et Wages of Pain retirent des unités adverses.",
+      "lateGame": "Imperial Decree, dans toutes les listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, le terrain adverse se vide. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
+      "winCondition": "Retirer chaque menace adverse, et tenir le terrain avec des jetons qui ne coûtent presque rien."
     },
     "strengths": [
-      "Deuxième au Showdown de Sacramento",
-      "Bellows Breath, Hidden Blade et Imperial Decree dans toutes les listes, Cull the Weak dans 93 %",
-      "La Légende pose un jeton chaque tour, à donner à Cull the Weak"
+      "Bellows Breath, Hidden Blade, Cull the Weak et Imperial Decree dans toutes les listes",
+      "La Légende pose un bloqueur à chaque tour pour une énergie"
     ],
     "weaknesses": [
-      "45 joueurs classés sur 17 tournois, 2 dans les 10 % de tête : 4,4 % de conversion contre 10,0 % pour le format, aucun titre",
-      "Peu d'unités qui frappent fort : le deck gagne en retirant celles d'en face"
+      "Depuis le ban, 13 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Guangzhou",
+      "Les jetons Recrue n'ont qu'une Puissance : le deck ne gagne qu'en retirant tout en face"
     ]
   },
   "azir-emperor-of-the-sands.json": {
@@ -258,13 +257,13 @@
     "archetype": "Retours en main et or",
     "legendAbility": "Une énergie et épuiser Pyke renvoient une de vos unités en main et posent un jeton Or épuisé. On récupère l'unité et la ressource.",
     "gameplan": {
-      "earlyGame": "Bewitching Spirit, dans toutes les listes, fait défausser une carte au joueur de votre choix en arrivant. Amateur Demolitionist pose une Bombe sur un champ de bataille. Pyke, Dockside Butcher, dans 94 % des listes, caché, arrive préparé avec +2 Puissance si vous payez une Puissance de Furie en plus.",
-      "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et rejouer son effet d'arrivée. Pack of Wonders, dans 72 % des listes, renvoie lui aussi une de vos cartes en main. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Star-Crossed, dans 94 %, renvoie en main une de vos unités et une unité adverse.",
-      "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Vex, Apathetic, dans 78 % des listes, étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille. Baron Nashor donne +2 Puissance à vos autres unités.",
+      "earlyGame": "Bewitching Spirit, dans 97 % des listes, fait défausser une carte au joueur de votre choix en arrivant. Amateur Demolitionist pose une Bombe sur un champ de bataille. Pyke, Dockside Butcher, dans 97 % des listes, caché, arrive préparé avec +2 Puissance si vous payez une Puissance de Furie en plus.",
+      "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et rejouer son effet d'arrivée. Pack of Wonders, dans 72 % des listes, renvoie lui aussi une de vos cartes en main. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Star-Crossed, dans 97 %, renvoie en main une de vos unités et une unité adverse.",
+      "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Vex, Apathetic, dans 83 % des listes, étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille. Baron Nashor donne +2 Puissance à vos autres unités.",
       "winCondition": "Rejouer ses unités pour en tirer l'effet d'arrivée une fois de plus, et accumuler l'or."
     },
     "strengths": [
-      "Bewitching Spirit et Falling Star dans toutes les listes, Star-Crossed dans 94 %",
+      "Falling Star dans toutes les listes, Bewitching Spirit et Star-Crossed dans 97 %",
       "La Légende sauve une unité et rend un jeton d'or au passage"
     ],
     "weaknesses": [
@@ -457,14 +456,14 @@
     "archetype": "Montée en niveau",
     "legendAbility": "À 6 XP, vos unités gagnent +1 Puissance. À 11 XP, elles arrivent prêtes.",
     "gameplan": {
-      "earlyGame": "Wuju Apprentice, dans toutes les listes, et Gemhand Hunter, dans 91 %, coûtent deux énergie et ont Chasse : ils gagnent de l'XP quand ils conquièrent ou contrôlent. Scuttle Crab pioche en arrivant. Defy et Discipline répondent pendant le tour adverse.",
-      "midGame": "Herald of Spring, dans 91 % des listes, donne 2 XP en arrivant. Grim Resolve donne +3 Puissance, et 2 XP si l'unité gagne son combat. Master Yi, Tempered, dans toutes les listes, a Chasse 2, puis Protection et Gank au niveau 6. À 6 XP, la Légende donne +1 Puissance à toutes vos unités.",
-      "lateGame": "Master Yi, Unstoppable, dans toutes les listes, coûte 12 énergie, mais moins à chaque palier d'XP. À 11 XP, la Légende fait arriver vos unités préparées. Alpha Strike, dans toutes les listes, répartit des dégâts et donne 1 XP par unité tuée.",
+      "earlyGame": "Wuju Apprentice, dans toutes les listes, et Gemhand Hunter, dans 92 %, coûtent deux énergie et ont Chasse : ils gagnent de l'XP quand ils conquièrent ou contrôlent. Scuttle Crab pioche en arrivant. Defy et Discipline répondent pendant le tour adverse.",
+      "midGame": "Herald of Spring, dans 83 % des listes, donne 2 XP en arrivant. Grim Resolve donne +3 Puissance, et 2 XP si l'unité gagne son combat. Master Yi, Tempered, dans toutes les listes, a Chasse 2, puis Protection et Gank au niveau 6. À 6 XP, la Légende donne +1 Puissance à toutes vos unités.",
+      "lateGame": "Master Yi, Unstoppable, dans 92 % des listes, coûte 12 énergie, mais moins à chaque palier d'XP. À 11 XP, la Légende fait arriver vos unités préparées. Alpha Strike, dans 92 % des listes, répartit des dégâts et donne 1 XP par unité tuée.",
       "winCondition": "Gagner des combats pour monter en XP, puis jouer Master Yi, Unstoppable à prix réduit."
     },
     "strengths": [
-      "Dix cartes dans au moins 91 % des listes : la liste est fixée",
-      "Master Yi, Tempered et Master Yi, Unstoppable dans toutes les listes"
+      "Neuf cartes dans au moins 92 % des listes : la liste est fixée",
+      "Master Yi, Tempered dans toutes les listes, Master Yi, Unstoppable dans 92 %"
     ],
     "weaknesses": [
       "Depuis le ban, 24 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une centième, à la City Challenge de Chengdu",
@@ -579,14 +578,14 @@
     "archetype": "Mouvement et retrait ciblé",
     "legendAbility": "Épuisez Akali pendant votre tour pour ramener une de vos unités engagées à la base, et la préparer si elle est amplifiée. On retire une unité du combat au dernier moment.",
     "gameplan": {
-      "earlyGame": "Scuttle Crab, dans 65 % des listes, pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
-      "midGame": "Kai'Sa, Survivor, dans 94 % des listes, a Accélération et pioche à chaque conquête. Akali, Deadly Weapon, dans 71 % des listes, inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. Jhin, Murderous Artist ajoute une énergie et une Puissance à chaque déplacement. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
-      "lateGame": "Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Blitzcrank, Impassive, dans 76 % des listes, attire une unité adverse sur son champ de bataille. Long Sword, dans 88 % des listes, s'attache en réaction.",
+      "earlyGame": "Scuttle Crab, dans 72 % des listes, pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
+      "midGame": "Kai'Sa, Survivor, dans 93 % des listes, a Accélération et pioche à chaque conquête. Akali, Deadly Weapon, dans 83 % des listes, inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. Jhin, Murderous Artist ajoute une énergie et une Puissance à chaque déplacement. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
+      "lateGame": "Falling Star, dans 97 % des listes, inflige 3 dégâts deux fois. Blitzcrank, Impassive, dans 72 % des listes, attire une unité adverse sur son champ de bataille. Long Sword, dans 86 % des listes, s'attache en réaction.",
       "winCondition": "Déplacer ses unités pour piocher et frapper, et ne perdre aucune unité dans un combat perdu."
     },
     "strengths": [
       "Depuis le ban, 36 joueurs classés sur 6 tournois, 5 dans les 10 % de tête : 13,9 % de conversion contre 10,1 % pour le format",
-      "Shuriken Flip, Defy, Falling Star et Discipline dans toutes les listes",
+      "Shuriken Flip, Defy et Discipline dans toutes les listes, Falling Star dans 97 %",
       "Sixième au Showdown de Manille"
     ],
     "weaknesses": [
@@ -715,20 +714,18 @@
     "archetype": "Tempo, unités payées moins cher",
     "legendAbility": "Pour une énergie, épuisez Ekko pour l'amplifier, s'il ne l'est pas déjà. Plus tard, désamplifiez-le et épuisez-le : la prochaine unité que vous jouez ce tour coûte 2 énergie et 1 Puissance de moins, mais elle meurt à la fin du tour.",
     "gameplan": {
-      "earlyGame": "Plundering Poro, dans 90 % des listes, laisse un jeton d'or épuisé à chaque conquête. Stupefy, dans 97 % des listes, affaiblit une unité et pioche pour une énergie. Inferna, dans 61 % des listes, arrive en Embuscade avec Assaut 2.",
-      "midGame": "Une fois Ekko amplifié, la Légende baisse le coût d'une unité, qui meurt à la fin du tour : mieux vaut la garder pour une unité qui frappe tout de suite, comme Ekko, Revolutionary, qui arrive préparé avec Assaut. Falling Star inflige 3 dégâts deux fois.",
-      "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses pour le tour, sans descendre sous 1. Brynhir Thundersong empêche l'adversaire de jouer des cartes le tour où elle arrive. Time Warp, dans 65 % des listes, donne un tour de plus.",
-      "winCondition": "Gagner les combats d'un tour à l'autre avec des unités payées moins cher et des sorts de retrait."
+      "earlyGame": "Stupefy, dans toutes les listes, affaiblit une unité et pioche pour une énergie. Bellows Breath inflige 1 à trois unités au même endroit. Bilgewater Tracker inflige 1 dégât à deux unités en arrivant.",
+      "midGame": "Une fois Ekko amplifié, la Légende baisse de 2 énergie et 1 Puissance le coût d'une unité, qui meurt à la fin du tour. Shock Blast, dans 93 % des listes, inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié : la Légende suffit. Ekko, Ingenious, dans 73 % des listes, a Gank.",
+      "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses pour le tour. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois.",
+      "winCondition": "Nettoyer le terrain adverse avec des sorts bon marché, et poser une grosse unité au bon tour."
     },
     "strengths": [
-      "Thousand-Tailed Watcher dans toutes les listes, Stupefy dans 97 %, Falling Star dans 93 %",
-      "Kai'Sa, Survivor, dans 87 % des listes, a Accélération et pioche à chaque conquête"
+      "Thousand-Tailed Watcher, Stupefy et Falling Star dans toutes les listes, Shock Blast dans 93 %",
+      "La Légende amplifiée rend Shock Blast moins cher"
     ],
     "weaknesses": [
-      "73 joueurs classés sur 16 tournois, 3 dans les 10 % de tête : 4,1 % de conversion contre 10,0 % pour le format, aucun titre",
-      "Sa meilleure place est une quatrième, à la City Challenge de Wuhan du 8 novembre",
-      "La Légende demande en général deux tours : un pour l'amplifier, un pour s'en servir",
-      "L'unité payée moins cher meurt à la fin du tour"
+      "Depuis le ban, 18 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une soixante-deuxième, à la City Challenge de Chengdu",
+      "L'unité payée moins cher par la Légende meurt à la fin du tour"
     ]
   },
   "jarvan-iv-exemplar-of-demacia.json": {
@@ -753,38 +750,36 @@
     "archetype": "Équipements sacrifiés et Bombes",
     "legendAbility": "Pour une énergie et une Puissance, épuisez Ziggs : posez un jeton d'équipement Bombe sur un champ de bataille.",
     "gameplan": {
-      "earlyGame": "Seal of Rage, dans toutes les listes, ne coûte rien et s'épuise pour donner une Puissance de Furie, même en réaction. Amateur Demolitionist pose un jeton Bombe en arrivant. Detonate, dans toutes les listes, tue un équipement pour une énergie, et son propriétaire pioche deux cartes.",
-      "midGame": "Shimmering Swimmer, dans 97 % des listes, inflige 2 dégâts si vous tuez une de vos unités ou un de vos équipements pour le jouer. Treasure Trove pioche une carte et canalise une rune épuisée quand il quitte le terrain. Ziggs, Explosive, dans 97 % des listes, pose lui aussi des Bombes, et gagne +2 Puissance en défense en tuant un de vos équipements.",
-      "lateGame": "Fizz, Trickster, dans 90 % des listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie, Falling Star par exemple. Vex, Apathetic étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille.",
-      "winCondition": "Sacrifier ses équipements pour piocher et blesser, et garder la main pleine."
+      "earlyGame": "Seal of Rage, dans 92 % des listes, ajoute une Puissance de Furie en réaction. Bilgewater Tracker, dans toutes les listes, inflige 1 dégât à deux unités en arrivant. Bewitching Spirit, dans 92 % des listes, fait défausser une carte.",
+      "midGame": "La Légende pose une Bombe sur un champ de bataille : quand elle meurt, elle inflige 2 à une unité adverse là-bas. Ziggs, Explosive, dans toutes les listes, en pose aussi, et tue un de vos équipements quand il défend pour gagner +2 Puissance. Detonate tue un équipement et fait piocher deux cartes à son propriétaire.",
+      "lateGame": "Treasure Trove, dans 92 % des listes, pioche une carte et canalise une rune quand il quitte le jeu. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Fizz, Trickster rejoue un sort depuis la défausse.",
+      "winCondition": "Poser des Bombes, les faire sauter, et user le terrain adverse."
     },
     "strengths": [
-      "Seal of Rage et Detonate dans toutes les listes, Ziggs, Explosive dans 96 %",
-      "Detonate et Treasure Trove changent chaque équipement sacrifié en cartes"
+      "Sept cartes dans au moins 92 % des listes, dont Bilgewater Tracker et Falling Star dans toutes",
+      "Vex, Apathetic et Ziggs, Explosive dans toutes les listes"
     ],
     "weaknesses": [
-      "65 joueurs classés sur 18 tournois, 1 dans les 10 % de tête, aucun titre",
-      "Sa meilleure place est une vingt-cinquième, à une City Challenge de Shanghai",
-      "Sans équipement à sacrifier, Detonate et Shimmering Swimmer perdent leur intérêt"
+      "Depuis le ban, 14 joueurs classés sur 6 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une soixante-sixième, aux City Challenge de Chengdu et de Hangzhou",
+      "Les Bombes n'infligent que 2 dégâts : elles usent sans tuer les grosses unités"
     ]
   },
   "ksante-pride-of-nazumah.json": {
     "archetype": "Bouclier qui devient Assaut",
     "legendAbility": "Pour une énergie, épuisez K'Sante : une de vos unités gagne ce tour un Assaut égal à son Bouclier.",
     "gameplan": {
-      "earlyGame": "Scuttle Crab, dans 86 % des listes, pioche en arrivant. Stalwart Poro et Mutated Mouser ont Bouclier. Defy, dans 95 % des listes, contre un sort adverse jusqu'à 4 énergie.",
-      "midGame": "Ntofo Strikes, dans 76 % des listes, donne Bouclier 2 à une de vos unités, puis inflige à une unité adverse autant de dégâts que son Bouclier. Block donne Bouclier 3 et Tank pour le tour. Avec la Légende, ce Bouclier devient aussi de l'Assaut.",
-      "lateGame": "K'Sante, Courageous, dans 62 % des listes, a Accélération et Bouclier 2, et canalise une rune quand il tient un champ de bataille. K'Sante, Dauntless double le Bouclier d'une de vos unités quand il attaque ou défend.",
-      "winCondition": "Empiler du Bouclier sur une unité, puis l'envoyer attaquer avec autant d'Assaut."
+      "earlyGame": "Scuttle Crab, dans 85 % des listes, pioche en arrivant. Mutated Mouser, dans 92 % des listes, a Bouclier 2 et Tank. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
+      "midGame": "Ntofo Strikes, dans toutes les listes, donne Bouclier 2 à une de vos unités, puis inflige à une unité adverse autant de dégâts que son Bouclier. Block donne Bouclier 3 et Tank pour le tour. Avec la Légende, ce Bouclier devient aussi de l'Assaut.",
+      "lateGame": "K'Sante, Courageous, dans 69 % des listes, a Bouclier 2 et canalise une rune quand il tient. K'Sante, Dauntless double le Bouclier d'une de vos unités quand il attaque ou défend. Rengar, Trophy Hunter se pose sur un champ de bataille occupé par l'adversaire.",
+      "winCondition": "Empiler le Bouclier pour défendre, puis le convertir en Assaut avec la Légende."
     },
     "strengths": [
-      "Defy dans 95 % des listes, Punch First et Discipline dans 90 %",
-      "Ntofo Strikes, Block, Consult the Heavens et K'Sante, Dauntless donnent ou doublent le Bouclier"
+      "Ntofo Strikes, Defy et Discipline dans toutes les listes",
+      "La même unité défend avec son Bouclier et attaque avec la Légende"
     ],
     "weaknesses": [
-      "52 joueurs classés sur 13 tournois, aucun dans les 10 % de tête, aucun titre : l'écart avec la moyenne du format tient le test (p = 0,009)",
-      "Sa meilleure place est une quarante-cinquième, à la City Challenge de Fuzhou",
-      "La Légende coûte une énergie et ne sert que sur une unité qui a déjà du Bouclier"
+      "Depuis le ban, 16 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-septième, à la City Challenge de Pékin",
+      "Sans Bouclier, la Légende ne donne rien"
     ]
   },
   "vi-piltover-enforcer.json": {
@@ -809,13 +804,13 @@
     "archetype": "Sorts à 4 énergie et plus",
     "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
     "gameplan": {
-      "earlyGame": "Plundering Poro, dans toutes les listes, laisse un jeton d'or épuisé à chaque conquête. Stupefy affaiblit une unité et pioche pour une énergie. Noxus Hopeful coûte 2 énergie de moins si vous avez déjà joué une carte ce tour.",
-      "midGame": "Curtain Call, Deadly Flourish, Consult the Past et Sprite Burst, dans toutes les listes, coûtent 4 énergie ou plus et nourrissent la Légende. Jhin, Meticulous Killer, dans toutes les listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort. Consult the Past pioche deux cartes en réaction.",
+      "earlyGame": "Plundering Poro, dans 89 % des listes, laisse un jeton d'or épuisé à chaque conquête. Stupefy affaiblit une unité et pioche pour une énergie. Noxus Hopeful coûte 2 énergie de moins si vous avez déjà joué une carte ce tour.",
+      "midGame": "Curtain Call, Deadly Flourish et Sprite Burst, dans toutes les listes, et Consult the Past, dans 95 %, coûtent 4 énergie ou plus et nourrissent la Légende. Jhin, Meticulous Killer, dans toutes les listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort. Consult the Past pioche deux cartes en réaction.",
       "lateGame": "Au quatrième sort banni, la Légende canalise 4 runes d'un coup. Singularity inflige 6 dégâts à deux unités, Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses, Time Warp donne un tour de plus.",
       "winCondition": "Enchaîner les gros sorts jusqu'à ce que la Légende rende quatre runes, puis s'en servir pour les sorts les plus chers."
     },
     "strengths": [
-      "Douze cartes dans au moins 90 % des listes : la liste est fixée",
+      "Dix cartes dans au moins 89 % des listes : la liste est fixée",
       "La Légende rend quatre runes d'un coup, de quoi lancer les sorts les plus chers"
     ],
     "weaknesses": [
@@ -827,19 +822,18 @@
     "archetype": "Défense et réactions",
     "legendAbility": "En Action, épuisez Shen : une de vos unités gagne Tank pour le tour.",
     "gameplan": {
-      "earlyGame": "Scuttle Crab, dans 75 % des listes, pioche en arrivant. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
-      "midGame": "Shen, Kinkou, dans 83 % des listes, se joue en réaction, avec Bouclier 2 et Tank. Mournful Witness s'amplifie à la fin de chaque combat où il était, et gagne alors +2 Puissance. Charm déplace une unité adverse pour une énergie.",
-      "lateGame": "Astral Heron, posé sur un champ de bataille, baisse le coût de la deuxième carte du tour. Ki Barrier empêche les 7 prochains dégâts sur une unité.",
-      "winCondition": "Tenir les champs de bataille avec des unités dures à tuer, et répondre à chaque sort."
+      "earlyGame": "Disciple of Shen, dans 92 % des listes, se pose caché, et a Bouclier 3 quand il est sur un champ de bataille avec exactement une autre de vos unités. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
+      "midGame": "La Légende, en Action, donne Tank à une de vos unités pour le tour : elle encaisse les dégâts à la place des autres. Back Off, dans 92 % des listes, étourdit une unité, et pioche si vous le jouez depuis la main. Mournful Witness gagne +2 Puissance après son premier combat.",
+      "lateGame": "Hidden Blade, dans toutes les listes, tue une unité adverse sur un champ de bataille. Kayle, Justified, dans 62 % des listes, s'amplifie jusqu'à trois fois.",
+      "winCondition": "Tenir les champs de bataille à deux unités, et répondre à chaque attaque."
     },
     "strengths": [
-      "Defy et Discipline dans toutes les listes, Shen, Kinkou dans 91 %",
-      "La Légende donne Tank à une unité, chaque tour"
+      "Defy, Discipline et Hidden Blade dans toutes les listes",
+      "Kinkou Temple dans 92 % des listes"
     ],
     "weaknesses": [
-      "29 joueurs classés sur 5 tournois, aucun dans les 10 % de tête : trop peu pour conclure",
-      "Sa meilleure place est une quarante-septième, au Showdown de Melbourne",
-      "Seules Defy et Discipline sont dans toutes les listes : personne n'a fixé le reste"
+      "Depuis le ban, 13 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une cinquante-quatrième, à la City Challenge de Chengdu",
+      "Les champions changent d'une liste à l'autre : personne n'a fixé la liste"
     ]
   },
   "ivern-green-father.json": {
@@ -882,19 +876,18 @@
     "archetype": "Grosses unités posées plus tôt",
     "legendAbility": "En réaction, payez 2 Puissance et épuisez Renekton : gagnez 2 énergie, à dépenser seulement pour jouer des unités ou activer leurs capacités.",
     "gameplan": {
-      "earlyGame": "Inferna arrive en Embuscade avec Assaut 2. Sabotage, dans 91 % des listes, fait révéler la main adverse et recycler une carte qui n'est pas une unité. Irresistible Faefolk attire une unité adverse sur le champ de bataille où il se déplace.",
-      "midGame": "La Légende change 2 Puissance en 2 énergie pour les unités. Renekton, Rage Fueled, dans 100 % des listes, a Accélération et inflige 2 à chaque unité adverse quand il attaque, si vous contrôlez 4 runes ou moins. Punch First donne +5 Puissance pour une énergie.",
-      "lateGame": "Rengar, Trophy Hunter se pose sur un champ de bataille occupé par l'adversaire. Avec Elder Dragon en jeu, le moindre dégât que vous infligez tue une unité adverse. Brynhir Thundersong empêche l'adversaire de jouer des cartes le tour où elle arrive.",
-      "winCondition": "Poser ses grosses unités plus tôt grâce à la Légende, et gagner les combats."
+      "earlyGame": "Kinkou Initiate, dans 85 % des listes, pioche en arrivant si vos autres unités réunissent 5 Puissance. Sabotage fait révéler la main adverse et recycler une carte qui n'est pas une unité.",
+      "midGame": "La Légende, en réaction, transforme 2 Puissance en 2 énergie, à dépenser pour des unités. Kai'Sa, Survivor, dans toutes les listes, a Accélération et pioche à chaque conquête. Punch First, dans toutes les listes, donne +5 Puissance pour une énergie.",
+      "lateGame": "Renekton, Rage Fueled, dans toutes les listes, inflige 2 à toutes les unités adverses de son champ de bataille quand il attaque, si vous contrôlez 4 runes ou moins. Rengar, Trophy Hunter, dans 85 % des listes, se pose sur un champ de bataille occupé par l'adversaire.",
+      "winCondition": "Poser ses grosses unités un tour plus tôt grâce à la Légende, et gagner les combats avec Punch First et Rampage."
     },
     "strengths": [
-      "Renekton, Rage Fueled dans 86 % des listes",
-      "La Légende change la Puissance en énergie pour poser les unités plus tôt"
+      "Punch First, Kai'Sa, Survivor et Renekton, Rage Fueled dans toutes les listes",
+      "La Légende convertit la Puissance en énergie pour les unités"
     ],
     "weaknesses": [
-      "Sur Vendetta, 97 joueurs classés sur 16 tournois, 2 dans les 10 % de tête : 2,1 % de conversion contre 9,9 % pour le format, aucun titre",
-      "Moins de dix listes publiées en Radiance : ces cartes et ces chiffres viennent de Vendetta",
-      "Renekton, Rage Fueled ne blesse les unités adverses que si vous contrôlez 4 runes ou moins"
+      "Depuis le ban, 13 joueurs classés sur 2 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une cent soixante-dix-septième, au Showdown de Budapest",
+      "Une seule carte dans toutes les listes hors champions : personne n'a fixé la liste"
     ]
   },
   "nasus-curator-of-the-sands.json": {
@@ -921,9 +914,9 @@
     "archetype": "Montée en ressources, grosses unités",
     "legendAbility": "Une énergie et un épuisement préparent un équipement ; amplifié, Jayce en prépare deux. Les équipements qui produisent des ressources servent deux fois par tour.",
     "gameplan": {
-      "earlyGame": "Platewyrm Egg, dans 59 % des listes, arrive épuisé ; amplifié, il donne 2 énergie au lieu d'une. Mobilize canalise une rune épuisée. Dredge Up, dans 76 % des listes, pioche, puis se rejoue depuis la défausse grâce à Flux. Bellows Breath inflige 1 à trois unités d'un même endroit, deux fois si vous payez la Répétition.",
-      "midGame": "Herald of Scales, dans 76 % des listes, baisse de 2 énergie le coût de vos Dragons. Gentle Gemdragon, dans 76 % des listes, prépare deux runes quand vous le jouez ou jouez un autre Dragon. Cloud Drake pioche en arrivant.",
-      "lateGame": "The Empyrean, dans 82 % des listes, pioche deux cartes s'il exhibe une carte en arrivant. Elder Dragon, dans 53 % des listes, rend mortel le moindre dégât que vous infligez.",
+      "earlyGame": "Platewyrm Egg, dans 68 % des listes, arrive épuisé ; amplifié, il donne 2 énergie au lieu d'une. Mobilize canalise une rune épuisée. Dredge Up, dans 76 % des listes, pioche, puis se rejoue depuis la défausse grâce à Flux. Bellows Breath inflige 1 à trois unités d'un même endroit, deux fois si vous payez la Répétition.",
+      "midGame": "Herald of Scales, dans 80 % des listes, baisse de 2 énergie le coût de vos Dragons. Gentle Gemdragon, dans 76 % des listes, prépare deux runes quand vous le jouez ou jouez un autre Dragon. Cloud Drake pioche en arrivant.",
+      "lateGame": "The Empyrean, dans 80 % des listes, pioche deux cartes s'il exhibe une carte en arrivant. Elder Dragon, dans 64 % des listes, rend mortel le moindre dégât que vous infligez.",
       "winCondition": "Accélérer ses ressources, puis poser des unités de 8 énergie et plus avant l'adversaire."
     },
     "strengths": [
@@ -932,7 +925,7 @@
     ],
     "weaknesses": [
       "25 joueurs seulement, et aucun titre depuis le ban : trop peu pour conclure",
-      "La liste n'est pas fixée : aucune carte n'est dans plus de 82 % des listes",
+      "La liste n'est pas fixée : aucune carte n'est dans plus de 80 % des listes",
       "Peu d'unités bon marché : le deck tient les premiers tours avec ses sorts"
     ]
   },
@@ -940,19 +933,18 @@
     "archetype": "Bannissement et rotation de main",
     "legendAbility": "Chaque carte bannie de votre côté amplifie Zed. Désamplifiez-le et épuisez-le pour défausser une carte puis en piocher une.",
     "gameplan": {
-      "earlyGame": "Traveling Merchant, dans 87 % des listes, défausse puis pioche à chaque déplacement. Runeblade Anvil bannit la carte du dessus de votre deck en arrivant et en partant, et vous laisse la jouer : chaque bannissement amplifie Zed. Tideturner se joue caché.",
-      "midGame": "Ride The Wind, dans 93 % des listes, déplace une de vos unités et la prépare. Zed, Without a Sound, dans 73 % des listes, pose un Clone d'Ombre de 0 Puissance à chaque conquête, puis échange sa place avec lui pour une énergie et une Puissance de Chaos.",
-      "lateGame": "Fizz, Trickster rejoue gratuitement depuis la défausse un sort de 3 énergie ou moins. Baron Nashor, dans 60 % des listes, donne +2 Puissance à vos autres unités et ne peut pas être choisi par les sorts adverses.",
-      "winCondition": "Bannir pour amplifier Zed, trier sa main chaque tour, et frapper là où l'adversaire ne l'attend pas avec les Clones d'Ombre."
+      "earlyGame": "Traveling Merchant défausse puis pioche à chaque déplacement. Runeblade Anvil bannit la carte du dessus de votre deck en arrivant et en partant, et vous laisse la jouer : chaque bannissement amplifie Zed.",
+      "midGame": "La Légende amplifiée se désamplifie pour défausser une carte et en piocher une. Zed, Without a Sound, dans 89 % des listes, pose un Clone d'Ombre à chaque conquête, puis échange sa place avec lui. Perfect Execution, dans 79 % des listes, prépare une unité et lui donne Assaut 3.",
+      "lateGame": "Star-Crossed, dans 89 % des listes, renvoie en main une de vos unités et une unité adverse. Vex, Apathetic, dans 68 % des listes, étourdit les unités que l'adversaire pose.",
+      "winCondition": "Bannir pour amplifier Zed, trier sa main à chaque tour, et frapper où l'adversaire ne l'attend pas."
     },
     "strengths": [
-      "Ride The Wind dans 93 % des listes",
-      "La Légende trie la main à chaque tour où elle est amplifiée"
+      "Depuis le ban, 20 joueurs classés sur 4 tournois, 2 dans les 10 % de tête : 10,0 % de conversion, à peine sous la moyenne du format (10,2 %)",
+      "Vingt-septième et trente et unième au Showdown de Manille"
     ],
     "weaknesses": [
-      "41 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre : l'écart avec la moyenne du format tient le test (p = 0,031)",
-      "Sa meilleure place est une soixantième, au Showdown de Melbourne",
-      "Une seule carte au-dessus de 90 % : personne n'a fixé la liste"
+      "20 joueurs seulement, et aucun titre : trop peu pour conclure",
+      "Aucune carte dans plus de 89 % des listes : personne n'a fixé la liste"
     ]
   },
   "mel-souls-reflection.json": {
@@ -978,17 +970,17 @@
     "legendAbility": "Chaque fois que vous amplifiez autre chose, Ambessa s'amplifie aussi. Désamplifiez-la, payez une Puissance et épuisez-la pour préparer une unité.",
     "gameplan": {
       "earlyGame": "Legion Marauder, dans toutes les listes, s'amplifie pour une énergie ou une Puissance de Corps et gagne +1 Puissance : Ambessa s'amplifie avec lui. Noxian Emissary s'amplifie lui aussi, et laisse deux jetons Recrue en mourant une fois amplifié.",
-      "midGame": "Guttural Roar, dans 92 % des listes, donne +2 Puissance, ou +4 à une unité amplifiée. Ambessa, The Wolf, dans toutes les listes, s'amplifie pour 3 énergie et une Puissance de Corps : elle gagne alors +3 Puissance et ne subit de dégâts qu'en combat. La Légende, désamplifiée, prépare une unité qui a déjà combattu.",
-      "lateGame": "Kayle, Justified, dans toutes les listes, s'amplifie jusqu'à trois fois et gagne +2 Puissance à chaque fois ; à trois, elle a Protection 3 et Gank. Rengar, Trophy Hunter, dans 92 % des listes, se pose sur un champ de bataille occupé par l'adversaire.",
-      "winCondition": "Amplifier ses unités pour charger Ambessa, et préparer la meilleure pour un second combat."
+      "midGame": "Guttural Roar, dans 85 % des listes, donne +2 Puissance, ou +4 à une unité amplifiée. Ambessa, The Wolf et Kayle, Justified, dans toutes les listes, s'amplifient pour 3 énergie : la première gagne +3 Puissance et ne subit de dégâts qu'en combat, la seconde gagne +2 Puissance à chaque fois, jusqu'à trois.",
+      "lateGame": "La Légende, une fois amplifiée, prépare une unité pour un second combat. Public Execution, dans 85 % des listes, tue une unité adverse moins forte qu'une des vôtres. Rengar, Trophy Hunter se pose sur un champ de bataille occupé par l'adversaire.",
+      "winCondition": "Amplifier ses unités pour charger Ambessa, puis combattre deux fois avec la même unité."
     },
     "strengths": [
-      "Legion Marauder, Rampage, Kayle, Justified et Ambessa, The Wolf dans toutes les listes",
-      "Chaque amplification charge aussi la Légende"
+      "Legion Marauder, Ambessa, The Wolf et Kayle, Justified dans toutes les listes : la Légende se charge presque à chaque tour",
+      "Punch First, Rampage et Guttural Roar gagnent les combats serrés"
     ],
     "weaknesses": [
-      "30 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure",
-      "Sa meilleure place est une soixante-quatrième, au Showdown de Melbourne"
+      "Depuis le ban, 13 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une quatre-vingt-unième, à la City Challenge de Shanghai",
+      "Sans carte amplifiée, la Légende ne prépare rien"
     ]
   }
 }
