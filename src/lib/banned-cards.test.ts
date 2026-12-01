@@ -63,15 +63,16 @@ describe("cartes bannies dans les fiches Légendes", () => {
     // Le 30 novembre, premier `maj:stats` sur des tournois d'après le 23 : seize
     // fiches en sortent. Ekko et K'Sante restent, sous dix listes depuis le ban :
     // leur page tait les cartes, la fiche garde les anciennes.
+    //
+    // Le 1er décembre, avec Budapest complété et Hangzhou, Ekko et K'Sante passent
+    // dix listes depuis le ban : leurs fiches sont recomptées et en sortent.
     const bannies = cartesDesFiches().filter((c) => isBanned(c.nom));
     const fiches = [...new Set(bannies.map((c) => c.fiche))].sort();
     expect(fiches).toEqual([
       "ahri-nine-tailed-fox.json",
       "draven-glorious-executioner.json",
-      "ekko-boy-who-shattered-time.json",
       "garen-might-of-demacia.json",
       "jinx-loose-cannon.json",
-      "ksante-pride-of-nazumah.json",
       "lee-sin-blind-monk.json",
       "leona-radiant-dawn.json",
       "lucian-purifier.json",
