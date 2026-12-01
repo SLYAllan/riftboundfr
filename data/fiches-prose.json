@@ -4,13 +4,13 @@
     "archetype": "Contrôle de terrain, une seule unité qui tient",
     "legendAbility": "Tant qu'une de vos unités défend seule, elle gagne +2 Puissance. Toute la construction sert ce bonus : une unité par champ de bataille, jamais deux.",
     "gameplan": {
-      "earlyGame": "Lonely Poro et Scuttle Crab, à 2 énergie, dans 97 % des listes, occupent un champ de bataille. Le Crabe pioche en arrivant, Lonely Poro pioche si elle meurt seule. Discipline, dans toutes les listes, garde la main ouverte.",
-      "midGame": "Master Yi, Tempered, dans 95 % des listes, gagne 2 XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, dans 90 % des listes, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie, et First Mate prépare une autre unité.",
-      "lateGame": "Ruin Runner, dans 79 % des listes, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. En Garde ajoute +1 Puissance, et +1 de plus à une unité seule.",
+      "earlyGame": "Lonely Poro et Scuttle Crab, à 2 énergie, dans 98 % des listes, occupent un champ de bataille. Le Crabe pioche en arrivant, Lonely Poro pioche si elle meurt seule. Discipline, dans toutes les listes, garde la main ouverte.",
+      "midGame": "Master Yi, Tempered, dans 96 % des listes, gagne 2 XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, dans 92 % des listes, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie, et First Mate prépare une autre unité.",
+      "lateGame": "Ruin Runner, dans 85 % des listes, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. En Garde ajoute +1 Puissance, et +1 de plus à une unité seule.",
       "winCondition": "Tenir des champs de bataille avec une seule unité sur chacun, et marquer tour après tour."
     },
     "strengths": [
-      "Depuis le ban, 50 joueurs classés sur 6 tournois, 7 dans les 10 % de tête : 14,0 % de conversion contre 10,1 % pour le format",
+      "Depuis le ban, 54 joueurs classés sur 7 tournois, 7 dans les 10 % de tête : 13,0 % de conversion contre 10,2 % pour le format",
       "A gagné la City Challenge de Guangzhou du 29 novembre, troisième au Showdown de Budapest",
       "Sept cartes dans au moins 95 % des listes : la construction varie peu d'un joueur à l'autre",
       "Ruin Runner échappe aux sorts et aux capacités adverses"
@@ -183,18 +183,18 @@
     "legendAbility": "Quatre énergie et épuiser Lillia posent un jeton Esprit de 3 Puissance, temporaire. La capacité coûte une énergie de moins par unité temporaire déjà en jeu.",
     "gameplan": {
       "earlyGame": "Sprite Fountain, dans toutes les listes, pose un Esprit de 3 Puissance, préparé et temporaire, et en pose un autre quand il meurt. Ravenbloom Student gagne +1 Puissance à chaque sort joué. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
-      "midGame": "Sprite Burst, dans toutes les listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans toutes les listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
-      "lateGame": "Unchecked Power, dans 69 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
+      "midGame": "Sprite Burst, dans 97 % des listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans 99 % des listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
+      "lateGame": "Unchecked Power, dans 65 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
       "winCondition": "Couvrir les champs de bataille d'Esprits qui ne coûtent presque rien, et vider le terrain avec Unchecked Power si besoin."
     },
     "strengths": [
-      "Depuis le ban, 74 joueurs classés sur 6 tournois, 13 dans les 10 % de tête : 17,6 % de conversion contre 10,1 % pour le format",
-      "A gagné la City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste. Troisième à Shanghai, cinquième au Showdown de Budapest",
-      "Onze cartes dans au moins 91 % des listes : la liste est fixée",
+      "Depuis le ban, 80 joueurs classés sur 7 tournois, 14 dans les 10 % de tête : 17,5 % de conversion contre 10,2 % pour le format, un écart qui tient le test (p = 0,040)",
+      "A gagné les City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste, et de Hangzhou. Troisième à Shanghai, cinquième au Showdown de Budapest",
+      "Dix cartes dans au moins 91 % des listes : la liste est fixée",
       "Defy, Discipline, Stupefy, En Garde et Battle Preparations répondent pendant le tour adverse"
     ],
     "weaknesses": [
-      "Un seul titre depuis le ban, et l'écart avec la moyenne ne tient pas encore le test",
+      "Son écart tient le test, mais sur sept tournois seulement : il peut encore bouger",
       "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
     ]
   },
@@ -202,15 +202,15 @@
     "archetype": "Copies et morts rentables",
     "legendAbility": "Quand vous conquérez ou contrôlez, défaussez une carte et épuisez LeBlanc pour poser un jeton Reflet, copie d'une unité présente, temporaire.",
     "gameplan": {
-      "earlyGame": "Soaring Scout, dans 91 % des listes, canalise une rune épuisée en mourant, Watchful Sentry pioche une carte. Honest Broker laisse un jeton d'or épuisé.",
-      "midGame": "Sacrifice, dans 87 % des listes, tue une de vos unités Puissantes pour piocher deux cartes et canaliser une rune. Deathgrip tue une de vos unités et donne sa Puissance à une autre. Karthus, Eternal, dans 87 % des listes, fait déclencher deux fois vos effets d'Agonie. Mirror Image, dans 96 % des listes, pose une copie préparée et temporaire d'une unité.",
+      "earlyGame": "Soaring Scout, dans 89 % des listes, canalise une rune épuisée en mourant, Watchful Sentry pioche une carte. Honest Broker laisse un jeton d'or épuisé.",
+      "midGame": "Sacrifice, dans 86 % des listes, tue une de vos unités Puissantes pour piocher deux cartes et canaliser une rune. Deathgrip tue une de vos unités et donne sa Puissance à une autre. Karthus, Eternal, dans 85 % des listes, fait déclencher deux fois vos effets d'Agonie. Mirror Image, dans 90 % des listes, pose une copie préparée et temporaire d'une unité.",
       "lateGame": "Glasc Mixologist, en mourant, rejoue gratuitement une unité de 3 énergie ou moins depuis la défausse. Ruined Rex inflige 4 dégâts à une unité adverse en mourant. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
       "winCondition": "Faire mourir ses propres unités au bon moment, et en tirer le double avec Karthus."
     },
     "strengths": [
-      "Depuis le ban, 69 joueurs classés sur 6 tournois, 9 dans les 10 % de tête : 13,0 % de conversion contre 10,1 % pour le format",
+      "Depuis le ban, 72 joueurs classés sur 7 tournois, 9 dans les 10 % de tête : 12,5 % de conversion contre 10,2 % pour le format",
       "Septième à la City Challenge de Chengdu",
-      "Karthus, Eternal dans 87 % des listes : chaque Agonie compte double"
+      "Karthus, Eternal dans 85 % des listes : chaque Agonie compte double"
     ],
     "weaknesses": [
       "Aucun titre depuis le ban, et l'écart avec la moyenne ne tient pas le test",
@@ -316,18 +316,18 @@
     "archetype": "XP et combats gagnés",
     "legendAbility": "Chaque combat gagné donne 1 XP. Un XP et un épuisement pour améliorer une unité, deux XP pour ramener une unité épuisée à la base.",
     "gameplan": {
-      "earlyGame": "Irresistible Faefolk, dans 95 % des listes, attire une unité adverse sur le champ de bataille où il se déplace. Void Assault, dans toutes les listes, déplace une de vos unités, puis une unité adverse. Sabotage fait révéler la main adverse.",
+      "earlyGame": "Irresistible Faefolk, dans 94 % des listes, attire une unité adverse sur le champ de bataille où il se déplace. Void Assault, dans toutes les listes, déplace une de vos unités, puis une unité adverse. Sabotage fait révéler la main adverse.",
       "midGame": "Kha'Zix, Mutating Horror, dans toutes les listes, arrive en Embuscade, et gagne +2 Puissance et 2 XP quand il combat une unité adverse seule. Faefolk et Void Assault servent à isoler cette unité. Punch First donne +5 Puissance pour une énergie.",
-      "lateGame": "Rengar, Trophy Hunter, dans toutes les listes, se pose sur un champ de bataille occupé par l'adversaire. Fizz, Trickster, dans toutes les listes, rejoue un sort depuis la défausse. Vex, Apathetic, dans 95 % des listes, étourdit les unités que l'adversaire pose. Star-Crossed renvoie en main une unité de chaque camp.",
+      "lateGame": "Rengar, Trophy Hunter, dans toutes les listes, se pose sur un champ de bataille occupé par l'adversaire. Fizz, Trickster, dans toutes les listes, rejoue un sort depuis la défausse. Vex, Apathetic, dans 97 % des listes, étourdit les unités que l'adversaire pose. Star-Crossed renvoie en main une unité de chaque camp.",
       "winCondition": "Isoler les unités adverses, gagner les combats, et dépenser l'XP pour renforcer ou sauver ses unités."
     },
     "strengths": [
-      "Sept cartes dans au moins 95 % des listes, dont Void Assault, Punch First, Rampage et Star-Crossed dans toutes",
+      "Six cartes dans au moins 94 % des listes, dont Void Assault, Punch First et Rampage dans toutes",
       "Fizz, Trickster, Rengar, Trophy Hunter et Kha'Zix, Mutating Horror dans toutes les listes",
       "Cinquième à la City Challenge de Pékin"
     ],
     "weaknesses": [
-      "Depuis le ban, 34 joueurs classés sur 5 tournois, 2 dans les 10 % de tête : 5,9 % de conversion contre 10,1 % pour le format, aucun titre",
+      "Depuis le ban, 36 joueurs classés sur 6 tournois, 2 dans les 10 % de tête : 5,6 % de conversion contre 10,2 % pour le format, aucun titre",
       "Un adversaire qui ne laisse jamais une unité seule le prive de son meilleur combat"
     ]
   },
@@ -658,9 +658,9 @@
     "archetype": "Unités à Agonie et combats forcés",
     "legendAbility": "En réaction, bannissez une unité ou un équipement de votre défausse et épuisez Mordekaiser : vous gagnez une Puissance, à dépenser seulement pour jouer une unité ou un équipement.",
     "gameplan": {
-      "earlyGame": "Honest Broker et Carrion Dredger laissent quelque chose en mourant : un jeton d'or épuisé pour le premier, un Oiseau de 1 Puissance à Protection pour le second. Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus. Bilgewater Tracker, dans 86 % des listes, inflige 1 dégât à deux unités en arrivant.",
-      "midGame": "Realm of Death, dans toutes les listes, retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre. Chaque unité morte rejoint la défausse, où la Légende la bannit pour payer la suivante. Kai'Sa, Survivor, dans 90 % des listes, a Accélération et pioche à chaque conquête.",
-      "lateGame": "Ferrous Forerunner laisse deux Mechs de 3 Puissance en mourant. Mordekaiser, Dominating, dans 76 % des listes, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque. Vi, Peacekeeper, dans 76 % des listes, étourdit une unité adverse quand elle attaque.",
+      "earlyGame": "Honest Broker et Carrion Dredger laissent quelque chose en mourant : un jeton d'or épuisé pour le premier, un Oiseau de 1 Puissance à Protection pour le second. Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus. Bilgewater Tracker, dans 82 % des listes, inflige 1 dégât à deux unités en arrivant.",
+      "midGame": "Realm of Death, dans toutes les listes, retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre. Chaque unité morte rejoint la défausse, où la Légende la bannit pour payer la suivante. Kai'Sa, Survivor, dans 86 % des listes, a Accélération et pioche à chaque conquête.",
+      "lateGame": "Ferrous Forerunner laisse deux Mechs de 3 Puissance en mourant. Mordekaiser, Dominating, dans 75 % des listes, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque. Vi, Peacekeeper, dans 75 % des listes, étourdit une unité adverse quand elle attaque.",
       "winCondition": "Échanger des unités qui laissent quelque chose derrière elles, puis finir avec Mordekaiser."
     },
     "strengths": [
@@ -669,7 +669,7 @@
       "La Légende transforme la défausse en Puissance pour les unités et les équipements"
     ],
     "weaknesses": [
-      "Depuis le ban, 48 joueurs classés sur 6 tournois, 4 dans les 10 % de tête : 8,3 % de conversion contre 10,1 % pour le format, aucun titre",
+      "Depuis le ban, 49 joueurs classés sur 7 tournois, 4 dans les 10 % de tête : 8,2 % de conversion contre 10,2 % pour le format, aucun titre",
       "Sa meilleure place est une dix-huitième, au Showdown de Budapest",
       "Une seule carte au-dessus de 90 % : personne n'a encore fixé la liste"
     ]
@@ -959,18 +959,18 @@
     "archetype": "Amplification et sorts pris à l'adversaire",
     "legendAbility": "Chaque fois que vous amplifiez autre chose, Mel s'amplifie aussi. Désamplifiez-la et épuisez-la pour retirer 2 Puissance à une unité au combat.",
     "gameplan": {
-      "earlyGame": "Rebuttal, dans toutes les listes, et Stupefy, dans 86 %, coûtent une énergie : le premier prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon ; le second affaiblit une unité et pioche. Traveling Merchant trie la main à chaque déplacement.",
-      "midGame": "Applied Researchers, dans 79 % des listes, s'amplifie pour 3 énergie et baisse ensuite le coût de vos sorts : Mel s'amplifie avec lui. Shock Blast inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié. Dredge Up pioche, puis se rejoue depuis la défausse grâce à Flux.",
-      "lateGame": "Mel, Defiant Soul, dans 86 % des listes, s'amplifie en défaussant un sort et bannit alors une unité adverse de 3 Puissance ou moins. Hwei, Brooding Painter pioche puis défausse en se déplaçant.",
+      "earlyGame": "Rebuttal, dans toutes les listes, et Stupefy, dans 90 %, coûtent une énergie : le premier prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon ; le second affaiblit une unité et pioche. Traveling Merchant trie la main à chaque déplacement.",
+      "midGame": "Applied Researchers, dans 81 % des listes, s'amplifie pour 3 énergie et baisse ensuite le coût de vos sorts : Mel s'amplifie avec lui. Shock Blast inflige 4 à une unité, pour 2 énergie de moins si vous contrôlez quelque chose d'amplifié. Dredge Up pioche, puis se rejoue depuis la défausse grâce à Flux.",
+      "lateGame": "Mel, Defiant Soul, dans 84 % des listes, s'amplifie en défaussant un sort et bannit alors une unité adverse de 3 Puissance ou moins. Hwei, Brooding Painter pioche puis défausse en se déplaçant.",
       "winCondition": "Amplifier ses cartes pour charger Mel, et répondre à chaque sort adverse."
     },
     "strengths": [
-      "Rebuttal et Star-Crossed dans toutes les listes, Stupefy dans 86 %",
+      "Rebuttal dans toutes les listes, Star-Crossed dans 97 %, Stupefy dans 90 %",
       "Chaque carte amplifiée charge aussi la Légende"
     ],
     "weaknesses": [
-      "Depuis le ban, 30 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une quarante et unième, à la City Challenge de Guangzhou",
-      "Deux cartes seulement dans toutes les listes : personne n'a encore fixé la liste"
+      "Depuis le ban, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une treizième, à la City Challenge de Hangzhou",
+      "Une seule carte dans toutes les listes : personne n'a encore fixé la liste"
     ]
   },
   "ambessa-matriarch-of-war.json": {

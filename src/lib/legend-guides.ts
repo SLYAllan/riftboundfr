@@ -19,7 +19,7 @@ export interface LegendGuide {
 export const LEGEND_GUIDES: Record<string, LegendGuide> = {
   "mel-souls-reflection": {
     slug: "mel-souls-reflection",
-    bref: `Mel est un deck **Esprit/Chaos** d'**amplification et de sorts pris à l'adversaire**. Depuis le ban du 23 novembre, 30 joueurs classés sur 3 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Mel est un deck **Esprit/Chaos** d'**amplification et de sorts pris à l'adversaire**. Depuis le ban du 23 novembre, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre. Le deck est Difficile à piloter.`,
     gagne: `Chaque fois que vous amplifiez une autre carte, Mel s'amplifie aussi. Vous pouvez ensuite la désamplifier et l'épuiser pour retirer 2 Puissance à une unité au combat. **[[Applied Researchers]]** s'amplifie pour 3 énergie et baisse le coût de vos sorts ; **[[Mel, Defiant Soul]]** s'amplifie en défaussant un sort et bannit une unité adverse de 3 Puissance ou moins.
 
 Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les listes, prend le contrôle d'un sort adverse de 4 énergie ou moins si vous payez une Puissance, et le contre sinon.`,
@@ -29,7 +29,7 @@ Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les li
 
 **Fin de partie.** **[[Mel, Defiant Soul]]** bannit une unité adverse. **[[Hwei, Brooding Painter]]** pioche à chaque déplacement.
 
-**Ce qui le bat.** Depuis le ban, 30 joueurs et aucune place dans les 10 % de tête : la liste ne s'est pas encore montrée, il faut d'autres tournois pour en juger.`,
+**Ce qui le bat.** Depuis le ban, 32 joueurs et aucune place dans les 10 % de tête : la liste ne s'est pas encore montrée, il faut d'autres tournois pour en juger.`,
   },
   "zed-master-of-shadows": {
     slug: "zed-master-of-shadows",
@@ -117,7 +117,7 @@ La défausse sert ensuite de seconde main : **[[Fizz, Trickster]]** y reprend un
   },
   "master-yi-wuju-bladesman": {
     slug: "master-yi-wuju-bladesman",
-    bref: `Master Yi est un deck **Corps/Calme** de **contrôle de terrain**, de difficulté facile à moyenne. Depuis le ban du 23 novembre, 50 joueurs classés sur 6 tournois, 7 dans les 10 % de tête : 14,0 % de conversion contre 10,1 % pour le format, et un titre, la City Challenge de Guangzhou. Il apprend les fondamentaux du jeu : les combats, la pioche et l'interaction.`,
+    bref: `Master Yi est un deck **Corps/Calme** de **contrôle de terrain**, de difficulté facile à moyenne. Depuis le ban du 23 novembre, 54 joueurs classés sur 7 tournois, 7 dans les 10 % de tête : 13,0 % de conversion contre 10,2 % pour le format, et un titre, la City Challenge de Guangzhou. Il apprend les fondamentaux du jeu : les combats, la pioche et l'interaction.`,
     gagne: `Il y a deux façons de marquer à Riftbound : conquérir un champ de bataille, ou le **contrôler**, c'est-à-dire commencer votre tour en tenant un terrain déjà conquis. Master Yi est bâti pour la seconde. Vous conquérez une fois, votre unité seule défend avec +2 Puissance, et chaque tour tenu rapporte un point.
 
 La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de Puissance que **les sorts et capacités adverses ne peuvent pas cibler**. En défense avec le +2 de la Légende, elle encaisse 7, ne part pas sur un retrait ciblé, et verrouille un terrain à elle seule. **[[Master Yi, Tempered]]** gagne de l'XP à chaque terrain tenu.`,
@@ -157,8 +157,8 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
   },
   "leblanc-deceiver": {
     slug: "leblanc-deceiver",
-    bref: `LeBlanc est un deck **Esprit/Ordre** de **morts rentables** : ses unités valent plus mortes que vivantes. Depuis le ban du 23 novembre, 69 joueurs classés sur 6 tournois, 9 dans les 10 % de tête (13,0 %, contre 10,1 % pour le format), aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Presque chaque unité du deck laisse quelque chose en mourant : une rune avec **[[Soaring Scout]]**, une carte avec **[[Watchful Sentry]]**, 4 dégâts avec **[[Ruined Rex]]**. **[[Karthus, Eternal]]**, dans 87 % des listes, fait déclencher ces effets deux fois.
+    bref: `LeBlanc est un deck **Esprit/Ordre** de **morts rentables** : ses unités valent plus mortes que vivantes. Depuis le ban du 23 novembre, 72 joueurs classés sur 7 tournois, 9 dans les 10 % de tête (12,5 %, contre 10,2 % pour le format), aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Presque chaque unité du deck laisse quelque chose en mourant : une rune avec **[[Soaring Scout]]**, une carte avec **[[Watchful Sentry]]**, 4 dégâts avec **[[Ruined Rex]]**. **[[Karthus, Eternal]]**, dans 85 % des listes, fait déclencher ces effets deux fois.
 
 Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos unités Puissantes en réaction, pioche deux cartes et canalise une rune, et **[[Deathgrip]]** donne la Puissance de l'unité tuée à une autre. La Légende, elle, pose une copie temporaire d'une unité quand vous conquérez ou contrôlez un champ de bataille.`,
     plan: `**Début de partie.** **[[Soaring Scout]]** et **[[Watchful Sentry]]** se posent pour deux énergie et rendent une rune ou une carte en mourant.
@@ -261,7 +261,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
   },
   "khazix-voidreaver": {
     slug: "khazix-voidreaver",
-    bref: `Kha'Zix est un deck **Furie/Corps** d'**XP et de combats gagnés** : il isole une unité adverse, la bat, et dépense l'XP pour la suite. Depuis le ban du 23 novembre, 34 joueurs classés sur 5 tournois, 2 dans les 10 % de tête (5,9 %), aucun titre. Le deck est de difficulté Moyenne à Difficile.`,
+    bref: `Kha'Zix est un deck **Furie/Corps** d'**XP et de combats gagnés** : il isole une unité adverse, la bat, et dépense l'XP pour la suite. Depuis le ban du 23 novembre, 36 joueurs classés sur 6 tournois, 2 dans les 10 % de tête (5,6 %), aucun titre. Le deck est de difficulté Moyenne à Difficile.`,
     gagne: `Chaque combat gagné donne 1 XP à la Légende, qui le dépense pour renforcer une unité ou ramener une unité épuisée à la base. **[[Kha'Zix, Mutating Horror]]**, dans toutes les listes, arrive en Embuscade, et gagne +2 Puissance et 2 XP quand il combat une unité adverse seule.
 
 Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace, **[[Void Assault]]** déplace une de vos unités puis une unité adverse.`,
@@ -271,7 +271,7 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
 
 **Fin de partie.** **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse.
 
-**Ce qui le bat.** Un adversaire qui ne laisse jamais une unité seule. Depuis le ban, 5,9 % de conversion, sous la moyenne du format, et une cinquième place à Pékin pour meilleur résultat.`,
+**Ce qui le bat.** Un adversaire qui ne laisse jamais une unité seule. Depuis le ban, 5,6 % de conversion, sous la moyenne du format, et une cinquième place à Pékin pour meilleur résultat.`,
   },
   "miss-fortune-bounty-hunter": {
     slug: "miss-fortune-bounty-hunter",
@@ -319,17 +319,17 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "lillia-bashful-bloom": {
     slug: "lillia-bashful-bloom",
-    bref: `Lillia est un deck **Calme/Esprit** de **jetons temporaires** : elle remplit le terrain d'Esprits de 3 Puissance qui ne restent qu'un temps. Depuis le ban du 23 novembre, 74 joueurs classés sur 6 tournois, 13 dans les 10 % de tête, soit 17,6 % de conversion contre 10,1 % pour le format, et un titre, à la City Challenge de Chengdu. Le deck est de difficulté Moyenne.`,
+    bref: `Lillia est un deck **Calme/Esprit** de **jetons temporaires** : elle remplit le terrain d'Esprits de 3 Puissance qui ne restent qu'un temps. Depuis le ban du 23 novembre, 80 joueurs classés sur 7 tournois, 14 dans les 10 % de tête, soit 17,5 % de conversion contre 10,2 % pour le format, et deux titres, aux City Challenge de Chengdu et de Hangzhou. Le deck est de difficulté Moyenne.`,
     gagne: `La Légende pose un Esprit de 3 Puissance, temporaire, pour quatre énergie. Chaque unité temporaire déjà en jeu lui retire une énergie : plus vous avez d'Esprits, moins le suivant coûte.
 
-**[[Sprite Fountain]]** et **[[Sprite Burst]]**, dans toutes les listes, en posent d'autres, et **[[Lillia, Fae Fawn]]** en laisse un derrière elle chaque fois qu'elle quitte un endroit. Autour, **[[Defy]]**, **[[Discipline]]** et **[[Stupefy]]** répondent en plein combat.`,
+**[[Sprite Fountain]]**, dans toutes les listes, et **[[Sprite Burst]]**, dans 97 %, en posent d'autres, et **[[Lillia, Fae Fawn]]** en laisse un derrière elle chaque fois qu'elle quitte un endroit. Autour, **[[Defy]]**, **[[Discipline]]** et **[[Stupefy]]** répondent en plein combat.`,
     plan: `**Début de partie.** **[[Sprite Fountain]]** pose un Esprit préparé, puis un autre quand il meurt. **[[Ravenbloom Student]]** gagne +1 Puissance à chaque sort joué.
 
 **Milieu de partie.** **[[Sprite Burst]]** pose deux Esprits d'un coup, et la Légende devient presque gratuite. **[[Smoke and Mirrors]]** échange deux de vos unités de place et pioche une carte. **[[Charm]]** déplace une unité adverse.
 
-**Fin de partie.** **[[Unchecked Power]]**, dans 69 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille. Vous y perdez des jetons, l'adversaire de vraies unités.
+**Fin de partie.** **[[Unchecked Power]]**, dans 65 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille. Vous y perdez des jetons, l'adversaire de vraies unités.
 
-**Ce qui le bat.** Les Esprits ne restent pas : un adversaire qui tient le temps qu'ils disparaissent reprend la main. Depuis le ban, 17,6 % de conversion, au-dessus de la moyenne sans que l'écart tienne encore le test, et un titre à Chengdu.`,
+**Ce qui le bat.** Les Esprits ne restent pas : un adversaire qui tient le temps qu'ils disparaissent reprend la main. Depuis le ban, 17,5 % de conversion, un écart au-dessus de la moyenne qui tient le test, et deux titres, à Chengdu et à Hangzhou.`,
   },
   "leona-radiant-dawn": {
     slug: "leona-radiant-dawn",
@@ -651,17 +651,17 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
   },
   "mordekaiser-iron-revenant": {
     slug: "mordekaiser-iron-revenant",
-    bref: `Mordekaiser est un deck **Furie/Ordre** d'**unités à Agonie** : ses unités laissent quelque chose en mourant, et la Légende se sert de la défausse pour payer les suivantes. Depuis le ban du 23 novembre, 48 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (8,3 %, contre 10,1 % pour le format), aucun titre.`,
+    bref: `Mordekaiser est un deck **Furie/Ordre** d'**unités à Agonie** : ses unités laissent quelque chose en mourant, et la Légende se sert de la défausse pour payer les suivantes. Depuis le ban du 23 novembre, 49 joueurs classés sur 7 tournois, 4 dans les 10 % de tête (8,2 %, contre 10,2 % pour le format), aucun titre.`,
     gagne: `En réaction, la Légende bannit une unité ou un équipement de votre défausse et vous donne une Puissance, à dépenser pour jouer une unité ou un équipement. Chaque unité morte paie donc la suivante. **[[Honest Broker]]** laisse un jeton d'or, **[[Carrion Dredger]]** un Oiseau à Protection, **[[Ferrous Forerunner]]** deux Mechs de 3 Puissance.
 
 **[[Realm of Death]]**, dans toutes les listes, force le combat : il retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre.`,
     plan: `**Début de partie.** **[[Honest Broker]]** et **[[Carrion Dredger]]** se posent pour deux énergie. **[[Bilgewater Tracker]]** inflige 1 dégât à deux unités en arrivant.
 
-**Milieu de partie.** **[[Realm of Death]]** gagne les échanges. **[[Kai'Sa, Survivor]]**, dans 90 % des listes, pioche à chaque conquête. **[[Falling Star]]** inflige 3 dégâts deux fois.
+**Milieu de partie.** **[[Realm of Death]]** gagne les échanges. **[[Kai'Sa, Survivor]]**, dans 86 % des listes, pioche à chaque conquête. **[[Falling Star]]** inflige 3 dégâts deux fois.
 
 **Fin de partie.** **[[Mordekaiser, Dominating]]** peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque. **[[Vi, Peacekeeper]]** étourdit une unité adverse en attaquant.
 
-**Ce qui le bat.** Le deck n'a qu'une carte fixée, Realm of Death : chaque liste est différente. Depuis le ban, 8,3 % de conversion, sous la moyenne, et une dix-huitième place à Budapest pour meilleur résultat.`,
+**Ce qui le bat.** Le deck n'a qu'une carte fixée, Realm of Death : chaque liste est différente. Depuis le ban, 8,2 % de conversion, sous la moyenne, et une dix-huitième place à Budapest pour meilleur résultat.`,
   },
   "poppy-keeper-of-the-hammer": {
     slug: "poppy-keeper-of-the-hammer",

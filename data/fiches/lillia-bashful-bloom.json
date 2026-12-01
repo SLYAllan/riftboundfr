@@ -11,8 +11,8 @@
   "legendAbility": "Quatre énergie et épuiser Lillia posent un jeton Esprit de 3 Puissance, temporaire. La capacité coûte une énergie de moins par unité temporaire déjà en jeu.",
   "gameplan": {
     "earlyGame": "Sprite Fountain, dans toutes les listes, pose un Esprit de 3 Puissance, préparé et temporaire, et en pose un autre quand il meurt. Ravenbloom Student gagne +1 Puissance à chaque sort joué. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
-    "midGame": "Sprite Burst, dans toutes les listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans toutes les listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
-    "lateGame": "Unchecked Power, dans 69 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
+    "midGame": "Sprite Burst, dans 97 % des listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans 99 % des listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
+    "lateGame": "Unchecked Power, dans 65 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
     "winCondition": "Couvrir les champs de bataille d'Esprits qui ne coûtent presque rien, et vider le terrain avec Unchecked Power si besoin."
   },
   "keyCards": [
@@ -113,13 +113,13 @@
     }
   ],
   "strengths": [
-    "Depuis le ban, 74 joueurs classés sur 6 tournois, 13 dans les 10 % de tête : 17,6 % de conversion contre 10,1 % pour le format",
-    "A gagné la City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste. Troisième à Shanghai, cinquième au Showdown de Budapest",
-    "Onze cartes dans au moins 91 % des listes : la liste est fixée",
+    "Depuis le ban, 80 joueurs classés sur 7 tournois, 14 dans les 10 % de tête : 17,5 % de conversion contre 10,2 % pour le format, un écart qui tient le test (p = 0,040)",
+    "A gagné les City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste, et de Hangzhou. Troisième à Shanghai, cinquième au Showdown de Budapest",
+    "Dix cartes dans au moins 91 % des listes : la liste est fixée",
     "Defy, Discipline, Stupefy, En Garde et Battle Preparations répondent pendant le tour adverse"
   ],
   "weaknesses": [
-    "Un seul titre depuis le ban, et l'écart avec la moyenne ne tient pas encore le test",
+    "Son écart tient le test, mais sur sept tournois seulement : il peut encore bouger",
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {
