@@ -159,18 +159,17 @@
   "archetype": "Grosses unités équipées, conquêtes en série",
   "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
   "gameplan": {
-    "earlyGame": "Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans 75 % des listes, a Dégainer.",
-    "midGame": "Hextech Gauntlets, dans toutes les listes, s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie : sur une grosse unité, il ne coûte presque rien. Vi, Peacekeeper, dans 92 % des listes, arrive en Embuscade et étourdit une unité adverse quand elle attaque.",
+    "earlyGame": "Trifarian Captain, dans toutes les listes, va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans toutes les listes, a Dégainer.",
+    "midGame": "Hextech Gauntlets, dans toutes les listes, s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie : sur une grosse unité, il ne coûte presque rien. Vi, Peacekeeper, dans toutes les listes, arrive en Embuscade et étourdit une unité adverse quand elle attaque. Cleave donne Assaut 3 pour une énergie.",
     "lateGame": "Une conquête qui laisse 3 dégâts en excès prépare une unité grâce à la Légende, de quoi attaquer de nouveau. Deathgrip tue une de vos unités pour donner sa Puissance à une autre, et pioche une carte.",
     "winCondition": "Gagner les combats avec de la marge, et enchaîner les conquêtes."
   },
   "strengths": [
-    "Deux places dans les 10 % de tête du Showdown de Sacramento",
-    "Hextech Gauntlets dans toutes les listes, Vi, Peacekeeper dans 92 %"
+    "Huit cartes dans au moins 92 % des listes, dont Hextech Gauntlets et Long Sword dans toutes",
+    "Vi, Peacekeeper et Kai'Sa, Survivor dans toutes les listes"
   ],
   "weaknesses": [
-    "39 joueurs classés sur 4 tournois, 5,1 % de conversion contre 10,0 % pour le format : trop peu pour conclure",
-    "Aucun titre ; sa meilleure place est une cinquante-septième, à Sacramento",
+    "Depuis le ban, 23 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
     "La Légende ne sert que sur une conquête avec au moins 3 dégâts en excès"
   ]
 }

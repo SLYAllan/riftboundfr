@@ -259,19 +259,18 @@
     "archetype": "Retours en main et or",
     "legendAbility": "Une énergie et épuiser Pyke renvoient une de vos unités en main et posent un jeton Or épuisé. On récupère l'unité et la ressource.",
     "gameplan": {
-      "earlyGame": "Traveling Merchant défausse puis pioche à chaque déplacement. Tideturner et Bedeviling Stranger se jouent cachés. Pyke, Dockside Butcher, dans 90 % des listes, caché lui aussi, arrive préparé avec +2 Puissance si vous payez une Puissance de Furie en plus.",
-      "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et la rejouer. Falling Star, dans 90 % des listes, inflige 3 dégâts deux fois. Star-Crossed, dans 94 % aussi, renvoie en main une de vos unités et une unité adverse.",
-      "lateGame": "Fizz, Trickster, dans 81 % des listes, rejoue gratuitement depuis la défausse un sort de 3 énergie ou moins. Vex, Apathetic étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille.",
+      "earlyGame": "Bewitching Spirit, dans toutes les listes, fait défausser une carte au joueur de votre choix en arrivant. Amateur Demolitionist pose une Bombe sur un champ de bataille. Pyke, Dockside Butcher, dans 94 % des listes, caché, arrive préparé avec +2 Puissance si vous payez une Puissance de Furie en plus.",
+      "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et rejouer son effet d'arrivée. Pack of Wonders, dans 72 % des listes, renvoie lui aussi une de vos cartes en main. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Star-Crossed, dans 94 %, renvoie en main une de vos unités et une unité adverse.",
+      "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Vex, Apathetic, dans 78 % des listes, étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille. Baron Nashor donne +2 Puissance à vos autres unités.",
       "winCondition": "Rejouer ses unités pour en tirer l'effet d'arrivée une fois de plus, et accumuler l'or."
     },
     "strengths": [
-      "Falling Star et Star-Crossed dans 94 % des listes",
+      "Bewitching Spirit et Falling Star dans toutes les listes, Star-Crossed dans 94 %",
       "La Légende sauve une unité et rend un jeton d'or au passage"
     ],
     "weaknesses": [
-      "57 joueurs classés sur 12 tournois, 4 dans les 10 % de tête, aucun titre : 7,0 % de conversion, sans que l'écart avec la moyenne tienne le test",
-      "Sa meilleure place est une douzième, à la City Challenge de Nanjing du 14 novembre",
-      "Deux cartes seulement au-dessus de 90 % : personne n'a fixé la liste"
+      "Depuis le ban, 29 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une cinquante-sixième, au Showdown de Manille",
+      "Trois cartes seulement au-dessus de 90 % : personne n'a fixé la liste"
     ]
   },
   "vex-gloomist.json": {
@@ -680,18 +679,17 @@
     "archetype": "Équipements qui deviennent des unités",
     "legendAbility": "Au début de votre phase principale, vous pouvez payer une énergie pour choisir un de vos équipements : il devient une unité dont la Puissance égale son coût en énergie, jusqu'à ce que vous en choisissiez un autre.",
     "gameplan": {
-      "earlyGame": "Cloth Armor, dans 81 % des listes, et Mask of Foresight, dans 72 %, se posent pour une ou deux énergie. Defy, dans toutes les listes, et Stupefy répondent pendant le tour adverse.",
-      "midGame": "The Ball, dans 84 % des listes, pioche une carte ou inflige 2 à chaque unité adverse là où il arrive ou se déplace. Avec la Légende, il devient une unité de 5 Puissance. Orianna, Exquisite, dans 84 % des listes, a Bouclier, mais n'inflige de dégâts de combat que si un de vos équipements est avec elle.",
-      "lateGame": "Thousand-Tailed Watcher, dans 76 % des listes, retire 3 Puissance à toutes les unités adverses pour le tour, sans descendre sous 1. Zhonya's Hourglass sauve une unité qui devait mourir.",
-      "winCondition": "Faire de The Ball une unité qui pioche ou blesse à chaque déplacement, et tenir le terrain avec des réactions."
+      "earlyGame": "Cloth Armor, dans 94 % des listes, et Mask of Foresight, dans 88 %, se posent pour une ou deux énergie. Defy, dans toutes les listes, et Discipline, dans 98 %, répondent pendant le tour adverse.",
+      "midGame": "Patched Porobot, dans 82 % des listes, pioche dès trois autres équipements en jeu. Pit Crew se prépare à chaque équipement joué. Blossoming Dreamroot pioche une carte chaque fois que vous gagnez un combat là où il est. The Ball, dans 55 % des listes, pioche une carte ou inflige 2 à chaque unité adverse là où il arrive ou se déplace ; avec la Légende, il devient une unité de 5 Puissance.",
+      "lateGame": "Orianna, Exquisite, dans 94 % des listes, a Bouclier, mais n'inflige de dégâts de combat que si un de vos équipements est avec elle. Sterak's Gage s'attache en réaction.",
+      "winCondition": "Transformer un équipement en unité chaque tour, et tenir le terrain avec des réactions."
     },
     "strengths": [
-      "Defy, The Ball et Discipline dans au moins 98 % des listes",
-      "Defy contre un sort pour une énergie, Discipline et Stupefy piochent une carte en plein combat",
-      "Troisième à la City Challenge de Shanghai du 1er novembre"
+      "Defy dans toutes les listes, Discipline dans 98 %, Cloth Armor dans 94 %",
+      "Defy contre un sort pour une énergie, Discipline pioche une carte en plein combat"
     ],
     "weaknesses": [
-      "127 joueurs classés sur 20 tournois, 2 dans les 10 % de tête : 1,6 % de conversion contre 10,0 % pour le format, aucun titre",
+      "Depuis le ban, 52 joueurs classés sur 6 tournois, 1 seul dans les 10 % de tête : 1,9 % de conversion contre 10,1 % pour le format, aucun titre. Sa meilleure place est une dixième, à la City Challenge de Pékin",
       "La Légende coûte une énergie à chaque tour où l'on s'en sert",
       "Orianna, Exquisite n'inflige aucun dégât de combat sans équipement à ses côtés"
     ]
@@ -700,20 +698,18 @@
     "archetype": "Jetons Recrue et sorts moins chers",
     "legendAbility": "Pour jouer un sort, vous pouvez en plus épuiser Seraphine et trois de vos unités : le sort coûte alors 2 énergie de moins.",
     "gameplan": {
-      "earlyGame": "Concert Poster, dans 88 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans 95 % des listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
-      "midGame": "Avec trois unités à épuiser, la Légende baisse de 2 énergie le coût d'un sort. Seraphine, Inspiring, dans 68 % des listes, pioche une carte, une fois par tour, quand vous épuisez trois unités ou plus en même temps. Bellows Breath inflige 1 à trois unités au même endroit.",
-      "lateGame": "Vanguard Armory, dans 66 % des listes, pose trois jetons Recrue chaque fois qu'on l'épuise. Raucous Anthem prépare toutes vos unités et leur donne +3 Puissance pour le tour. Imperial Decree, dans 88 % des listes, tue toute unité qui subit des dégâts ce tour-là.",
+      "earlyGame": "Concert Poster, dans 89 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans toutes les listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
+      "midGame": "Avec trois unités à épuiser, la Légende baisse de 2 énergie le coût d'un sort. Seraphine, Not Alone, dans 58 % des listes, pose une Recrue quand elle arrive et chaque fois qu'elle s'épuise. Seraphine, Inspiring pioche une carte, une fois par tour, quand vous épuisez trois unités ou plus en même temps. Bellows Breath inflige 1 à trois unités au même endroit.",
+      "lateGame": "Vanguard Armory, dans 74 % des listes, pose trois jetons Recrue chaque fois qu'on l'épuise. Raucous Anthem prépare toutes vos unités et leur donne +3 Puissance pour le tour. Imperial Decree, dans 95 % des listes, tue toute unité qui subit des dégâts ce tour-là.",
       "winCondition": "Remplir le terrain de jetons, et s'en servir pour payer ses sorts moins cher."
     },
     "strengths": [
-      "Encore dans 95 % des listes, Concert Poster dans 87 %",
-      "La Légende et Seraphine, Inspiring vont ensemble : épuiser trois unités baisse le coût du sort et fait piocher",
-      "Imperial Decree, Hidden Blade et Wages of Pain retirent des unités adverses"
+      "Encore dans toutes les listes, Imperial Decree dans 95 %, Concert Poster dans 89 %",
+      "Imperial Decree et Hidden Blade retirent des unités adverses"
     ],
     "weaknesses": [
-      "108 joueurs classés sur 14 tournois, aucun dans les 10 % de tête : l'écart avec la moyenne du format tient le test (p < 0,001)",
-      "Sa meilleure place est une cinquante et unième, à la City Challenge de Fuzhou",
-      "Une seule carte au-dessus de 90 % : personne n'a encore fixé la liste"
+      "Depuis le ban, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une soixante-huitième, à la City Challenge de Shanghai",
+      "Deux cartes seulement au-dessus de 90 % : personne n'a encore fixé la liste"
     ]
   },
   "ekko-boy-who-shattered-time.json": {
@@ -797,18 +793,17 @@
     "archetype": "Grosses unités équipées, conquêtes en série",
     "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
     "gameplan": {
-      "earlyGame": "Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans 75 % des listes, a Dégainer.",
-      "midGame": "Hextech Gauntlets, dans toutes les listes, s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie : sur une grosse unité, il ne coûte presque rien. Vi, Peacekeeper, dans 92 % des listes, arrive en Embuscade et étourdit une unité adverse quand elle attaque.",
+      "earlyGame": "Trifarian Captain, dans toutes les listes, va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans toutes les listes, a Dégainer.",
+      "midGame": "Hextech Gauntlets, dans toutes les listes, s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie : sur une grosse unité, il ne coûte presque rien. Vi, Peacekeeper, dans toutes les listes, arrive en Embuscade et étourdit une unité adverse quand elle attaque. Cleave donne Assaut 3 pour une énergie.",
       "lateGame": "Une conquête qui laisse 3 dégâts en excès prépare une unité grâce à la Légende, de quoi attaquer de nouveau. Deathgrip tue une de vos unités pour donner sa Puissance à une autre, et pioche une carte.",
       "winCondition": "Gagner les combats avec de la marge, et enchaîner les conquêtes."
     },
     "strengths": [
-      "Deux places dans les 10 % de tête du Showdown de Sacramento",
-      "Hextech Gauntlets dans toutes les listes, Vi, Peacekeeper dans 92 %"
+      "Huit cartes dans au moins 92 % des listes, dont Hextech Gauntlets et Long Sword dans toutes",
+      "Vi, Peacekeeper et Kai'Sa, Survivor dans toutes les listes"
     ],
     "weaknesses": [
-      "39 joueurs classés sur 4 tournois, 5,1 % de conversion contre 10,0 % pour le format : trop peu pour conclure",
-      "Aucun titre ; sa meilleure place est une cinquante-septième, à Sacramento",
+      "Depuis le ban, 23 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
       "La Légende ne sert que sur une conquête avec au moins 3 dégâts en excès"
     ]
   },
@@ -873,19 +868,18 @@
     "archetype": "Champs de bataille tenus, XP et pioche",
     "legendAbility": "Quand vous tenez un champ de bataille, gagnez 1 XP. Dépensez 3 XP et épuisez Poppy : piochez une carte.",
     "gameplan": {
-      "earlyGame": "Forge of the Future, dans la moitié des listes, pose un jeton Recrue en arrivant. Mobilize canalise une rune épuisée, ou pioche si vous ne pouvez pas.",
-      "midGame": "Chaque champ de bataille tenu donne 1 XP, et 3 XP font piocher une carte. Grim Resolve donne +3 Puissance, et 2 XP si l'unité gagne son combat. Keeper's Verdict renvoie une unité adverse sur le dessus ou le dessous de son deck.",
-      "lateGame": "Poppy, Paragon, dans toutes les listes, a Protection, et arrive préparée avec 3 XP quand un adversaire est à 3 points de la victoire ou moins. The Ruination, dans la moitié des listes, tue toutes les unités.",
+      "earlyGame": "Shepherd's Heirloom, dans 93 % des listes, donne 1 XP en arrivant et s'équipe en dépensant 1 XP. Demacian Diplomat donne 1 XP en arrivant. Irresistible Faefolk attire une unité adverse sur le champ de bataille où il se déplace.",
+      "midGame": "Chaque champ de bataille tenu donne 1 XP, et 3 XP font piocher une carte. Grim Resolve, dans 80 % des listes, donne +3 Puissance, et 2 XP si l'unité gagne son combat. Keeper's Verdict, dans 87 % des listes, renvoie une unité adverse sur le dessus ou le dessous de son deck. Master Yi, Tempered, dans 80 % des listes, gagne 2 XP à chaque conquête ou contrôle.",
+      "lateGame": "Poppy, Paragon, dans toutes les listes, a Protection, et arrive préparée avec 3 XP quand un adversaire est à 3 points de la victoire ou moins. Rengar, Trophy Hunter, dans 80 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Punch First donne +5 Puissance pour une énergie.",
       "winCondition": "Tenir les champs de bataille pour accumuler l'XP et la pioche, et garder Poppy, Paragon pour la fin de partie."
     },
     "strengths": [
-      "Poppy, Paragon dans toutes les listes",
+      "Poppy, Paragon et Punch First dans toutes les listes, Shepherd's Heirloom et Rampage dans 93 %",
       "La Légende transforme chaque champ de bataille tenu en XP, puis en cartes"
     ],
     "weaknesses": [
-      "Sur Vendetta, 103 joueurs classés sur 16 tournois, 2 dans les 10 % de tête : 1,9 % de conversion contre 9,9 % pour le format, aucun titre",
-      "Moins de dix listes publiées en Radiance : ces cartes et ces chiffres viennent de Vendetta",
-      "Aucune carte au-dessus de 73 % en dehors de Poppy, Paragon : personne n'a fixé la liste"
+      "Depuis le ban, 22 joueurs classés sur 2 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une soixante-troisième, au Showdown de Manille",
+      "Trois cartes seulement au-dessus de 90 % : personne n'a encore fixé la liste"
     ]
   },
   "renekton-butcher-of-the-sands.json": {

@@ -141,18 +141,17 @@
   "archetype": "Équipements qui deviennent des unités",
   "legendAbility": "Au début de votre phase principale, vous pouvez payer une énergie pour choisir un de vos équipements : il devient une unité dont la Puissance égale son coût en énergie, jusqu'à ce que vous en choisissiez un autre.",
   "gameplan": {
-    "earlyGame": "Cloth Armor, dans 81 % des listes, et Mask of Foresight, dans 72 %, se posent pour une ou deux énergie. Defy, dans toutes les listes, et Stupefy répondent pendant le tour adverse.",
-    "midGame": "The Ball, dans 84 % des listes, pioche une carte ou inflige 2 à chaque unité adverse là où il arrive ou se déplace. Avec la Légende, il devient une unité de 5 Puissance. Orianna, Exquisite, dans 84 % des listes, a Bouclier, mais n'inflige de dégâts de combat que si un de vos équipements est avec elle.",
-    "lateGame": "Thousand-Tailed Watcher, dans 76 % des listes, retire 3 Puissance à toutes les unités adverses pour le tour, sans descendre sous 1. Zhonya's Hourglass sauve une unité qui devait mourir.",
-    "winCondition": "Faire de The Ball une unité qui pioche ou blesse à chaque déplacement, et tenir le terrain avec des réactions."
+    "earlyGame": "Cloth Armor, dans 94 % des listes, et Mask of Foresight, dans 88 %, se posent pour une ou deux énergie. Defy, dans toutes les listes, et Discipline, dans 98 %, répondent pendant le tour adverse.",
+    "midGame": "Patched Porobot, dans 82 % des listes, pioche dès trois autres équipements en jeu. Pit Crew se prépare à chaque équipement joué. Blossoming Dreamroot pioche une carte chaque fois que vous gagnez un combat là où il est. The Ball, dans 55 % des listes, pioche une carte ou inflige 2 à chaque unité adverse là où il arrive ou se déplace ; avec la Légende, il devient une unité de 5 Puissance.",
+    "lateGame": "Orianna, Exquisite, dans 94 % des listes, a Bouclier, mais n'inflige de dégâts de combat que si un de vos équipements est avec elle. Sterak's Gage s'attache en réaction.",
+    "winCondition": "Transformer un équipement en unité chaque tour, et tenir le terrain avec des réactions."
   },
   "strengths": [
-    "Defy, The Ball et Discipline dans au moins 98 % des listes",
-    "Defy contre un sort pour une énergie, Discipline et Stupefy piochent une carte en plein combat",
-    "Troisième à la City Challenge de Shanghai du 1er novembre"
+    "Defy dans toutes les listes, Discipline dans 98 %, Cloth Armor dans 94 %",
+    "Defy contre un sort pour une énergie, Discipline pioche une carte en plein combat"
   ],
   "weaknesses": [
-    "127 joueurs classés sur 20 tournois, 2 dans les 10 % de tête : 1,6 % de conversion contre 10,0 % pour le format, aucun titre",
+    "Depuis le ban, 52 joueurs classés sur 6 tournois, 1 seul dans les 10 % de tête : 1,9 % de conversion contre 10,1 % pour le format, aucun titre. Sa meilleure place est une dixième, à la City Challenge de Pékin",
     "La Légende coûte une énergie à chaque tour où l'on s'en sert",
     "Orianna, Exquisite n'inflige aucun dégât de combat sans équipement à ses côtés"
   ]

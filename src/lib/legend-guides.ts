@@ -445,17 +445,17 @@ Le reste du deck sert à conquérir. **[[Cull the Weak]]** oblige chaque joueur 
   },
   "pyke-bloodharbor-ripper": {
     slug: "pyke-bloodharbor-ripper",
-    bref: `Pyke est un deck **Furie/Chaos** de **retours en main** : il rejoue ses unités pour en tirer deux fois l'effet, et récupère de l'or au passage. Sur Radiance, 57 joueurs classés sur 12 tournois, 4 dans les 10 % de tête (7,0 %), aucun titre.`,
-    gagne: `Pour une énergie, la Légende renvoie une de vos unités en main et pose un jeton d'or épuisé. Une unité condamnée est sauvée, et une unité qui fait quelque chose en arrivant peut le refaire. **[[Pyke, Dockside Butcher]]**, dans 90 % des listes, s'y prête : rejoué en payant une Puissance de Furie de plus, il arrive préparé avec +2 Puissance.
+    bref: `Pyke est un deck **Furie/Chaos** de **retours en main** : il rejoue ses unités pour en tirer deux fois l'effet, et récupère de l'or au passage. Depuis le ban du 23 novembre, 29 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour une énergie, la Légende renvoie une de vos unités en main et pose un jeton d'or épuisé. Une unité condamnée est sauvée, et une unité qui fait quelque chose en arrivant peut le refaire. **[[Bewitching Spirit]]**, dans toutes les listes, fait défausser une carte à chaque arrivée. **[[Pyke, Dockside Butcher]]**, dans 94 % des listes, rejoué en payant une Puissance de Furie de plus, arrive préparé avec +2 Puissance.
 
-Autour, **[[Falling Star]]** et **[[Star-Crossed]]**, dans 95 % des listes, nettoient le terrain adverse.`,
-    plan: `**Début de partie.** **[[Traveling Merchant]]** trie la main à chaque déplacement. **[[Tideturner]]** et **[[Bedeviling Stranger]]** attendent cachés.
+Autour, **[[Falling Star]]** et **[[Star-Crossed]]** nettoient le terrain adverse.`,
+    plan: `**Début de partie.** **[[Bewitching Spirit]]** vide la main adverse. **[[Amateur Demolitionist]]** pose une Bombe sur un champ de bataille.
 
-**Milieu de partie.** La Légende sauve vos unités et rapporte de l'or. **[[Falling Star]]** inflige 3 dégâts deux fois. **[[Switcheroo]]** échange la Puissance de deux unités.
+**Milieu de partie.** La Légende sauve vos unités et rapporte de l'or. **[[Pack of Wonders]]** renvoie lui aussi une carte en main. **[[Falling Star]]** inflige 3 dégâts deux fois.
 
 **Fin de partie.** **[[Fizz, Trickster]]** rejoue un sort depuis la défausse. **[[Vex, Apathetic]]** étourdit les unités que l'adversaire joue.
 
-**Ce qui le bat.** Le deck n'a que deux cartes fixées : chaque liste est différente, et aucune n'a encore gagné. Sur Radiance, 57 joueurs seulement, 4 dans les 10 % de tête.`,
+**Ce qui le bat.** Le deck n'a que trois cartes fixées : chaque liste est différente, et aucune ne s'est encore montrée. Depuis le ban, 29 joueurs seulement, aucun dans les 10 % de tête.`,
   },
   "jax-grandmaster-at-arms": {
     slug: "jax-grandmaster-at-arms",
