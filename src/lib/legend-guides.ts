@@ -103,17 +103,17 @@ Ce surplus paie le haut du deck. **[[Herald of Scales]]** baisse de 2 énergie l
   },
   "kennen-heart-of-the-tempest": {
     slug: "kennen-heart-of-the-tempest",
-    bref: `Kennen est un deck **Ordre/Chaos** de **défausse** : il joue ses cartes depuis partout sauf sa main. Depuis le ban du 23 novembre, 38 joueurs classés sur 5 tournois, 8 dans les 10 % de tête : 21,1 % de conversion contre 10,1 % pour le format, sans titre. C'est aussi un deck **difficile** : tout dépend de ce que vous remplissez, et du moment où vous le dépensez.`,
+    bref: `Kennen est un deck **Ordre/Chaos** de **défausse** : il joue ses cartes depuis partout sauf sa main. Depuis le ban du 23 novembre, 44 joueurs classés sur 6 tournois, 9 dans les 10 % de tête : 20,5 % de conversion contre 10,2 % pour le format, sans titre. C'est aussi un deck **difficile** : tout dépend de ce que vous remplissez, et du moment où vous le dépensez.`,
     gagne: `Chaque carte jouée ailleurs que depuis votre main amplifie Kennen. Désamplifiez-le et épuisez-le, et une unité gagne **Assaut 2** pour le tour. Le bonus ne vous coûte rien d'autre que d'avoir rempli votre défausse avant.
 
 La défausse sert ensuite de seconde main : **[[Fizz, Trickster]]** y reprend un sort, **[[Tail-Cloaked Matriarch]]** une unité, et **[[Lightning Rush]]** s'y rejoue grâce à Flux.`,
-    plan: `**Début de partie.** **[[Lightning Rush]]** est dans toutes les listes, en trois exemplaires : elle regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. **[[Trifarian Captain]]**, dans 82 % des listes, cherche une petite unité ou un équipement dans les quatre cartes du dessus.
+    plan: `**Début de partie.** **[[Lightning Rush]]** est dans 95 % des listes, en trois exemplaires : elle regarde trois cartes, en pioche une et envoie les deux autres dans la défausse. **[[Trifarian Captain]]**, dans 79 % des listes, cherche une petite unité ou un équipement dans les quatre cartes du dessus.
 
-**Milieu de partie.** **[[Lightning Rush]]** se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. **[[Zaun Warrens]]** et **[[Minefield]]**, dans 77 % et 68 % des listes, pèsent sur les combats : le premier défausse puis pioche à chaque conquête, le second envoie deux cartes dans la défausse. **[[Tail-Cloaked Matriarch]]**, une fois amplifiée, joue gratuitement depuis la défausse une unité de 3 énergie au plus.
+**Milieu de partie.** **[[Lightning Rush]]** se rejoue depuis la défausse grâce à Flux, et chaque carte jouée hors de la main amplifie la Légende. **[[Zaun Warrens]]** et **[[Minefield]]**, dans 70 % et 56 % des listes, pèsent sur les combats : le premier défausse puis pioche à chaque conquête, le second envoie deux cartes dans la défausse. **[[Tail-Cloaked Matriarch]]**, une fois amplifiée, joue gratuitement depuis la défausse une unité de 3 énergie au plus.
 
 **Fin de partie.** **[[Fizz, Trickster]]** rejoue un sort de la défausse en arrivant, **[[Kennen, Storm of Shuriken]]** rend un sort de la défausse rejouable après une conquête. L'Assaut 2 gratuit tranche le combat qui compte.
 
-**Ce qui le bat.** Les départs rapides. Remplir prend des tours, et tant que rien n'est joué hors de votre main, la Légende reste désamplifiée et ne donne rien. Depuis le ban, il finit troisième au Showdown de Manille et quatrième à la City Challenge de Chengdu, sans titre.`,
+**Ce qui le bat.** Les départs rapides. Remplir prend des tours, et tant que rien n'est joué hors de votre main, la Légende reste désamplifiée et ne donne rien. Depuis le ban, il finit troisième au Showdown de Manille, quatrième à la City Challenge de Chengdu et sixième à celle de Hangzhou, sans titre.`,
   },
   "master-yi-wuju-bladesman": {
     slug: "master-yi-wuju-bladesman",
@@ -129,7 +129,7 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
   },
   "diana-scorn-of-the-moon": {
     slug: "diana-scorn-of-the-moon",
-    bref: `Diana est un deck **Chaos/Esprit** de **combats gagnés à la réaction** : elle garde toujours un sort d'avance. Depuis le ban du 23 novembre, 84 joueurs classés sur 6 tournois, 11 dans les 10 % de tête (13,1 %, contre 10,1 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Diana est un deck **Chaos/Esprit** de **combats gagnés à la réaction** : elle garde toujours un sort d'avance. Depuis le ban du 23 novembre, 91 joueurs classés sur 7 tournois, 12 dans les 10 % de tête (13,2 %, contre 10,2 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
     gagne: `La Légende s'épuise en réaction et vous donne une énergie, à dépenser pendant un combat. À chaque combat, vous avez donc un sort de plus que prévu : **[[Gust]]** renvoie en main une petite unité, **[[Stupefy]]** affaiblit et pioche, **[[Eclipse]]** retire 4 Puissance.
 
 **[[Diana, Lunari]]**, dans toutes les listes, remplit la main pendant ces combats : pour une énergie, elle regarde le dessus du deck et pioche la carte si c'est un sort.`,
@@ -139,11 +139,11 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
 
 **Fin de partie.** **[[Hwei, Brooding Painter]]** pioche en se déplaçant. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse. **[[Star-Crossed]]** renvoie en main une unité de chaque camp.
 
-**Ce qui le bat.** Les adversaires qui évitent le combat : l'énergie de la Légende n'y sert pas. Depuis le ban, une deuxième place à Chengdu et une troisième à Guangzhou, sans titre : l'écart avec le format ne tient pas le test.`,
+**Ce qui le bat.** Les adversaires qui évitent le combat : l'énergie de la Légende n'y sert pas. Depuis le ban, deux deuxièmes places, à Chengdu et à Hangzhou, et une troisième à Guangzhou, sans titre : l'écart avec le format ne tient pas le test.`,
   },
   "irelia-blade-dancer": {
     slug: "irelia-blade-dancer",
-    bref: `Irelia est un deck **Calme/Ordre** de **tempo** : elle prépare ses unités pour qu'elles combattent deux fois. Depuis le ban du 23 novembre, 41 joueurs classés sur 6 tournois, 6 dans les 10 % de tête (14,6 %), et trois places du Top 8 au Showdown de Budapest, dont la deuxième. Le deck est de difficulté Moyenne à Difficile.`,
+    bref: `Irelia est un deck **Calme/Ordre** de **tempo** : elle prépare ses unités pour qu'elles combattent deux fois. Depuis le ban du 23 novembre, 42 joueurs classés sur 7 tournois, 7 dans les 10 % de tête (16,7 %), et trois places du Top 8 au Showdown de Budapest, dont la deuxième. Le deck est de difficulté Moyenne à Difficile.`,
     gagne: `Quand vous choisissez une de vos unités, la Légende peut la préparer pour une Puissance. Une unité qui a déjà attaqué ou s'est déplacée repart. Le deck est plein de sorts qui choisissent vos unités : **[[Discipline]]**, **[[Defiant Dance]]**, **[[Ride The Wind]]**.
 
 **[[Irelia, Fervent]]**, dans toutes les listes, en profite le plus : elle a Protection, et gagne +1 Puissance chaque fois qu'on la choisit ou qu'on la prépare.`,
@@ -153,7 +153,7 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
 
 **Fin de partie.** **[[Ride The Wind]]** déplace une unité et la prépare. **[[Guardian Angel]]** et **[[Boots of Swiftness]]** s'équipent sur l'unité qui porte l'attaque, et **[[Vex, Apathetic]]** étourdit ce que l'adversaire pose.
 
-**Ce qui le bat.** Chaque unité préparée coûte une Puissance : le deck manque vite de runes. Depuis le ban, 14,6 % de conversion, au-dessus de la moyenne, mais pas encore de titre.`,
+**Ce qui le bat.** Chaque unité préparée coûte une Puissance : le deck manque vite de runes. Depuis le ban, 16,7 % de conversion, au-dessus de la moyenne, mais pas encore de titre.`,
   },
   "leblanc-deceiver": {
     slug: "leblanc-deceiver",
@@ -181,7 +181,7 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "azir-emperor-of-the-sands": {
     slug: "azir-emperor-of-the-sands",
-    bref: `Azir est un deck **Calme/Ordre** d'**équipements et de jetons** : il arme une armée de Soldats des Sables. Depuis le ban du 23 novembre, 39 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (10,3 %), aucun titre. Le deck est de difficulté Moyenne.`,
+    bref: `Azir est un deck **Calme/Ordre** d'**équipements et de jetons** : il arme une armée de Soldats des Sables. Depuis le ban du 23 novembre, 43 joueurs classés sur 7 tournois, 4 dans les 10 % de tête (9,3 %), aucun titre. Le deck est de difficulté Moyenne.`,
     gagne: `Chaque tour où vous jouez un équipement, la Légende pose un Soldat des Sables de 2 Puissance pour une énergie. Vos Soldats sont Experts en armes : ils s'équipent à moindre coût. Huit cartes sont dans toutes les listes : cinq équipements, **[[Arise!]]** qui pose des Soldats, **[[Defy]]** et **[[Discipline]]**.
 
 **[[Arise!]]** pose un Soldat par équipement que vous contrôlez et en prépare deux. **[[Azir, Sovereign]]** amène tous vos jetons sur son champ de bataille quand il attaque.`,
@@ -191,7 +191,7 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
 
 **Fin de partie.** **[[Arise!]]** remplit le terrain de Soldats. **[[Azir, Sovereign]]** les amène tous au combat.
 
-**Ce qui le bat.** Sans équipement joué dans le tour, la Légende ne fait rien. Depuis le ban, 10,3 % de conversion, la moyenne du format, et une neuvième place pour meilleur résultat.`,
+**Ce qui le bat.** Sans équipement joué dans le tour, la Légende ne fait rien. Depuis le ban, 9,3 % de conversion, sous la moyenne du format, et une neuvième place pour meilleur résultat.`,
   },
   "ezreal-prodigal-explorer": {
     slug: "ezreal-prodigal-explorer",
@@ -395,7 +395,7 @@ Au bout, **[[Master Yi, Unstoppable]]** coûte 12 énergie, mais de moins en moi
   // cites viennent du comptage, pas d'une impression.
   "kaisa-daughter-of-the-void": {
     slug: "kaisa-daughter-of-the-void",
-    bref: `Kai'Sa est un deck **Furie/Esprit** de **tempo par les sorts**. Depuis le ban du 23 novembre, 85 joueurs classés sur 6 tournois, 8 dans les 10 % de tête : 9,4 % de conversion contre 10,1 % pour le format, et un titre, la City Challenge de Pékin du 29 novembre.`,
+    bref: `Kai'Sa est un deck **Furie/Esprit** de **tempo par les sorts**. Depuis le ban du 23 novembre, 95 joueurs classés sur 7 tournois, 9 dans les 10 % de tête : 9,5 % de conversion contre 10,2 % pour le format, et un titre, la City Challenge de Pékin du 29 novembre.`,
     gagne: `Sa capacité tient en une ligne : épuise-la et vous obtenez une rune, mais uniquement pour lancer un sort. Autrement dit, vous avez chaque tour un sort presque gratuit de plus que l'adversaire. Tout le deck est bâti là-dessus.
 
 Le résultat, c'est un deck qui répond à tout. **[[Falling Star]]** inflige 3 dégâts deux fois, de quoi nettoyer deux petites unités ou en abattre une grosse. **[[Hextech Ray]]** frappe à distance sur un champ de bataille. **[[Stupefy]]** affaiblit et repioche pour une énergie. Et quand vous voulez reprendre la main d'un coup, **[[Thousand-Tailed Watcher]]** arrive avec 7 de Puissance et retire 3 à toutes les unités adverses.`,
@@ -567,7 +567,7 @@ Empilés, ces effets transforment des unités quelconques en armée cohérente q
   },
   "evelynn-agonys-embrace": {
     slug: "evelynn-agonys-embrace",
-    bref: `Evelynn est un deck **Corps/Chaos** de **cartes cachées** : elle pose ses cartes face cachée, les révèle au bon moment, et pioche à chaque fois. Depuis le ban du 23 novembre, 73 joueurs classés sur 5 tournois, 11 dans les 10 % de tête (15,1 %, contre 10,1 % pour le format), et un titre : la première et la deuxième place du Showdown de Manille.`,
+    bref: `Evelynn est un deck **Corps/Chaos** de **cartes cachées** : elle pose ses cartes face cachée, les révèle au bon moment, et pioche à chaque fois. Depuis le ban du 23 novembre, 76 joueurs classés sur 6 tournois, 12 dans les 10 % de tête (15,8 %, contre 10,2 % pour le format), et un titre : la première et la deuxième place du Showdown de Manille.`,
     gagne: `Une fois par tour, quand vous jouez une carte depuis face cachée, la Légende pioche une carte. Le deck en est plein : **[[Pyke, Returned]]** et **[[Evelynn, Entrancing]]**, dans toutes les listes, **[[Gutter Guardian]]**, **[[Bedeviling Stranger]]** et **[[Edge of Night]]**. L'adversaire ne sait jamais ce qui l'attend.
 
 **[[Evelynn, Entrancing]]**, révélée pendant votre tour, attire sur son champ de bataille une unité adverse venue d'ailleurs. **[[Edge of Night]]** s'attache à une de vos unités en sortant de face cachée.`,
