@@ -105,18 +105,18 @@
     "archetype": "Duel : une grosse unité, protégée",
     "legendAbility": "Quand une de vos unités devient Puissante (5 Puissance ou plus), vous pouvez épuiser Fiora pour canaliser une rune épuisée. Grossir rapporte des ressources.",
     "gameplan": {
-      "earlyGame": "Pit Rookie, dans 79 % des listes, donne un bonus à une autre unité en arrivant. Shepherd's Heirloom, dans 86 % des listes, donne 1 XP en arrivant et s'équipe en dépensant 1 XP. First Mate prépare une autre unité.",
-      "midGame": "Fiora, Victorious, dans 79 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans toutes les listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans 93 % des listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
-      "lateGame": "Rengar, Trophy Hunter, dans 71 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Mordekaiser, Dominating, dans 71 % aussi, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque.",
+      "earlyGame": "Pit Rookie, dans 75 % des listes, donne un bonus à une autre unité en arrivant. Shepherd's Heirloom, dans 88 % des listes, donne 1 XP en arrivant et s'équipe en dépensant 1 XP. First Mate prépare une autre unité.",
+      "midGame": "Fiora, Victorious, dans 81 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Punch First, dans 94 % des listes, la rend Puissante pour une énergie, et la Légende canalise une rune au passage. Riposte, dans 94 % des listes, contre un sort et donne à votre unité autant de Puissance que le coût du sort.",
+      "lateGame": "Rengar, Trophy Hunter, dans 69 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Mordekaiser, Dominating, dans 63 %, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque.",
       "winCondition": "Rendre une unité Puissante, la protéger, et gagner ses combats un par un."
     },
     "strengths": [
-      "Punch First et Rampage dans toutes les listes, Riposte dans 93 %",
+      "Rampage dans toutes les listes, Punch First et Riposte dans 94 %",
       "Chaque unité qui devient Puissante rapporte une rune",
       "Deuxième à la City Challenge de Shanghai, septième à celle de Guangzhou"
     ],
     "weaknesses": [
-      "Depuis le ban, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
+      "Depuis le ban, 19 joueurs classés sur 6 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
     ]
   },
   "draven-glorious-executioner.json": {
@@ -221,17 +221,17 @@
     "archetype": "Sorts en chaîne, pioche conditionnelle",
     "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
     "gameplan": {
-      "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 91 % des listes, fait défausser une carte au joueur de votre choix.",
-      "midGame": "Wages of Pain, dans toutes les listes, et Deadly Flourish, dans 91 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
-      "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 82 % des listes, inflige 6 dégâts à deux unités.",
+      "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 89 % des listes, fait défausser une carte au joueur de votre choix.",
+      "midGame": "Wages of Pain, dans toutes les listes, et Deadly Flourish, dans 89 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
+      "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 83 % des listes, inflige 6 dégâts à deux unités.",
       "winCondition": "Répondre deux fois par tour pour piocher, et ne rien laisser en face."
     },
     "strengths": [
-      "Onze cartes dans au moins 91 % des listes : la liste est fixée",
+      "Neuf cartes dans au moins 89 % des listes : la liste est fixée",
       "Beaucoup de sorts à une énergie : la Légende pioche presque chaque tour"
     ],
     "weaknesses": [
-      "Depuis le ban, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Shanghai"
+      "Depuis le ban, 18 joueurs classés sur 7 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-septième, à la City Challenge de Hangzhou"
     ]
   },
   "ornn-fire-below-the-mountain.json": {
@@ -276,16 +276,16 @@
     "archetype": "Contrôle d'un seul champ de bataille",
     "legendAbility": "Quand vous ou un allié contrôlez un champ de bataille, épuisez Vex pour piocher. Tenir rapporte une carte par tour.",
     "gameplan": {
-      "earlyGame": "Bedeviling Stranger, Steel Paws et Tornado Warrior sont dans au moins 92 % des listes. Steel Paws ne coûte qu'une énergie, et gagne +7 Puissance une fois amplifiée. Scuttle Crab, dans 56 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Defy et Discipline gardent la réponse ouverte.",
-      "midGame": "Vex, Apathetic, dans toutes les listes, étourdit chaque unité que l'adversaire pose tant qu'elle est sur un champ de bataille, et l'empêche de la déplacer. Tornado Warrior, joué depuis face cachée, amplifie une carte de son champ de bataille jusqu'à la fin du tour : sur Steel Paws, c'est +7 Puissance. Evelynn, Entrancing et Pyke, Returned, dans 68 % et 62 % des listes, attendent face cachée.",
-      "lateGame": "Astral Heron, dans 89 % des listes, baisse le coût de la deuxième carte du tour quand il est sur un champ de bataille. Back Off, dans 83 % des listes, étourdit un attaquant, pendant que la Légende pioche à chaque tour tenu.",
+      "earlyGame": "Bedeviling Stranger est dans 98 % des listes, Tornado Warrior et Steel Paws dans 89 % et 88 %. Steel Paws ne coûte qu'une énergie, et gagne +7 Puissance une fois amplifiée. Scuttle Crab, dans 55 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Defy et Discipline gardent la réponse ouverte.",
+      "midGame": "Vex, Apathetic, dans toutes les listes, étourdit chaque unité que l'adversaire pose tant qu'elle est sur un champ de bataille, et l'empêche de la déplacer. Tornado Warrior, joué depuis face cachée, amplifie une carte de son champ de bataille jusqu'à la fin du tour : sur Steel Paws, c'est +7 Puissance. Evelynn, Entrancing et Pyke, Returned, dans 69 % et 58 % des listes, attendent face cachée.",
+      "lateGame": "Astral Heron, dans 88 % des listes, baisse le coût de la deuxième carte du tour quand il est sur un champ de bataille. Back Off, dans 79 % des listes, étourdit un attaquant, pendant que la Légende pioche à chaque tour tenu.",
       "winCondition": "Tenir un champ de bataille, piocher chaque tour, et laisser l'adversaire s'user dessus."
     },
     "strengths": [
-      "La Légende la plus jouée depuis le ban : 95 joueurs classés sur 6 tournois, 15 dans les 10 % de tête, soit 15,8 % de conversion contre 10,1 % pour le format",
+      "La Légende la plus jouée depuis le ban : 105 joueurs classés sur 7 tournois, 15 dans les 10 % de tête, soit 14,3 % de conversion contre 10,2 % pour le format",
       "Deuxième aux City Challenge de Pékin et de Guangzhou, troisième à Pékin et à Chengdu",
-      "Neuf cartes dans au moins 91 % des listes : Defy, Switcheroo, Bedeviling Stranger, Boots of Swiftness, Discipline, Steel Paws, Tornado Warrior, Rebuke et Star-Crossed",
-      "Startipped Peak dans 61 % des listes : tenir ce terrain canalise une rune épuisée"
+      "Cinq cartes dans au moins 92 % des listes : Defy, Switcheroo, Bedeviling Stranger, Boots of Swiftness et Discipline",
+      "Startipped Peak dans 67 % des listes : tenir ce terrain canalise une rune épuisée"
     ],
     "weaknesses": [
       "Aucun titre depuis le ban, malgré ses places dans les Top 8",
@@ -508,18 +508,18 @@
     "archetype": "Unité sauvée par son bonus",
     "legendAbility": "Si une de vos unités améliorée devait mourir, payez une Puissance, épuisez Sett et dépensez le bonus pour la soigner et la rappeler à la base. Sett se prépare aussi quand vous conquérez.",
     "gameplan": {
-      "earlyGame": "Pit Rookie, dans toutes les listes, donne un bonus à une autre unité en arrivant. Pillaged Armory, dans toutes les listes, en donne un à son arrivée puis à chaque conquête. Irresistible Faefolk, dans 85 % des listes, attire une unité adverse là où il se déplace.",
+      "earlyGame": "Pit Rookie, dans toutes les listes, donne un bonus à une autre unité en arrivant. Pillaged Armory, dans toutes les listes, en donne un à son arrivée puis à chaque conquête. Irresistible Faefolk, dans 92 % des listes, attire une unité adverse là où il se déplace.",
       "midGame": "Showstopper, dans toutes les listes, donne un bonus à une unité de votre base et l'envoie sur un champ de bataille, pour une énergie. Sett, Kingpin, dans toutes les listes, a Tank et gagne +1 Puissance par unité alliée avec un bonus à ses côtés. Une unité avec un bonus qui devait mourir revient à la base grâce à la Légende.",
-      "lateGame": "Call to Glory, dans toutes les listes, donne +3 Puissance, sans rien coûter si vous dépensez un bonus. Fiora, Victorious, dans 85 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Vi, Peacekeeper, dans 92 % des listes, étourdit une unité adverse quand elle attaque.",
+      "lateGame": "Call to Glory, dans toutes les listes, donne +3 Puissance, sans rien coûter si vous dépensez un bonus. Fiora, Victorious, dans 88 % des listes, a Protection, Gank et Bouclier tant qu'elle est Puissante. Vi, Peacekeeper, dans 92 % des listes, étourdit une unité adverse quand elle attaque.",
       "winCondition": "Donner des bonus partout, et ne perdre aucune unité qui en porte un."
     },
     "strengths": [
-      "Depuis le ban, 21 joueurs classés sur 6 tournois, 5 dans les 10 % de tête : 23,8 % de conversion contre 10,1 % pour le format",
-      "Quatrième à la City Challenge de Shanghai",
-      "Huit cartes dans au moins 92 % des listes, dont Pillaged Armory, Showstopper et Call to Glory dans toutes"
+      "Depuis le ban, 25 joueurs classés sur 7 tournois, 6 dans les 10 % de tête : 24,0 % de conversion contre 10,2 % pour le format, un écart qui tient le test (p = 0,036)",
+      "Quatrième à la City Challenge de Shanghai, septième à celle de Hangzhou",
+      "Neuf cartes dans au moins 92 % des listes, dont Pillaged Armory, Showstopper et Call to Glory dans toutes"
     ],
     "weaknesses": [
-      "21 joueurs seulement : trop peu pour conclure, malgré la conversion",
+      "25 joueurs seulement : l'écart tient le test, mais sur peu de monde",
       "Aucun titre depuis le ban"
     ]
   },
@@ -697,17 +697,17 @@
     "archetype": "Jetons Recrue et sorts moins chers",
     "legendAbility": "Pour jouer un sort, vous pouvez en plus épuiser Seraphine et trois de vos unités : le sort coûte alors 2 énergie de moins.",
     "gameplan": {
-      "earlyGame": "Concert Poster, dans 89 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans toutes les listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
-      "midGame": "Avec trois unités à épuiser, la Légende baisse de 2 énergie le coût d'un sort. Seraphine, Not Alone, dans 58 % des listes, pose une Recrue quand elle arrive et chaque fois qu'elle s'épuise. Seraphine, Inspiring pioche une carte, une fois par tour, quand vous épuisez trois unités ou plus en même temps. Bellows Breath inflige 1 à trois unités au même endroit.",
-      "lateGame": "Vanguard Armory, dans 74 % des listes, pose trois jetons Recrue chaque fois qu'on l'épuise. Raucous Anthem prépare toutes vos unités et leur donne +3 Puissance pour le tour. Imperial Decree, dans 95 % des listes, tue toute unité qui subit des dégâts ce tour-là.",
+      "earlyGame": "Concert Poster, dans 88 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans 94 % des listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
+      "midGame": "Avec trois unités à épuiser, la Légende baisse de 2 énergie le coût d'un sort. Seraphine, Not Alone, dans 38 % des listes, pose une Recrue quand elle arrive et chaque fois qu'elle s'épuise. Seraphine, Inspiring pioche une carte, une fois par tour, quand vous épuisez trois unités ou plus en même temps. Bellows Breath inflige 1 à trois unités au même endroit.",
+      "lateGame": "Vanguard Armory, dans 76 % des listes, pose trois jetons Recrue chaque fois qu'on l'épuise. Raucous Anthem prépare toutes vos unités et leur donne +3 Puissance pour le tour. Imperial Decree, dans 97 % des listes, tue toute unité qui subit des dégâts ce tour-là.",
       "winCondition": "Remplir le terrain de jetons, et s'en servir pour payer ses sorts moins cher."
     },
     "strengths": [
-      "Encore dans toutes les listes, Imperial Decree dans 95 %, Concert Poster dans 89 %",
+      "Imperial Decree dans 97 % des listes, Encore dans 94 %, Concert Poster dans 88 %",
       "Imperial Decree et Hidden Blade retirent des unités adverses"
     ],
     "weaknesses": [
-      "Depuis le ban, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une soixante-huitième, à la City Challenge de Shanghai",
+      "Depuis le ban, 34 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une trente-neuvième, à la City Challenge de Hangzhou",
       "Deux cartes seulement au-dessus de 90 % : personne n'a encore fixé la liste"
     ]
   },
@@ -735,17 +735,17 @@
     "archetype": "Équipements posés sur les champs de bataille, bonus de combat",
     "legendAbility": "Quand vous jouez un équipement qui se pose sur un champ de bataille, vous pouvez épuiser Jarvan IV et payer une Puissance pour déplacer une de vos unités sur ce champ de bataille.",
     "gameplan": {
-      "earlyGame": "Pillaged Armory, dans toutes les listes, se pose sur un champ de bataille pour une énergie et donne un bonus à une de vos unités, à son arrivée puis à chaque conquête. Concert Poster, dans 92 % des listes, y pose un jeton Recrue de la même façon. Demacian Standard, dans toutes les listes, donne +2 Puissance à une unité qui attaque là où il est posé.",
-      "midGame": "Jarvan IV, Martial Paragon, dans 92 % des listes, permet de jouer ces équipements en Action, et canalise une rune épuisée quand il conquiert un champ de bataille où l'un d'eux se trouve. Avec la Légende, chaque équipement posé amène une unité au combat. Punch First donne +5 Puissance pour une énergie.",
-      "lateGame": "Rengar, Trophy Hunter, dans 92 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Skystrike Squadron, dans 92 % aussi, a Protection et coûte 2 énergie de moins si vous reprenez un équipement en main. Call to Glory donne +3 Puissance en réaction, sans rien coûter si vous dépensez un bonus.",
+      "earlyGame": "Pillaged Armory, dans toutes les listes, se pose sur un champ de bataille pour une énergie et donne un bonus à une de vos unités, à son arrivée puis à chaque conquête. Concert Poster, dans 87 % des listes, y pose un jeton Recrue de la même façon. Demacian Standard, dans toutes les listes, donne +2 Puissance à une unité qui attaque là où il est posé.",
+      "midGame": "Jarvan IV, Martial Paragon, dans 87 % des listes, permet de jouer ces équipements en Action, et canalise une rune épuisée quand il conquiert un champ de bataille où l'un d'eux se trouve. Avec la Légende, chaque équipement posé amène une unité au combat. Punch First donne +5 Puissance pour une énergie.",
+      "lateGame": "Rengar, Trophy Hunter, dans 96 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Skystrike Squadron, dans 83 % des listes, a Protection et coûte 2 énergie de moins si vous reprenez un équipement en main. Call to Glory donne +3 Puissance en réaction, sans rien coûter si vous dépensez un bonus.",
       "winCondition": "Poser un équipement là où l'on veut combattre, y amener une unité, et gagner le combat avec les bonus."
     },
     "strengths": [
-      "Huit cartes dans au moins 92 % des listes, dont Demacian Standard, Pillaged Armory et Punch First dans toutes",
+      "Cinq cartes dans au moins 96 % des listes, dont Demacian Standard, Pillaged Armory et Punch First dans toutes",
       "Punch First, Call to Glory et Demacian Standard donnent de la Puissance en combat, Rampage force un combat"
     ],
     "weaknesses": [
-      "Depuis le ban, 21 joueurs classés sur 6 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une dix-huitième, à la City Challenge de Shanghai",
+      "Depuis le ban, 23 joueurs classés sur 7 tournois, aucun dans les 10 % de tête, aucun titre. Sa meilleure place est une dix-huitième, à la City Challenge de Shanghai",
       "La Légende ne sert que si l'on joue un équipement qui se pose sur un champ de bataille"
     ]
   },
@@ -791,17 +791,17 @@
     "archetype": "Grosses unités équipées, conquêtes en série",
     "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
     "gameplan": {
-      "earlyGame": "Trifarian Captain, dans toutes les listes, va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans toutes les listes, a Dégainer.",
+      "earlyGame": "Trifarian Captain, dans 91 % des listes, va chercher une unité ou un équipement dans les quatre cartes du dessus. Gem Jammer donne Gank à une unité pour le tour. Long Sword, dans toutes les listes, a Dégainer.",
       "midGame": "Hextech Gauntlets, dans toutes les listes, s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie : sur une grosse unité, il ne coûte presque rien. Vi, Peacekeeper, dans toutes les listes, arrive en Embuscade et étourdit une unité adverse quand elle attaque. Cleave donne Assaut 3 pour une énergie.",
       "lateGame": "Une conquête qui laisse 3 dégâts en excès prépare une unité grâce à la Légende, de quoi attaquer de nouveau. Deathgrip tue une de vos unités pour donner sa Puissance à une autre, et pioche une carte.",
       "winCondition": "Gagner les combats avec de la marge, et enchaîner les conquêtes."
     },
     "strengths": [
-      "Huit cartes dans au moins 92 % des listes, dont Hextech Gauntlets et Long Sword dans toutes",
-      "Vi, Peacekeeper et Kai'Sa, Survivor dans toutes les listes"
+      "Six cartes dans au moins 91 % des listes, dont Hextech Gauntlets et Long Sword dans toutes",
+      "Vi, Peacekeeper dans toutes les listes, Kai'Sa, Survivor dans 91 %"
     ],
     "weaknesses": [
-      "Depuis le ban, 23 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
+      "Depuis le ban, 24 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
       "La Légende ne sert que sur une conquête avec au moins 3 dégâts en excès"
     ]
   },
@@ -847,16 +847,16 @@
     "legendAbility": "Quand vous conquérez ou tenez un champ de bataille, vous pouvez épuiser Ivern pour le remplacer par un jeton de champ de bataille Brush.",
     "gameplan": {
       "earlyGame": "Stalwart Poro, Mutated Mouser, Trusty Ramhound et Defy, dans toutes les listes, tiennent le terrain dès les premiers tours. Mutated Mouser a Bouclier 2 et Tank. Frisky Hunter pose un Oiseau de 1 Puissance à Protection en arrivant.",
-      "midGame": "Ivern, Nurturer, dans toutes les listes, regarde les trois cartes du dessus quand il arrive ou tient, et va y chercher une unité ; si c'est un Oiseau, un Chat, un Chien ou un Poro, il donne en plus un bonus à une de vos unités. Iridescent Avian, dans 90 % des listes, donne un bonus à une unité chaque tour. Back Off étourdit une unité, et pioche si vous le jouez depuis la main.",
-      "lateGame": "Daisy!, dans 80 % des listes, coûte une énergie de moins par famille réunie parmi vos unités, et arrive préparée. Raucous Anthem, dans toutes les listes, prépare vos unités et leur donne +3 Puissance pour le tour.",
+      "midGame": "Ivern, Nurturer, dans toutes les listes, regarde les trois cartes du dessus quand il arrive ou tient, et va y chercher une unité ; si c'est un Oiseau, un Chat, un Chien ou un Poro, il donne en plus un bonus à une de vos unités. Iridescent Avian, dans 85 % des listes, donne un bonus à une unité chaque tour. Back Off étourdit une unité, et pioche si vous le jouez depuis la main.",
+      "lateGame": "Daisy!, dans 90 % des listes, coûte une énergie de moins par famille réunie parmi vos unités, et arrive préparée. Raucous Anthem, dans toutes les listes, prépare vos unités et leur donne +3 Puissance pour le tour.",
       "winCondition": "Réunir les familles d'animaux pour rendre Daisy! bon marché, et tenir le terrain avec des unités à Bouclier."
     },
     "strengths": [
-      "Sept cartes dans au moins 90 % des listes : la liste est fixée",
+      "Six cartes dans au moins 90 % des listes : la liste est fixée",
       "Beaucoup d'unités à deux énergie qui défendent bien : Mutated Mouser, Stalwart Poro, Trusty Ramhound"
     ],
     "weaknesses": [
-      "Depuis le ban, 19 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure",
+      "Depuis le ban, 20 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre : trop peu pour conclure",
       "Réunir les quatre familles demande des unités précises, et du temps"
     ]
   },

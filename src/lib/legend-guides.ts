@@ -195,7 +195,7 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "ezreal-prodigal-explorer": {
     slug: "ezreal-prodigal-explorer",
-    bref: `Ezreal est un deck **Chaos/Esprit** de **sorts en chaîne** : chaque tour où il répond deux fois, il pioche. Depuis le ban du 23 novembre, 16 joueurs classés sur 6 tournois, 1 dans les 10 % de tête, aucun titre. Le deck est Très Difficile à piloter.`,
+    bref: `Ezreal est un deck **Chaos/Esprit** de **sorts en chaîne** : chaque tour où il répond deux fois, il pioche. Depuis le ban du 23 novembre, 18 joueurs classés sur 7 tournois, 1 dans les 10 % de tête, aucun titre. Le deck est Très Difficile à piloter.`,
     gagne: `La Légende pioche une carte si vous avez choisi deux fois des unités ou des équipements adverses dans le tour. Le deck est fait pour ça : **[[Bellows Breath]]**, **[[Stupefy]]** et **[[Gust]]**, dans toutes les listes, coûtent une énergie et visent l'adversaire.
 
 **[[Ezreal, Prodigy]]** remplit la main en arrivant, **[[Wages of Pain]]** et **[[Deadly Flourish]]** retirent une unité et laissent de l'or.`,
@@ -205,31 +205,31 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
 
 **Fin de partie.** **[[Thousand-Tailed Watcher]]** affaiblit tout le terrain adverse. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse. **[[Singularity]]** inflige 6 dégâts à deux unités.
 
-**Ce qui le bat.** Un adversaire qui pose peu d'unités : sans cibles, la Légende ne pioche pas. Depuis le ban, 16 joueurs seulement, trop peu pour juger.`,
+**Ce qui le bat.** Un adversaire qui pose peu d'unités : sans cibles, la Légende ne pioche pas. Depuis le ban, 18 joueurs seulement, trop peu pour juger.`,
   },
   "fiora-grand-duelist": {
     slug: "fiora-grand-duelist",
-    bref: `Fiora est un deck **Ordre/Corps** de **duel** : une grosse unité, protégée, qui gagne ses combats un par un. Depuis le ban du 23 novembre, 17 joueurs classés sur 5 tournois, 2 dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Quand une de vos unités atteint 5 Puissance, la Légende canalise une rune épuisée. **[[Punch First]]** et **[[Rampage]]** y suffisent en un sort. **[[Fiora, Victorious]]**, dans 79 % des listes, en tire le plus : tant qu'elle est Puissante, elle a Protection, Gank et Bouclier.
+    bref: `Fiora est un deck **Ordre/Corps** de **duel** : une grosse unité, protégée, qui gagne ses combats un par un. Depuis le ban du 23 novembre, 19 joueurs classés sur 6 tournois, 2 dans les 10 % de tête, aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Quand une de vos unités atteint 5 Puissance, la Légende canalise une rune épuisée. **[[Punch First]]** et **[[Rampage]]** y suffisent en un sort. **[[Fiora, Victorious]]**, dans 81 % des listes, en tire le plus : tant qu'elle est Puissante, elle a Protection, Gank et Bouclier.
 
-**[[Riposte]]**, dans 93 % des listes, protège l'ensemble : elle contre un sort adverse et donne à votre unité autant de Puissance que le coût de ce sort.`,
+**[[Riposte]]**, dans 94 % des listes, protège l'ensemble : elle contre un sort adverse et donne à votre unité autant de Puissance que le coût de ce sort.`,
     plan: `**Début de partie.** **[[Pit Rookie]]** et **[[Shepherd's Heirloom]]** donnent les premiers bonus. **[[First Mate]]** prépare une autre unité.
 
 **Milieu de partie.** **[[Punch First]]** rend **[[Fiora, Victorious]]** Puissante pour une énergie. **[[Riposte]]** répond au sort qui devait l'abattre.
 
 **Fin de partie.** **[[Mordekaiser, Dominating]]** tue une unité ou un équipement en arrivant. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
 
-**Ce qui le bat.** Tout repose sur peu d'unités : un retrait au bon moment coûte cher. Depuis le ban, 17 joueurs seulement, avec une deuxième place à Shanghai pour meilleur résultat : trop peu pour juger.`,
+**Ce qui le bat.** Tout repose sur peu d'unités : un retrait au bon moment coûte cher. Depuis le ban, 19 joueurs seulement, avec une deuxième place à Shanghai pour meilleur résultat : trop peu pour juger.`,
   },
   "vex-gloomist": {
     slug: "vex-gloomist",
-    bref: `Vex est un deck **Calme/Chaos** de **contrôle défensif** bâti sur les cartes cachées et l'attrition. Depuis le ban du 23 novembre, c'est la Légende la plus jouée : 95 joueurs classés sur 6 tournois, 15 dans les 10 % de tête, soit 15,8 % de conversion contre 10,1 % pour le format, sans titre. C'est un deck **difficile** à piloter, pour qui aime frustrer l'adversaire.`,
+    bref: `Vex est un deck **Calme/Chaos** de **contrôle défensif** bâti sur les cartes cachées et l'attrition. Depuis le ban du 23 novembre, c'est la Légende la plus jouée : 105 joueurs classés sur 7 tournois, 15 dans les 10 % de tête, soit 14,3 % de conversion contre 10,2 % pour le format, sans titre. C'est un deck **difficile** à piloter, pour qui aime frustrer l'adversaire.`,
     gagne: `Le principe, c'est l'incertitude. **[[Tornado Warrior]]**, **[[Evelynn, Entrancing]]** et **[[Edge of Night]]** se posent face cachée et se révèlent au moment où ça fait le plus mal. L'adversaire ne sait jamais ce que vous tenez, donc il attaque mal. Révélé, **[[Tornado Warrior]]** amplifie une carte de son champ de bataille : sur **[[Steel Paws]]**, c'est +7 Puissance pour le tour. Autour, **[[Defy]]** contre les sorts de 4 énergie ou moins et **[[Discipline]]** donne +2 Puissance à une unité en plein combat, en vous faisant piocher. La Légende pioche en plus à chaque champ de bataille tenu.`,
-    plan: `**Début de partie.** Posez **[[Steel Paws]]**, une unité à 1 énergie, et vos unités clés sur un champ de bataille, et gardez-les en vie. **[[Scuttle Crab]]**, dans 56 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Chaque tour tenu fait piocher la Légende.
+    plan: `**Début de partie.** Posez **[[Steel Paws]]**, une unité à 1 énergie, et vos unités clés sur un champ de bataille, et gardez-les en vie. **[[Scuttle Crab]]**, dans 55 % des listes, pioche en arrivant et peut tenir malgré ses 0 Puissance. Chaque tour tenu fait piocher la Légende.
 
 **Milieu de partie.** Posez vos cartes face cachée et protégez vos positions avec vos réactions Calme. **[[Vex, Apathetic]]** étourdit les unités que l'adversaire pose tant qu'elle est sur un champ de bataille, et **[[Bedeviling Stranger]]** renvoie une unité adverse en main quand le champ de bataille compte 4 unités ou plus.
 
-**Fin de partie.** **[[Astral Heron]]**, dans 89 % des listes, fait baisser le coût de votre deuxième carte du tour, et **[[Back Off]]** étourdit un attaquant. L'adversaire s'use sur vos défenses, et vous gardez l'initiative tant que votre position tient.`,
+**Fin de partie.** **[[Astral Heron]]**, dans 88 % des listes, fait baisser le coût de votre deuxième carte du tour, et **[[Back Off]]** étourdit un attaquant. L'adversaire s'use sur vos défenses, et vous gardez l'initiative tant que votre position tient.`,
   },
   "viktor-herald-of-the-arcane": {
     slug: "viktor-herald-of-the-arcane",
@@ -295,7 +295,7 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "sett-the-boss": {
     slug: "sett-the-boss",
-    bref: `Sett est un deck **Corps/Ordre** de **bonus** : chaque unité qui en porte un se défend mieux, et la Légende la sauve si elle devait mourir. Depuis le ban du 23 novembre, 21 joueurs classés sur 6 tournois, 5 dans les 10 % de tête (23,8 %, contre 10,1 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Sett est un deck **Corps/Ordre** de **bonus** : chaque unité qui en porte un se défend mieux, et la Légende la sauve si elle devait mourir. Depuis le ban du 23 novembre, 25 joueurs classés sur 7 tournois, 6 dans les 10 % de tête (24,0 %, contre 10,2 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
     gagne: `Si une de vos unités avec un bonus devait mourir, la Légende dépense ce bonus pour la soigner et la ramener à la base, pour une Puissance. Le deck en donne partout : **[[Pit Rookie]]**, **[[Pillaged Armory]]**, **[[Showstopper]]**.
 
 **[[Sett, Kingpin]]**, dans toutes les listes, a Tank et gagne +1 Puissance par unité alliée avec un bonus à ses côtés. **[[Call to Glory]]** donne +3 Puissance, sans rien coûter si vous dépensez un bonus.`,
@@ -305,7 +305,7 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
 
 **Fin de partie.** **[[Fiora, Victorious]]**, Puissante, a Protection, Gank et Bouclier. **[[Vi, Peacekeeper]]** étourdit une unité adverse quand elle attaque. **[[Call to Glory]]** et **[[Punch First]]** gagnent les combats serrés.
 
-**Ce qui le bat.** Depuis le ban, 21 joueurs seulement : la conversion de 23,8 % est belle, mais trop fragile pour conclure. Le deck n'a pas de titre, sa meilleure place est une quatrième, à Shanghai.`,
+**Ce qui le bat.** Depuis le ban, 25 joueurs seulement : la conversion de 24,0 % tient le test, mais sur peu de monde. Le deck n'a pas de titre, sa meilleure place est une quatrième, à Shanghai.`,
   },
   "ahri-nine-tailed-fox": {
     slug: "ahri-nine-tailed-fox",
@@ -581,31 +581,31 @@ Empilés, ces effets transforment des unités quelconques en armée cohérente q
   },
   "ivern-green-father": {
     slug: "ivern-green-father",
-    bref: `Ivern est un deck **Calme/Ordre** d'**unités défensives** et de familles d'animaux : Oiseaux, Chats, Chiens et Poros. Depuis le ban du 23 novembre, 19 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    bref: `Ivern est un deck **Calme/Ordre** d'**unités défensives** et de familles d'animaux : Oiseaux, Chats, Chiens et Poros. Depuis le ban du 23 novembre, 20 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre.`,
     gagne: `Le deck tient le terrain avec des unités bon marché qui défendent bien : **[[Mutated Mouser]]** a Bouclier 2 et Tank, **[[Stalwart Poro]]** a Bouclier. Quand vous conquérez ou tenez un champ de bataille, la Légende peut le remplacer par un jeton Brush.
 
-Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moins par famille réunie parmi vos unités et arrive préparée, et **[[Friendship]]** donne +1 Puissance par famille.`,
+Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moins par famille réunie parmi vos unités et arrive préparée.`,
     plan: `**Début de partie.** **[[Stalwart Poro]]**, **[[Mutated Mouser]]** et **[[Trusty Ramhound]]** se posent pour deux énergie. **[[Defy]]** contre le premier sort qui compte.
 
 **Milieu de partie.** **[[Ivern, Nurturer]]** va chercher une unité dans le deck à chaque arrivée ou champ de bataille tenu. **[[Iridescent Avian]]** donne un bonus chaque tour.
 
 **Fin de partie.** **[[Daisy!]]** arrive à prix réduit. **[[Raucous Anthem]]** prépare toutes vos unités et leur donne +3 Puissance.
 
-**Ce qui le bat.** Les decks qui frappent fort avant que les familles soient réunies. Depuis le ban, 19 joueurs seulement : trop peu pour juger.`,
+**Ce qui le bat.** Les decks qui frappent fort avant que les familles soient réunies. Depuis le ban, 20 joueurs seulement : trop peu pour juger.`,
   },
   "jarvan-iv-exemplar-of-demacia": {
     slug: "jarvan-iv-exemplar-of-demacia",
-    bref: `Jarvan IV est un deck **Corps/Ordre** d'**équipements posés sur les champs de bataille** : il choisit où se battre, y amène ses unités et gagne le combat avec ses bonus. Depuis le ban du 23 novembre, 21 joueurs classés sur 6 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    bref: `Jarvan IV est un deck **Corps/Ordre** d'**équipements posés sur les champs de bataille** : il choisit où se battre, y amène ses unités et gagne le combat avec ses bonus. Depuis le ban du 23 novembre, 23 joueurs classés sur 7 tournois, aucun dans les 10 % de tête, aucun titre.`,
     gagne: `Quand vous jouez un équipement qui se pose sur un champ de bataille, la Légende y déplace une de vos unités pour une Puissance. **[[Pillaged Armory]]** et **[[Demacian Standard]]**, dans toutes les listes, se posent ainsi : le premier donne un bonus à votre unité, le second +2 Puissance à celle qui attaque là.
 
-**[[Jarvan IV, Martial Paragon]]**, dans 92 % des listes, permet de les jouer en Action, pendant un combat, et canalise une rune quand il conquiert un champ de bataille où l'un d'eux se trouve.`,
+**[[Jarvan IV, Martial Paragon]]**, dans 87 % des listes, permet de les jouer en Action, pendant un combat, et canalise une rune quand il conquiert un champ de bataille où l'un d'eux se trouve.`,
     plan: `**Début de partie.** **[[Pillaged Armory]]** et **[[Concert Poster]]** se posent pour une énergie sur le champ de bataille visé. **[[Trifarian Captain]]** cherche une petite unité ou un équipement.
 
 **Milieu de partie.** **[[Jarvan IV, Martial Paragon]]** arrive, et chaque équipement posé amène une unité au combat. **[[Punch First]]** et **[[Rampage]]** font gagner les combats serrés.
 
 **Fin de partie.** **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé par l'adversaire. **[[Call to Glory]]** donne +3 Puissance en réaction, gratuitement si vous dépensez un bonus.
 
-**Ce qui le bat.** Un adversaire qui tient les champs de bataille fait tomber les équipements posés. Depuis le ban, 21 joueurs seulement et aucun dans les 10 % de tête : la liste ne s'est pas encore montrée.`,
+**Ce qui le bat.** Un adversaire qui tient les champs de bataille fait tomber les équipements posés. Depuis le ban, 23 joueurs seulement et aucun dans les 10 % de tête : la liste ne s'est pas encore montrée.`,
   },
   "orianna-lady-of-clockwork": {
     slug: "orianna-lady-of-clockwork",
@@ -679,30 +679,30 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
   },
   "seraphine-starry-eyed-songstress": {
     slug: "seraphine-starry-eyed-songstress",
-    bref: `Seraphine est un deck **Esprit/Ordre** de **jetons Recrue** : elle remplit le terrain de petites unités et s'en sert pour payer ses sorts moins cher. Depuis le ban du 23 novembre, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
-    gagne: `Pour jouer un sort, vous pouvez épuiser la Légende et trois de vos unités : le sort coûte 2 énergie de moins. Les jetons Recrue servent à ça. **[[Concert Poster]]** en pose un à son arrivée puis à chaque conquête, **[[Encore]]**, dans toutes les listes, en pose deux parmi ses quatre effets, **[[Vanguard Armory]]** en pose trois chaque fois qu'on l'épuise.
+    bref: `Seraphine est un deck **Esprit/Ordre** de **jetons Recrue** : elle remplit le terrain de petites unités et s'en sert pour payer ses sorts moins cher. Depuis le ban du 23 novembre, 34 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour jouer un sort, vous pouvez épuiser la Légende et trois de vos unités : le sort coûte 2 énergie de moins. Les jetons Recrue servent à ça. **[[Concert Poster]]** en pose un à son arrivée puis à chaque conquête, **[[Encore]]**, dans 94 % des listes, en pose deux parmi ses quatre effets, **[[Vanguard Armory]]** en pose trois chaque fois qu'on l'épuise.
 
-**[[Imperial Decree]]**, dans 95 % des listes, tue toute unité qui subit des dégâts ce tour-là : avec **[[Bellows Breath]]**, c'est un terrain adverse vidé.`,
+**[[Imperial Decree]]**, dans 97 % des listes, tue toute unité qui subit des dégâts ce tour-là : avec **[[Bellows Breath]]**, c'est un terrain adverse vidé.`,
     plan: `**Début de partie.** **[[Concert Poster]]** et **[[Encore]]** posent les premiers jetons. **[[Bellows Breath]]** inflige 1 à trois unités au même endroit.
 
 **Milieu de partie.** La Légende rend vos sorts moins chers. **[[Seraphine, Not Alone]]** pose une Recrue à son arrivée et chaque fois qu'elle s'épuise. **[[Hidden Blade]]** tue une unité adverse.
 
 **Fin de partie.** **[[Vanguard Armory]]** remplit le terrain. **[[Raucous Anthem]]** prépare toutes vos unités et leur donne +3 Puissance.
 
-**Ce qui le bat.** Depuis le ban, aucun des 32 joueurs n'a fini dans les 10 % de tête, et seules deux cartes sont dans plus de 90 % des listes : personne n'a encore trouvé la bonne version.`,
+**Ce qui le bat.** Depuis le ban, aucun des 34 joueurs n'a fini dans les 10 % de tête, et seules deux cartes sont dans plus de 90 % des listes : personne n'a encore trouvé la bonne version.`,
   },
   "vi-piltover-enforcer": {
     slug: "vi-piltover-enforcer",
-    bref: `Vi est un deck **Furie/Ordre** de **grosses unités équipées** : elle gagne ses combats avec de la marge et enchaîne les conquêtes. Depuis le ban du 23 novembre, 23 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    bref: `Vi est un deck **Furie/Ordre** de **grosses unités équipées** : elle gagne ses combats avec de la marge et enchaîne les conquêtes. Depuis le ban du 23 novembre, 24 joueurs classés sur 5 tournois, aucun dans les 10 % de tête, aucun titre.`,
     gagne: `Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, la Légende prépare une unité : elle peut attaquer de nouveau. **[[Hextech Gauntlets]]**, dans toutes les listes, donne cette marge : il s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie, et ne coûte presque rien sur une grosse unité.
 
-**[[Vi, Peacekeeper]]** et **[[Kai'Sa, Survivor]]** sont dans toutes les listes : la première étourdit une unité adverse en attaquant, la seconde pioche à chaque conquête.`,
+**[[Vi, Peacekeeper]]** est dans toutes les listes, **[[Kai'Sa, Survivor]]** dans 91 % : la première étourdit une unité adverse en attaquant, la seconde pioche à chaque conquête.`,
     plan: `**Début de partie.** **[[Trifarian Captain]]** cherche une petite unité ou un équipement. **[[Gem Jammer]]** donne Gank à une unité pour le tour. **[[Long Sword]]** s'attache en réaction.
 
 **Milieu de partie.** **[[Hextech Gauntlets]]** s'équipe sur la plus grosse unité. **[[Cleave]]** donne Assaut 3 pour une énergie.
 
 **Fin de partie.** Chaque conquête large prépare une unité. **[[Deathgrip]]** tue une de vos unités pour donner sa Puissance à une autre, et pioche.
 
-**Ce qui le bat.** La Légende ne sert que sur une conquête avec 3 dégâts en excès. Depuis le ban, 23 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+**Ce qui le bat.** La Légende ne sert que sur une conquête avec 3 dégâts en excès. Depuis le ban, 24 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
   },
 };
