@@ -565,4 +565,74 @@ Empilés, ces effets transforment des unités quelconques en armée cohérente q
 
 **Fin de partie.** **[[Ferrous Forerunner]]** laisse deux Mechs derrière lui en mourant : votre armée ne disparaît jamais vraiment. Le défaut du deck est là : il lui faut plusieurs pièces en jeu pour fonctionner, et il perd sèchement s'il se fait démonter avant de les avoir posées.`,
   },
+  "evelynn-agonys-embrace": {
+    slug: "evelynn-agonys-embrace",
+    bref: `Evelynn est un deck **Corps/Chaos** de **cartes cachées** : elle pose ses cartes face cachée, les révèle au bon moment, et pioche à chaque fois. Depuis le ban du 23 novembre, 73 joueurs classés sur 5 tournois, 11 dans les 10 % de tête (15,1 %, contre 10,1 % pour le format), et un titre : la première et la deuxième place du Showdown de Manille.`,
+    gagne: `Une fois par tour, quand vous jouez une carte depuis face cachée, la Légende pioche une carte. Le deck en est plein : **[[Pyke, Returned]]** et **[[Evelynn, Entrancing]]**, dans toutes les listes, **[[Gutter Guardian]]**, **[[Bedeviling Stranger]]** et **[[Edge of Night]]**. L'adversaire ne sait jamais ce qui l'attend.
+
+**[[Evelynn, Entrancing]]**, révélée pendant votre tour, attire sur son champ de bataille une unité adverse venue d'ailleurs. **[[Edge of Night]]** s'attache à une de vos unités en sortant de face cachée.`,
+    plan: `**Début de partie.** Posez **[[Gutter Guardian]]** et **[[Bedeviling Stranger]]** face cachée. Chaque révélation fait piocher.
+
+**Milieu de partie.** **[[Evelynn, Entrancing]]** attire une unité adverse là où vous voulez la combattre. **[[Punch First]]** donne +5 Puissance, **[[Hold 'Em]]** +3, pour moins cher si vous avez posé une unité ou un équipement sur un champ de bataille ce tour.
+
+**Fin de partie.** **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé par l'adversaire. **[[Vex, Apathetic]]** étourdit chaque unité que l'adversaire y joue.
+
+**Ce qui le bat.** Hors de votre tour, la Légende pioche puis défausse : elle ne fait que trier. Depuis le ban, un titre à Manille, mais l'écart avec la moyenne ne tient pas encore le test.`,
+  },
+  "ivern-green-father": {
+    slug: "ivern-green-father",
+    bref: `Ivern est un deck **Calme/Ordre** d'**unités défensives** et de familles d'animaux : Oiseaux, Chats, Chiens et Poros. Depuis le ban du 23 novembre, 19 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Le deck tient le terrain avec des unités bon marché qui défendent bien : **[[Mutated Mouser]]** a Bouclier 2 et Tank, **[[Stalwart Poro]]** a Bouclier. Quand vous conquérez ou tenez un champ de bataille, la Légende peut le remplacer par un jeton Brush.
+
+Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moins par famille réunie parmi vos unités et arrive préparée, et **[[Friendship]]** donne +1 Puissance par famille.`,
+    plan: `**Début de partie.** **[[Stalwart Poro]]**, **[[Mutated Mouser]]** et **[[Trusty Ramhound]]** se posent pour deux énergie. **[[Defy]]** contre le premier sort qui compte.
+
+**Milieu de partie.** **[[Ivern, Nurturer]]** va chercher une unité dans le deck à chaque arrivée ou champ de bataille tenu. **[[Iridescent Avian]]** donne un bonus chaque tour.
+
+**Fin de partie.** **[[Daisy!]]** arrive à prix réduit. **[[Raucous Anthem]]** prépare toutes vos unités et leur donne +3 Puissance.
+
+**Ce qui le bat.** Les decks qui frappent fort avant que les familles soient réunies. Depuis le ban, 19 joueurs seulement : trop peu pour juger.`,
+  },
+  "jarvan-iv-exemplar-of-demacia": {
+    slug: "jarvan-iv-exemplar-of-demacia",
+    bref: `Jarvan IV est un deck **Corps/Ordre** d'**équipements posés sur les champs de bataille** : il choisit où se battre, y amène ses unités et gagne le combat avec ses bonus. Depuis le ban du 23 novembre, 21 joueurs classés sur 6 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Quand vous jouez un équipement qui se pose sur un champ de bataille, la Légende y déplace une de vos unités pour une Puissance. **[[Pillaged Armory]]** et **[[Demacian Standard]]**, dans toutes les listes, se posent ainsi : le premier donne un bonus à votre unité, le second +2 Puissance à celle qui attaque là.
+
+**[[Jarvan IV, Martial Paragon]]**, dans 92 % des listes, permet de les jouer en Action, pendant un combat, et canalise une rune quand il conquiert un champ de bataille où l'un d'eux se trouve.`,
+    plan: `**Début de partie.** **[[Pillaged Armory]]** et **[[Concert Poster]]** se posent pour une énergie sur le champ de bataille visé. **[[Trifarian Captain]]** cherche une petite unité ou un équipement.
+
+**Milieu de partie.** **[[Jarvan IV, Martial Paragon]]** arrive, et chaque équipement posé amène une unité au combat. **[[Punch First]]** et **[[Rampage]]** font gagner les combats serrés.
+
+**Fin de partie.** **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé par l'adversaire. **[[Call to Glory]]** donne +3 Puissance en réaction, gratuitement si vous dépensez un bonus.
+
+**Ce qui le bat.** Un adversaire qui tient les champs de bataille fait tomber les équipements posés. Depuis le ban, 21 joueurs seulement et aucun dans les 10 % de tête : la liste ne s'est pas encore montrée.`,
+  },
+  "orianna-lady-of-clockwork": {
+    slug: "orianna-lady-of-clockwork",
+    bref: `Orianna est un deck **Calme/Esprit** d'**équipements qui deviennent des unités**. Depuis le ban du 23 novembre, 52 joueurs classés sur 6 tournois, 1 seul dans les 10 % de tête (1,9 %, contre 10,1 % pour le format), aucun titre.`,
+    gagne: `Au début de votre phase principale, pour une énergie, la Légende transforme un de vos équipements en unité, de Puissance égale à son coût en énergie. Le deck pose donc beaucoup d'équipements : **[[Cloth Armor]]**, **[[Mask of Foresight]]**, **[[Brutalizer]]**, **[[Sprite Fountain]]**.
+
+**[[Orianna, Exquisite]]**, dans 94 % des listes, a Bouclier, mais n'inflige de dégâts de combat que si un de vos équipements est avec elle.`,
+    plan: `**Début de partie.** **[[Cloth Armor]]** et **[[Mask of Foresight]]** se posent pour une ou deux énergie. **[[Defy]]** et **[[Discipline]]** répondent pendant le tour adverse.
+
+**Milieu de partie.** **[[Patched Porobot]]** pioche dès trois autres équipements en jeu. **[[Pit Crew]]** se prépare à chaque équipement joué. **[[Blossoming Dreamroot]]** pioche à chaque combat gagné là où il est.
+
+**Fin de partie.** **[[The Ball]]**, devenu unité, pioche ou inflige 2 à chaque unité adverse là où il arrive ou se déplace.
+
+**Ce qui le bat.** Presque tout : depuis le ban, un seul joueur sur 52 a fini dans les 10 % de tête. La Légende coûte une énergie à chaque tour, et Orianna, Exquisite ne fait rien sans équipement.`,
+  },
+  "riven-the-exile": {
+    slug: "riven-the-exile",
+    bref: `Riven est un deck **Calme/Chaos** de **tempo et de réactions** : ses unités arrivent prêtes sur les champs de bataille qu'elle tient. Le ban du 23 novembre l'a frappée : depuis, 45 joueurs classés sur 6 tournois, 2 dans les 10 % de tête (4,4 %, contre 10,1 % pour le format), aucun titre.`,
+    gagne: `Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées : elles attaquent ou défendent tout de suite. Autour, le deck répond pendant le tour adverse : **[[Defy]]**, dans toutes les listes, contre un sort jusqu'à 4 énergie, **[[Discipline]]** donne +2 Puissance et pioche, **[[Gust]]** renvoie en main une petite unité.
+
+**[[Riven, Deserter]]**, dans 94 % des listes, gagne +1 Puissance chaque fois qu'une autre unité alliée s'épuise, et prépare une unité une fois par tour.`,
+    plan: `**Début de partie.** **[[Bedeviling Stranger]]** attend caché. **[[Scuttle Crab]]** pioche en arrivant et peut conquérir malgré ses 0 Puissance.
+
+**Milieu de partie.** **[[Reckless Innovator]]** pose un équipement Gold ou fait piocher quand il s'épuise. **[[Blade of the Exile]]** s'équipe en épuisant une unité alliée. **[[Vex, Apathetic]]** étourdit chaque unité que l'adversaire pose sur son champ de bataille.
+
+**Fin de partie.** **[[Astral Heron]]**, posé sur un champ de bataille, baisse le coût de la deuxième carte du tour. **[[Baron Nashor]]** donne +2 Puissance à toutes vos autres unités.
+
+**Ce qui le bat.** La Légende n'aide que sur un champ de bataille déjà tenu. Depuis le ban, 4,4 % de conversion et une quatrième place au Showdown de Manille pour meilleur résultat.`,
+  },
 };

@@ -42,7 +42,16 @@ for (const f of fichiers) {
   prose[`${slug}.json`] = p.prose;
   if (!p.guide) continue;
   const debut = guides.indexOf(`  "${slug}": {`);
-  if (debut < 0) { faute(slug, "guide introuvable dans legend-guides.ts"); continue; }
+  // Une Légende sans guide (Evelynn, Riven…) en reçoit un, ajouté à la fin de
+  // LEGEND_GUIDES : la page /legendes/[slug] l'affiche dès qu'il existe.
+  if (debut < 0) {
+    const finObjet = guides.indexOf("\n};", guides.indexOf("export const LEGEND_GUIDES"));
+    if (finObjet < 0) { faute(slug, "fin de LEGEND_GUIDES introuvable"); continue; }
+    const entree = `\n  "${slug}": {\n    slug: "${slug}",\n` +
+      ["bref", "gagne", "plan"].map((champ) => `    ${champ}: \`${p.guide[champ]}\`,\n`).join("") + "  },";
+    guides = guides.slice(0, finObjet) + entree + guides.slice(finObjet);
+    continue;
+  }
   const fin = guides.indexOf("\n  },", debut);
   let bloc = guides.slice(debut, fin);
   for (const champ of ["bref", "gagne", "plan"]) {
