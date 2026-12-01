@@ -10,19 +10,18 @@
   "archetype": "Mouvement et retrait ciblé",
   "legendAbility": "Épuisez Akali pendant votre tour pour ramener une de vos unités engagées à la base, et la préparer si elle est amplifiée. On retire une unité du combat au dernier moment.",
   "gameplan": {
-    "earlyGame": "Scuttle Crab pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
-    "midGame": "Stellacorn Herder pioche à chaque déplacement. Akali, Deadly Weapon inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
-    "lateGame": "Falling Star inflige 3 dégâts deux fois. Blitzcrank, Impassive attire une unité adverse sur son champ de bataille, et Astral Heron baisse le coût de la carte suivante.",
+    "earlyGame": "Scuttle Crab, dans 65 % des listes, pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
+    "midGame": "Kai'Sa, Survivor, dans 94 % des listes, a Accélération et pioche à chaque conquête. Akali, Deadly Weapon, dans 71 % des listes, inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. Jhin, Murderous Artist ajoute une énergie et une Puissance à chaque déplacement. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
+    "lateGame": "Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Blitzcrank, Impassive, dans 76 % des listes, attire une unité adverse sur son champ de bataille. Long Sword, dans 88 % des listes, s'attache en réaction.",
     "winCondition": "Déplacer ses unités pour piocher et frapper, et ne perdre aucune unité dans un combat perdu."
   },
   "strengths": [
-    "128 joueurs classés sur 21 tournois, 11 dans les 10 % de tête : 8,6 % de conversion, un peu sous la moyenne du format (10,0 %)",
-    "Sept cartes dans toutes les listes, dont Defy, Shuriken Flip et Falling Star",
-    "Akali, Deadly Weapon dans toutes les listes : chaque déplacement inflige des dégâts"
+    "Depuis le ban, 36 joueurs classés sur 6 tournois, 5 dans les 10 % de tête : 13,9 % de conversion contre 10,1 % pour le format",
+    "Shuriken Flip, Defy, Falling Star et Discipline dans toutes les listes",
+    "Sixième au Showdown de Manille"
   ],
   "weaknesses": [
-    "Aucun titre sur 21 tournois : la meilleure place est une troisième, à Sacramento",
-    "128 joueurs classés seulement : l'échantillon reste petit",
+    "Aucun titre depuis le ban, et 36 joueurs seulement : l'échantillon reste petit",
     "Retirer ses unités du combat ne marque aucun point : le deck demande plusieurs tours de déplacements avant de conclure"
   ],
   "difficulty": "Difficile",

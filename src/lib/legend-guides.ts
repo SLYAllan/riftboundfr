@@ -75,17 +75,17 @@ Au bout, **[[Nasus, Ascended]]**, dans 97 % des listes, a Protection 2. Amplifi�
   },
   "akali-rogue-assassin": {
     slug: "akali-rogue-assassin",
-    bref: `Akali joue en Furie et en Calme. Son archétype : mouvement et retrait ciblé. Le deck est Difficile à piloter. Sur Radiance, 101 listes publiées : 128 joueurs classés sur 21 tournois, 11 dans les 10 % de tête (8,6 %), aucun titre.`,
+    bref: `Akali joue en Furie et en Calme. Son archétype : mouvement et retrait ciblé. Le deck est Difficile à piloter. Depuis le ban du 23 novembre, 36 joueurs classés sur 6 tournois, 5 dans les 10 % de tête (13,9 %), aucun titre.`,
     gagne: `La Légende s'épuise pendant votre tour pour ramener une de vos unités engagées à la base, et la remettre prête si elle est amplifiée. En clair : vous retirez votre unité d'un combat perdu avant qu'il ne se résolve. L'unité survit et peut attaquer ailleurs.
 
-Les cartes qui font tourner ce plan : **[[Shuriken Flip]]** (100 % des listes) inflige 2 dégâts et déplace une unité pour une énergie. **[[Defy]]** (100 % des listes) annule le sort adverse. **[[Stellacorn Herder]]** (100 % des listes) pioche à chaque déplacement. **[[Akali, Deadly Weapon]]** (100 % des listes) inflige des dégâts à chaque déplacement. Le but : garder la main pleine et ne rien perdre dans un combat perdu.`,
-    plan: `**Début de partie.** **[[Scuttle Crab]]** (43 % des listes) occupe le terrain en piochant. **[[Shuriken Flip]]** (100 % des listes) inflige 2 dégâts et déplace une unité pour une énergie. Vous posez des unités et vous gardez les retraits pour les combats qui comptent.
+Les cartes qui font tourner ce plan : **[[Shuriken Flip]]** (100 % des listes) inflige 2 dégâts et déplace une unité pour une énergie. **[[Defy]]** (100 % des listes) annule le sort adverse. **[[Kai'Sa, Survivor]]** (94 % des listes) pioche à chaque conquête. **[[Akali, Deadly Weapon]]** (71 % des listes) inflige des dégâts à chaque déplacement. Le but : garder la main pleine et ne rien perdre dans un combat perdu.`,
+    plan: `**Début de partie.** **[[Scuttle Crab]]** (65 % des listes) occupe le terrain en piochant. **[[Shuriken Flip]]** inflige 2 dégâts et déplace une unité pour une énergie. Vous posez des unités et vous gardez les retraits pour les combats qui comptent.
 
-**Milieu de partie.** **[[Stellacorn Herder]]** (100 % des listes) pioche à chaque déplacement, ce qui garde votre main pleine. La Légende sort votre unité du combat perdu avant qu'il ne se résolve. **[[Zhonya's Hourglass]]** (100 % des listes) protège une unité.
+**Milieu de partie.** **[[Kai'Sa, Survivor]]** pioche à chaque conquête, ce qui garde votre main pleine. La Légende sort votre unité du combat perdu avant qu'il ne se résolve. **[[Long Sword]]** (88 % des listes) s'attache en réaction.
 
-**Fin de partie.** **[[Falling Star]]** inflige 3 dégâts deux fois, **[[Blitzcrank, Impassive]]** attire une unité adverse sur son champ de bataille, et **[[Astral Heron]]** baisse le coût de la carte suivante. C'est maintenant que le deck doit gagner.
+**Fin de partie.** **[[Falling Star]]** inflige 3 dégâts deux fois, et **[[Blitzcrank, Impassive]]** attire une unité adverse sur son champ de bataille. C'est maintenant que le deck doit gagner.
 
-**Ce qui le bat.** Retirer vos unités du combat ne marque aucun point. Sur Radiance, 128 joueurs classés, 11 dans les 10 % de tête (8,6 %, contre 10,0 % de moyenne), aucun titre : l'échantillon est petit, et la meilleure place est une troisième.`,
+**Ce qui le bat.** Retirer vos unités du combat ne marque aucun point. Depuis le ban, 36 joueurs classés, 5 dans les 10 % de tête (13,9 %, contre 10,1 % pour le format), aucun titre : l'échantillon est petit, et la meilleure place est une sixième, à Manille.`,
   },
   "jayce-defender-of-tomorrow": {
     slug: "jayce-defender-of-tomorrow",
@@ -181,8 +181,8 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
   },
   "azir-emperor-of-the-sands": {
     slug: "azir-emperor-of-the-sands",
-    bref: `Azir est un deck **Calme/Ordre** d'**équipements et de jetons** : il arme une armée de Soldats des Sables. Sur Radiance, 63 joueurs classés sur 20 tournois, 3 dans les 10 % de tête (4,8 %), aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Chaque tour où vous jouez un équipement, la Légende pose un Soldat des Sables de 2 Puissance pour une énergie. Vos Soldats sont Experts en armes : ils s'équipent à moindre coût. Huit cartes sont dans toutes les listes : quatre équipements, **[[Guards!]]** et **[[Arise!]]** qui posent des Soldats, **[[Defy]]** et **[[Discipline]]**.
+    bref: `Azir est un deck **Calme/Ordre** d'**équipements et de jetons** : il arme une armée de Soldats des Sables. Depuis le ban du 23 novembre, 39 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (10,3 %), aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Chaque tour où vous jouez un équipement, la Légende pose un Soldat des Sables de 2 Puissance pour une énergie. Vos Soldats sont Experts en armes : ils s'équipent à moindre coût. Huit cartes sont dans toutes les listes : cinq équipements, **[[Arise!]]** qui pose des Soldats, **[[Defy]]** et **[[Discipline]]**.
 
 **[[Arise!]]** pose un Soldat par équipement que vous contrôlez et en prépare deux. **[[Azir, Sovereign]]** amène tous vos jetons sur son champ de bataille quand il attaque.`,
     plan: `**Début de partie.** **[[Doran's Shield]]** et **[[Eye of the Herald]]** coûtent une énergie : chacun ouvre la Légende. **[[Guards!]]** pose un Soldat caché.
@@ -191,7 +191,7 @@ Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos uni
 
 **Fin de partie.** **[[Arise!]]** remplit le terrain de Soldats. **[[Azir, Sovereign]]** les amène tous au combat.
 
-**Ce qui le bat.** Sans équipement joué dans le tour, la Légende ne fait rien. Sur Radiance, 4,8 % de conversion, loin de la moyenne du format, et une huitième place pour meilleur résultat.`,
+**Ce qui le bat.** Sans équipement joué dans le tour, la Légende ne fait rien. Depuis le ban, 10,3 % de conversion, la moyenne du format, et une neuvième place pour meilleur résultat.`,
   },
   "ezreal-prodigal-explorer": {
     slug: "ezreal-prodigal-explorer",
@@ -261,7 +261,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
   },
   "khazix-voidreaver": {
     slug: "khazix-voidreaver",
-    bref: `Kha'Zix est un deck **Furie/Corps** d'**XP et de combats gagnés** : il isole une unité adverse, la bat, et dépense l'XP pour la suite. Sur Radiance, 64 joueurs classés sur 17 tournois, 7 dans les 10 % de tête (10,9 %), et un titre, la City Challenge de Hangzhou. Le deck est de difficulté Moyenne à Difficile.`,
+    bref: `Kha'Zix est un deck **Furie/Corps** d'**XP et de combats gagnés** : il isole une unité adverse, la bat, et dépense l'XP pour la suite. Depuis le ban du 23 novembre, 34 joueurs classés sur 5 tournois, 2 dans les 10 % de tête (5,9 %), aucun titre. Le deck est de difficulté Moyenne à Difficile.`,
     gagne: `Chaque combat gagné donne 1 XP à la Légende, qui le dépense pour renforcer une unité ou ramener une unité épuisée à la base. **[[Kha'Zix, Mutating Horror]]**, dans toutes les listes, arrive en Embuscade, et gagne +2 Puissance et 2 XP quand il combat une unité adverse seule.
 
 Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace, **[[Void Assault]]** déplace une de vos unités puis une unité adverse.`,
@@ -271,7 +271,7 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
 
 **Fin de partie.** **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse.
 
-**Ce qui le bat.** Un adversaire qui ne laisse jamais une unité seule. Sur Radiance, 64 joueurs seulement : le titre de Hangzhou, la troisième place d'Orlando et la quatrième de Ningbo ne suffisent pas encore à juger le deck.`,
+**Ce qui le bat.** Un adversaire qui ne laisse jamais une unité seule. Depuis le ban, 5,9 % de conversion, sous la moyenne du format, et une cinquième place à Pékin pour meilleur résultat.`,
   },
   "miss-fortune-bounty-hunter": {
     slug: "miss-fortune-bounty-hunter",
@@ -431,7 +431,7 @@ Vous ne cherchez pas à survivre longtemps, vous cherchez à poser plus de corps
   },
   "reksai-void-burrower": {
     slug: "reksai-void-burrower",
-    bref: `Rek'Sai est un deck **Furie/Ordre** d'**agression large** : beaucoup de petites unités, et des cartes tirées du deck à chaque conquête. Sur Radiance, 172 joueurs classés sur 23 tournois, 18 dans les 10 % de tête (10,5 %, contre 10,0 % pour le format), aucun titre.`,
+    bref: `Rek'Sai est un deck **Furie/Ordre** d'**agression large** : beaucoup de petites unités, et des cartes tirées du deck à chaque conquête. Depuis le ban du 23 novembre, 33 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (12,1 %, contre 10,1 % pour le format), aucun titre.`,
     gagne: `Quand vous conquérez, la Légende révèle les deux cartes du dessus de votre deck : vous en jouez une, le reste repart sous le deck. **[[Rek'Sai, Breacher]]**, dans toutes les listes, donne Accélération à ces unités-là, qui arrivent prêtes à combattre. Et **[[Undertitan]]** rend 2 énergie quand il est révélé ainsi.
 
 Le reste du deck sert à conquérir. **[[Cull the Weak]]** oblige chaque joueur à tuer une de ses unités : avec vos jetons, vous y perdez peu. **[[Falling Star]]** inflige 3 dégâts deux fois.`,
@@ -441,7 +441,7 @@ Le reste du deck sert à conquérir. **[[Cull the Weak]]** oblige chaque joueur 
 
 **Fin de partie.** **[[Undertitan]]** donne +2 Puissance à toutes vos autres unités pour le tour. **[[Noxus Hopeful]]** coûte 2 énergie de moins grâce à Légion.
 
-**Ce qui le bat.** Un adversaire qui vous empêche de conquérir : sans conquête, la Légende ne fait rien. Sur Radiance, aucun titre, et sa meilleure place est une deuxième, à Guangzhou le 8 novembre.`,
+**Ce qui le bat.** Un adversaire qui vous empêche de conquérir : sans conquête, la Légende ne fait rien. Depuis le ban, aucun titre, et sa meilleure place est une septième, à Shanghai.`,
   },
   "pyke-bloodharbor-ripper": {
     slug: "pyke-bloodharbor-ripper",

@@ -86,18 +86,18 @@
     "archetype": "Agression large, unités qui reviennent du deck",
     "legendAbility": "Quand vous conquérez, épuisez Rek'Sai pour révéler les deux cartes du dessus : vous en bannissez une et la jouez, le reste retourne sous le deck.",
     "gameplan": {
-      "earlyGame": "Inferna arrive en Embuscade avec Assaut 2. Carrion Dredger, dans 98 % des listes, laisse un Oiseau à Protection en mourant, Faithful Manufactor pose un jeton Recrue en arrivant.",
+      "earlyGame": "Inferna, dans toutes les listes, arrive en Embuscade avec Assaut 2. Carrion Dredger, dans 96 % des listes, laisse un Oiseau à Protection en mourant, Faithful Manufactor pose un jeton Recrue en arrivant. Concert Poster, dans 88 % des listes, en pose d'autres à chaque conquête.",
       "midGame": "Cull the Weak, dans toutes les listes, oblige chaque joueur à tuer une de ses unités : vous sacrifiez un jeton, l'adversaire perd une vraie unité. Rek'Sai, Breacher, dans toutes les listes, donne Accélération aux unités jouées d'ailleurs que de la main, comme celles que révèle la Légende. Falling Star inflige 3 dégâts deux fois.",
-      "lateGame": "Undertitan, dans 97 % des listes, donne +2 Puissance à vos autres unités pour le tour, et rend 2 énergie quand la Légende le révèle. Noxus Hopeful coûte 2 énergie de moins grâce à Légion.",
+      "lateGame": "Undertitan, dans 96 % des listes, donne +2 Puissance à vos autres unités pour le tour, et rend 2 énergie quand la Légende le révèle. Noxus Hopeful coûte 2 énergie de moins grâce à Légion.",
       "winCondition": "Conquérir, puis enchaîner sur les cartes que la Légende révèle, avec des unités qui arrivent prêtes."
     },
     "strengths": [
-      "172 joueurs classés sur 23 tournois, 18 dans les 10 % de tête : 10,5 % de conversion contre 10,0 % pour le format",
-      "Six Top 8 en City Challenge : deuxième à Guangzhou le 8 novembre, troisième à Shenyang, sixième à Guangzhou et à Shanghai, septième à Shanghai le 7 novembre, huitième à Shenzhen",
-      "Sept cartes dans au moins 95 % des listes, dont Cull the Weak et Falling Star dans toutes"
+      "Depuis le ban, 33 joueurs classés sur 6 tournois, 4 dans les 10 % de tête : 12,1 % de conversion contre 10,1 % pour le format",
+      "Septième à la City Challenge de Shanghai, huitième à celle de Pékin",
+      "Huit cartes dans au moins 96 % des listes, dont Cull the Weak et Falling Star dans toutes"
     ],
     "weaknesses": [
-      "Aucun titre, et l'écart avec la moyenne du format ne tient pas le test (p = 0,80)",
+      "Aucun titre depuis le ban, et 33 joueurs seulement : trop peu pour trancher",
       "La Légende ne sert qu'après une conquête"
     ]
   },
@@ -163,18 +163,18 @@
     "archetype": "Équipements et jetons Soldat des Sables",
     "legendAbility": "Vos Soldats des Sables sont Experts en armes. Pour une énergie, épuisez Azir et posez un Soldat de 2 Puissance, à condition d'avoir joué un Équipement ce tour-là.",
     "gameplan": {
-      "earlyGame": "Doran's Shield, Eye of the Herald et Soul Sword coûtent une énergie et s'équipent pour une Puissance. Chaque équipement joué ouvre la Légende, qui pose un Soldat des Sables de 2 Puissance.",
-      "midGame": "Guards!, dans toutes les listes, se joue caché et pose un Soldat des Sables, préparé si vous payez une Puissance d'Ordre. Les Soldats sont Experts en armes : ils s'équipent à moindre coût. Brutalizer et B.F. Sword, dans toutes les listes, les rendent dangereux.",
+      "earlyGame": "Doran's Shield, Eye of the Herald et Soul Sword, dans toutes les listes, coûtent une énergie. Chaque équipement joué ouvre la Légende, qui pose un Soldat des Sables de 2 Puissance.",
+      "midGame": "Guards!, dans 96 % des listes, se joue caché et pose un Soldat des Sables, préparé si vous payez une Puissance d'Ordre. Les Soldats sont Experts en armes : ils s'équipent à moindre coût. Brutalizer et B.F. Sword, dans toutes les listes, les rendent dangereux.",
       "lateGame": "Arise!, dans toutes les listes, pose un Soldat par équipement que vous contrôlez, et en prépare deux. Azir, Sovereign, dans toutes les listes, amène tous vos jetons sur son champ de bataille quand il attaque.",
       "winCondition": "Poser des équipements, les mettre sur des Soldats des Sables, et attaquer en masse avec Azir, Sovereign."
     },
     "strengths": [
-      "Huit cartes dans toutes les listes : la liste est fixée",
+      "Treize cartes dans au moins 92 % des listes : la liste est fixée",
       "Arise! pose d'un coup autant de Soldats que vous avez d'équipements"
     ],
     "weaknesses": [
-      "63 joueurs classés sur 20 tournois, 3 dans les 10 % de tête : 4,8 % de conversion contre 10,0 % pour le format, aucun titre",
-      "Sa meilleure place est une huitième, à la City Challenge de Hangzhou",
+      "Depuis le ban, 39 joueurs classés sur 6 tournois, 4 dans les 10 % de tête : 10,3 % de conversion, la moyenne du format, et aucun titre",
+      "Sa meilleure place est une neuvième, à la City Challenge de Pékin",
       "Sans équipement joué dans le tour, la Légende ne fait rien"
     ]
   },
@@ -318,19 +318,19 @@
     "archetype": "XP et combats gagnés",
     "legendAbility": "Chaque combat gagné donne 1 XP. Un XP et un épuisement pour améliorer une unité, deux XP pour ramener une unité épuisée à la base.",
     "gameplan": {
-      "earlyGame": "Irresistible Faefolk, dans toutes les listes, attire une unité adverse sur le champ de bataille où il se déplace. Void Assault, dans toutes les listes aussi, déplace une de vos unités, puis une unité adverse. Sabotage fait révéler la main adverse.",
+      "earlyGame": "Irresistible Faefolk, dans 95 % des listes, attire une unité adverse sur le champ de bataille où il se déplace. Void Assault, dans toutes les listes, déplace une de vos unités, puis une unité adverse. Sabotage fait révéler la main adverse.",
       "midGame": "Kha'Zix, Mutating Horror, dans toutes les listes, arrive en Embuscade, et gagne +2 Puissance et 2 XP quand il combat une unité adverse seule. Faefolk et Void Assault servent à isoler cette unité. Punch First donne +5 Puissance pour une énergie.",
-      "lateGame": "Rengar, Trophy Hunter, dans 80 % des listes, se pose sur un champ de bataille occupé par l'adversaire. Fizz, Trickster rejoue un sort depuis la défausse. Star-Crossed renvoie en main une unité de chaque camp.",
+      "lateGame": "Rengar, Trophy Hunter, dans toutes les listes, se pose sur un champ de bataille occupé par l'adversaire. Fizz, Trickster, dans toutes les listes, rejoue un sort depuis la défausse. Vex, Apathetic, dans 95 % des listes, étourdit les unités que l'adversaire pose. Star-Crossed renvoie en main une unité de chaque camp.",
       "winCondition": "Isoler les unités adverses, gagner les combats, et dépenser l'XP pour renforcer ou sauver ses unités."
     },
     "strengths": [
-      "Un titre, la City Challenge de Hangzhou du 7 novembre, puis une troisième place au Showdown d'Orlando et une quatrième au Regional Open de Ningbo",
-      "Six cartes dans au moins 94 % des listes, dont Irresistible Faefolk, Punch First et Void Assault dans toutes",
-      "Fizz, Trickster et Kha'Zix, Mutating Horror dans toutes les listes"
+      "Sept cartes dans au moins 95 % des listes, dont Void Assault, Punch First, Rampage et Star-Crossed dans toutes",
+      "Fizz, Trickster, Rengar, Trophy Hunter et Kha'Zix, Mutating Horror dans toutes les listes",
+      "Cinquième à la City Challenge de Pékin"
     ],
     "weaknesses": [
-      "64 joueurs classés sur 17 tournois, 7 dans les 10 % de tête : 10,9 % de conversion contre 10,0 % pour le format, trop peu pour conclure",
-      "Quatre places dans un Top 8 sur 17 tournois, pour un seul titre"
+      "Depuis le ban, 34 joueurs classés sur 5 tournois, 2 dans les 10 % de tête : 5,9 % de conversion contre 10,1 % pour le format, aucun titre",
+      "Un adversaire qui ne laisse jamais une unité seule le prive de son meilleur combat"
     ]
   },
   "jax-grandmaster-at-arms.json": {
@@ -581,19 +581,18 @@
     "archetype": "Mouvement et retrait ciblé",
     "legendAbility": "Épuisez Akali pendant votre tour pour ramener une de vos unités engagées à la base, et la préparer si elle est amplifiée. On retire une unité du combat au dernier moment.",
     "gameplan": {
-      "earlyGame": "Scuttle Crab pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
-      "midGame": "Stellacorn Herder pioche à chaque déplacement. Akali, Deadly Weapon inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
-      "lateGame": "Falling Star inflige 3 dégâts deux fois. Blitzcrank, Impassive attire une unité adverse sur son champ de bataille, et Astral Heron baisse le coût de la carte suivante.",
+      "earlyGame": "Scuttle Crab, dans 65 % des listes, pioche en arrivant et, avec 0 Puissance, peut conquérir et tenir un champ de bataille. Shuriken Flip, dans toutes les listes, inflige 2 dégâts à une unité adverse sur un champ de bataille et déplace une de vos unités, pour une énergie.",
+      "midGame": "Kai'Sa, Survivor, dans 94 % des listes, a Accélération et pioche à chaque conquête. Akali, Deadly Weapon, dans 71 % des listes, inflige 1 dégât en se déplaçant, 2 si elle est amplifiée. Jhin, Murderous Artist ajoute une énergie et une Puissance à chaque déplacement. La Légende sort l'unité du combat perdu avant qu'il ne se résolve.",
+      "lateGame": "Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Blitzcrank, Impassive, dans 76 % des listes, attire une unité adverse sur son champ de bataille. Long Sword, dans 88 % des listes, s'attache en réaction.",
       "winCondition": "Déplacer ses unités pour piocher et frapper, et ne perdre aucune unité dans un combat perdu."
     },
     "strengths": [
-      "128 joueurs classés sur 21 tournois, 11 dans les 10 % de tête : 8,6 % de conversion, un peu sous la moyenne du format (10,0 %)",
-      "Sept cartes dans toutes les listes, dont Defy, Shuriken Flip et Falling Star",
-      "Akali, Deadly Weapon dans toutes les listes : chaque déplacement inflige des dégâts"
+      "Depuis le ban, 36 joueurs classés sur 6 tournois, 5 dans les 10 % de tête : 13,9 % de conversion contre 10,1 % pour le format",
+      "Shuriken Flip, Defy, Falling Star et Discipline dans toutes les listes",
+      "Sixième au Showdown de Manille"
     ],
     "weaknesses": [
-      "Aucun titre sur 21 tournois : la meilleure place est une troisième, à Sacramento",
-      "128 joueurs classés seulement : l'échantillon reste petit",
+      "Aucun titre depuis le ban, et 36 joueurs seulement : l'échantillon reste petit",
       "Retirer ses unités du combat ne marque aucun point : le deck demande plusieurs tours de déplacements avant de conclure"
     ]
   },
@@ -661,19 +660,19 @@
     "archetype": "Unités à Agonie et combats forcés",
     "legendAbility": "En réaction, bannissez une unité ou un équipement de votre défausse et épuisez Mordekaiser : vous gagnez une Puissance, à dépenser seulement pour jouer une unité ou un équipement.",
     "gameplan": {
-      "earlyGame": "Honest Broker et Carrion Dredger laissent quelque chose en mourant : un jeton d'or épuisé pour le premier, un Oiseau de 1 Puissance à Protection pour le second. Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus.",
-      "midGame": "Realm of Death, dans 98 % des listes, retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre. Chaque unité morte rejoint la défausse, où la Légende la bannit pour payer la suivante.",
-      "lateGame": "Ferrous Forerunner, dans 70 % des listes, laisse deux Mechs de 3 Puissance en mourant. Mordekaiser, Dominating, dans 61 % des listes, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque.",
+      "earlyGame": "Honest Broker et Carrion Dredger laissent quelque chose en mourant : un jeton d'or épuisé pour le premier, un Oiseau de 1 Puissance à Protection pour le second. Trifarian Captain va chercher une unité ou un équipement dans les quatre cartes du dessus. Bilgewater Tracker, dans 86 % des listes, inflige 1 dégât à deux unités en arrivant.",
+      "midGame": "Realm of Death, dans toutes les listes, retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre. Chaque unité morte rejoint la défausse, où la Légende la bannit pour payer la suivante. Kai'Sa, Survivor, dans 90 % des listes, a Accélération et pioche à chaque conquête.",
+      "lateGame": "Ferrous Forerunner laisse deux Mechs de 3 Puissance en mourant. Mordekaiser, Dominating, dans 76 % des listes, peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque. Vi, Peacekeeper, dans 76 % des listes, étourdit une unité adverse quand elle attaque.",
       "winCondition": "Échanger des unités qui laissent quelque chose derrière elles, puis finir avec Mordekaiser."
     },
     "strengths": [
-      "Realm of Death dans 98 % des listes : un combat forcé pour deux énergie",
-      "Honest Broker, Carrion Dredger, Ferrous Forerunner et Soaring Scout laissent un jeton ou une rune en mourant",
+      "Realm of Death dans toutes les listes : un combat forcé pour deux énergie",
+      "Honest Broker, Carrion Dredger et Ferrous Forerunner laissent un jeton en mourant",
       "La Légende transforme la défausse en Puissance pour les unités et les équipements"
     ],
     "weaknesses": [
-      "142 joueurs classés sur 20 tournois, 1 dans les 10 % de tête : l'écart avec la moyenne du format tient le test (p < 0,001)",
-      "Une seule place dans les 10 % de tête, une troisième à la City Challenge de Nanjing du 14 novembre ; la suivante est une quinzième",
+      "Depuis le ban, 48 joueurs classés sur 6 tournois, 4 dans les 10 % de tête : 8,3 % de conversion contre 10,1 % pour le format, aucun titre",
+      "Sa meilleure place est une dix-huitième, au Showdown de Budapest",
       "Une seule carte au-dessus de 90 % : personne n'a encore fixé la liste"
     ]
   },
