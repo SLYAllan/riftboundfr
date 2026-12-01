@@ -635,4 +635,74 @@ Les familles servent la fin de partie. **[[Daisy!]]** coûte une énergie de moi
 
 **Ce qui le bat.** La Légende n'aide que sur un champ de bataille déjà tenu. Depuis le ban, 4,4 % de conversion et une quatrième place au Showdown de Manille pour meilleur résultat.`,
   },
+  "jhin-virtuoso": {
+    slug: "jhin-virtuoso",
+    bref: `Jhin est un deck **Furie/Esprit** de **gros sorts** : chaque sort à 4 énergie ou plus le rapproche d'un coup de quatre runes. Depuis le ban du 23 novembre, 22 joueurs classés sur 3 tournois, 1 dans les 10 % de tête, aucun titre.`,
+    gagne: `Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous la Légende. Au quatrième, ils retournent tous dans la défausse, vous canalisez 4 runes et piochez une carte. **[[Curtain Call]]**, **[[Deadly Flourish]]**, **[[Consult the Past]]** et **[[Sprite Burst]]**, dans toutes les listes, coûtent tous 4 énergie ou plus.
+
+**[[Jhin, Meticulous Killer]]**, dans toutes les listes, se joue pour une seule Puissance d'Esprit le tour où vous avez dépensé 4 énergie pour un sort.`,
+    plan: `**Début de partie.** **[[Plundering Poro]]** laisse un jeton d'or à chaque conquête. **[[Stupefy]]** affaiblit une unité et pioche pour une énergie.
+
+**Milieu de partie.** **[[Curtain Call]]** choisit entre piocher, blesser ou affaiblir, et peut se répéter. **[[Consult the Past]]** pioche deux cartes en réaction. Chaque gros sort nourrit la Légende.
+
+**Fin de partie.** Les quatre runes de la Légende paient **[[Singularity]]**, **[[Thousand-Tailed Watcher]]** ou **[[Time Warp]]**.
+
+**Ce qui le bat.** Les premiers tours sont lents : presque tous les sorts coûtent 4 énergie ou plus. Depuis le ban, 22 joueurs seulement : trop peu pour juger.`,
+  },
+  "mordekaiser-iron-revenant": {
+    slug: "mordekaiser-iron-revenant",
+    bref: `Mordekaiser est un deck **Furie/Ordre** d'**unités à Agonie** : ses unités laissent quelque chose en mourant, et la Légende se sert de la défausse pour payer les suivantes. Depuis le ban du 23 novembre, 48 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (8,3 %, contre 10,1 % pour le format), aucun titre.`,
+    gagne: `En réaction, la Légende bannit une unité ou un équipement de votre défausse et vous donne une Puissance, à dépenser pour jouer une unité ou un équipement. Chaque unité morte paie donc la suivante. **[[Honest Broker]]** laisse un jeton d'or, **[[Carrion Dredger]]** un Oiseau à Protection, **[[Ferrous Forerunner]]** deux Mechs de 3 Puissance.
+
+**[[Realm of Death]]**, dans toutes les listes, force le combat : il retire 2 Puissance à une unité adverse, en donne 2 à une des vôtres, et les fait se blesser l'une l'autre.`,
+    plan: `**Début de partie.** **[[Honest Broker]]** et **[[Carrion Dredger]]** se posent pour deux énergie. **[[Bilgewater Tracker]]** inflige 1 dégât à deux unités en arrivant.
+
+**Milieu de partie.** **[[Realm of Death]]** gagne les échanges. **[[Kai'Sa, Survivor]]**, dans 90 % des listes, pioche à chaque conquête. **[[Falling Star]]** inflige 3 dégâts deux fois.
+
+**Fin de partie.** **[[Mordekaiser, Dominating]]** peut défausser une carte pour tuer une unité ou un équipement quand il arrive et quand il attaque. **[[Vi, Peacekeeper]]** étourdit une unité adverse en attaquant.
+
+**Ce qui le bat.** Le deck n'a qu'une carte fixée, Realm of Death : chaque liste est différente. Depuis le ban, 8,3 % de conversion, sous la moyenne, et une dix-huitième place à Budapest pour meilleur résultat.`,
+  },
+  "poppy-keeper-of-the-hammer": {
+    slug: "poppy-keeper-of-the-hammer",
+    bref: `Poppy est un deck **Corps/Ordre** de **champs de bataille tenus** : chaque terrain tenu rapporte de l'XP, et l'XP rapporte des cartes. Depuis le ban du 23 novembre, 22 joueurs classés sur 2 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Quand vous tenez un champ de bataille, la Légende gagne 1 XP. Dépensez 3 XP et épuisez-la : vous piochez une carte. Le deck donne de l'XP partout : **[[Shepherd's Heirloom]]** et **[[Demacian Diplomat]]** en arrivant, **[[Grim Resolve]]** quand l'unité qu'il renforce gagne son combat, **[[Master Yi, Tempered]]** à chaque conquête.
+
+**[[Poppy, Paragon]]**, dans toutes les listes, a Protection, et arrive préparée avec 3 XP quand un adversaire approche de la victoire.`,
+    plan: `**Début de partie.** **[[Shepherd's Heirloom]]** donne 1 XP et s'équipe en dépensant 1 XP. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace.
+
+**Milieu de partie.** Tenez les champs de bataille pour l'XP. **[[Keeper's Verdict]]** renvoie une unité adverse sur le dessus ou le dessous de son deck. **[[Punch First]]** et **[[Rampage]]** gagnent les combats serrés.
+
+**Fin de partie.** **[[Poppy, Paragon]]** arrive prête quand l'adversaire touche au but. **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé.
+
+**Ce qui le bat.** Un adversaire qui vous empêche de tenir : sans terrain tenu, ni XP ni pioche. Depuis le ban, 22 joueurs sur deux tournois seulement : trop peu pour juger.`,
+  },
+  "seraphine-starry-eyed-songstress": {
+    slug: "seraphine-starry-eyed-songstress",
+    bref: `Seraphine est un deck **Esprit/Ordre** de **jetons Recrue** : elle remplit le terrain de petites unités et s'en sert pour payer ses sorts moins cher. Depuis le ban du 23 novembre, 32 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Pour jouer un sort, vous pouvez épuiser la Légende et trois de vos unités : le sort coûte 2 énergie de moins. Les jetons Recrue servent à ça. **[[Concert Poster]]** en pose un à son arrivée puis à chaque conquête, **[[Encore]]**, dans toutes les listes, en pose deux parmi ses quatre effets, **[[Vanguard Armory]]** en pose trois chaque fois qu'on l'épuise.
+
+**[[Imperial Decree]]**, dans 95 % des listes, tue toute unité qui subit des dégâts ce tour-là : avec **[[Bellows Breath]]**, c'est un terrain adverse vidé.`,
+    plan: `**Début de partie.** **[[Concert Poster]]** et **[[Encore]]** posent les premiers jetons. **[[Bellows Breath]]** inflige 1 à trois unités au même endroit.
+
+**Milieu de partie.** La Légende rend vos sorts moins chers. **[[Seraphine, Not Alone]]** pose une Recrue à son arrivée et chaque fois qu'elle s'épuise. **[[Hidden Blade]]** tue une unité adverse.
+
+**Fin de partie.** **[[Vanguard Armory]]** remplit le terrain. **[[Raucous Anthem]]** prépare toutes vos unités et leur donne +3 Puissance.
+
+**Ce qui le bat.** Depuis le ban, aucun des 32 joueurs n'a fini dans les 10 % de tête, et seules deux cartes sont dans plus de 90 % des listes : personne n'a encore trouvé la bonne version.`,
+  },
+  "vi-piltover-enforcer": {
+    slug: "vi-piltover-enforcer",
+    bref: `Vi est un deck **Furie/Ordre** de **grosses unités équipées** : elle gagne ses combats avec de la marge et enchaîne les conquêtes. Depuis le ban du 23 novembre, 23 joueurs classés sur 4 tournois, aucun dans les 10 % de tête, aucun titre.`,
+    gagne: `Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, la Légende prépare une unité : elle peut attaquer de nouveau. **[[Hextech Gauntlets]]**, dans toutes les listes, donne cette marge : il s'équipe pour 3 énergie et une Puissance, moins la Puissance de l'unité choisie, et ne coûte presque rien sur une grosse unité.
+
+**[[Vi, Peacekeeper]]** et **[[Kai'Sa, Survivor]]** sont dans toutes les listes : la première étourdit une unité adverse en attaquant, la seconde pioche à chaque conquête.`,
+    plan: `**Début de partie.** **[[Trifarian Captain]]** cherche une petite unité ou un équipement. **[[Gem Jammer]]** donne Gank à une unité pour le tour. **[[Long Sword]]** s'attache en réaction.
+
+**Milieu de partie.** **[[Hextech Gauntlets]]** s'équipe sur la plus grosse unité. **[[Cleave]]** donne Assaut 3 pour une énergie.
+
+**Fin de partie.** Chaque conquête large prépare une unité. **[[Deathgrip]]** tue une de vos unités pour donner sa Puissance à une autre, et pioche.
+
+**Ce qui le bat.** La Légende ne sert que sur une conquête avec 3 dégâts en excès. Depuis le ban, 23 joueurs seulement et aucun dans les 10 % de tête : trop peu pour juger.`,
+  },
 };
