@@ -222,6 +222,10 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   script le 7 octobre ramenait le texte du 17 août. Les chiffres cités dans cette
   prose et dans les guides (`src/lib/legend-guides.ts`) se relisent dans la fiche à
   chaque `maj:stats` : moyenne du format, joueurs classés, 10 % de tête, titres.
+  **L'étape 7 (`prose-ecarts.mts`) dit lesquelles relire** : un nombre de joueurs qui
+  n'est plus celui de la fiche, une carte qui n'est plus jouée, une Légende sans
+  guide. Le 30 novembre 2026, 32 fiches citaient les chiffres d'avant le ban sans que
+  rien ne le signale. La réécriture reste à la main, par lots de cinq.
 - **Tournois hexgate** → `scrape-hexgate.mts`, `parse-hexgate.mts`, `tournois-hexgate.mts`
   (détail dans `HANDOFF.md`). Une City Challenge entre à partir d'une centaine de joueurs
   (règle d'Allan du 22 septembre 2026, qui remplace la borne de 128) ; les épreuves de
@@ -596,7 +600,7 @@ son travail.
 | `npx tsc --noEmit` | ✅ | Vérification des types. Sortie 0, aucune erreur. |
 | `npm test` | ✅ | Vitest. **88 fichiers, 576 tests, tous verts** (relevé du 28 novembre 2026). |
 | `npm run verify` | ✅ | `tsc --noEmit && next build`. **La porte avant tout push.** |
-| `npm run maj:stats` | ✅ | **La routine des stats**, six étapes dans l'ordre. `-- --sec` pour un essai à blanc. |
+| `npm run maj:stats` | ✅ | **La routine des stats**, sept étapes dans l'ordre. `-- --sec` pour un essai à blanc. |
 | `npm run lint` | ✅ | **0 erreur, 118 avertissements** (28 novembre 2026). Les avertissements restent à réduire. |
 | `npm run sync-prices` | ✅ | Relève les prix CardNexus (~30 s). Demande la base et `CARDNEXUS_API_KEY`. |
 | `npm run maj:overlay` | ✅ | **La routine de l'overlay**, deux étapes. Demande la base. `-- --sec` pour un essai à blanc. |

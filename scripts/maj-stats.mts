@@ -28,6 +28,8 @@
  *   5. `stats-deckbuilding.mts`    les chiffres à reporter dans DECKBUILDING-RULES
  *   6. `tier-ecarts.mts`           ce qui ne colle plus entre les tier lists
  *                                  rédigées (`tier-tables.ts`) et le corpus
+ *   7. `prose-ecarts.mts`          les fiches du set en cours dont la prose ou le
+ *                                  guide ne collent plus aux chiffres de l'étape 4
  *
  * Ce qu'elle ne fait PAS, et pourquoi : elle ne réécrit ni les lettres de tier ni
  * la prose des documents. Un rang est un choix éditorial appuyé sur un test
@@ -35,8 +37,9 @@
  * que de le maquiller en science. La routine sort donc les chiffres à jour et
  * signale les écarts ; c'est un humain qui tranche les lettres.
  *
- * Après elle : relire le rapport de l'étape 6, ajuster `tier-tables.ts` si un rang
- * ou un chiffre bouge, relancer, puis `npm run verify`.
+ * Après elle : relire les rapports des étapes 6 et 7, ajuster `tier-tables.ts` si
+ * un rang ou un chiffre bouge, réécrire les proses signalées, relancer, puis
+ * `npm run verify`.
  */
 import { spawnSync } from "node:child_process";
 import { ORDRE_SETS, SET_EN_COURS } from "../src/lib/tournament-order";
@@ -54,17 +57,17 @@ interface Etape {
 
 const etapes: Etape[] = [
   {
-    titre: "1/6  Corpus des classements (classements.json + meta-parts.json)",
+    titre: "1/7  Corpus des classements (classements.json + meta-parts.json)",
     cmd: ["tsx", "--env-file=.env", "scripts/classements-tournois.mts"],
     ecrit: true,
   },
   {
-    titre: "2/6  Tier lists en base",
+    titre: "2/7  Tier lists en base",
     cmd: ["tsx", "scripts/seed-tier-lists.ts"],
     ecrit: true,
   },
   {
-    titre: "3/6  Chiffres par Légende",
+    titre: "3/7  Chiffres par Légende",
     cmd: ["tsx", "--env-file=.env", "scripts/fiches-stats.mts", SET_EN_COURS, "10"],
     vers: "data/fiches-stats.json",
     ecrit: true,
@@ -72,18 +75,18 @@ const etapes: Etape[] = [
   {
     // Le set précédent, pour les fiches sous le seuil du set en cours : sans lui,
     // au début de Radiance, 28 fiches sur 43 perdaient leurs cartes.
-    titre: "3b/6 Chiffres par Légende, set précédent (repli des fiches)",
+    titre: "3b/7 Chiffres par Légende, set précédent (repli des fiches)",
     cmd: ["tsx", "--env-file=.env", "scripts/fiches-stats.mts", ORDRE_SETS[1], "10"],
     vers: "data/fiches-stats-repli.json",
     ecrit: true,
   },
   {
-    titre: "4/6  Fiches Légendes (cartes, résultats, rangs)",
+    titre: "4/7  Fiches Légendes (cartes, résultats, rangs)",
     // La base sert à créer la fiche d'une Légende comptée qui n'en a pas.
     cmd: ["tsx", "--env-file=.env", "scripts/fiches-maj.mts", "data/fiches-stats.json", "--repli", "data/fiches-stats-repli.json", ...(sec ? [] : ["--ecrire"])],
   },
   {
-    titre: "5/6  Chiffres à reporter dans DECKBUILDING-RULES",
+    titre: "5/7  Chiffres à reporter dans DECKBUILDING-RULES",
     cmd: ["tsx", "--env-file=.env", "scripts/stats-deckbuilding.mts"],
     vers: "data/deckbuilding-stats.md",
     ecrit: true,
@@ -94,8 +97,15 @@ const etapes: Etape[] = [
     // routine disait « relire les écarts » sans dire lesquels : la tier list Vendetta
     // est restée deux relevés de suite sur des effectifs morts sans que rien ne le
     // signale.
-    titre: "6/6  Écarts entre les tier lists rédigées et les chiffres",
+    titre: "6/7  Écarts entre les tier lists rédigées et les chiffres",
     cmd: ["tsx", "--env-file=.env", "scripts/tier-ecarts.mts"],
+  },
+  {
+    // Sans `ecrit`, comme la 6 : un rapport. La prose s'écrit à la main, mais la
+    // routine dit laquelle relire. Le 30 novembre 2026, 32 fiches citaient les
+    // chiffres d'avant le ban sans que rien ne le signale.
+    titre: "7/7  Proses des fiches à relire",
+    cmd: ["tsx", "--env-file=.env", "scripts/prose-ecarts.mts"],
   },
 ];
 
@@ -129,9 +139,12 @@ console.log(`
 
 Ce qui reste à faire À LA MAIN, et qui ne peut pas être automatisé :
 
-  - Écrire la prose des fiches « sans prose » de l'étape 4 dans
-    \`data/fiches-prose.json\`, méthode dans \`docs/prose-radiance-consignes.md\`,
-    puis \`npx tsx scripts/fiches-prose.mts --ecrire\`.
+  - Écrire la prose des fiches « sans prose » de l'étape 4, et réécrire celles
+    que l'étape 7 signale (chiffres, cartes plus jouées, guide manquant), par lots
+    de cinq : dossiers par \`scripts/prose-radiance-dossiers.mts\`, méthode dans
+    \`docs/prose-radiance-consignes.md\`, pose par
+    \`scripts/prose-radiance-appliquer.mjs\`, puis
+    \`npx tsx scripts/fiches-prose.mts --ecrire\`.
   - Trancher les écarts de l'étape 6, dans \`scripts/tier-tables.ts\`, puis relancer
     cette routine. « RANG À REVOIR » est une contradiction, « À REGARDER » une
     question (chaque liste pose sa propre condition d'effectif), « CHIFFRE PÉRIMÉ »

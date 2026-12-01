@@ -69,10 +69,13 @@ affichée est celle du seed. (`RELEVES_TIER_LIST` le soir même remplacé par
   depuis. `partsDuSet` (rang, part du champ et conversion des fiches, de /legendes et
   de l'accueil) coupe aussi au ban ; le bandeau de l'accueil garde le set entier.
 
-## Plus tard
+## Quatrième passe : la prose (30 novembre et 1er décembre)
 
-- La prose des fiches (`data/fiches-prose.json`) et des guides (`legend-guides.ts`)
-  cite encore des chiffres d'avant le ban : à relire, par lots.
+- Les 32 fiches Radiance réécrites sur l'après-ban, en sept lots de cinq, et dix
+  guides créés pour les Légendes qui n'en avaient pas (53 guides en tout).
+- `maj:stats` a une étape 7, `prose-ecarts.mts`, qui liste les proses à relire
+  (demande d'Allan, 1er décembre) : nombre de joueurs faux, carte plus jouée, guide
+  manquant.
 
 ## Hors champ
 
