@@ -10,9 +10,9 @@
   "archetype": "Équipements, ressources en réaction",
   "legendAbility": "Épuisez Ornn en réaction pour ajouter une Puissance, utilisable seulement pour jouer un équipement ou activer sa capacité.",
   "gameplan": {
-    "earlyGame": "Sprite Fountain et Poro Snax, à 2 et 1 énergie, posent un équipement et piochent. Scuttle Crab tient le terrain.",
-    "midGame": "Sterak's Gage et Brutalizer s'attachent en réaction. Patched Porobot pioche dès trois équipements en jeu.",
-    "lateGame": "Shurelya's Requiem prépare toutes vos unités d'un coup. Ornn, Forge God arrive déjà équipé.",
+    "earlyGame": "Sprite Fountain et Poro Snax, dans toutes les listes, posent un équipement pour 2 et 1 énergie, et Poro Snax pioche. Seal of Focus ajoute une rune Calme en réaction. Scuttle Crab, dans 94 % des listes, tient le terrain.",
+    "midGame": "Pit Crew, dans 94 % des listes, se prépare à chaque équipement joué. Sterak's Gage et Cloth Armor s'attachent en réaction. Patched Porobot pioche dès trois autres équipements en jeu.",
+    "lateGame": "Ornn, Blacksmith, dans 88 % des listes, regarde les quatre cartes du dessus quand il arrive ou tient, et va y chercher un équipement. Aspiring Engineer ramène un équipement de la défausse.",
     "winCondition": "Une unité surchargée d'équipements que la Puissance de la Légende paie sans toucher aux runes."
   },
   "keyCards": [
@@ -118,15 +118,14 @@
     "Seat of Power (81 %)"
   ],
   "strengths": [
-    "Vainqueur du Regional Qualifier de Barcelone, le plus gros tournoi du format",
-    "Sprite Fountain dans toutes les listes et Defy dans 80 % des listes",
-    "Ornn's Forge dans 90 % des listes, taillé pour les équipements",
+    "A gagné le Showdown de Budapest",
+    "Dix cartes dans au moins 94 % des listes : la liste est fixée",
+    "Ornn's Forge dans toutes les listes, taillé pour les équipements",
     "La Légende paie les équipements sans dépenser le tour"
   ],
   "weaknesses": [
-    "30 joueurs classés sur 16 tournois, 6,7 % de conversion : sous la moyenne du format (10,0 %), sans que l'écart tienne le test",
-    "Le retrait d'équipement fait s'effondrer le deck entier",
-    "Ornn, Blacksmith n'est que dans 74 % des listes : la liste n'est pas fixée"
+    "Depuis le ban, 18 joueurs classés sur 6 tournois, 3 dans les 10 % de tête : trop peu pour juger ses 16,7 % de conversion",
+    "Le retrait d'équipement fait s'effondrer le deck entier"
   ],
   "competitiveResults": {
     "joueursClasses": 18,

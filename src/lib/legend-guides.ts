@@ -89,17 +89,17 @@ Les cartes qui font tourner ce plan : **[[Shuriken Flip]]** (100 % des listes) i
   },
   "jayce-defender-of-tomorrow": {
     slug: "jayce-defender-of-tomorrow",
-    bref: `Jayce est un deck **Esprit/Corps** de **montée en ressources** : ses équipements produisent de l'énergie, et il les prépare pour qu'ils servent deux fois. Sur Radiance, 140 joueurs classés sur 23 tournois, 17 dans les 10 % de tête (12,1 %), aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Pour une énergie, la Légende prépare un équipement ; amplifiée, elle en prépare deux. **[[Platewyrm Egg]]**, dans 97 % des listes, donne 2 énergie une fois amplifié : préparé, il en donne de nouveau. **[[Jayce, Brilliant Inventor]]** prépare lui aussi quelque chose à son arrivée et au premier équipement joué chaque tour.
+    bref: `Jayce est un deck **Esprit/Corps** de **montée en ressources** : il accélère son énergie pour poser de grosses unités, des Dragons pour la plupart, avant l'adversaire. Depuis le ban du 23 novembre, 25 joueurs classés sur 6 tournois, 4 dans les 10 % de tête (16,0 %), aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Pour une énergie, la Légende prépare un équipement ; amplifiée, elle en prépare deux. **[[Platewyrm Egg]]** donne 2 énergie une fois amplifié : préparé, il en donne de nouveau. **[[Jayce, Brilliant Inventor]]** prépare lui aussi quelque chose à son arrivée et au premier équipement joué chaque tour.
 
-Ce surplus paie le haut du deck. **[[Dazzling Aurora]]** joue gratuitement une unité du deck à chaque fin de tour, **[[Elder Dragon]]** rend mortel le moindre dégât que vous infligez.`,
-    plan: `**Début de partie.** **[[Platewyrm Egg]]** et **[[Garbage Grabber]]** se posent tôt. **[[Dredge Up]]** pioche, puis se rejoue depuis la défausse grâce à Flux. **[[Bellows Breath]]** et **[[Flurry of Blades]]** nettoient les petites unités.
+Ce surplus paie le haut du deck. **[[Herald of Scales]]** baisse de 2 énergie le coût de vos Dragons, **[[Gentle Gemdragon]]** prépare deux runes à chaque Dragon joué, et **[[Elder Dragon]]** rend mortel le moindre dégât que vous infligez.`,
+    plan: `**Début de partie.** **[[Platewyrm Egg]]** et **[[Mobilize]]** montent vos ressources. **[[Dredge Up]]** pioche, puis se rejoue depuis la défausse grâce à Flux. **[[Bellows Breath]]** nettoie les petites unités.
 
-**Milieu de partie.** **[[Catalyst of Aeons]]** canalise deux runes. **[[Clairvoyance]]** regarde les cinq cartes du dessus, les range, puis en pioche deux, en réaction.
+**Milieu de partie.** **[[Herald of Scales]]** arrive avant vos Dragons. **[[Cloud Drake]]** pioche, **[[Gentle Gemdragon]]** prépare deux runes.
 
-**Fin de partie.** **[[Dazzling Aurora]]** et **[[Elder Dragon]]** arrivent bien avant leur heure. **[[Gutter Palace]]** gagne la partie au début de votre tour si vous avez exactement 4 cartes en main et 4 unités sur les champs de bataille.
+**Fin de partie.** **[[The Empyrean]]** pioche deux cartes s'il exhibe une carte en arrivant, **[[Elder Dragon]]** tue tout ce qu'il touche.
 
-**Ce qui le bat.** Les decks qui frappent tôt : avant Elder Dragon, le deck a peu d'unités. Sur Radiance, 12,1 % de conversion, au-dessus de la moyenne sans que l'écart tienne le test, une deuxième place à Houston, une septième et une huitième à Orlando, et trois cinquièmes places en City Challenge.`,
+**Ce qui le bat.** Les decks qui frappent tôt : le deck a peu d'unités bon marché. Depuis le ban, 16,0 % de conversion sur 25 joueurs, une sixième place à Guangzhou : trop peu pour juger.`,
   },
   "kennen-heart-of-the-tempest": {
     slug: "kennen-heart-of-the-tempest",
@@ -143,7 +143,7 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
   },
   "irelia-blade-dancer": {
     slug: "irelia-blade-dancer",
-    bref: `Irelia est un deck **Calme/Ordre** de **tempo** : elle prépare ses unités pour qu'elles combattent deux fois. Sur Radiance, 101 joueurs classés sur 21 tournois, 6 dans les 10 % de tête (5,9 %), et un titre, la City Challenge de Shenyang. Le deck est de difficulté Moyenne à Difficile.`,
+    bref: `Irelia est un deck **Calme/Ordre** de **tempo** : elle prépare ses unités pour qu'elles combattent deux fois. Depuis le ban du 23 novembre, 41 joueurs classés sur 6 tournois, 6 dans les 10 % de tête (14,6 %), et trois places du Top 8 au Showdown de Budapest, dont la deuxième. Le deck est de difficulté Moyenne à Difficile.`,
     gagne: `Quand vous choisissez une de vos unités, la Légende peut la préparer pour une Puissance. Une unité qui a déjà attaqué ou s'est déplacée repart. Le deck est plein de sorts qui choisissent vos unités : **[[Discipline]]**, **[[Defiant Dance]]**, **[[Ride The Wind]]**.
 
 **[[Irelia, Fervent]]**, dans toutes les listes, en profite le plus : elle a Protection, et gagne +1 Puissance chaque fois qu'on la choisit ou qu'on la prépare.`,
@@ -151,9 +151,9 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
 
 **Milieu de partie.** **[[Defiant Dance]]** donne +2 Puissance à une unité et en retire 2 à une autre, pour une énergie. **[[Discipline]]** donne +2 Puissance et pioche. Chacun permet à la Légende de préparer l'unité choisie.
 
-**Fin de partie.** **[[Stellacorn Herder]]** pioche à chaque déplacement. **[[Zhonya's Hourglass]]** sauve une unité qui devait mourir.
+**Fin de partie.** **[[Ride The Wind]]** déplace une unité et la prépare. **[[Guardian Angel]]** et **[[Boots of Swiftness]]** s'équipent sur l'unité qui porte l'attaque, et **[[Vex, Apathetic]]** étourdit ce que l'adversaire pose.
 
-**Ce qui le bat.** Chaque unité préparée coûte une Puissance : le deck manque vite de runes. Sur Radiance, 5,9 % de conversion, sous la moyenne du format, malgré le titre de Shenyang.`,
+**Ce qui le bat.** Chaque unité préparée coûte une Puissance : le deck manque vite de runes. Depuis le ban, 14,6 % de conversion, au-dessus de la moyenne, mais pas encore de titre.`,
   },
   "leblanc-deceiver": {
     slug: "leblanc-deceiver",
@@ -247,7 +247,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
   },
   "rengar-pridestalker": {
     slug: "rengar-pridestalker",
-    bref: `Rengar est un deck **Corps/Furie** d'**embuscades** : il pose ses unités en plein combat et gagne les échanges d'un point de Puissance. Sur Radiance, 151 joueurs classés sur 22 tournois, 12 dans les 10 % de tête (7,9 %, sous la moyenne du format), aucun titre.`,
+    bref: `Rengar est un deck **Corps/Furie** d'**embuscades** : il pose ses unités en plein combat et gagne les échanges d'un point de Puissance. Depuis le ban du 23 novembre, 63 joueurs classés sur 5 tournois, 10 dans les 10 % de tête (15,9 %, contre 10,1 % pour le format), aucun titre.`,
     gagne: `Chaque unité que vous jouez donne +1 Puissance à une unité pour le tour. Le deck en joue beaucoup, et souvent là où l'adversaire ne les attend pas : **[[Inferna]]** et **[[Grim Apothecary]]** arrivent en Embuscade, **[[Rengar, Trophy Hunter]]** se pose sur un champ de bataille occupé par l'adversaire.
 
 **[[Thrill of the Hunt]]**, dans toutes les listes, bannit une de vos unités et la rejoue gratuitement sur le champ de bataille de votre choix, en réaction. Elle compte comme une unité jouée : la Légende donne son bonus une fois de plus.`,
@@ -257,7 +257,7 @@ Le reste retire. **[[Hidden Blade]]** tue une unité, **[[Bellows Breath]]** inf
 
 **Fin de partie.** **[[Rengar, Trophy Hunter]]** frappe là où l'adversaire se croyait tranquille. **[[Kai'Sa, Survivor]]**, avec Accélération, pioche à chaque conquête.
 
-**Ce qui le bat.** Une main sans unités : la Légende ne donne rien. Sur Radiance, le deck passe sous la moyenne du format, 7,9 % de conversion, et sa meilleure place est une troisième.`,
+**Ce qui le bat.** Une main sans unités : la Légende ne donne rien. Depuis le ban, 15,9 % de conversion, au-dessus de la moyenne, mais aucun titre : sa meilleure place est une cinquième, à Guangzhou.`,
   },
   "khazix-voidreaver": {
     slug: "khazix-voidreaver",
@@ -295,17 +295,17 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "sett-the-boss": {
     slug: "sett-the-boss",
-    bref: `Sett est un deck **Corps/Ordre** de **bonus** : chaque unité qui en porte un se défend mieux, et la Légende la sauve si elle devait mourir. Sur Radiance, 32 joueurs classés sur 18 tournois, 5 dans les 10 % de tête (15,6 %, contre 10,0 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
+    bref: `Sett est un deck **Corps/Ordre** de **bonus** : chaque unité qui en porte un se défend mieux, et la Légende la sauve si elle devait mourir. Depuis le ban du 23 novembre, 21 joueurs classés sur 6 tournois, 5 dans les 10 % de tête (23,8 %, contre 10,1 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
     gagne: `Si une de vos unités avec un bonus devait mourir, la Légende dépense ce bonus pour la soigner et la ramener à la base, pour une Puissance. Le deck en donne partout : **[[Pit Rookie]]**, **[[Pillaged Armory]]**, **[[Showstopper]]**.
 
-**[[Sett, Kingpin]]**, dans 96 % des listes, a Tank et gagne +1 Puissance par unité alliée avec un bonus à ses côtés. **[[Call to Glory]]** donne +3 Puissance, sans rien coûter si vous dépensez un bonus.`,
+**[[Sett, Kingpin]]**, dans toutes les listes, a Tank et gagne +1 Puissance par unité alliée avec un bonus à ses côtés. **[[Call to Glory]]** donne +3 Puissance, sans rien coûter si vous dépensez un bonus.`,
     plan: `**Début de partie.** **[[Pit Rookie]]** et **[[Pillaged Armory]]** posent les premiers bonus. **[[Irresistible Faefolk]]** attire une unité adverse là où il se déplace.
 
 **Milieu de partie.** **[[Showstopper]]** renforce une unité de votre base et l'envoie au combat. **[[Sett, Kingpin]]** grossit avec chaque unité renforcée à ses côtés.
 
-**Fin de partie.** **[[Fiora, Victorious]]**, Puissante, a Protection, Gank et Bouclier. **[[Call to Glory]]** et **[[Punch First]]** gagnent les combats serrés.
+**Fin de partie.** **[[Fiora, Victorious]]**, Puissante, a Protection, Gank et Bouclier. **[[Vi, Peacekeeper]]** étourdit une unité adverse quand elle attaque. **[[Call to Glory]]** et **[[Punch First]]** gagnent les combats serrés.
 
-**Ce qui le bat.** Sur Radiance, 32 joueurs seulement : la conversion de 15,6 % est belle, mais trop fragile pour conclure. Le deck n'a pas encore de titre, sa meilleure place est une deuxième, à Pékin.`,
+**Ce qui le bat.** Depuis le ban, 21 joueurs seulement : la conversion de 23,8 % est belle, mais trop fragile pour conclure. Le deck n'a pas de titre, sa meilleure place est une quatrième, à Shanghai.`,
   },
   "ahri-nine-tailed-fox": {
     slug: "ahri-nine-tailed-fox",
@@ -343,11 +343,11 @@ Le deck sert à créer ce face-à-face. **[[Irresistible Faefolk]]** attire une 
   },
   "ornn-fire-below-the-mountain": {
     slug: "ornn-fire-below-the-mountain",
-    bref: `Ornn est un deck **Calme/Esprit** centré sur les **équipements**, le plus dense en gear du jeu. Exigeant mais consistant grâce à son large noyau, c'est une Légende pour qui aime bâtir une machine.`,
-    gagne: `Le plan, c'est l'accumulation. Vos équipements bon marché, **[[Poro Snax]]**, **[[Seal of Focus]]**, **[[Brutalizer]]**, posent les bases tout en piochant et en générant des ressources. **[[Pit Crew]]** se prépare à chaque équipement joué et devient une présence constante. Au fil des tours, vous empilez tellement de gear sur vos unités, **[[Thousand-Tailed Watcher]]** en tête, qu'elles deviennent impossibles à arrêter, et **[[Consult the Past]]** vous permet de tout recycler.`,
-    plan: `**Début de partie.** Posez vos équipements bon marché pour installer le plateau, piocher et accumuler des ressources.
+    bref: `Ornn est un deck **Calme/Esprit** centré sur les **équipements**, le plus dense en gear du jeu. Depuis le ban du 23 novembre, il a gagné le Showdown de Budapest, mais sur 18 joueurs classés seulement. Exigeant mais consistant grâce à son large noyau, c'est une Légende pour qui aime bâtir une machine.`,
+    gagne: `Le plan, c'est l'accumulation. Vos équipements bon marché, **[[Poro Snax]]**, **[[Seal of Focus]]**, **[[Brutalizer]]**, posent les bases tout en piochant et en générant des ressources. **[[Pit Crew]]** se prépare à chaque équipement joué et devient une présence constante. **[[Ornn, Blacksmith]]** va chercher l'équipement suivant dans le deck, et **[[Aspiring Engineer]]** ramène celui qui est tombé.`,
+    plan: `**Début de partie.** Posez vos équipements bon marché pour installer le plateau, piocher et accumuler des ressources. **[[Sprite Fountain]]** pose un Esprit de 3 Puissance en même temps.
 
-**Milieu de partie.** **[[Pit Crew]]** s'active à chaque gear et vos unités commencent à grossir. Protégez votre mise en place.
+**Milieu de partie.** **[[Pit Crew]]** s'active à chaque gear et vos unités commencent à grossir. **[[Sterak's Gage]]** s'attache en réaction. Protégez votre mise en place.
 
 **Fin de partie.** Vos unités croulent sous l'équipement et deviennent intuables. Vous gagnez les combats et vous conquérez.`,
   },
