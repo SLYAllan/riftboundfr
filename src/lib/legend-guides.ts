@@ -61,8 +61,8 @@ Le deck gagne aussi les échanges de sorts. **[[Rebuttal]]**, dans toutes les li
   },
   "nasus-curator-of-the-sands": {
     slug: "nasus-curator-of-the-sands",
-    bref: `Nasus est un deck **Calme/Esprit** de **gros coûts remboursés** : chaque carte à 7 énergie ou plus lui rend deux runes. Sur Radiance, 106 joueurs classés sur 21 tournois, 8 dans les 10 % de tête (7,5 %), aucun titre. Le deck est de difficulté Moyenne.`,
-    gagne: `Quand vous jouez une unité, un équipement ou une capacité qui coûte 7 énergie ou plus, la Légende prépare jusqu'à deux runes. **[[Thousand-Tailed Watcher]]**, dans toutes les listes, coûte 7 et retire 3 Puissance à toutes les unités adverses. **[[Steel Paws]]** s'amplifie pour 7 énergie et gagne +7 Puissance.
+    bref: `Nasus est un deck **Calme/Esprit** de **gros coûts remboursés** : chaque carte à 7 énergie ou plus lui rend deux runes. Depuis le ban du 23 novembre, 77 joueurs classés sur 6 tournois, 9 dans les 10 % de tête (11,7 %), et un titre, la City Challenge de Shanghai du 28 novembre. Le deck est de difficulté Moyenne.`,
+    gagne: `Quand vous jouez une unité, un équipement ou une capacité qui coûte 7 énergie ou plus, la Légende prépare jusqu'à deux runes. **[[Thousand-Tailed Watcher]]**, dans toutes les listes, coûte 7 et retire 3 Puissance à toutes les unités adverses. **[[The Empyrean]]** en coûte 8 et pioche deux cartes. **[[Steel Paws]]** s'amplifie pour 7 énergie et gagne +7 Puissance.
 
 Au bout, **[[Nasus, Ascended]]**, dans 97 % des listes, a Protection 2. Amplifié pour 8 énergie, il marque un point à chaque conquête.`,
     plan: `**Début de partie.** **[[Scuttle Crab]]** pioche en arrivant. **[[Defy]]**, **[[Stupefy]]** et **[[Discipline]]** répondent pendant le tour adverse.
@@ -71,7 +71,7 @@ Au bout, **[[Nasus, Ascended]]**, dans 97 % des listes, a Protection 2. Amplifi�
 
 **Fin de partie.** **[[Thousand-Tailed Watcher]]** affaiblit tout le terrain adverse. **[[Nasus, Ascended]]** marque à chaque conquête. **[[Time Warp]]** donne un tour de plus.
 
-**Ce qui le bat.** Les premiers tours : le deck attend ses cartes à 7 énergie. Sur Radiance, 7,5 % de conversion, sous la moyenne du format, et une septième place à Guangzhou.`,
+**Ce qui le bat.** Les premiers tours : le deck attend ses cartes à 7 énergie. Depuis le ban, 11,7 % de conversion, un peu au-dessus de la moyenne, et un titre à Shanghai.`,
   },
   "akali-rogue-assassin": {
     slug: "akali-rogue-assassin",
@@ -117,10 +117,10 @@ La défausse sert ensuite de seconde main : **[[Fizz, Trickster]]** y reprend un
   },
   "master-yi-wuju-bladesman": {
     slug: "master-yi-wuju-bladesman",
-    bref: `Master Yi est un deck **Corps/Calme** de **contrôle de terrain**, de difficulté facile à moyenne. Sur Radiance, 204 joueurs classés sur 23 tournois, 17 dans les 10 % de tête : 8,3 % de conversion contre 10,0 % de moyenne, et deux titres, tous deux à Shanghai. Il apprend les fondamentaux du jeu : les combats, la pioche et l'interaction.`,
+    bref: `Master Yi est un deck **Corps/Calme** de **contrôle de terrain**, de difficulté facile à moyenne. Depuis le ban du 23 novembre, 50 joueurs classés sur 6 tournois, 7 dans les 10 % de tête : 14,0 % de conversion contre 10,1 % pour le format, et un titre, la City Challenge de Guangzhou. Il apprend les fondamentaux du jeu : les combats, la pioche et l'interaction.`,
     gagne: `Il y a deux façons de marquer à Riftbound : conquérir un champ de bataille, ou le **contrôler**, c'est-à-dire commencer votre tour en tenant un terrain déjà conquis. Master Yi est bâti pour la seconde. Vous conquérez une fois, votre unité seule défend avec +2 Puissance, et chaque tour tenu rapporte un point.
 
-La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de Puissance que **les sorts et capacités adverses ne peuvent pas cibler**. En défense avec le +2 de la Légende, elle encaisse 7, ne part pas sur un retrait ciblé, et verrouille un terrain à elle seule. Ajoutez **[[Zhonya's Hourglass]]**, un équipement caché qui sauve une unité de la mort, et vous obtenez une position difficile à franchir.`,
+La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de Puissance que **les sorts et capacités adverses ne peuvent pas cibler**. En défense avec le +2 de la Légende, elle encaisse 7, ne part pas sur un retrait ciblé, et verrouille un terrain à elle seule. **[[Master Yi, Tempered]]** gagne de l'XP à chaque terrain tenu.`,
     plan: `**Début de partie.** Posez tôt un défenseur, comme **[[Scuttle Crab]]**, qui pioche et révèle la main adverse, ou **[[Lonely Poro]]**, et installez-vous sur un premier terrain. Les premiers tours servent à exister et à tenir, pas à tuer.
 
 **Milieu de partie.** Déployez vos grosses unités, **[[Rengar, Trophy Hunter]]**, qui arrive en Embuscade là où l'adversaire a des unités, puis **[[Ruin Runner]]**, et marquez en contrôlant. **[[Discipline]]** donne +2 Puissance à un défenseur au bon moment et fait piocher, **[[En Garde]]** ajoute +1, et +1 de plus si l'unité est seule.
@@ -129,7 +129,7 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
   },
   "diana-scorn-of-the-moon": {
     slug: "diana-scorn-of-the-moon",
-    bref: `Diana est un deck **Chaos/Esprit** de **combats gagnés à la réaction** : elle garde toujours un sort d'avance. Sur Radiance, 91 joueurs classés sur 20 tournois, 12 dans les 10 % de tête (13,2 %, contre 10,0 % pour le format), et un titre, le Showdown de Melbourne. Le deck est Difficile à piloter.`,
+    bref: `Diana est un deck **Chaos/Esprit** de **combats gagnés à la réaction** : elle garde toujours un sort d'avance. Depuis le ban du 23 novembre, 84 joueurs classés sur 6 tournois, 11 dans les 10 % de tête (13,1 %, contre 10,1 % pour le format), aucun titre. Le deck est Difficile à piloter.`,
     gagne: `La Légende s'épuise en réaction et vous donne une énergie, à dépenser pendant un combat. À chaque combat, vous avez donc un sort de plus que prévu : **[[Gust]]** renvoie en main une petite unité, **[[Stupefy]]** affaiblit et pioche, **[[Eclipse]]** retire 4 Puissance.
 
 **[[Diana, Lunari]]**, dans toutes les listes, remplit la main pendant ces combats : pour une énergie, elle regarde le dessus du deck et pioche la carte si c'est un sort.`,
@@ -139,7 +139,7 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
 
 **Fin de partie.** **[[Hwei, Brooding Painter]]** pioche en se déplaçant. **[[Fizz, Trickster]]** rejoue un sort depuis la défausse. **[[Star-Crossed]]** renvoie en main une unité de chaque camp.
 
-**Ce qui le bat.** Les adversaires qui évitent le combat : l'énergie de la Légende n'y sert pas. Sur Radiance, 91 joueurs seulement : l'écart avec le format ne tient pas le test.`,
+**Ce qui le bat.** Les adversaires qui évitent le combat : l'énergie de la Légende n'y sert pas. Depuis le ban, une deuxième place à Chengdu et une troisième à Guangzhou, sans titre : l'écart avec le format ne tient pas le test.`,
   },
   "irelia-blade-dancer": {
     slug: "irelia-blade-dancer",
@@ -157,17 +157,17 @@ La carte centrale est **[[Ruin Runner]]** : une unité à 6 d'énergie et 5 de P
   },
   "leblanc-deceiver": {
     slug: "leblanc-deceiver",
-    bref: `LeBlanc est un deck **Esprit/Ordre** de **morts rentables** : ses unités valent plus mortes que vivantes. Sur Radiance, 117 joueurs classés sur 22 tournois, 10 dans les 10 % de tête (8,5 %, contre 10,0 % pour le format), et un titre, la City Challenge de Wuhan du 8 novembre. Le deck est de difficulté Moyenne.`,
-    gagne: `Presque chaque unité du deck laisse quelque chose en mourant : une rune avec **[[Soaring Scout]]**, une carte avec **[[Watchful Sentry]]**, 4 dégâts avec **[[Ruined Rex]]**. **[[Karthus, Eternal]]**, dans 93 % des listes, fait déclencher ces effets deux fois.
+    bref: `LeBlanc est un deck **Esprit/Ordre** de **morts rentables** : ses unités valent plus mortes que vivantes. Depuis le ban du 23 novembre, 69 joueurs classés sur 6 tournois, 9 dans les 10 % de tête (13,0 %, contre 10,1 % pour le format), aucun titre. Le deck est de difficulté Moyenne.`,
+    gagne: `Presque chaque unité du deck laisse quelque chose en mourant : une rune avec **[[Soaring Scout]]**, une carte avec **[[Watchful Sentry]]**, 4 dégâts avec **[[Ruined Rex]]**. **[[Karthus, Eternal]]**, dans 87 % des listes, fait déclencher ces effets deux fois.
 
-Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos unités Puissantes en réaction, pioche deux cartes et canalise une rune. La Légende, elle, pose une copie temporaire d'une unité quand vous conquérez ou contrôlez un champ de bataille.`,
+Pour les faire mourir quand vous le voulez, **[[Sacrifice]]** tue une de vos unités Puissantes en réaction, pioche deux cartes et canalise une rune, et **[[Deathgrip]]** donne la Puissance de l'unité tuée à une autre. La Légende, elle, pose une copie temporaire d'une unité quand vous conquérez ou contrôlez un champ de bataille.`,
     plan: `**Début de partie.** **[[Soaring Scout]]** et **[[Watchful Sentry]]** se posent pour deux énergie et rendent une rune ou une carte en mourant.
 
 **Milieu de partie.** **[[Karthus, Eternal]]** arrive, et chaque Agonie compte double. **[[Mirror Image]]** copie une unité, la vôtre ou celle de l'adversaire. **[[Sacrifice]]** change une unité condamnée en deux cartes.
 
 **Fin de partie.** **[[Glasc Mixologist]]** rejoue en mourant une petite unité depuis la défausse. **[[Thousand-Tailed Watcher]]** retire 3 Puissance à toutes les unités adverses.
 
-**Ce qui le bat.** Sans Karthus, chaque Agonie ne compte qu'une fois. Sur Radiance, un seul titre, la City Challenge de Wuhan du 8 novembre.`,
+**Ce qui le bat.** Sans Karthus, chaque Agonie ne compte qu'une fois. Depuis le ban, aucun titre : sa meilleure place est une septième, à Chengdu.`,
   },
   "sivir-battle-mistress": {
     slug: "sivir-battle-mistress",
@@ -395,15 +395,15 @@ Au bout, **[[Master Yi, Unstoppable]]** coûte 12 énergie, mais de moins en moi
   // cites viennent du comptage, pas d'une impression.
   "kaisa-daughter-of-the-void": {
     slug: "kaisa-daughter-of-the-void",
-    bref: `Kai'Sa est un deck **Furie/Esprit** de **tempo par les sorts**. Sur Radiance, 466 joueurs classés sur 23 tournois, 52 dans les 10 % de tête : 11,2 % de conversion contre 10,0 % de moyenne, et un titre, la City Challenge de Pékin du 8 novembre.`,
+    bref: `Kai'Sa est un deck **Furie/Esprit** de **tempo par les sorts**. Depuis le ban du 23 novembre, 85 joueurs classés sur 6 tournois, 8 dans les 10 % de tête : 9,4 % de conversion contre 10,1 % pour le format, et un titre, la City Challenge de Pékin du 29 novembre.`,
     gagne: `Sa capacité tient en une ligne : épuise-la et vous obtenez une rune, mais uniquement pour lancer un sort. Autrement dit, vous avez chaque tour un sort presque gratuit de plus que l'adversaire. Tout le deck est bâti là-dessus.
 
 Le résultat, c'est un deck qui répond à tout. **[[Falling Star]]** inflige 3 dégâts deux fois, de quoi nettoyer deux petites unités ou en abattre une grosse. **[[Hextech Ray]]** frappe à distance sur un champ de bataille. **[[Stupefy]]** affaiblit et repioche pour une énergie. Et quand vous voulez reprendre la main d'un coup, **[[Thousand-Tailed Watcher]]** arrive avec 7 de Puissance et retire 3 à toutes les unités adverses.`,
-    plan: `**Début de partie.** Ne vous précipitez pas. Posez **[[Watchful Sentry]]** ou **[[Lecturing Yordle]]**, qui piochent en mourant ou en arrivant, et laissez l'adversaire s'engager le premier.
+    plan: `**Début de partie.** Ne vous précipitez pas. Posez **[[Lecturing Yordle]]**, qui pioche en arrivant, ou **[[Bilgewater Tracker]]**, qui touche deux petites unités, et laissez l'adversaire s'engager le premier.
 
-**Milieu de partie.** C'est là que vous prenez le dessus. Chaque combat où vous lancez un sort de plus se gagne, et votre capacité vous en offre un. **[[Smoke Screen]]** et **[[Stupefy]]**, jouables en Réaction, affaiblissent l'unité adverse au bon moment, et **[[Brynhir Thundersong]]** empêche l'adversaire de jouer des cartes le tour où elle arrive.
+**Milieu de partie.** C'est là que vous prenez le dessus. Chaque combat où vous lancez un sort de plus se gagne, et votre capacité vous en offre un. **[[Smoke Screen]]** et **[[Stupefy]]**, jouables en Réaction, affaiblissent l'unité adverse au bon moment.
 
-**Fin de partie.** **[[Thousand-Tailed Watcher]]** remet le plateau à plat, **[[Time Warp]]** vous donne un tour de plus pour 10 énergie. Sur Radiance, ce plan a gagné une fois, à la City Challenge de Pékin du 8 novembre.`,
+**Fin de partie.** **[[Thousand-Tailed Watcher]]** remet le plateau à plat, **[[The Empyrean]]** recharge la main, **[[Time Warp]]** vous donne un tour de plus pour 10 énergie. Depuis le ban, ce plan a gagné une fois, à la City Challenge de Pékin du 29 novembre, mais sa conversion reste sous la moyenne.`,
   },
   "annie-dark-child": {
     slug: "annie-dark-child",

@@ -10,9 +10,9 @@
   "archetype": "Contrôle de terrain, une seule unité qui tient",
   "legendAbility": "Tant qu'une de vos unités défend seule, elle gagne +2 Puissance. Toute la construction sert ce bonus : une unité par champ de bataille, jamais deux.",
   "gameplan": {
-    "earlyGame": "Lonely Poro et Scuttle Crab, à 2 énergie, dans 96 % et 90 % des listes, occupent un champ de bataille. Le Crabe pioche en arrivant, Lonely Poro pioche si elle meurt seule. Discipline, dans 99 % des listes, garde la main ouverte.",
-    "midGame": "Master Yi, Tempered, dans 99 % des listes, gagne de l'XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie.",
-    "lateGame": "Ruin Runner, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. Zhonya's Hourglass, dans 98 % des listes, encaisse la première mort.",
+    "earlyGame": "Lonely Poro et Scuttle Crab, à 2 énergie, dans 97 % des listes, occupent un champ de bataille. Le Crabe pioche en arrivant, Lonely Poro pioche si elle meurt seule. Discipline, dans toutes les listes, garde la main ouverte.",
+    "midGame": "Master Yi, Tempered, dans 95 % des listes, gagne 2 XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, dans 90 % des listes, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie, et First Mate prépare une autre unité.",
+    "lateGame": "Ruin Runner, dans 79 % des listes, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. En Garde ajoute +1 Puissance, et +1 de plus à une unité seule.",
     "winCondition": "Tenir des champs de bataille avec une seule unité sur chacun, et marquer tour après tour."
   },
   "keyCards": [
@@ -103,15 +103,15 @@
     }
   ],
   "strengths": [
-    "204 joueurs classés sur 23 tournois, 17 dans les 10 % de tête : 8,3 % de conversion contre 10,0 % de moyenne, et deux titres, les City Challenge de Shanghai du 1er et du 7 novembre",
-    "Neuf cartes dans 90 % des listes ou plus : la construction varie peu d'un joueur à l'autre",
-    "Zhonya's Hourglass, dans 98 % des listes, sauve une unité qui allait mourir",
-    "Ruin Runner, dans 83 % des listes, échappe aux sorts et aux capacités adverses"
+    "Depuis le ban, 50 joueurs classés sur 6 tournois, 7 dans les 10 % de tête : 14,0 % de conversion contre 10,1 % pour le format",
+    "A gagné la City Challenge de Guangzhou du 29 novembre, troisième au Showdown de Budapest",
+    "Sept cartes dans au moins 95 % des listes : la construction varie peu d'un joueur à l'autre",
+    "Ruin Runner échappe aux sorts et aux capacités adverses"
   ],
   "weaknesses": [
     "Tout repose sur une unité isolée : sans elle, la Légende ne donne plus rien",
     "Peu de pioche : Discipline, Scuttle Crab, et Lonely Poro qui ne pioche que si elle meurt seule",
-    "Deux titres sur 23 tournois, mais une conversion sous la moyenne du format (8,3 %) : 204 joueurs classés ne suffisent pas à trancher"
+    "L'écart avec la moyenne du format ne tient pas le test"
   ],
   "competitiveResults": {
     "joueursClasses": 50,
