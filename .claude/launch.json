@@ -1,0 +1,14 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "boutique",
+      "runtimeExecutable": "cmd",
+      "runtimeArgs": [
+        "/c",
+        "set DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/riftbound_boutique&& set SESSION_SECRET=essai-local-boutique-0123456789abcdef&& set ADMIN_PASSWORD=essai-boutique&& set NEXT_PUBLIC_SITE_URL=http://localhost:3100&& set BOUTIQUE_VENDEUR=UwUTCG&& set BOUTIQUE_SIRET=[A COMPLETER]&& set BOUTIQUE_ADRESSE=[Adresse a completer]&& npx next dev -p 3100"
+      ],
+      "port": 3100
+    }
+  ]
+}

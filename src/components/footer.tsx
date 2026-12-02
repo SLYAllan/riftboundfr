@@ -10,7 +10,11 @@ const liens = [
   { href: "/tournois", label: "Tournois" },
   { href: "/articles", label: "Articles" },
   { href: "/deckbuilder", label: "Deckbuilder" },
+  { href: "/boutique", label: "Boutique" },
   { href: "/a-propos", label: "À propos" },
+  { href: "/cgv", label: "CGV" },
+  { href: "/livraison", label: "Livraison" },
+  { href: "/mentions-legales", label: "Mentions légales" },
 ];
 
 export async function Footer() {

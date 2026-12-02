@@ -196,6 +196,14 @@ export function verifierPanier(
   return { ok: true, type: precommandes > 0 ? "PREORDER" : "STANDARD", lignes: retenues, sousTotal };
 }
 
+/** Les lignes d'un panier envoyé par le navigateur, ou null si la forme est fausse. */
+export function lireLignes(d: unknown): LignePanier[] | null {
+  const lignes = (d as { lignes?: unknown })?.lignes;
+  if (!Array.isArray(lignes) || lignes.length > 100) return null;
+  if (!lignes.every((l) => typeof l?.listingId === "string" && Number.isInteger(l?.quantity))) return null;
+  return lignes.map((l) => ({ listingId: l.listingId, quantity: l.quantity }));
+}
+
 // ─── Livraison ─────────────────────────────────────────────────────────────────
 
 export interface TarifLivraison {
