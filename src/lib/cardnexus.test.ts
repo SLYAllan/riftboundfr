@@ -1,5 +1,15 @@
 import { describe, it, expect } from "vitest";
-import { cleCatalogue, prixRetenu, lienProduit, lienPanier, lienAchatDeck, achatDisponible, cartesDeck, chiffrerDeck, lignesListe, impressionsAchat, prixPerimes, releveAMaigri } from "./cardnexus";
+import { cleCatalogue, prixRetenu, lienProduit, lienPanier, lienAchatDeck, achatDisponible, cartesDeck, chiffrerDeck, lignesListe, impressionsAchat, prixPerimes, releveAMaigri, lienArticleBoutique } from "./cardnexus";
+
+describe("lienArticleBoutique", () => {
+  it("annonce copiée, puis identifiant Cardmarket, puis recherche", () => {
+    expect(lienArticleBoutique({ title: "Jinx", cardnexusUrl: "https://af.cardnexus.link/x" })).toBe("https://af.cardnexus.link/x");
+    expect(lienArticleBoutique({ title: "Kai'Sa, Survivor", cardmarketProductId: 812345 })).toBe(
+      "https://af.cardnexus.link/7595319/cm/812345/Kai'Sa%2C%20Survivor",
+    );
+    expect(lienArticleBoutique({ title: "Booster Vendetta" })).toBe("https://af.cardnexus.link/7595319/Booster%20Vendetta");
+  });
+});
 
 describe("cleCatalogue", () => {
   it("propose le numéro avec et sans zéro de tête", () => {

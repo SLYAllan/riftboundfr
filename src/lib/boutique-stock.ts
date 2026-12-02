@@ -1,0 +1,340 @@
+import crypto from "node:crypto";
+import { cookies } from "next/headers";
+import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import {
+  cleFusion, type Canal, type Etat, type Langue, type LigneInventaire, type Variante,
+} from "@/lib/boutique";
+
+/**
+ * Le stock de la boutique hors paiement : jetons de l'extension et du scan, lot
+ * de scan, import d'inventaire, échanges avec l'extension Cardmarket.
+ */
+
+// ─── Jetons ────────────────────────────────────────────────────────────────────
+
+export function empreinteJeton(jeton: string): string {
+  return crypto.createHash("sha256").update(jeton).digest("hex");
+}
+
+/** Le jeton en clair n'existe qu'ici et dans la réponse : la base n'en garde que l'empreinte. */
+export async function creerJeton(nom: string, scope: ApiTokenScope, joursValidite: number | null) {
+  const jeton = `${scope === "SCAN" ? "rbs" : "rbx"}_${crypto.randomBytes(32).toString("base64url")}`;
+  const ligne = await prisma.apiToken.create({
+    data: {
+      name: nom,
+      scope,
+      tokenHash: empreinteJeton(jeton),
+      expiresAt: joursValidite ? new Date(Date.now() + joursValidite * 86_400_000) : null,
+    },
+  });
+  return { jeton, id: ligne.id, expiresAt: ligne.expiresAt };
+}
+
+export async function jetonValide(jeton: string | null | undefined, scope: ApiTokenScope) {
+  if (!jeton) return null;
+  const ligne = await prisma.apiToken.findUnique({ where: { tokenHash: empreinteJeton(jeton) } });
+  if (!ligne || ligne.scope !== scope || ligne.revokedAt) return null;
+  if (ligne.expiresAt && ligne.expiresAt.getTime() < Date.now()) return null;
+  await prisma.apiToken.update({ where: { id: ligne.id }, data: { lastUsedAt: new Date() } });
+  return ligne;
+}
+
+export function jetonBearer(req: Request): string | null {
+  const h = req.headers.get("authorization") ?? "";
+  return h.startsWith("Bearer ") ? h.slice(7).trim() : null;
+}
+
+export const COOKIE_SCAN = "riftbound_scan";
+
+/**
+ * La page de scan garde le jeton lui-même dans un cookie httpOnly : il est revérifié
+ * à chaque requête, donc une révocation dans l'admin coupe le téléphone aussitôt.
+ */
+export async function lireSessionScan() {
+  return jetonValide((await cookies()).get(COOKIE_SCAN)?.value, "SCAN");
+}
+
+// ─── Cartes ────────────────────────────────────────────────────────────────────
+
+/** Une carte par extension et numéro imprimé (« 164a », « 237* », « 12 »). */
+export async function carteParNumero(set: string, numero: string) {
+  const m = /^0*(\d{1,3})([a*]?)$/i.exec(numero.trim());
+  if (!set || !m) return null;
+  const prefixe = `${set.toLowerCase()}-${m[1].padStart(3, "0")}${m[2].toLowerCase()}-`;
+  const cartes = await prisma.card.findMany({ where: { riftboundId: { startsWith: prefixe } }, take: 2 });
+  // Deux cartes sous le même préfixe : on ne choisit pas au hasard.
+  return cartes.length === 1 ? cartes[0] : null;
+}
+
+/** Recherche par nom pour l'autocomplétion : la base ne connaît que les noms anglais. */
+export function chercherCartes(texte: string, set?: string) {
+  return prisma.card.findMany({
+    where: {
+      name: { contains: texte, mode: "insensitive" },
+      ...(set ? { set: set.toUpperCase() } : {}),
+      type: { not: "Rune" },
+    },
+    select: { id: true, name: true, set: true, riftboundId: true, collectorNumber: true, imageUrl: true },
+    orderBy: [{ set: "asc" }, { collectorNumber: "asc" }],
+    take: 20,
+  });
+}
+
+// ─── Fusion des doublons ───────────────────────────────────────────────────────
+
+type ArticleFusion = Pick<
+  ShopListing,
+  "id" | "type" | "cardId" | "ean" | "title" | "language" | "condition" | "variant" | "channel" | "price" | "quantity" | "status"
+>;
+
+function cle(a: ArticleFusion) {
+  return cleFusion({ ...a, condition: a.condition as Etat | null });
+}
+
+/**
+ * Valide un lot de scan : chaque brouillon rejoint un article identique déjà en
+ * stock (quantité ajoutée), sinon il devient un article. Un article sans prix
+ * reste en brouillon : il paraît dans le filtre « À pricer » de l'admin.
+ */
+export async function validerLot(batchId: string): Promise<{ fusionnes: number; crees: number; aPricer: number }> {
+  return prisma.$transaction(async (tx) => {
+    const lot = await tx.scanBatch.findUnique({ where: { id: batchId } });
+    if (!lot || lot.status !== "OPEN") throw new Error("Lot introuvable ou déjà validé.");
+    const brouillons = await tx.shopListing.findMany({ where: { batchId, status: "DRAFT" } });
+    const candidats = await tx.shopListing.findMany({
+      where: {
+        batchId: { not: batchId },
+        status: { not: "ARCHIVED" },
+        OR: [
+          { cardId: { in: brouillons.map((b) => b.cardId).filter((x): x is string => !!x) } },
+          { ean: { in: brouillons.map((b) => b.ean).filter((x): x is string => !!x) } },
+        ],
+      },
+    });
+    const existants = new Map(candidats.map((c) => [cle(c), c]));
+    let fusionnes = 0, crees = 0, aPricer = 0;
+    for (const b of brouillons) {
+      const cible = existants.get(cle(b));
+      if (cible) {
+        await tx.shopListing.update({
+          where: { id: cible.id },
+          data: {
+            quantity: { increment: b.quantity },
+            price: cible.price ?? b.price,
+            status: cible.status === "SOLD_OUT" ? "AVAILABLE" : undefined,
+          },
+        });
+        await tx.shopListing.delete({ where: { id: b.id } });
+        fusionnes++;
+      } else {
+        const statut = b.price != null ? "AVAILABLE" : "DRAFT";
+        if (statut === "DRAFT") aPricer++;
+        await tx.shopListing.update({ where: { id: b.id }, data: { status: statut } });
+        existants.set(cle(b), { ...b, status: statut });
+        crees++;
+      }
+    }
+    await tx.scanBatch.update({ where: { id: batchId }, data: { status: "VALIDATED" } });
+    return { fusionnes, crees, aPricer };
+  });
+}
+
+/** Ajoute une carte scannée au lot : la même carte scannée deux fois augmente la quantité. */
+export async function ajouterAuLot(
+  batchId: string,
+  a: {
+    type: "SINGLE" | "SEALED";
+    cardId: string | null;
+    ean: string | null;
+    title: string;
+    setCode: string | null;
+    language: Langue;
+    condition: Etat | null;
+    variant: Variante;
+    channel: Canal;
+    price: number | null;
+    quantity: number;
+    images: string[];
+  },
+): Promise<ShopListing> {
+  return prisma.$transaction(async (tx) => {
+    const lot = await tx.scanBatch.findUnique({ where: { id: batchId } });
+    if (!lot || lot.status !== "OPEN") throw new Error("Lot introuvable ou déjà validé.");
+    const dansLeLot = await tx.shopListing.findMany({ where: { batchId, status: "DRAFT" } });
+    const cible = dansLeLot.find((d) => cle(d) === cleFusion(a));
+    if (cible) {
+      return tx.shopListing.update({
+        where: { id: cible.id },
+        data: { quantity: { increment: a.quantity }, price: a.price ?? cible.price },
+      });
+    }
+    return tx.shopListing.create({ data: { ...a, batchId, status: "DRAFT" } });
+  });
+}
+
+// ─── Import CSV de l'admin ─────────────────────────────────────────────────────
+
+export async function importerInventaire(lignes: LigneInventaire[]) {
+  const refus: string[] = [];
+  let crees = 0;
+  for (const [i, l] of lignes.entries()) {
+    const carte = l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null;
+    if (l.extension && l.numero && !carte) {
+      refus.push(`Ligne ${i + 2} : aucune carte ${l.extension} ${l.numero} en base`);
+      continue;
+    }
+    if (!carte && !l.nom) {
+      refus.push(`Ligne ${i + 2} : ni nom, ni carte reconnue`);
+      continue;
+    }
+    await prisma.shopListing.create({
+      data: {
+        type: "SINGLE",
+        cardId: carte?.id ?? null,
+        title: carte?.name ?? l.nom,
+        setCode: carte?.set ?? (l.extension || null),
+        language: l.langue,
+        condition: l.etat ?? "NM",
+        variant: l.variante,
+        price: l.prix,
+        quantity: l.quantite,
+        channel: l.canal,
+        images: carte?.imageUrl ? [carte.imageUrl] : [],
+        status: l.prix != null ? "AVAILABLE" : "DRAFT",
+      },
+    });
+    crees++;
+  }
+  return { crees, refus };
+}
+
+// ─── Extension Cardmarket ──────────────────────────────────────────────────────
+
+export interface LigneCardmarket {
+  idProduct: number;
+  idArticle: string | null;
+  nom: string;
+  extension: string | null;
+  numero: string | null;
+  langue: Langue;
+  etat: Etat;
+  foil: boolean;
+  signe: boolean;
+  prix: number;
+  quantite: number;
+  url: string | null;
+}
+
+function varianteCardmarket(l: LigneCardmarket): Variante {
+  if (l.signe) return "SIGNED";
+  if (l.foil) return "FOIL";
+  return "NORMAL";
+}
+
+/**
+ * Le stock lu sur Cardmarket par l'extension. `appliquer` à false ne fait que
+ * compter (l'aperçu de la popup). Rattachement : l'article Cardmarket s'il est
+ * connu, sinon le produit avec la même langue, le même état et la même variante.
+ */
+export async function importerStockCardmarket(lignes: LigneCardmarket[], appliquer: boolean) {
+  const bilan = { nouveaux: 0, misAJour: 0, inchanges: 0, sansCarte: [] as string[] };
+  for (const l of lignes) {
+    const variante = varianteCardmarket(l);
+    const existant =
+      (l.idArticle && (await prisma.shopListing.findFirst({ where: { cardmarketArticleId: l.idArticle } }))) ||
+      (await prisma.shopListing.findFirst({
+        where: {
+          cardmarketProductId: l.idProduct, language: l.langue, condition: l.etat, variant: variante,
+          channel: "CARDMARKET", status: { not: "ARCHIVED" },
+        },
+      }));
+    if (existant) {
+      const change = existant.price !== l.prix || existant.quantity !== l.quantite || (l.idArticle && existant.cardmarketArticleId !== l.idArticle);
+      if (!change) { bilan.inchanges++; continue; }
+      bilan.misAJour++;
+      if (appliquer) {
+        await prisma.shopListing.update({
+          where: { id: existant.id },
+          data: {
+            price: l.prix, quantity: l.quantite, cardmarketArticleId: l.idArticle ?? existant.cardmarketArticleId,
+            cardmarketUrl: l.url ?? existant.cardmarketUrl, cardmarketListedAt: existant.cardmarketListedAt ?? new Date(),
+            status: l.quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
+          },
+        });
+      }
+      continue;
+    }
+    const parProduit = await prisma.shopListing.findFirst({ where: { cardmarketProductId: l.idProduct, cardId: { not: null } } });
+    const carte = parProduit
+      ? await prisma.card.findUnique({ where: { id: parProduit.cardId! } })
+      : l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null;
+    if (!carte) bilan.sansCarte.push(`${l.nom}${l.extension ? ` (${l.extension} ${l.numero ?? "?"})` : ""}`);
+    bilan.nouveaux++;
+    if (appliquer) {
+      await prisma.shopListing.create({
+        data: {
+          type: "SINGLE", cardId: carte?.id ?? null, title: carte?.name ?? l.nom, setCode: carte?.set ?? l.extension,
+          language: l.langue, condition: l.etat, variant: variante, price: l.prix, quantity: l.quantite,
+          images: carte?.imageUrl ? [carte.imageUrl] : [], channel: "CARDMARKET",
+          cardmarketProductId: l.idProduct, cardmarketArticleId: l.idArticle, cardmarketUrl: l.url,
+          cardmarketListedAt: new Date(), status: l.quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
+        },
+      });
+    }
+  }
+  return bilan;
+}
+
+/** Les articles CARDMARKET pas encore mis en vente là-bas. */
+export function articlesAMettreEnVente(set: string | null) {
+  return prisma.shopListing.findMany({
+    where: {
+      channel: "CARDMARKET", cardmarketListedAt: null, quantity: { gt: 0 },
+      status: { in: ["AVAILABLE", "DRAFT"] }, price: { not: null },
+      ...(set ? { setCode: set.toUpperCase() } : {}),
+    },
+    include: { card: { select: { name: true, set: true, collectorNumber: true, riftboundId: true } } },
+    orderBy: [{ setCode: "asc" }, { title: "asc" }],
+  });
+}
+
+/** Encore listés sur Cardmarket alors qu'il ne faut plus : stock tombé à zéro ou canal changé. */
+export function articlesARetirer() {
+  return prisma.shopListing.findMany({
+    where: { cardmarketListedAt: { not: null }, OR: [{ quantity: { lte: 0 } }, { channel: { not: "CARDMARKET" } }, { status: "ARCHIVED" }] },
+    select: { id: true, title: true, cardmarketUrl: true, quantity: true, channel: true, language: true, condition: true },
+  });
+}
+
+export interface VenteCardmarket {
+  commande: string;
+  idArticle: string | null;
+  idProduct: number | null;
+  quantite: number;
+  langue?: Langue;
+  etat?: Etat;
+}
+
+/** Décompte les ventes Cardmarket lues par l'extension. Une vente déjà vue ne recompte jamais. */
+export async function synchroniserVentes(ventes: VenteCardmarket[]) {
+  const bilan = { decomptees: 0, dejaVues: 0, introuvables: [] as string[] };
+  for (const v of ventes) {
+    const id = `${v.commande}-${v.idArticle ?? `p${v.idProduct}`}`;
+    if (await prisma.externalSale.findUnique({ where: { id } })) { bilan.dejaVues++; continue; }
+    const where: Prisma.ShopListingWhereInput | null = v.idArticle
+      ? { cardmarketArticleId: v.idArticle }
+      : v.idProduct ? { cardmarketProductId: v.idProduct, channel: "CARDMARKET", ...(v.langue ? { language: v.langue } : {}), ...(v.etat ? { condition: v.etat } : {}) } : null;
+    const article = where ? await prisma.shopListing.findFirst({ where, orderBy: { quantity: "desc" } }) : null;
+    if (!article) { bilan.introuvables.push(id); continue; }
+    await prisma.$transaction(async (tx) => {
+      await tx.externalSale.create({ data: { id, listingId: article.id, quantity: v.quantite } });
+      await tx.$executeRaw`
+        UPDATE "ShopListing" SET "quantity" = GREATEST("quantity" - ${v.quantite}, 0),
+          "status" = CASE WHEN "quantity" - ${v.quantite} <= 0 AND status = 'AVAILABLE' THEN 'SOLD_OUT'::"ShopListingStatus" ELSE status END
+        WHERE id = ${article.id}`;
+    });
+    bilan.decomptees++;
+  }
+  return bilan;
+}

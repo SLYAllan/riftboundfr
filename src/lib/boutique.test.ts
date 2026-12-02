@@ -1,0 +1,192 @@
+import { describe, it, expect } from "vitest";
+import {
+  actionArticle, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
+  cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
+  consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, type ArticlePanier, type ReglagesVitrine,
+} from "./boutique";
+
+const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
+
+function article(p: Partial<ArticlePanier> = {}): ArticlePanier {
+  return {
+    id: "a", title: "Jinx", type: "SINGLE", channel: "DIRECT", status: "AVAILABLE", price: 500,
+    quantity: 2, reservedQuantity: 0, isPreorder: false, preorderLimit: null,
+    cardnexusUrl: null, cardmarketUrl: null, cardmarketProductId: null, ...p,
+  };
+}
+
+describe("actionArticle", () => {
+  it("vente directe ouverte : au panier, ou épuisé", () => {
+    expect(actionArticle(article(), ouvert)).toEqual({ genre: "panier" });
+    expect(actionArticle(article({ reservedQuantity: 2 }), ouvert)).toEqual({ genre: "epuise" });
+    expect(actionArticle(article({ price: null }), ouvert)).toEqual({ genre: "epuise" });
+  });
+  it("vente directe coupée : CardNexus si on a de quoi, sinon bientôt", () => {
+    const coupe = { ...ouvert, directSalesEnabled: false };
+    expect(actionArticle(article({ cardmarketProductId: 12 }), coupe)).toEqual({ genre: "cardnexus" });
+    expect(actionArticle(article({ cardnexusUrl: "https://x" }), coupe)).toEqual({ genre: "cardnexus" });
+    expect(actionArticle(article(), coupe)).toEqual({ genre: "bientot" });
+  });
+  it("Cardmarket : visible seulement si le réglage le permet et qu'on a l'adresse", () => {
+    const a = article({ channel: "CARDMARKET", cardmarketUrl: "https://cardmarket.com/x" });
+    expect(actionArticle(a, ouvert)).toEqual({ genre: "cardmarket", url: "https://cardmarket.com/x" });
+    expect(actionArticle(a, { ...ouvert, showCardmarketItems: false })).toBeNull();
+    expect(actionArticle(article({ channel: "CARDMARKET" }), ouvert)).toBeNull();
+  });
+  it("brouillons et archives ne paraissent pas", () => {
+    expect(actionArticle(article({ status: "DRAFT" }), ouvert)).toBeNull();
+    expect(actionArticle(article({ status: "ARCHIVED" }), ouvert)).toBeNull();
+  });
+  it("précommande : toujours en direct, masquée si les précommandes sont fermées", () => {
+    const p = article({ isPreorder: true, channel: "CARDNEXUS", quantity: 0 });
+    expect(actionArticle(p, ouvert)).toEqual({ genre: "panier" });
+    expect(actionArticle(p, { ...ouvert, preordersEnabled: false })).toBeNull();
+  });
+});
+
+describe("stockDisponible", () => {
+  it("retire les réservations, et une précommande sans limite ne manque jamais", () => {
+    expect(stockDisponible(article({ quantity: 3, reservedQuantity: 1 }))).toBe(2);
+    expect(stockDisponible(article({ quantity: 1, reservedQuantity: 3 }))).toBe(0);
+    expect(stockDisponible(article({ isPreorder: true, quantity: 0 }))).toBe(Infinity);
+    expect(stockDisponible(article({ isPreorder: true, preorderLimit: 10, quantity: 4, reservedQuantity: 1 }))).toBe(3);
+  });
+});
+
+describe("verifierPanier", () => {
+  it("relit les prix de la base et additionne les lignes en double", () => {
+    const v = verifierPanier([{ listingId: "a", quantity: 1 }, { listingId: "a", quantity: 1 }], [article()], ouvert);
+    expect(v).toMatchObject({ ok: true, type: "STANDARD", sousTotal: 1000 });
+  });
+  it("refuse plus que le stock", () => {
+    const v = verifierPanier([{ listingId: "a", quantity: 3 }], [article()], ouvert);
+    expect(v.ok).toBe(false);
+  });
+  it("refuse un panier mixte précommande et stock", () => {
+    const v = verifierPanier(
+      [{ listingId: "a", quantity: 1 }, { listingId: "p", quantity: 1 }],
+      [article(), article({ id: "p", isPreorder: true })],
+      ouvert,
+    );
+    expect(v).toEqual({ ok: false, erreur: MESSAGE_PANIER_MIXTE });
+  });
+  it("refuse un article qui n'est pas en vente directe, ou une quantité nulle", () => {
+    expect(verifierPanier([{ listingId: "a", quantity: 1 }], [article({ channel: "CARDNEXUS" })], ouvert).ok).toBe(false);
+    expect(verifierPanier([{ listingId: "a", quantity: 0 }], [article()], ouvert).ok).toBe(false);
+    expect(verifierPanier([{ listingId: "x", quantity: 1 }], [article()], ouvert).ok).toBe(false);
+  });
+  it("une commande de précommandes porte le type PREORDER", () => {
+    const v = verifierPanier([{ listingId: "p", quantity: 2 }], [article({ id: "p", isPreorder: true })], ouvert);
+    expect(v).toMatchObject({ ok: true, type: "PREORDER" });
+  });
+});
+
+describe("code collector", () => {
+  it("lit les trois formes imprimées, langue comprise", () => {
+    expect(lireCodeCollector("VEN • 110/166 • EN")).toEqual({ set: "VEN", numero: 110, suffixe: "", total: 166, langue: "EN" });
+    expect(lireCodeCollector("OGN • 164a/298")).toMatchObject({ set: "OGN", numero: 164, suffixe: "a", total: 298, langue: null });
+    expect(lireCodeCollector("UNL • 237*/219")).toMatchObject({ numero: 237, suffixe: "*", total: 219 });
+  });
+  it("répare les confusions courantes de l'OCR", () => {
+    expect(lireCodeCollector("ven . 1l0/l66 - EN")).toMatchObject({ set: "VEN", numero: 110, total: 166 });
+    expect(lireCodeCollector("OGN 0O7/298")).toMatchObject({ numero: 7 });
+  });
+  it("rend null sur un texte sans code", () => {
+    expect(lireCodeCollector("Mel DEFIANT SOUL")).toBeNull();
+  });
+  it("forme l'identifiant de la base et la variante", () => {
+    const alt = lireCodeCollector("OGN • 164a/298")!;
+    expect(riftboundIdDuCode(alt)).toBe("ogn-164a-298");
+    expect(varianteDuCode(alt)).toBe("ALT_ART");
+    const sur = lireCodeCollector("UNL • 238/219")!;
+    expect(riftboundIdDuCode(sur)).toBe("unl-238-219");
+    expect(varianteDuCode(sur)).toBe("OVERNUMBERED");
+    expect(varianteDuCode(lireCodeCollector("UNL • 237*/219")!)).toBe("SIGNED");
+    expect(riftboundIdDuCode(lireCodeCollector("OGN 7/298")!)).toBe("ogn-007-298");
+  });
+});
+
+describe("cleFusion", () => {
+  it("même carte, langue, état, variante et canal : même clé", () => {
+    const base = { type: "SINGLE" as const, cardId: "c1", title: "Jinx", language: "FR" as const, condition: "NM" as const, variant: "NORMAL" as const, channel: "DIRECT" as const };
+    expect(cleFusion(base)).toBe(cleFusion({ ...base, title: "autre titre" }));
+    expect(cleFusion(base)).not.toBe(cleFusion({ ...base, condition: "EX" }));
+    expect(cleFusion(base)).not.toBe(cleFusion({ ...base, channel: "CARDMARKET" }));
+  });
+  it("le scellé se reconnaît à son EAN", () => {
+    const s = { type: "SEALED" as const, cardId: null, title: "Booster", language: "FR" as const, condition: null, variant: "NORMAL" as const, channel: "DIRECT" as const };
+    expect(cleFusion({ ...s, ean: "123" })).toBe(cleFusion({ ...s, ean: "123", title: "Autre" }));
+  });
+});
+
+describe("CSV", () => {
+  it("relit ce qu'il écrit, guillemets et virgules compris", () => {
+    const lignes = [["nom", "prix"], ['Kai\'Sa, "Survivor"', "1,50"]];
+    expect(lireCsv(ecrireCsv(lignes))).toEqual(lignes);
+  });
+  it("reconnaît le point-virgule d'Excel", () => {
+    expect(lireCsv("a;b\n1;2\n")).toEqual([["a", "b"], ["1", "2"]]);
+  });
+  it("importe un inventaire et refuse les lignes fausses avec leur numéro", () => {
+    const r = lireInventaire("Nom;Extension;Numéro;Langue;État;Variante;Prix;Quantité;Canal\nJinx;ogn;10;FR;NM;foil;2,50;3;DIRECT\nX;OGN;1;Klingon;NM;;1;1;\n");
+    expect(r.lignes).toEqual([{ nom: "Jinx", extension: "OGN", numero: "10", langue: "FR", etat: "NM", variante: "FOIL", prix: 250, quantite: 3, canal: "DIRECT" }]);
+    expect(r.refus).toEqual([{ ligne: 3, raison: "Langue inconnue : Klingon" }]);
+  });
+});
+
+describe("csvCardnexus", () => {
+  it("écrit les en-têtes de CardNexus et écarte les articles sans identifiant Cardmarket", () => {
+    const { csv, ecartes } = csvCardnexus([
+      { id: "l1", title: "Jinx, Rebel", setCode: "OGN", numero: "202", cardmarketProductId: 812345, language: "FR", condition: "EX", variant: "FOIL", price: 1250, quantity: 2 },
+      { id: "l2", title: "Booster", setCode: null, numero: null, cardmarketProductId: null, language: "EN", condition: null, variant: "NORMAL", price: 500, quantity: 1 },
+    ]);
+    expect(lireCsv(csv)).toEqual([
+      ["cardmarketId", "finish", "condition", "language", "quantity", "listingPrice", "listingCurrency", "customId", "comment"],
+      ["812345", "Foil", "LP", "fr", "2", "12.50", "EUR", "l1", "Jinx, Rebel OGN 202"],
+    ]);
+    expect(ecartes).toEqual(["Booster"]);
+  });
+});
+
+describe("validerArticle", () => {
+  const base = { type: "SINGLE", title: "Jinx", language: "FR", variant: "NORMAL", channel: "DIRECT", quantity: 1, status: "DRAFT" };
+  it("accepte un brouillon sans prix et normalise", () => {
+    const r = validerArticle({ ...base, setCode: " ogn ", price: "" });
+    expect(r).toMatchObject({ ok: true, article: { setCode: "OGN", price: null } });
+  });
+  it("refuse un article en vente sans prix, une précommande hors direct, un lien en http", () => {
+    expect(validerArticle({ ...base, status: "AVAILABLE" }).ok).toBe(false);
+    expect(validerArticle({ ...base, isPreorder: true, channel: "CARDNEXUS" }).ok).toBe(false);
+    expect(validerArticle({ ...base, cardnexusUrl: "http://x" }).ok).toBe(false);
+    expect(validerArticle({ ...base, variant: "HOLO" })).toEqual({ ok: false, erreur: "Variante invalide" });
+    expect(validerArticle({ ...base, quantity: -1 }).ok).toBe(false);
+  });
+});
+
+describe("divers", () => {
+  it("lireEuros", () => {
+    expect(lireEuros("12,5")).toBe(1250);
+    expect(lireEuros("0.99 €")).toBe(99);
+    expect(lireEuros("abc")).toBeNull();
+    expect(lireEuros("1.234")).toBeNull();
+  });
+  it("tarifs : écarte les entrées fausses, le scellé l'emporte", () => {
+    const { tarifs, rejets } = lireTarifs([
+      { id: "lettre", label: "Lettre suivie", amount: 250, pour: "SINGLE" },
+      { id: "colis", label: "Colissimo", amount: 790, pour: "SEALED" },
+      { id: "relais", label: "Mondial Relay", amount: 450, pour: "ALL" },
+      { id: "faux", amount: -1 },
+    ]);
+    expect(rejets).toBe(1);
+    expect(tarifsPourPanier(tarifs, ["SINGLE"]).map((t) => t.id)).toEqual(["lettre", "relais"]);
+    expect(tarifsPourPanier(tarifs, ["SINGLE", "SEALED"]).map((t) => t.id)).toEqual(["colis", "relais"]);
+  });
+  it("numeroFacture", () => {
+    expect(numeroFacture(42)).toBe("F000042");
+  });
+  it("consignes au changement de canal", () => {
+    const c = consignesChangementCanal("CARDNEXUS", "DIRECT", { cardnexusUrl: "https://cn", cardmarketUrl: null, cardmarketListedAt: null });
+    expect(c).toEqual([{ texte: "Retire l'annonce CardNexus", lien: "https://cn" }]);
+    expect(consignesChangementCanal("DIRECT", "DIRECT", { cardnexusUrl: null, cardmarketUrl: null, cardmarketListedAt: null })).toEqual([]);
+  });
+});

@@ -1,0 +1,477 @@
+import crypto from "node:crypto";
+import Stripe from "stripe";
+import { Prisma, type ShopListing } from "@prisma/client";
+import { prisma } from "@/lib/prisma";
+import {
+  verifierPanier, lireTarifs, tarifsPourPanier, numeroFacture, formatEuros,
+  type ArticlePanier, type LignePanier,
+} from "@/lib/boutique";
+import { envoyerSansBloquer } from "@/lib/mail";
+import { facturePdf } from "@/lib/facture";
+
+/**
+ * Commandes de la boutique : réservation, paiement Stripe, libération,
+ * remboursement, précommandes, mails. Tout passage d'une commande d'un état à
+ * l'autre se fait ici, dans une transaction, avec une condition sur l'état de
+ * départ : deux webhooks, le cron et l'admin peuvent agir sur la même commande.
+ */
+
+export class ErreurBoutique extends Error {}
+
+function exiger(nom: string): string {
+  const v = process.env[nom];
+  if (!v) throw new Error(`${nom} environment variable is required`);
+  return v;
+}
+
+let clientStripe: Stripe | null = null;
+export function stripe(): Stripe {
+  clientStripe ??= new Stripe(exiger("STRIPE_SECRET_KEY"));
+  return clientStripe;
+}
+
+export function urlSite(): string {
+  return exiger("NEXT_PUBLIC_SITE_URL").replace(/\/+$/, "");
+}
+
+export function reglages() {
+  return prisma.shopSettings.upsert({ where: { id: "boutique" }, create: { id: "boutique" }, update: {} });
+}
+
+export function versArticle(l: ShopListing): ArticlePanier {
+  return {
+    id: l.id, title: l.title, type: l.type, channel: l.channel, status: l.status, price: l.price,
+    quantity: l.quantity, reservedQuantity: l.reservedQuantity, isPreorder: l.isPreorder,
+    preorderLimit: l.preorderLimit, cardnexusUrl: l.cardnexusUrl, cardmarketUrl: l.cardmarketUrl,
+    cardmarketProductId: l.cardmarketProductId,
+  };
+}
+
+// ─── Panier → Stripe Checkout ──────────────────────────────────────────────────
+
+export async function creerCommande(lignes: LignePanier[]): Promise<{ url: string }> {
+  const r = await reglages();
+  const ids = [...new Set(lignes.map((l) => l.listingId))];
+  const articles = await prisma.shopListing.findMany({ where: { id: { in: ids } } });
+  const verdict = verifierPanier(lignes, articles.map(versArticle), r);
+  if (!verdict.ok) throw new ErreurBoutique(verdict.erreur);
+
+  const { tarifs, rejets } = lireTarifs(r.shippingRates);
+  if (rejets) console.error(`[boutique] ${rejets} tarif(s) de livraison mal formé(s) écarté(s).`);
+  // Stripe refuse plus de cinq options de livraison.
+  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type)).slice(0, 5);
+  if (options.length === 0) throw new ErreurBoutique("Aucun mode de livraison n'est réglé pour ce panier.");
+  const site = urlSite();
+
+  const commande = await prisma.$transaction(async (tx) => {
+    for (const { article, quantity } of verdict.lignes) {
+      // La condition est dans l'UPDATE : deux paniers qui visent le dernier
+      // exemplaire au même instant, un seul passe.
+      const n = await tx.$executeRaw`
+        UPDATE "ShopListing" SET "reservedQuantity" = "reservedQuantity" + ${quantity}
+        WHERE id = ${article.id} AND status = 'AVAILABLE'
+          AND ("quantity" - "reservedQuantity" >= ${quantity} OR ("isPreorder" AND "preorderLimit" IS NULL))`;
+      if (n !== 1) throw new ErreurBoutique(`Il ne reste plus assez de « ${article.title} ».`);
+    }
+    return tx.order.create({
+      data: {
+        type: verdict.type,
+        subtotal: verdict.sousTotal,
+        total: verdict.sousTotal,
+        items: {
+          create: verdict.lignes.map(({ article, quantity }) => ({
+            listingId: article.id, titleSnapshot: article.title, unitPrice: article.price!, quantity,
+          })),
+        },
+      },
+    });
+  });
+
+  const sorties = new Map(articles.map((a) => [a.id, a.releaseDate]));
+  let session: Stripe.Checkout.Session;
+  try {
+    session = await stripe().checkout.sessions.create({
+      mode: "payment",
+      locale: "fr",
+      line_items: verdict.lignes.map(({ article, quantity }) => {
+        const sortie = sorties.get(article.id);
+        return {
+          quantity,
+          price_data: {
+            currency: "eur",
+            unit_amount: article.price!,
+            product_data: {
+              name: article.isPreorder
+                ? `${article.title} (précommande${sortie ? `, sortie prévue le ${sortie.toLocaleDateString("fr-FR")}` : ""})`
+                : article.title,
+            },
+          },
+        };
+      }),
+      metadata: { orderId: commande.id },
+      payment_intent_data: { metadata: { orderId: commande.id } },
+      shipping_address_collection: {
+        allowed_countries: r.allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
+      },
+      shipping_options: options.map((t) => ({
+        shipping_rate_data: {
+          type: "fixed_amount",
+          display_name: t.label,
+          fixed_amount: { amount: t.amount, currency: "eur" },
+          metadata: { id: t.id },
+        },
+      })),
+      // Stripe exige 30 minutes au moins après SA création de la session, qui
+      // arrive après notre horloge : une minute de marge, sinon il refuse.
+      expires_at: Math.floor(Date.now() / 1000) + 31 * 60,
+      consent_collection: { terms_of_service: "required" },
+      custom_text: {
+        terms_of_service_acceptance: { message: `J'accepte les [conditions générales de vente](${site}/cgv).` },
+      },
+      success_url: `${site}/boutique/merci?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${site}/boutique/panier`,
+    });
+  } catch (cause) {
+    await libererCommande(commande.id);
+    throw cause;
+  }
+  if (!session.url) {
+    await libererCommande(commande.id);
+    throw new Error("Stripe n'a pas rendu d'adresse de paiement.");
+  }
+  await prisma.order.update({ where: { id: commande.id }, data: { stripeSessionId: session.id } });
+  return { url: session.url };
+}
+
+/** Rend la réservation d'une commande en attente. Sans effet sur une commande déjà tranchée. */
+export async function libererCommande(orderId: string): Promise<boolean> {
+  return prisma.$transaction(async (tx) => {
+    const n = await tx.order.updateMany({ where: { id: orderId, status: "PENDING" }, data: { status: "CANCELLED" } });
+    if (n.count === 0) return false;
+    const items = await tx.orderItem.findMany({ where: { orderId } });
+    for (const it of items) {
+      await tx.$executeRaw`
+        UPDATE "ShopListing" SET "reservedQuantity" = GREATEST("reservedQuantity" - ${it.quantity}, 0)
+        WHERE id = ${it.listingId}`;
+    }
+    return true;
+  });
+}
+
+// ─── Webhook ───────────────────────────────────────────────────────────────────
+
+const STATUTS_PAYES = ["PAID", "PREORDER_PAID", "READY_TO_SHIP", "SHIPPED", "REFUNDED"] as const;
+
+/**
+ * Encaisse une session payée : numéro de facture, stock décompté, réservation
+ * rendue. Rend l'id de la commande si elle vient d'être payée, null si c'était déjà fait.
+ */
+async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.TransactionClient): Promise<string | null> {
+  const orderId = session.metadata?.orderId;
+  if (!orderId) throw new Error(`Session ${session.id} sans orderId`);
+  const commande = await tx.order.findUnique({ where: { id: orderId }, include: { items: { include: { listing: true } } } });
+  if (!commande) throw new Error(`Commande ${orderId} introuvable pour la session ${session.id}`);
+  if ((STATUTS_PAYES as readonly string[]).includes(commande.status)) return null;
+  const reservee = commande.status === "PENDING";
+  if (!reservee) {
+    // Payée après sa libération (cron ou expiration en retard) : on encaisse quand
+    // même, l'argent est là, mais le stock a pu repartir ailleurs.
+    console.error(`[boutique] commande ${orderId} payée alors qu'elle était ${commande.status} : vérifier le stock.`);
+  }
+
+  const compteur = await tx.shopSettings.upsert({
+    where: { id: "boutique" },
+    create: { id: "boutique", invoiceCounter: 1 },
+    update: { invoiceCounter: { increment: 1 } },
+  });
+  for (const it of commande.items) {
+    const illimitee = it.listing.isPreorder && it.listing.preorderLimit == null;
+    const retrait = reservee ? it.quantity : 0;
+    await tx.$executeRaw`
+      UPDATE "ShopListing" SET
+        "quantity" = CASE WHEN ${illimitee} THEN "quantity" ELSE GREATEST("quantity" - ${it.quantity}, 0) END,
+        "reservedQuantity" = GREATEST("reservedQuantity" - ${retrait}, 0),
+        "status" = CASE WHEN NOT ${illimitee} AND "quantity" - ${it.quantity} <= 0 AND status = 'AVAILABLE'
+                        THEN 'SOLD_OUT'::"ShopListingStatus" ELSE status END
+      WHERE id = ${it.listingId}`;
+  }
+  const livraison = session.collected_information?.shipping_details ?? null;
+  await tx.order.update({
+    where: { id: orderId },
+    data: {
+      status: commande.type === "PREORDER" ? "PREORDER_PAID" : "PAID",
+      invoiceNumber: numeroFacture(compteur.invoiceCounter),
+      email: session.customer_details?.email ?? "",
+      name: livraison?.name ?? session.customer_details?.name ?? "",
+      shippingAddress: (livraison?.address ?? session.customer_details?.address ?? undefined) as Prisma.InputJsonValue | undefined,
+      shippingMethod: await nomLivraison(session),
+      shippingCost: session.shipping_cost?.amount_total ?? 0,
+      total: session.amount_total ?? commande.subtotal,
+      stripePaymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
+      paidAt: new Date(),
+    },
+  });
+  return orderId;
+}
+
+async function nomLivraison(session: Stripe.Checkout.Session): Promise<string> {
+  const rate = session.shipping_cost?.shipping_rate;
+  if (!rate) return "";
+  if (typeof rate !== "string") return rate.display_name ?? "";
+  try {
+    return (await stripe().shippingRates.retrieve(rate)).display_name ?? "";
+  } catch (cause) {
+    console.error(`[boutique] nom du tarif ${rate} illisible :`, cause instanceof Error ? cause.message : cause);
+    return "";
+  }
+}
+
+/**
+ * Un événement Stripe, une seule fois. L'id de l'événement s'écrit dans la même
+ * transaction que son effet : si l'effet échoue, rien n'est noté et Stripe réessaie.
+ */
+export async function traiterEvenement(event: Stripe.Event): Promise<"traite" | "deja" | "ignore"> {
+  if (await prisma.stripeEvent.findUnique({ where: { id: event.id } })) return "deja";
+  let payee: string | null = null;
+  let aLiberer: string | null = null;
+  let resultat: "traite" | "ignore" = "traite";
+  await prisma.$transaction(async (tx) => {
+    switch (event.type) {
+      case "checkout.session.completed":
+      case "checkout.session.async_payment_succeeded": {
+        const session = event.data.object;
+        // Un virement ou un prélèvement arrive « completed » mais pas encore payé :
+        // on attend async_payment_succeeded.
+        if (session.payment_status === "paid") payee = await encaisser(session, tx);
+        else resultat = "ignore";
+        break;
+      }
+      case "checkout.session.expired":
+      case "checkout.session.async_payment_failed":
+        aLiberer = event.data.object.metadata?.orderId ?? null;
+        break;
+      default:
+        resultat = "ignore";
+    }
+    await tx.stripeEvent.create({ data: { id: event.id, type: event.type } });
+  }, { timeout: 20_000 });
+  if (aLiberer) await libererCommande(aLiberer);
+  if (payee) await mailConfirmation(payee);
+  return resultat;
+}
+
+/**
+ * Filet de sécurité : une commande restée en attente plus d'une heure. On demande
+ * à Stripe où en est la session avant de rendre le stock, parce qu'un webhook
+ * perdu sur une session payée laisserait sinon partir une commande encaissée.
+ */
+export async function libererReservationsAnciennes(): Promise<{ liberees: number; encaissees: number }> {
+  const vieilles = await prisma.order.findMany({
+    where: { status: "PENDING", createdAt: { lt: new Date(Date.now() - 60 * 60 * 1000) } },
+    select: { id: true, stripeSessionId: true },
+  });
+  let liberees = 0;
+  let encaissees = 0;
+  for (const c of vieilles) {
+    if (c.stripeSessionId) {
+      const session = await stripe().checkout.sessions.retrieve(c.stripeSessionId);
+      if (session.status === "complete" && session.payment_status === "paid") {
+        const id = await prisma.$transaction((tx) => encaisser(session, tx), { timeout: 20_000 });
+        if (id) { encaissees++; await mailConfirmation(id); }
+        continue;
+      }
+      if (session.status === "open") await stripe().checkout.sessions.expire(session.id);
+    }
+    if (await libererCommande(c.id)) liberees++;
+  }
+  return { liberees, encaissees };
+}
+
+// ─── Après le paiement ─────────────────────────────────────────────────────────
+
+const avecItems = { items: true } as const;
+
+export async function commandeAvecItems(id: string) {
+  return prisma.order.findUnique({ where: { id }, include: avecItems });
+}
+
+function recapitulatif(c: { items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number }) {
+  return [
+    ...c.items.map((i) => `- ${i.quantity} x ${i.titleSnapshot} : ${formatEuros(i.unitPrice * i.quantity)}`),
+    `Livraison : ${formatEuros(c.shippingCost)}`,
+    `Total : ${formatEuros(c.total)}`,
+  ].join("\n");
+}
+
+async function mailConfirmation(orderId: string): Promise<void> {
+  const c = await commandeAvecItems(orderId);
+  if (!c?.email) return;
+  let pieces: { nom: string; contenu: Uint8Array }[] | undefined;
+  try {
+    pieces = [{ nom: `facture-${c.invoiceNumber}.pdf`, contenu: await facturePdf(c) }];
+  } catch (cause) {
+    console.error(`[boutique] facture de ${orderId} non jointe :`, cause instanceof Error ? cause.message : cause);
+  }
+  const precommande = c.type === "PREORDER";
+  await envoyerSansBloquer({
+    a: c.email,
+    sujet: precommande ? `Précommande confirmée (${c.invoiceNumber})` : `Commande confirmée (${c.invoiceNumber})`,
+    texte: [
+      `Bonjour ${c.name},`,
+      "",
+      precommande
+        ? "Ta précommande est payée. Je t'écris dès que le stock arrive, puis à l'expédition."
+        : "Ta commande est payée. Je t'écris dès qu'elle part, avec le numéro de suivi.",
+      "",
+      recapitulatif(c),
+      "",
+      `Facture : ${urlSite()}/api/boutique/facture?commande=${c.id}&cle=${cleCommande(c.id)}`,
+      "",
+      "UwUTCG",
+    ].join("\n"),
+    pieces,
+  });
+}
+
+/** Clé d'accès d'un client à SA commande (facture, annulation), sans compte. */
+export function cleCommande(orderId: string): string {
+  return crypto.createHmac("sha256", exiger("SESSION_SECRET")).update(`commande:${orderId}`).digest("hex").slice(0, 32);
+}
+
+export function cleCommandeValide(orderId: string, cle: string): boolean {
+  const attendue = Buffer.from(cleCommande(orderId));
+  const recue = Buffer.from(cle);
+  return recue.length === attendue.length && crypto.timingSafeEqual(recue, attendue);
+}
+
+export async function expedier(orderId: string, suivi: string): Promise<boolean> {
+  const n = await prisma.order.updateMany({
+    where: { id: orderId, status: { in: ["PAID", "READY_TO_SHIP"] } },
+    data: { status: "SHIPPED", trackingNumber: suivi || null, shippedAt: new Date() },
+  });
+  if (n.count === 0) return false;
+  const c = await commandeAvecItems(orderId);
+  if (c?.email) {
+    await envoyerSansBloquer({
+      a: c.email,
+      sujet: `Ta commande ${c.invoiceNumber} est partie`,
+      texte: [`Bonjour ${c.name},`, "", "Ta commande vient de partir.", suivi ? `Numéro de suivi : ${suivi}` : "", "", recapitulatif(c), "", "UwUTCG"].join("\n"),
+    });
+  }
+  return true;
+}
+
+/**
+ * Rembourse tout ou partie d'une commande payée. `remettreEnStock` rend les
+ * quantités vendues à leurs articles (une partie seulement n'a pas de sens ici :
+ * l'admin ajuste à la main dans ce cas).
+ */
+export async function rembourser(orderId: string, montant: number | null, remettreEnStock: boolean): Promise<number> {
+  const c = await commandeAvecItems(orderId);
+  if (!c) throw new ErreurBoutique("Commande introuvable.");
+  if (!["PAID", "PREORDER_PAID", "READY_TO_SHIP", "SHIPPED", "REFUNDED"].includes(c.status)) {
+    throw new ErreurBoutique("Seule une commande payée se rembourse.");
+  }
+  if (!c.stripePaymentIntentId) throw new ErreurBoutique("Paiement Stripe inconnu pour cette commande.");
+  const reste = c.total - c.refundedAmount;
+  const somme = montant ?? reste;
+  if (!Number.isInteger(somme) || somme < 1 || somme > reste) {
+    throw new ErreurBoutique(`Montant invalide : il reste ${formatEuros(reste)} remboursables.`);
+  }
+  await stripe().refunds.create(
+    { payment_intent: c.stripePaymentIntentId, amount: somme, metadata: { orderId } },
+    // Un double clic ne rembourse pas deux fois la même somme.
+    { idempotencyKey: `remb-${orderId}-${c.refundedAmount}-${somme}` },
+  );
+  await prisma.$transaction(async (tx) => {
+    await tx.order.update({ where: { id: orderId }, data: { status: "REFUNDED", refundedAmount: { increment: somme } } });
+    if (remettreEnStock) {
+      for (const it of c.items) {
+        await tx.$executeRaw`
+          UPDATE "ShopListing" SET "quantity" = "quantity" + ${it.quantity},
+            "status" = CASE WHEN status = 'SOLD_OUT' THEN 'AVAILABLE'::"ShopListingStatus" ELSE status END
+          WHERE id = ${it.listingId}`;
+      }
+    }
+  });
+  if (c.email) {
+    await envoyerSansBloquer({
+      a: c.email,
+      sujet: `Remboursement de ta commande ${c.invoiceNumber}`,
+      texte: [`Bonjour ${c.name},`, "", `Je viens de te rembourser ${formatEuros(somme)}. L'argent revient sur ton moyen de paiement sous quelques jours.`, "", "UwUTCG"].join("\n"),
+    });
+  }
+  return somme;
+}
+
+// ─── Précommandes ──────────────────────────────────────────────────────────────
+
+function commandesDePrecommande(listingId: string) {
+  return prisma.order.findMany({
+    where: { status: "PREORDER_PAID", items: { some: { listingId } } },
+    include: avecItems,
+  });
+}
+
+export function lienAnnulation(orderId: string): string {
+  return `${urlSite()}/boutique/annuler?commande=${orderId}&cle=${cleCommande(orderId)}`;
+}
+
+export async function stockRecu(listingId: string): Promise<number> {
+  const commandes = await commandesDePrecommande(listingId);
+  for (const c of commandes) {
+    const n = await prisma.order.updateMany({ where: { id: c.id, status: "PREORDER_PAID" }, data: { status: "READY_TO_SHIP" } });
+    if (n.count && c.email) {
+      await envoyerSansBloquer({
+        a: c.email,
+        sujet: "Ta précommande est arrivée",
+        texte: [`Bonjour ${c.name},`, "", "Le stock de ta précommande est arrivé. Je prépare ton colis et je t'envoie le suivi dès qu'il part.", "", recapitulatif(c), "", "UwUTCG"].join("\n"),
+      });
+    }
+  }
+  return commandes.length;
+}
+
+export async function annulerPrecommandes(listingId: string): Promise<{ remboursees: number; echecs: string[] }> {
+  const commandes = await commandesDePrecommande(listingId);
+  const echecs: string[] = [];
+  for (const c of commandes) {
+    try {
+      await rembourser(c.id, null, false);
+    } catch (cause) {
+      echecs.push(`${c.invoiceNumber ?? c.id} : ${cause instanceof Error ? cause.message : String(cause)}`);
+    }
+  }
+  if (echecs.length === 0) await prisma.shopListing.update({ where: { id: listingId }, data: { status: "ARCHIVED" } });
+  return { remboursees: commandes.length - echecs.length, echecs };
+}
+
+export async function changerDateSortie(listingId: string, date: Date): Promise<number> {
+  const article = await prisma.shopListing.update({ where: { id: listingId }, data: { releaseDate: date } });
+  const commandes = await commandesDePrecommande(listingId);
+  for (const c of commandes) {
+    if (!c.email) continue;
+    await envoyerSansBloquer({
+      a: c.email,
+      sujet: "Nouvelle date de sortie pour ta précommande",
+      texte: [
+        `Bonjour ${c.name},`,
+        "",
+        `La sortie de « ${article.title} » est maintenant prévue le ${date.toLocaleDateString("fr-FR")}.`,
+        "Si cette date ne te va plus, tu peux annuler et être remboursé en entier :",
+        lienAnnulation(c.id),
+        "",
+        "UwUTCG",
+      ].join("\n"),
+    });
+  }
+  return commandes.length;
+}
+
+/** Annulation demandée par le client depuis le lien du mail : remboursement total, places rendues. */
+export async function annulerParClient(orderId: string, cle: string): Promise<void> {
+  if (!cleCommandeValide(orderId, cle)) throw new ErreurBoutique("Lien d'annulation invalide.");
+  const c = await prisma.order.findUnique({ where: { id: orderId } });
+  if (c?.status !== "PREORDER_PAID") throw new ErreurBoutique("Cette précommande ne peut plus être annulée en ligne.");
+  await rembourser(orderId, null, true);
+}

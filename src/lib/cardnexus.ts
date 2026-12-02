@@ -41,6 +41,26 @@ export function lienPanier(lignes: LigneListe[]): string {
   return `https://af.cardnexus.link/${MP_ID}/products/cn/${liste}`;
 }
 
+/** Un produit désigné par son identifiant Cardmarket : CardNexus fait la correspondance. */
+export function lienDepuisCardmarket(cardmarketProductId: number, nom: string): string {
+  return `https://af.cardnexus.link/${MP_ID}/cm/${cardmarketProductId}/${encodeURIComponent(nom)}`;
+}
+
+/**
+ * Le lien CardNexus d'un article de la boutique. L'annonce copiée depuis le tableau
+ * de bord Impact passe d'abord : elle mène à l'exemplaire exact. Sinon le produit
+ * par son identifiant Cardmarket, sinon une recherche sur le nom.
+ */
+export function lienArticleBoutique(article: {
+  title: string;
+  cardnexusUrl?: string | null;
+  cardmarketProductId?: number | null;
+}): string {
+  if (article.cardnexusUrl) return article.cardnexusUrl;
+  if (article.cardmarketProductId) return lienDepuisCardmarket(article.cardmarketProductId, article.title);
+  return lienBoutique(article.title);
+}
+
 /** La boutique Riftbound, tracké. Sert de repli quand un deck n'a pas de liste. */
 export function lienBoutique(recherche?: string): string {
   return recherche

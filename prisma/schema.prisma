@@ -36,6 +36,7 @@ model Card {
 
   deckCards DeckCard[]
   collectionItems CollectionItem[]
+  shopListings ShopListing[]
 
   @@index([set])
   @@index([type])
@@ -405,4 +406,217 @@ model Abonnement {
 
   @@unique([userId, genre, cible])
   @@index([genre, cible])
+}
+
+// ─── Boutique (UwUTCG) ──────────────────────────────────────────────────────────
+// Aucune de ces tables n'est dans TABLES_ATTENDUES de migrate-schema.mjs, pour la
+// même raison qu'Abonnement : le conteneur refuserait de démarrer entre le
+// déploiement du code et le `prisma db push`.
+// Montants en centimes. Un article n'a qu'UN canal : il n'est jamais vendable à
+// deux endroits en même temps.
+
+enum ShopListingType {
+  SEALED
+  SINGLE
+}
+
+enum ShopLanguage {
+  FR
+  EN
+  CN
+}
+
+enum ShopCondition {
+  MT
+  NM
+  EX
+  GD
+  LP
+  PL
+}
+
+enum ShopVariant {
+  NORMAL
+  FOIL
+  ALT_ART
+  OVERNUMBERED
+  SIGNED
+}
+
+enum ShopChannel {
+  DIRECT
+  CARDNEXUS
+  CARDMARKET
+}
+
+enum ShopListingStatus {
+  DRAFT
+  AVAILABLE
+  SOLD_OUT
+  ARCHIVED
+}
+
+model ShopListing {
+  id                  String            @id @default(cuid())
+  type                ShopListingType
+  cardId              String?
+  card                Card?             @relation(fields: [cardId], references: [id], onDelete: SetNull)
+  title               String
+  setCode             String?
+  language            ShopLanguage      @default(FR)
+  condition           ShopCondition?
+  variant             ShopVariant       @default(NORMAL)
+  price               Int?
+  quantity            Int               @default(0)
+  reservedQuantity    Int               @default(0)
+  images              String[]
+  channel             ShopChannel       @default(DIRECT)
+  cardnexusUrl        String?
+  cardmarketUrl       String?
+  cardmarketProductId Int?
+  cardmarketArticleId String?
+  cardmarketListedAt  DateTime?
+  ean                 String?
+  isPreorder          Boolean           @default(false)
+  releaseDate         DateTime?
+  preorderLimit       Int?
+  batchId             String?
+  batch               ScanBatch?        @relation(fields: [batchId], references: [id], onDelete: SetNull)
+  status              ShopListingStatus @default(DRAFT)
+  notes               String?
+  createdAt           DateTime          @default(now())
+  updatedAt           DateTime          @updatedAt
+
+  orderItems    OrderItem[]
+  externalSales ExternalSale[]
+
+  @@index([type, status])
+  @@index([channel])
+  @@index([cardId])
+  @@index([cardmarketProductId])
+  @@index([ean])
+}
+
+enum OrderType {
+  STANDARD
+  PREORDER
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  PREORDER_PAID
+  READY_TO_SHIP
+  SHIPPED
+  CANCELLED
+  REFUNDED
+}
+
+model Order {
+  id                    String      @id @default(cuid())
+  type                  OrderType   @default(STANDARD)
+  status                OrderStatus @default(PENDING)
+  // Attribué au paiement seulement, par le compteur de ShopSettings, dans la même
+  // transaction : la séquence des factures ne garde aucun trou.
+  invoiceNumber         String?     @unique
+  email                 String      @default("")
+  name                  String      @default("")
+  shippingAddress       Json?
+  shippingMethod        String      @default("")
+  shippingCost          Int         @default(0)
+  subtotal              Int
+  total                 Int         @default(0)
+  refundedAmount        Int         @default(0)
+  stripeSessionId       String?     @unique
+  stripePaymentIntentId String?
+  trackingNumber        String?
+  createdAt             DateTime    @default(now())
+  paidAt                DateTime?
+  shippedAt             DateTime?
+
+  items OrderItem[]
+
+  @@index([status])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id            String      @id @default(cuid())
+  orderId       String
+  order         Order       @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  listingId     String
+  listing       ShopListing @relation(fields: [listingId], references: [id], onDelete: Restrict)
+  titleSnapshot String
+  unitPrice     Int
+  quantity      Int
+
+  @@index([orderId])
+  @@index([listingId])
+}
+
+// Une seule ligne, id "boutique".
+model ShopSettings {
+  id                  String   @id @default("boutique")
+  directSalesEnabled  Boolean  @default(false)
+  preordersEnabled    Boolean  @default(false)
+  showCardmarketItems Boolean  @default(true)
+  // [{ id, label, amount (centimes), pour: "SINGLE" | "SEALED" | "ALL" }]
+  shippingRates       Json     @default("[]")
+  allowedCountries    String[] @default(["FR"])
+  invoiceCounter      Int      @default(0)
+}
+
+enum ApiTokenScope {
+  EXTENSION
+  SCAN
+}
+
+model ApiToken {
+  id         String        @id @default(cuid())
+  name       String
+  scope      ApiTokenScope
+  // SHA-256 du jeton : le jeton en clair n'est montré qu'une fois, à la création.
+  tokenHash  String        @unique
+  expiresAt  DateTime?
+  lastUsedAt DateTime?
+  revokedAt  DateTime?
+  createdAt  DateTime      @default(now())
+}
+
+enum ScanBatchStatus {
+  OPEN
+  VALIDATED
+}
+
+model ScanBatch {
+  id        String          @id @default(cuid())
+  defaults  Json            @default("{}")
+  status    ScanBatchStatus @default(OPEN)
+  createdAt DateTime        @default(now())
+
+  listings ShopListing[]
+}
+
+// Une vente Cardmarket déjà décomptée : id = "<commande>-<article>".
+model ExternalSale {
+  id          String      @id
+  listingId   String
+  listing     ShopListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  quantity    Int
+  processedAt DateTime    @default(now())
+}
+
+// Idempotence du webhook Stripe : un événement déjà traité est ignoré.
+model StripeEvent {
+  id          String   @id
+  type        String
+  processedAt DateTime @default(now())
+}
+
+// Photos des articles, en base comme OverlayMedia : le site n'a pas d'autre stockage.
+model ShopImage {
+  id        String   @id @default(cuid())
+  mime      String
+  data      Bytes
+  createdAt DateTime @default(now())
 }
