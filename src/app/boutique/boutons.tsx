@@ -252,6 +252,42 @@ export function ZoomImage({ src, grand, alt, holo }: { src: string; grand: strin
   );
 }
 
+/**
+ * Le filtre de prix : deux curseurs liés à deux champs. Les champs portent les noms
+ * envoyés par le formulaire ; sans JavaScript, ils marchent seuls.
+ */
+export function FiltrePrix({ min, max, plafond }: { min: string; max: string; plafond: number }) {
+  const [bas, setBas] = useState(min);
+  const [haut, setHaut] = useState(max);
+  const nombre = (v: string, defaut: number) => {
+    const n = Number(v.replace(",", "."));
+    return v.trim() && Number.isFinite(n) ? n : defaut;
+  };
+  const champ = "h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9";
+  return (
+    <div className="space-y-2">
+      <div className="space-y-1">
+        <input
+          type="range" min={0} max={plafond} step={1} aria-label="Prix minimum (curseur)" className="w-full accent-arcane"
+          value={Math.min(nombre(bas, 0), plafond)}
+          onChange={(e) => setBas(String(Math.min(Number(e.target.value), nombre(haut, plafond))))}
+        />
+        <input
+          type="range" min={0} max={plafond} step={1} aria-label="Prix maximum (curseur)" className="w-full accent-arcane"
+          value={Math.min(nombre(haut, plafond), plafond)}
+          onChange={(e) => setHaut(String(Math.max(Number(e.target.value), nombre(bas, 0))))}
+        />
+      </div>
+      <div className="flex items-center gap-2">
+        <input name="prixMin" inputMode="decimal" value={bas} onChange={(e) => setBas(e.target.value)} placeholder="min" aria-label="Prix minimum" className={champ} />
+        <span className="text-ink-muted" aria-hidden="true">à</span>
+        <input name="prixMax" inputMode="decimal" value={haut} onChange={(e) => setHaut(e.target.value)} placeholder="max" aria-label="Prix maximum" className={champ} />
+        <button className="h-11 shrink-0 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">OK</button>
+      </div>
+    </div>
+  );
+}
+
 export function AlerteStock({ listingId }: { listingId: string }) {
   const [email, setEmail] = useState("");
   const [etat, setEtat] = useState<"repos" | "envoi" | "ok">("repos");

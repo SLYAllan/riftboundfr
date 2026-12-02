@@ -10,7 +10,7 @@ import {
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { RARITY_LABELS_FR } from "@/lib/domains";
-import { BarrePanierMobile, BoutonPanier, FiltresMobile, LienPanier } from "./boutons";
+import { BarrePanierMobile, BoutonPanier, FiltrePrix, FiltresMobile, LienPanier } from "./boutons";
 
 export type Params = Record<string, string | string[] | undefined>;
 
@@ -288,12 +288,11 @@ function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Para
       <form method="get" action={base} className="space-y-2">
         {Object.entries(p).filter(([k]) => k !== "prixMin" && k !== "prixMax").map(([k, v]) => typeof v === "string" && <input key={k} type="hidden" name={k} value={v} />)}
         <p className="text-sm font-semibold text-ink">Prix (€)</p>
-        <div className="flex items-center gap-2">
-          <input name="prixMin" inputMode="decimal" defaultValue={typeof p.prixMin === "string" ? p.prixMin : ""} placeholder="min" aria-label="Prix minimum" className="h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9" />
-          <span className="text-ink-muted" aria-hidden="true">à</span>
-          <input name="prixMax" inputMode="decimal" defaultValue={typeof p.prixMax === "string" ? p.prixMax : ""} placeholder="max" aria-label="Prix maximum" className="h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9" />
-          <button className="h-11 shrink-0 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">OK</button>
-        </div>
+        <FiltrePrix
+          min={typeof p.prixMin === "string" ? p.prixMin : ""}
+          max={typeof p.prixMax === "string" ? p.prixMax : ""}
+          plafond={Math.max(1, Math.ceil(Math.max(0, ...produits.flatMap((pr) => pr.exemplaires.map((e) => e.price ?? 0))) / 100))}
+        />
       </form>
       <Link
         href={urlAvec(base, p, { stock: f.stock ? undefined : "1" })}
