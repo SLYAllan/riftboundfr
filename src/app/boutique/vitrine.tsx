@@ -5,10 +5,11 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { lienBoutique } from "@/lib/cardnexus";
 import {
   ETATS, LANGUES, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, TRIS, VARIANTES, compterFacette, filtrerProduits, formatEuros,
-  lireFiltres, prixMin, stockProduit, trierProduits, type Facette, type Filtres, type Tri,
+  lireFiltres, prixMin, stockProduit, trierProduits, type Facette, type Filtres, type Langue, type Tri,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
+import { RARITY_LABELS_FR } from "@/lib/domains";
 import { BarrePanierMobile, BoutonPanier, FiltresMobile, LienPanier } from "./boutons";
 
 export type Params = Record<string, string | string[] | undefined>;
@@ -31,6 +32,38 @@ export function Badge({ children, titre, ton = "neutre" }: { children: React.Rea
     >
       {children}
     </span>
+  );
+}
+
+// Les drapeaux du site (`public/img/flags/`, les mêmes que les pays des tournois) :
+// l'anglais est britannique, le chinois est celui de la Chine continentale.
+const FICHIER_DRAPEAU: Record<Langue, string> = { FR: "fr", EN: "gb", CN: "cn" };
+
+export function Drapeau({ langue, grand = false }: { langue: Langue; grand?: boolean }) {
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={`/img/flags/${FICHIER_DRAPEAU[langue]}.svg`}
+      alt={NOM_LANGUE[langue]}
+      title={NOM_LANGUE[langue]}
+      width={grand ? 33 : 21}
+      height={grand ? 22 : 14}
+      className={`inline-block shrink-0 rounded-[3px] object-cover ring-1 ring-black/25 ${grand ? "h-[22px] w-[33px]" : "h-[14px] w-[21px]"}`}
+    />
+  );
+}
+
+// La gemme imprimée au bas de chaque carte, réduite à 64 px depuis `public/icons/`
+// (`public/img/boutique/`) : l'original pèse jusqu'à 120 Ko pour une icône de 16 px.
+const GEMME: Record<string, string> = { Common: "commune", Uncommon: "peu-commune", Rare: "rare", Epic: "epique", Showcase: "showcase" };
+
+export function Gemme({ rarete, taille = 16 }: { rarete: string | null; taille?: number }) {
+  const fichier = rarete ? GEMME[rarete] : null;
+  if (!rarete || !fichier) return null;
+  const nom = RARITY_LABELS_FR[rarete] ?? rarete;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={`/img/boutique/rarete-${fichier}.webp`} alt={nom} title={nom} width={taille} height={taille} className="inline-block shrink-0" style={{ width: taille, height: taille }} />
   );
 }
 
@@ -80,7 +113,11 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
         {(p.isPreorder || (scelle && langues.length === 1)) && (
           <span className="absolute left-2 top-2 flex gap-1">
             {p.isPreorder && <Badge ton="or">Précommande</Badge>}
-            {scelle && langues.length === 1 && <span className="inline-flex h-8 items-center rounded-md bg-canvas px-2 text-base font-bold text-ink">{langues[0]}</span>}
+            {scelle && langues.length === 1 && (
+              <span className="inline-flex h-8 items-center gap-1.5 rounded-md bg-canvas px-2 text-sm font-bold text-ink">
+                <Drapeau langue={langues[0]} grand /> {langues[0]}
+              </span>
+            )}
           </span>
         )}
       </div>
@@ -92,14 +129,15 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
             {p.titre}
           </Link>
         </h3>
-        <p className="text-xs tabular-nums text-ink-muted">
+        <p className="flex items-center gap-1.5 text-xs tabular-nums text-ink-muted">
+          {!scelle && <Gemme rarete={p.rarity} taille={14} />}
           {p.isPreorder && p.releaseDate ? `Sortie le ${p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : [p.setCode, p.numero].filter(Boolean).join(" ")}
         </p>
-        <div className="flex flex-wrap gap-1 pt-1">
-          {!scelle && langues.map((l) => <Badge key={l} titre={NOM_LANGUE[l]}>{l}</Badge>)}
+        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+          {!scelle && langues.map((l) => <Drapeau key={l} langue={l} />)}
           {variantes.map((v) => <Badge key={v}>{NOM_VARIANTE[v]}</Badge>)}
         </div>
-        <div className="mt-auto flex flex-col gap-0.5 pt-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+        <div className="mt-auto flex flex-col gap-0.5 pt-2">
           <span className="text-base font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
             {prix != null ? `${plusieursPrix ? "dès " : ""}${formatEuros(prix)}` : ""}
           </span>
@@ -173,10 +211,10 @@ function Liste({ produits }: { produits: ProduitVitrine[] }) {
           </div>
           <div className="min-w-0">
             <Link href={`/boutique/${p.slug}`} className="block truncate font-semibold text-ink hover:text-arcane">{p.titre}</Link>
-            <p className="text-xs tabular-nums text-ink-muted">{[p.setCode, p.numero].filter(Boolean).join(" ")}</p>
+            <p className="flex items-center gap-1.5 text-xs tabular-nums text-ink-muted"><Gemme rarete={p.rarity} taille={12} />{[p.setCode, p.numero].filter(Boolean).join(" ")}</p>
           </div>
           <div className="col-start-2 flex flex-wrap items-center gap-1 md:col-start-auto">
-            <Badge titre={NOM_LANGUE[e.language]}>{e.language}</Badge>
+            <Drapeau langue={e.language} />
             {e.condition && <Badge titre={NOM_ETAT[e.condition]}>{e.condition}</Badge>}
             {e.variant !== "NORMAL" && <Badge>{NOM_VARIANTE[e.variant]}</Badge>}
           </div>
@@ -230,7 +268,7 @@ function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Para
                   <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${actif ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
                     {actif && <span className="h-1.5 w-1.5 rounded-sm bg-canvas" />}
                   </span>
-                  <span className="flex-1">{nom(v)}</span>
+                  <span className="flex flex-1 items-center gap-2">{facette === "langue" && <Drapeau langue={v as Langue} />}{nom(v)}</span>
                   <span className="tabular-nums text-xs text-ink-muted">{n}</span>
                 </Link>
               </li>

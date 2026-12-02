@@ -5,11 +5,12 @@ import Link from "@/components/lien";
 import { prisma, safeQuery } from "@/lib/prisma";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
+import { RARITY_LABELS_FR } from "@/lib/domains";
 import { NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
-import { Badge, BoutonExemplaire, Grille, MentionAffiliation, RAYONS, Stock, texteAlt } from "../vitrine";
+import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, MentionAffiliation, RAYONS, Stock, texteAlt } from "../vitrine";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 
@@ -67,7 +68,7 @@ function TableExemplaires({ p }: { p: ProduitVitrine }) {
                 </td>
               )}
               <td className="px-3 pt-3 text-ink">
-                {NOM_LANGUE[e.language]}
+                <span className="inline-flex items-center gap-2"><Drapeau langue={e.language} /> {NOM_LANGUE[e.language]}</span>
                 <span className="block sm:hidden"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
               </td>
               <td className="px-3 pt-3 text-right font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>{e.price != null ? formatEuros(e.price) : ""}</td>
@@ -209,7 +210,7 @@ export default async function Fiche({ params }: Props) {
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-secondary">
               {(carte?.setName || p.setCode) && <span>{carte?.setName ?? p.setCode}</span>}
               {p.numero && <span className="tabular-nums">N° {p.numero}</span>}
-              {carte?.rarity && <span>{carte.rarity}</span>}
+              {carte?.rarity && <span className="inline-flex items-center gap-1.5"><Gemme rarete={carte.rarity} /> {RARITY_LABELS_FR[carte.rarity] ?? carte.rarity}</span>}
               {p.isPreorder && p.releaseDate && (
                 <span className="font-semibold text-gold">Sortie prévue le {p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}</span>
               )}
