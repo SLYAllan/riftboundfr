@@ -69,8 +69,8 @@ export default async function JouerEnLignePage() {
       <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Jouer en ligne")}</h1>
       <p className="mt-2 text-lg text-ink-secondary">{t("Vous pouvez jouer gratuitement à Riftbound en ligne, même sans cartes physiques. Voici deux plateformes et la marche à suivre.")}</p>
 
-      <div className="mt-4 rounded-lg border border-gold/20 bg-gold/5 px-4 py-3 text-sm text-ink-secondary">
-        <strong className="text-gold">{t("Prérequis :")}</strong> un deck Riftbound prêt à jouer.{" "}
+      <div className="mt-4 rounded-lg border border-corail/20 bg-corail/5 px-4 py-3 text-sm text-ink-secondary">
+        <strong className="text-corail">{t("Prérequis :")}</strong> un deck Riftbound prêt à jouer.{" "}
         <Link href="/deckbuilder" className="inline-flex min-h-6 items-center text-arcane hover:underline">{t("Créez-en un avec le Deckbuilder")}</Link>{" "}
         ou{" "}
         <Link href="/decks" className="inline-flex min-h-6 items-center text-arcane hover:underline">{t("copiez un deck existant")}</Link>.
@@ -121,7 +121,7 @@ export default async function JouerEnLignePage() {
             <ul className="mt-3 space-y-2">
               {platform.tips.map((tip, i) => (
                 <li key={i} className="flex gap-2 text-sm text-ink-secondary">
-                  <span className="text-gold">•</span>
+                  <span className="text-corail">•</span>
                   {tip}
                 </li>
               ))}

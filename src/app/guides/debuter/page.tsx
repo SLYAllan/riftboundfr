@@ -63,8 +63,8 @@ export default async function GuideDebuterPage() {
         {/* === 1. BUT DU JEU === */}
         <section>
           <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quel est le but du jeu ?")}</h2>
-          <div className="mt-4 rounded-card border-2 border-gold/30 bg-surface p-6">
-            <p className="text-lg font-semibold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Premier joueur à atteindre 8 points")}</p>
+          <div className="mt-4 rounded-card border-2 border-corail/30 bg-surface p-6">
+            <p className="text-lg font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Premier joueur à atteindre 8 points")}</p>
             <p className="mt-2 text-sm text-ink-secondary">{t("Il y a 2 champs de bataille en jeu. Vous marquez des points en y envoyant vos unités :")}</p>
             <div className="mt-4 space-y-3 text-sm text-ink-secondary">
               <div className="flex gap-3">
@@ -75,7 +75,7 @@ export default async function GuideDebuterPage() {
                 <span className="font-bold text-success shrink-0">{t("Contrôle")}</span>
                 <span>{t("Vous commencez votre tour en tenant un champ déjà conquis =")}{" "}<strong>{t("+1 point par champ tenu")}</strong>.</span>
               </div>
-              <div className="mt-2 rounded bg-surface-raised p-2 text-xs text-gold">
+              <div className="mt-2 rounded bg-surface-raised p-2 text-xs text-corail">
                 <strong>{t("Règle du dernier point :")}</strong>{" "}{t("pour atteindre 8 par Conquête, vous devez scorer sur les DEUX champs de bataille ce tour-là. Sinon, vous piochez une carte à la place.")}</div>
             </div>
           </div>
@@ -99,7 +99,7 @@ export default async function GuideDebuterPage() {
               { name: "Réserve", desc: "Cartes de rechange pour adapter votre deck entre les manches (uniquement en match en 3 manches)." },
             ].map((item) => (
               <div key={t(item.name)} className="rounded-lg border border-hairline bg-surface p-4">
-                <h3 className="font-semibold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(item.name)}</h3>
+                <h3 className="font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(item.name)}</h3>
                 <p className="mt-1 text-sm text-ink-secondary">{t(item.desc)}</p>
               </div>
             ))}
@@ -145,7 +145,7 @@ export default async function GuideDebuterPage() {
               <p className="mt-1 text-sm text-ink-secondary">{t("Tournez une rune à l’horizontale (")}<strong>{t("épuiser")}</strong>{t(") pour produire 1 énergie. La rune reste en jeu et sera de nouveau disponible au prochain tour. C’est votre « mana » principal.")}</p>
             </div>
             <div className="rounded-lg border border-hairline bg-surface p-4">
-              <h3 className="font-semibold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Puissance - la ressource avancée")}</h3>
+              <h3 className="font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Puissance - la ressource avancée")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t("Placez une rune sous votre deck de runes (")}<strong>recycler</strong>{t(") pour produire 1 Puissance de sa couleur. Vous perdez la rune pour ce tour, mais certaines cartes puissantes l’exigent.")}</p>
             </div>
           </div>
@@ -184,28 +184,28 @@ export default async function GuideDebuterPage() {
               <p className="mt-1 text-sm text-ink-secondary">{t("Certaines unités ont des effets qui se déclenchent en attaque ou en défense. Ensuite, les deux joueurs peuvent jouer des cartes pour renforcer leur camp ou affaiblir l’adversaire. Quand les deux passent, on passe aux dégâts.")}</p>
             </div>
             <div className="rounded-lg border border-hairline bg-surface p-4">
-              <h3 className="font-semibold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("2. Résolution des dégâts")}</h3>
+              <h3 className="font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("2. Résolution des dégâts")}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-ink-secondary">
-                <li><span className="text-gold">&#x2022;</span>{" "}{t("Chaque camp additionne la")}{" "}<strong>Puissance</strong>{" "}{t("de toutes ses unités")}</li>
-                <li><span className="text-gold">&#x2022;</span>{" "}{t("Les deux camps infligent leurs dégâts")}{" "}<strong>{t("en même temps")}</strong></li>
-                <li><span className="text-gold">&#x2022;</span>{" "}{t("Vous répartissez vos dégâts sur les unités adverses, mais vous devez")}{" "}<strong>{t("éliminer une unité complètement")}</strong>{" "}{t("avant de passer à la suivante")}</li>
-                <li><span className="text-gold">&#x2022;</span>{" "}{t("Une unité est éliminée quand les dégâts reçus ≥ sa Puissance")}</li>
+                <li><span className="text-corail">&#x2022;</span>{" "}{t("Chaque camp additionne la")}{" "}<strong>Puissance</strong>{" "}{t("de toutes ses unités")}</li>
+                <li><span className="text-corail">&#x2022;</span>{" "}{t("Les deux camps infligent leurs dégâts")}{" "}<strong>{t("en même temps")}</strong></li>
+                <li><span className="text-corail">&#x2022;</span>{" "}{t("Vous répartissez vos dégâts sur les unités adverses, mais vous devez")}{" "}<strong>{t("éliminer une unité complètement")}</strong>{" "}{t("avant de passer à la suivante")}</li>
+                <li><span className="text-corail">&#x2022;</span>{" "}{t("Une unité est éliminée quand les dégâts reçus ≥ sa Puissance")}</li>
               </ul>
             </div>
             <div className="rounded-lg border border-hairline bg-surface p-4">
               <h3 className="font-semibold text-success" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("3. Résultat")}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-ink-secondary">
-                <li><span className="text-gold">&#x2022;</span> <strong>L&apos;attaquant gagne</strong>{" "}{t("(plus de défenseurs) → il conquiert le champ, +1 point")}</li>
-                <li><span className="text-gold">&#x2022;</span> <strong>{t("Le défenseur tient")}</strong>{" "}{t("(au moins une unité survit) → les attaquants sont renvoyés à la base")}</li>
-                <li><span className="text-gold">&#x2022;</span> <strong>{t("Tout le monde meurt")}</strong>{" "}{t("→ le champ devient libre")}</li>
-                <li><span className="text-gold">&#x2022;</span>{" "}{t("Tous les dégâts sont soignés après chaque combat")}</li>
+                <li><span className="text-corail">&#x2022;</span> <strong>L&apos;attaquant gagne</strong>{" "}{t("(plus de défenseurs) → il conquiert le champ, +1 point")}</li>
+                <li><span className="text-corail">&#x2022;</span> <strong>{t("Le défenseur tient")}</strong>{" "}{t("(au moins une unité survit) → les attaquants sont renvoyés à la base")}</li>
+                <li><span className="text-corail">&#x2022;</span> <strong>{t("Tout le monde meurt")}</strong>{" "}{t("→ le champ devient libre")}</li>
+                <li><span className="text-corail">&#x2022;</span>{" "}{t("Tous les dégâts sont soignés après chaque combat")}</li>
               </ul>
             </div>
             <div className="mt-3 grid gap-2 sm:grid-cols-2">
               <div className="rounded-lg bg-surface-raised p-3 text-xs text-ink-muted">
-                <strong className="text-gold">{t("Bon à savoir :")}</strong>{" "}{t("une unité épuisée peut quand même défendre. Pas besoin de la redresser pour bloquer.")}</div>
+                <strong className="text-corail">{t("Bon à savoir :")}</strong>{" "}{t("une unité épuisée peut quand même défendre. Pas besoin de la redresser pour bloquer.")}</div>
               <div className="rounded-lg bg-surface-raised p-3 text-xs text-ink-muted">
-                <strong className="text-gold">{t("Bon à savoir :")}</strong>{" "}{t("si une unité équipée meurt, l’équipement survit et peut être attaché à une autre unité.")}</div>
+                <strong className="text-corail">{t("Bon à savoir :")}</strong>{" "}{t("si une unité équipée meurt, l’équipement survit et peut être attaché à une autre unité.")}</div>
             </div>
           </div>
         </section>
@@ -227,7 +227,7 @@ export default async function GuideDebuterPage() {
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {keywordsEssential.map((kw) => (
               <div key={t(kw.name)} className="rounded-lg border border-hairline bg-surface p-3">
-                <span className="text-xs font-bold text-gold">{t(kw.name)}</span>
+                <span className="text-xs font-bold text-corail">{t(kw.name)}</span>
                 <span className="ml-1 text-[10px] text-ink-muted">({kw.en})</span>
                 <p className="mt-0.5 text-xs text-ink-secondary">{t(kw.desc)}</p>
               </div>
@@ -264,7 +264,7 @@ export default async function GuideDebuterPage() {
               "Lisez les capacités de vos champs de bataille. Elles peuvent faire la différence !",
               "Ne changez pas de deck après une seule défaite. Jouez plusieurs parties pour apprendre les interactions.",
             ].map((tip, i) => (
-              <li key={i} className="flex gap-2"><span className="text-gold">&#x2022;</span>{tip}</li>
+              <li key={i} className="flex gap-2"><span className="text-corail">&#x2022;</span>{tip}</li>
             ))}
           </ul>
         </section>
@@ -299,7 +299,7 @@ export default async function GuideDebuterPage() {
 
         <div className="flex flex-wrap gap-3">
           <BoutonLien href="/guides/deckbuilding">{t("Guide de deckbuilding")}</BoutonLien>
-          <Link href="/tier-list" className="inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2 text-sm font-semibold text-canvas hover:opacity-90">{t("Tier list")}</Link>
+          <Link href="/tier-list" className="inline-flex items-center gap-2 rounded-lg bg-corail px-4 py-2 text-sm font-semibold text-canvas hover:opacity-90">{t("Tier list")}</Link>
           <Link href="/guides/domaines" className="inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-inset ring-hairline-strong hover:bg-hairline-strong">{t("Les 6 Domaines")}</Link>
           <Link href="/guides/glossaire" className="inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2 text-sm font-semibold text-ink-secondary hover:opacity-90">
             <BookOpen size={16} /> Glossaire complet

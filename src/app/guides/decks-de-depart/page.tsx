@@ -155,7 +155,7 @@ export default async function DecksDeDepartPage() {
             >
               {m ? (
                 <div className="flex items-baseline gap-1.5">
-                  <span className="text-sm font-bold tabular-nums text-gold">{`+ ${euros.format(m.prix)}`}</span>
+                  <span className="text-sm font-bold tabular-nums text-corail">{`+ ${euros.format(m.prix)}`}</span>
                   <span>{t("pour le tournoi")}</span>
                 </div>
               ) : (
@@ -234,7 +234,7 @@ export default async function DecksDeDepartPage() {
                           <dt className="text-xs text-ink-muted">{t("cartes à ajouter, réserve comprise")}</dt>
                         </div>
                         <div className="px-4 py-3">
-                          <dd className="text-2xl font-bold tabular-nums text-gold" style={rubik}>{euros.format(montee.prix)}</dd>
+                          <dd className="text-2xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(montee.prix)}</dd>
                           <dt className="text-xs text-ink-muted">{t("chez CardNexus")}</dt>
                         </div>
                       </dl>
@@ -253,7 +253,7 @@ export default async function DecksDeDepartPage() {
                           href={montee.lienAchat}
                           target="_blank"
                           rel="sponsored nofollow noopener"
-                          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-gold px-4 text-sm font-bold text-canvas transition-colors hover:bg-gold-light"
+                          className="flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-corail px-4 text-sm font-bold text-canvas transition-colors hover:bg-corail-light"
                         >
                           <ShoppingCart size={16} aria-hidden="true" />
                           {t("Acheter les cartes qui manquent")}

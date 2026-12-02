@@ -89,7 +89,7 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export const viewport: Viewport = {
-  themeColor: "#0ea5e9",
+  themeColor: "#121b1e",
 };
 
 // @graph lie le WebSite et l'Organisation via @id. L'Organization (name + logo +

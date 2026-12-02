@@ -74,7 +74,7 @@ export default async function GuideDeckbuildingPage() {
         <section>
           <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelle est la structure d’un deck Riftbound ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Un deck Riftbound contient au minimum")}{" "}<strong>40 cartes</strong>{" "}{t("dans le deck principal (rester à 40 est recommandé),")}{" "}<strong>12 Runes</strong>, <strong>{t("3 champs de bataille")}</strong>{t(", plus une")}{" "}<strong>{t("Légende")}</strong>{" "}{t("et un")}{" "}<strong>Champion</strong>{" "}{t("(1 copie désignée, jusqu’à 3 copies dans le deck + jusqu’à 3 cartes Signature). La Réserve compte")}{" "}<strong>10 cartes</strong>{" "}{t("depuis Vendetta et permet d’adapter votre deck entre les manches en Bo3.")}</p>
-          <div className="mt-3 rounded-lg border-2 border-gold/20 bg-gold-glow p-3 text-sm text-gold">
+          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
             <strong>{t("Règle des 3 copies :")}</strong>{" "}{t("si une carte mérite d’être incluse, jouez-en 3 copies. Si elle est situationnelle, jouez-en 1 ou 2.")}</div>
           <div className="mt-4 space-y-2">
             {ratios.map((r) => (
@@ -120,13 +120,13 @@ export default async function GuideDeckbuildingPage() {
               <div key={t(r.name)} className="rounded-lg border border-hairline bg-surface p-4">
                 <div className="flex items-center gap-3">
                   <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(r.name)}</span>
-                  <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs font-semibold text-gold">{t(r.split)}</span>
+                  <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs font-semibold text-corail">{t(r.split)}</span>
                 </div>
                 <p className="mt-1 text-sm text-ink-secondary">{t(r.desc)}</p>
               </div>
             ))}
           </div>
-          <div className="mt-3 rounded-lg border-2 border-gold/20 bg-gold-glow p-3 text-sm text-gold">
+          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
             <strong>Important :</strong>{" "}{t("Le pool de Runes se vide 2 fois par tour. Planifiez vos dépenses entre la phase de Pioche et la fin de tour.")}</div>
         </section>
 
@@ -159,7 +159,7 @@ export default async function GuideDeckbuildingPage() {
               </ul>
             </div>
             <div className="rounded-lg border border-hairline bg-surface p-4">
-              <h3 className="font-semibold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie contrôle")}</h3>
+              <h3 className="font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie contrôle")}</h3>
               <ul className="mt-2 space-y-1.5 text-xs text-ink-secondary">
                 <li>{t("• Grosses unités résistantes avec Bouclier et Tank pour tenir les positions")}</li>
                 <li>{t("• Surprenez l’adversaire avec des renforts (Embuscade)")}</li>
@@ -192,9 +192,9 @@ export default async function GuideDeckbuildingPage() {
           <div className="mt-4 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink-secondary">
             <p>{t("Vous commencez avec")}{" "}<strong>4 cartes</strong>{t(". Vous pouvez remettre jusqu’à")}{" "}<strong>2 cartes</strong>{" "}{t("de votre main, piocher autant de nouvelles cartes, puis recycler les cartes mises de côté sous votre deck.")}</p>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><span className="text-gold">&#x2022;</span> <strong>Gardez :</strong>{" "}{t("1-2 unités jouables Tour 1-2, 1 sort de retrait ou buff de combat")}</li>
-              <li><span className="text-gold">&#x2022;</span> <strong>Renvoyez :</strong>{" "}{t("les cartes 6+ énergie, les doublons de finisseurs, les équipements sans unités pour les porter")}</li>
-              <li><span className="text-gold">&#x2022;</span> <strong>{t("Adaptez au match-up :")}</strong>{" "}{t("contre l’agression, gardez vos retraits bas coût. Contre le contrôle, gardez vos menaces de milieu de partie")}</li>
+              <li><span className="text-corail">&#x2022;</span> <strong>Gardez :</strong>{" "}{t("1-2 unités jouables Tour 1-2, 1 sort de retrait ou buff de combat")}</li>
+              <li><span className="text-corail">&#x2022;</span> <strong>Renvoyez :</strong>{" "}{t("les cartes 6+ énergie, les doublons de finisseurs, les équipements sans unités pour les porter")}</li>
+              <li><span className="text-corail">&#x2022;</span> <strong>{t("Adaptez au match-up :")}</strong>{" "}{t("contre l’agression, gardez vos retraits bas coût. Contre le contrôle, gardez vos menaces de milieu de partie")}</li>
             </ul>
           </div>
         </section>
@@ -204,7 +204,7 @@ export default async function GuideDeckbuildingPage() {
           <p className="mt-2 text-sm text-ink-secondary">
             {t("Pour apprendre, partez d’une liste qui a déjà obtenu des résultats. Consultez la tier list du format actuel, copiez le core du deck, puis changez les slots flexibles après quelques parties.")}
           </p>
-          <div className="mt-3 rounded-lg border-2 border-gold/20 bg-gold-glow p-3 text-sm text-gold">
+          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
             <strong>Astuce :</strong>{" "}{t("une légende peu jouée mais qui gagne souvent (comme")}{" "}<strong>Annie</strong> ou{" "}
             <strong>Sett</strong>{t(") est souvent un meilleur choix qu’une légende très populaire qui ne convertit pas. Le détail set par set est dans le")}{" "}<Link href="/tier-list" className="inline-flex min-h-6 items-center underline">{t("tier list")}</Link>.
           </div>

@@ -164,7 +164,7 @@ export function UserMenu() {
             <Link
               href="/admin"
               onClick={() => setOpen(false)}
-              className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-gold transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
+              className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-corail transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
             >
               <Shield size={14} />
               {t("Administration")}

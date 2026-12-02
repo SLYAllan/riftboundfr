@@ -29,13 +29,13 @@ export function RuneSuggestionPanel({ mainDeck, legendDomains, currentRunes, onA
     <div className="px-3 py-2 border-b border-hairline/50">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
-          <Sparkles size={12} className="text-gold" />
+          <Sparkles size={12} className="text-corail" />
           <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">{t("Runes suggérées")}</span>
         </div>
         {!isSameAsCurrent && (
           <button
             onClick={() => onApply(suggestions)}
-            className="rounded-md bg-surface-raised px-2 py-0.5 text-[10px] font-semibold text-gold hover:bg-hairline-strong transition-colors"
+            className="rounded-md bg-surface-raised px-2 py-0.5 text-[10px] font-semibold text-corail hover:bg-hairline-strong transition-colors"
           >
             Appliquer
           </button>

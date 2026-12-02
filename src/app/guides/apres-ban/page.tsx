@@ -231,9 +231,9 @@ export default async function ApresBanPage() {
                           pied={
                             l.prix > 0 ? (
                               <>
-                                <span className="mr-auto text-lg font-bold tabular-nums text-gold" style={rubik}>{euros.format(l.prix)}</span>
+                                <span className="mr-auto text-lg font-bold tabular-nums text-corail" style={rubik}>{euros.format(l.prix)}</span>
                                 {l.lienAchat && (
-                                  <a href={l.lienAchat} target="_blank" rel="sponsored nofollow noopener" aria-label={`${t("Acheter ce deck")} : ${displayLegendName(l.legende)}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-gold px-3 text-sm font-bold text-canvas transition-colors hover:bg-gold-light sm:min-h-9">
+                                  <a href={l.lienAchat} target="_blank" rel="sponsored nofollow noopener" aria-label={`${t("Acheter ce deck")} : ${displayLegendName(l.legende)}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-corail px-3 text-sm font-bold text-canvas transition-colors hover:bg-corail-light sm:min-h-9">
                                     <ShoppingCart size={15} aria-hidden="true" />
                                     {t("Acheter")}
                                   </a>

@@ -925,7 +925,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
       ))}
       {tierLabel && (
         // Sur ordinateur, la lettre du tier est en grand à droite du bandeau.
-        <span className={cn("rounded bg-gold px-2 py-0.5 font-semibold text-canvas", lettreTier && "sm:hidden")}>{tierLabel}</span>
+        <span className={cn("rounded bg-corail px-2 py-0.5 font-semibold text-canvas", lettreTier && "sm:hidden")}>{tierLabel}</span>
       )}
       {fiche.set && (
         <span className="rounded bg-violet-dark px-2 py-0.5 font-semibold text-white">{fiche.set}</span>

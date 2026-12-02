@@ -694,7 +694,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                         <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
                         <span className="text-[10px] font-semibold uppercase tracking-wide text-white/70">{deck.setTag}</span>
                         {deck.featured && (
-                          <span className="rounded-full bg-gold/80 px-2 py-0.5 text-[10px] font-bold text-canvas">
+                          <span className="rounded-full bg-corail/80 px-2 py-0.5 text-[10px] font-bold text-canvas">
                             Best of
                           </span>
                         )}

@@ -38,7 +38,7 @@ const ALL_CATEGORIES: GlossaryCategory[] = [
 const CATEGORY_COLORS: Record<GlossaryCategory, string> = {
   "Mécaniques": "bg-surface-raised text-violet-light",
   "Types de cartes": "bg-surface-raised text-arcane-light",
-  "Phases de jeu": "bg-surface-raised text-gold-light",
+  "Phases de jeu": "bg-surface-raised text-corail-light",
   "Zones de jeu": "bg-surface-raised text-domain-calm",
   "Actions": "bg-surface-raised text-domain-fury",
   "Timing": "bg-surface-raised text-domain-chaos",
@@ -49,7 +49,7 @@ const CATEGORY_COLORS: Record<GlossaryCategory, string> = {
 const CATEGORY_ACTIVE: Record<GlossaryCategory, string> = {
   "Mécaniques": "bg-violet-dark text-white",
   "Types de cartes": "bg-arcane text-canvas",
-  "Phases de jeu": "bg-gold text-canvas",
+  "Phases de jeu": "bg-corail text-canvas",
   "Zones de jeu": "bg-domain-calm text-canvas",
   "Actions": "bg-domain-fury text-canvas",
   "Timing": "bg-violet-dark text-white",
@@ -147,7 +147,7 @@ function TermCard({
       <dl>
         <dt className="flex flex-wrap items-center gap-2">
           <span
-            className={`font-semibold ${isMechanic ? "text-arcane" : "text-gold"}`}
+            className={`font-semibold ${isMechanic ? "text-arcane" : "text-corail"}`}
             style={{ fontFamily: "var(--font-rubik), sans-serif" }}
           >
             {item.term}

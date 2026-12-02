@@ -19,7 +19,7 @@ const TOKEN_COLORS: Record<string, string> = {
   domain: "bg-surface-raised text-emerald-400 border-emerald-500/30",
   set: "bg-surface-raised text-amber-400 border-amber-500/30",
   energy: "bg-surface-raised text-arcane border-arcane/30",
-  power: "bg-surface-raised text-gold border-gold/30",
+  power: "bg-surface-raised text-corail border-corail/30",
   might: "bg-surface-raised text-orange-400 border-orange-500/30",
   rarity: "bg-surface-raised text-fuchsia-400 border-fuchsia-500/30",
   tag: "bg-surface-raised text-sky-400 border-sky-500/30",

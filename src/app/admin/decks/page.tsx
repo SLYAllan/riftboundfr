@@ -217,7 +217,7 @@ export default async function AdminDecksPage({ searchParams }: Props) {
                         {deck.published ? "Publié" : "Brouillon"}
                       </span>
                       {deck.featured && (
-                        <span className="text-xs px-2 py-1 rounded-full whitespace-nowrap bg-gold/10 text-gold">
+                        <span className="text-xs px-2 py-1 rounded-full whitespace-nowrap bg-corail/10 text-corail">
                           Vedette
                         </span>
                       )}

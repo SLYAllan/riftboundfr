@@ -235,7 +235,7 @@ export default async function ProfilPage({
               </span>
             )}
             {user.riotGameName && (
-              <span className="text-gold">
+              <span className="text-corail">
                 <span className="sr-only">Riot ID : </span>
                 {user.riotGameName}{user.riotTagLine ? `#${user.riotTagLine}` : ""}
               </span>
@@ -286,8 +286,8 @@ export default async function ProfilPage({
         </Link>
 
         <Link href="/deckbuilder" className="card-hover flex items-center gap-3 rounded-card border border-hairline bg-surface p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gold">
-            <Hammer size={22} className="text-white" aria-hidden="true" />
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-corail">
+            <Hammer size={22} className="text-canvas" aria-hidden="true" />
           </div>
           <div className="min-w-0">
             <div className="font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Créer un deck")}</div>
@@ -405,7 +405,7 @@ export default async function ProfilPage({
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {[
             { valeur: decks.length, libelle: t("Decks créés"), couleur: "text-arcane" },
-            { valeur: publicDecks.length, libelle: t("Decks publics"), couleur: "text-gold" },
+            { valeur: publicDecks.length, libelle: t("Decks publics"), couleur: "text-corail" },
             { valeur: totalViews, libelle: t("Vues totales"), couleur: "text-violet-light" },
             { valeur: totalLikes, libelle: t("J’aime reçus"), couleur: "text-red-400" },
           ].map((stat) => (
