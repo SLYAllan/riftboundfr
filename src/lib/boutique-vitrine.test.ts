@@ -1,8 +1,32 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, type Exemplaire, type ArticlePanier,
 } from "./boutique";
+
+describe("lignes de l'extension Cardmarket", () => {
+  it("garde les lignes lisibles et dit pourquoi les autres sont refusées", () => {
+    const r = lireLignesCardmarket({
+      lignes: [
+        { idProduct: 812345, nom: "Jinx", langue: "FR", etat: "NM", prix: 250, quantite: 2, foil: true, url: "https://www.cardmarket.com/fr/Riftbound/x" },
+        { nom: "Kai'Sa", extension: "ven", numero: "12", langue: "EN", etat: "EX", prix: 100, quantite: 1, url: "https://ailleurs.example/x" },
+        { nom: "Sans repère", langue: "FR", etat: "NM", prix: 100, quantite: 1 },
+        { nom: "Langue ?", idProduct: 1, langue: "DE", etat: "NM", prix: 1, quantite: 1 },
+      ],
+    });
+    expect(r.lignes.map((l) => [l.nom, l.idProduct, l.extension, l.foil, l.url])).toEqual([
+      ["Jinx", 812345, null, true, "https://www.cardmarket.com/fr/Riftbound/x"],
+      ["Kai'Sa", null, "VEN", false, null],
+    ]);
+    expect(r.refus).toEqual(["Sans repère : ni identifiant produit, ni extension et numéro", "Langue ? : langue illisible"]);
+  });
+  it("refuse une vente sans commande ou sans article", () => {
+    expect(lireVentesCardmarket({ ventes: [{ commande: "123", idArticle: "a9", quantite: 1 }] })).toEqual([
+      { commande: "123", idArticle: "a9", idProduct: null, quantite: 1, langue: undefined, etat: undefined },
+    ]);
+    expect(lireVentesCardmarket({ ventes: [{ commande: "123", quantite: 1 }] })).toBeNull();
+  });
+});
 
 describe("lireNumeroSeul", () => {
   it("garde numéro, suffixe et total quand l'extension est illisible", () => {

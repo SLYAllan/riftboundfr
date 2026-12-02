@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     "prisma/**",
     "data/**",
     ".firecrawl/**",
+    // L'extension Chrome a son propre tsconfig et son propre build (extension/README.md).
+    "extension/**",
     "audit-task*.js",
   ]),
 ]);

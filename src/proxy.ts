@@ -11,9 +11,13 @@ export function proxy(request: NextRequest) {
   const cheminNu = langue === "fr" ? chemin : chemin.slice(3) || "/";
 
   // Le préfixe de langue doit partir avant le contrôle : /en/api/* reste une API.
+  // Les routes de l'extension Cardmarket (/api/ext/) viennent d'une origine
+  // chrome-extension:// et s'authentifient par jeton en Bearer, jamais par cookie :
+  // un site tiers ne peut pas les forger, le contrôle d'origine n'a rien à y protéger.
   if (
     ["POST", "PUT", "PATCH", "DELETE"].includes(request.method) &&
-    cheminNu.startsWith("/api/")
+    cheminNu.startsWith("/api/") &&
+    !cheminNu.startsWith("/api/ext/")
   ) {
     const origin = request.headers.get("origin");
     if (origin) {

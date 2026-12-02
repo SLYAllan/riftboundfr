@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Options : stock Cardmarket</title>
+  <style>
+    body { font: 15px system-ui, sans-serif; background: #1c1c1e; color: #f1f5f9; max-width: 560px; margin: 40px auto; padding: 0 16px; }
+    label { display: block; margin-top: 14px; color: #94a3b8; }
+    input { display: block; width: 100%; box-sizing: border-box; height: 40px; margin-top: 4px; border-radius: 8px; border: 1px solid #475569; background: #232328; color: #f1f5f9; padding: 0 10px; }
+    button { margin-top: 16px; min-height: 40px; border: 0; border-radius: 8px; background: #0ea5e9; color: #1c1c1e; font-weight: 600; padding: 0 16px; cursor: pointer; }
+    #etat { white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>Options</h1>
+  <p>Crée un jeton « extension » dans l'admin du site (Boutique, Réglages et accès), puis colle-le ici. Il reste dans ce navigateur.</p>
+  <label>Adresse du site <input id="site" value="https://riftboundfrance.fr" /></label>
+  <label>Jeton de l'extension <input id="jeton" type="password" autocomplete="off" /></label>
+  <button id="enregistrer">Enregistrer et tester</button>
+  <p id="etat" role="status"></p>
+  <script src="options.js"></script>
+</body>
+</html>

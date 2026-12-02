@@ -20,6 +20,7 @@ client_secret_*.json
 
 # Outils et médias locaux : rien que le build lise.
 .agents
+extension
 .claude
 .hermes
 .firecrawl

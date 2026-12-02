@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Riftbound France : stock Cardmarket",
+  "version": "0.1.0",
+  "description": "Exporte le stock Riftbound de Cardmarket vers la boutique, pré-remplit la mise en vente en masse, décompte les ventes. Ne navigue jamais seule.",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.cardmarket.com/*", "https://riftboundfrance.fr/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    { "matches": ["https://www.cardmarket.com/*/Riftbound/*"], "js": ["content.js"], "run_at": "document_idle" }
+  ],
+  "action": { "default_popup": "popup.html", "default_title": "Stock Cardmarket" },
+  "options_page": "options.html"
+}

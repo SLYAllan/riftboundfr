@@ -417,6 +417,88 @@ export function cleDuSlug(slug: string): string | null {
   return /^[a-z0-9]{8,40}$/i.test(cle) ? cle : null;
 }
 
+// ─── Extension Cardmarket ──────────────────────────────────────────────────────
+
+/** Une ligne de stock lue sur une page Cardmarket par l'extension. Prix en centimes. */
+export interface LigneCardmarket {
+  idProduct: number | null;
+  idArticle: string | null;
+  nom: string;
+  extension: string | null;
+  numero: string | null;
+  langue: Langue;
+  etat: Etat;
+  foil: boolean;
+  signe: boolean;
+  prix: number;
+  quantite: number;
+  url: string | null;
+}
+
+/** Une vente lue sur une page Ventes de Cardmarket. */
+export interface VenteCardmarket {
+  commande: string;
+  idArticle: string | null;
+  idProduct: number | null;
+  quantite: number;
+  langue?: Langue;
+  etat?: Etat;
+}
+
+const texteCourt = (v: unknown, max = 200) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
+const entierPositif = (v: unknown) => (Number.isInteger(v) && (v as number) > 0 ? (v as number) : null);
+
+/**
+ * Relit ce que l'extension envoie : elle tourne dans un navigateur, sur des pages
+ * qui changent ; une ligne mal lue est refusée avec sa raison, jamais devinée.
+ */
+export function lireLignesCardmarket(d: unknown): { lignes: LigneCardmarket[]; refus: string[] } {
+  const brutes = (d as { lignes?: unknown })?.lignes;
+  if (!Array.isArray(brutes) || brutes.length > 5000) return { lignes: [], refus: ["Liste de lignes absente ou trop longue"] };
+  const lignes: LigneCardmarket[] = [];
+  const refus: string[] = [];
+  brutes.forEach((b, i) => {
+    const o = (b ?? {}) as Record<string, unknown>;
+    const nom = texteCourt(o.nom) ?? `ligne ${i + 1}`;
+    if (!(LANGUES as readonly string[]).includes(o.langue as string)) return refus.push(`${nom} : langue illisible`);
+    if (!(ETATS as readonly string[]).includes(o.etat as string)) return refus.push(`${nom} : état illisible`);
+    if (!Number.isInteger(o.prix) || (o.prix as number) < 0) return refus.push(`${nom} : prix illisible`);
+    if (!Number.isInteger(o.quantite) || (o.quantite as number) < 0) return refus.push(`${nom} : quantité illisible`);
+    const idProduct = entierPositif(o.idProduct);
+    const extension = texteCourt(o.extension, 8)?.toUpperCase() ?? null;
+    const numero = texteCourt(o.numero, 8);
+    if (!idProduct && !(extension && numero)) return refus.push(`${nom} : ni identifiant produit, ni extension et numéro`);
+    const url = texteCourt(o.url, 500);
+    lignes.push({
+      idProduct, idArticle: texteCourt(o.idArticle, 40), nom, extension, numero,
+      langue: o.langue as Langue, etat: o.etat as Etat, foil: o.foil === true, signe: o.signe === true,
+      prix: o.prix as number, quantite: o.quantite as number,
+      url: url && /^https:\/\/www\.cardmarket\.com\//.test(url) ? url : null,
+    });
+  });
+  return { lignes, refus };
+}
+
+export function lireVentesCardmarket(d: unknown): VenteCardmarket[] | null {
+  const brutes = (d as { ventes?: unknown })?.ventes;
+  if (!Array.isArray(brutes) || brutes.length > 2000) return null;
+  const ventes: VenteCardmarket[] = [];
+  for (const b of brutes) {
+    const o = (b ?? {}) as Record<string, unknown>;
+    const commande = texteCourt(o.commande, 40);
+    const quantite = entierPositif(o.quantite);
+    const idArticle = texteCourt(o.idArticle, 40);
+    const idProduct = entierPositif(o.idProduct);
+    if (!commande || !quantite || (!idArticle && !idProduct)) return null;
+    ventes.push({
+      commande, quantite, idArticle, idProduct,
+      langue: (LANGUES as readonly string[]).includes(o.langue as string) ? (o.langue as Langue) : undefined,
+      etat: (ETATS as readonly string[]).includes(o.etat as string) ? (o.etat as Etat) : undefined,
+    });
+  }
+  return ventes;
+}
+
 // ─── Acheter un deck ───────────────────────────────────────────────────────────
 
 /** Du meilleur au moins bon : « état minimum NM » accepte MT et NM. */

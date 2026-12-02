@@ -39,6 +39,14 @@ it("laisse le tableau de bord montrer l'aperçu des écrans, et seulement lui", 
   expect(entetes("/compagnon/abc/def").csp).toContain("frame-ancestors 'none'");
 });
 
+it("laisse l'extension écrire sur /api/ext, et seulement là", () => {
+  const depuis = (chemin: string) => proxy(new NextRequest(`https://riftboundfrance.fr${chemin}`, {
+    method: "POST", headers: { host: "riftboundfrance.fr", origin: "chrome-extension://abcdef" },
+  })).status;
+  expect(depuis("/api/ext/stock/import")).toBe(200);
+  expect(depuis("/api/admin/boutique/articles")).toBe(403);
+});
+
 it("ouvre la caméra et jsDelivr à la page de scan, et nulle part ailleurs", () => {
   const scan = proxy(new NextRequest("https://riftboundfrance.fr/scan", { headers: { host: "riftboundfrance.fr" } }));
   expect(scan.headers.get("Permissions-Policy")).toContain("camera=(self)");

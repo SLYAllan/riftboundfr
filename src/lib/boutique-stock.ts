@@ -4,7 +4,7 @@ import { isAdmin } from "@/lib/auth";
 import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  cleFusion, type Canal, type Etat, type Langue, type LigneInventaire, type Variante,
+  cleFusion, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
 } from "@/lib/boutique";
 
 /**
@@ -242,21 +242,6 @@ export async function importerInventaire(lignes: LigneInventaire[]) {
 
 // ─── Extension Cardmarket ──────────────────────────────────────────────────────
 
-export interface LigneCardmarket {
-  idProduct: number;
-  idArticle: string | null;
-  nom: string;
-  extension: string | null;
-  numero: string | null;
-  langue: Langue;
-  etat: Etat;
-  foil: boolean;
-  signe: boolean;
-  prix: number;
-  quantite: number;
-  url: string | null;
-}
-
 function varianteCardmarket(l: LigneCardmarket): Variante {
   if (l.signe) return "SIGNED";
   if (l.foil) return "FOIL";
@@ -266,20 +251,26 @@ function varianteCardmarket(l: LigneCardmarket): Variante {
 /**
  * Le stock lu sur Cardmarket par l'extension. `appliquer` à false ne fait que
  * compter (l'aperçu de la popup). Rattachement : l'article Cardmarket s'il est
- * connu, sinon le produit avec la même langue, le même état et la même variante.
+ * connu ; sinon la carte, retrouvée par l'identifiant produit d'un article déjà
+ * rattaché ou par extension et numéro, avec la même langue, le même état et la
+ * même variante.
  */
 export async function importerStockCardmarket(lignes: LigneCardmarket[], appliquer: boolean) {
   const bilan = { nouveaux: 0, misAJour: 0, inchanges: 0, sansCarte: [] as string[] };
   for (const l of lignes) {
     const variante = varianteCardmarket(l);
+    const parProduit = l.idProduct
+      ? await prisma.shopListing.findFirst({ where: { cardmarketProductId: l.idProduct, cardId: { not: null } } })
+      : null;
+    const carte = parProduit
+      ? await prisma.card.findUnique({ where: { id: parProduit.cardId! } })
+      : l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null;
+    const memeArticle = { language: l.langue, condition: l.etat, variant: variante, channel: "CARDMARKET" as const, status: { not: "ARCHIVED" as const } };
     const existant =
       (l.idArticle && (await prisma.shopListing.findFirst({ where: { cardmarketArticleId: l.idArticle } }))) ||
-      (await prisma.shopListing.findFirst({
-        where: {
-          cardmarketProductId: l.idProduct, language: l.langue, condition: l.etat, variant: variante,
-          channel: "CARDMARKET", status: { not: "ARCHIVED" },
-        },
-      }));
+      (l.idProduct && (await prisma.shopListing.findFirst({ where: { cardmarketProductId: l.idProduct, ...memeArticle } }))) ||
+      (carte && (await prisma.shopListing.findFirst({ where: { cardId: carte.id, ...memeArticle } }))) ||
+      null;
     if (existant) {
       const change = existant.price !== l.prix || existant.quantity !== l.quantite || (l.idArticle && existant.cardmarketArticleId !== l.idArticle);
       if (!change) { bilan.inchanges++; continue; }
@@ -289,6 +280,7 @@ export async function importerStockCardmarket(lignes: LigneCardmarket[], appliqu
           where: { id: existant.id },
           data: {
             price: l.prix, quantity: l.quantite, cardmarketArticleId: l.idArticle ?? existant.cardmarketArticleId,
+            cardmarketProductId: l.idProduct ?? existant.cardmarketProductId,
             cardmarketUrl: l.url ?? existant.cardmarketUrl, cardmarketListedAt: existant.cardmarketListedAt ?? new Date(),
             status: l.quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
           },
@@ -296,10 +288,6 @@ export async function importerStockCardmarket(lignes: LigneCardmarket[], appliqu
       }
       continue;
     }
-    const parProduit = await prisma.shopListing.findFirst({ where: { cardmarketProductId: l.idProduct, cardId: { not: null } } });
-    const carte = parProduit
-      ? await prisma.card.findUnique({ where: { id: parProduit.cardId! } })
-      : l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null;
     if (!carte) bilan.sansCarte.push(`${l.nom}${l.extension ? ` (${l.extension} ${l.numero ?? "?"})` : ""}`);
     bilan.nouveaux++;
     if (appliquer) {
@@ -338,14 +326,6 @@ export function articlesARetirer() {
   });
 }
 
-export interface VenteCardmarket {
-  commande: string;
-  idArticle: string | null;
-  idProduct: number | null;
-  quantite: number;
-  langue?: Langue;
-  etat?: Etat;
-}
 
 /** Décompte les ventes Cardmarket lues par l'extension. Une vente déjà vue ne recompte jamais. */
 export async function synchroniserVentes(ventes: VenteCardmarket[]) {

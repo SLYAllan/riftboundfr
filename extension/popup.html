@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>Stock Cardmarket</title>
+  <style>
+    body { font: 14px system-ui, sans-serif; background: #1c1c1e; color: #f1f5f9; width: 340px; margin: 0; padding: 14px; }
+    h1 { font-size: 16px; margin: 0 0 10px; }
+    h2 { font-size: 14px; margin: 16px 0 6px; }
+    button { min-height: 36px; border: 0; border-radius: 8px; background: #2c2c34; color: #f1f5f9; font-weight: 600; padding: 0 12px; cursor: pointer; margin: 4px 4px 0 0; }
+    button.fort { background: #0ea5e9; color: #1c1c1e; }
+    button:disabled { opacity: .5; }
+    p, li { color: #94a3b8; }
+    ul { padding-left: 18px; max-height: 180px; overflow-y: auto; }
+    a { color: #38bdf8; }
+    #message { white-space: pre-line; color: #f1f5f9; }
+  </style>
+</head>
+<body>
+  <h1>Stock Cardmarket</h1>
+  <p id="compte">…</p>
+  <div>
+    <button id="apercu">Aperçu</button>
+    <button id="envoyer" class="fort">Envoyer au site</button>
+    <button id="csv">Exporter en CSV</button>
+    <button id="vider">Vider</button>
+  </div>
+  <p id="message" role="status"></p>
+  <h2>À retirer de Cardmarket</h2>
+  <p>Articles encore listés là-bas alors que leur stock est à zéro ou qu'ils ont changé de canal.</p>
+  <button id="charger-retraits">Charger la liste</button>
+  <ul id="retraits"></ul>
+  <p><a href="options.html" target="_blank">Options (site, jeton)</a></p>
+  <script src="popup.js"></script>
+</body>
+</html>
