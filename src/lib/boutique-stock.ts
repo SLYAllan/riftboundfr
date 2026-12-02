@@ -1,5 +1,6 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
+import { isAdmin } from "@/lib/auth";
 import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
@@ -55,6 +56,11 @@ export async function lireSessionScan() {
   return jetonValide((await cookies()).get(COOKIE_SCAN)?.value, "SCAN");
 }
 
+/** Le téléphone avec son lien de scan, ou l'admin connecté (pour essayer depuis l'ordinateur). */
+export async function autoriseScan(): Promise<boolean> {
+  return !!(await lireSessionScan()) || (await isAdmin());
+}
+
 // ─── Cartes ────────────────────────────────────────────────────────────────────
 
 /** Une carte par extension et numéro imprimé (« 164a », « 237* », « 12 »). */
@@ -65,6 +71,29 @@ export async function carteParNumero(set: string, numero: string) {
   const cartes = await prisma.card.findMany({ where: { riftboundId: { startsWith: prefixe } }, take: 2 });
   // Deux cartes sous le même préfixe : on ne choisit pas au hasard.
   return cartes.length === 1 ? cartes[0] : null;
+}
+
+/**
+ * Les cartes que désigne un code lu par le scan : la carte exacte d'abord, puis
+ * les autres impressions du même numéro (alt-art, signée), pour corriger d'un geste
+ * une lettre perdue par l'OCR. Sans extension, le total la remplace.
+ */
+export async function cartesDuCode(code: { set: string | null; numero: number; suffixe: string; total: number | null }) {
+  const num = String(code.numero).padStart(3, "0");
+  const total = code.total != null ? String(code.total).padStart(3, "0") : null;
+  const cartes = await prisma.card.findMany({
+    where: code.set
+      ? { riftboundId: { startsWith: `${code.set.toLowerCase()}-${num}` } }
+      : { riftboundId: { contains: `-${num}` }, ...(total ? { AND: [{ riftboundId: { endsWith: `-${total}` } }] } : {}) },
+    select: { id: true, name: true, set: true, riftboundId: true, collectorNumber: true, imageUrl: true },
+    take: 12,
+  });
+  // `contains` laisserait passer « -1640… » : on garde le numéro exact, suffixe libre.
+  const motif = new RegExp(`^[a-z]+-${num}[a*]?-`);
+  const exacte = `-${num}${code.suffixe}-`;
+  return cartes
+    .filter((c) => motif.test(c.riftboundId) && (!total || c.riftboundId.endsWith(`-${total}`)))
+    .sort((a, b) => Number(b.riftboundId.includes(exacte)) - Number(a.riftboundId.includes(exacte)));
 }
 
 /** Recherche par nom pour l'autocomplétion : la base ne connaît que les noms anglais. */

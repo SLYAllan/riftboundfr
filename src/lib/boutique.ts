@@ -550,9 +550,29 @@ export function lireCodeCollector(texte: string): CodeCollector | null {
   return { set: m[1].toUpperCase(), numero, suffixe: m[3] === "*" ? "*" : m[3] ? "a" : "", total, langue };
 }
 
+/**
+ * Le numéro et le total seuls, quand l'OCR a perdu les lettres de l'extension
+ * (« GN 310/298 ») : le total suffit presque à retrouver l'extension en base.
+ */
+export function lireNumeroSeul(texte: string): { numero: number; suffixe: "" | "a" | "*"; total: number } | null {
+  const m = /([0-9OIlSB|]{1,3})\s*([a*]?)\s*\/\s*([0-9OIlSB|]{3})/i.exec(texte);
+  if (!m) return null;
+  const numero = chiffres(m[1]);
+  const total = chiffres(m[3]);
+  if (!Number.isInteger(numero) || !Number.isInteger(total) || numero < 1 || total < 1) return null;
+  return { numero, suffixe: m[2] === "*" ? "*" : m[2] ? "a" : "", total };
+}
+
 /** L'identifiant en base : `ogn-164a-298`, `unl-237*-219`. */
 export function riftboundIdDuCode(c: CodeCollector): string {
   return `${c.set.toLowerCase()}-${String(c.numero).padStart(3, "0")}${c.suffixe}-${String(c.total).padStart(3, "0")}`;
+}
+
+/** La variante d'une carte de la base, lue dans son identifiant (`ogn-164a-298`, `unl-238-219`). */
+export function varianteDeCarte(riftboundId: string): Variante {
+  const m = /^([a-z]+)-(\d{3})([a*]?)-(\d{3})$/.exec(riftboundId);
+  if (!m) return "NORMAL";
+  return varianteDuCode({ set: m[1].toUpperCase(), numero: Number(m[2]), suffixe: m[3] as "" | "a" | "*", total: Number(m[4]), langue: null });
 }
 
 export function varianteDuCode(c: CodeCollector): Variante {

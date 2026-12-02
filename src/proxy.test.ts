@@ -38,3 +38,13 @@ it("laisse le tableau de bord montrer l'aperçu des écrans, et seulement lui", 
   expect(entetes("/profil").csp).toContain("frame-src 'none'");
   expect(entetes("/compagnon/abc/def").csp).toContain("frame-ancestors 'none'");
 });
+
+it("ouvre la caméra et jsDelivr à la page de scan, et nulle part ailleurs", () => {
+  const scan = proxy(new NextRequest("https://riftboundfrance.fr/scan", { headers: { host: "riftboundfrance.fr" } }));
+  expect(scan.headers.get("Permissions-Policy")).toContain("camera=(self)");
+  expect(scan.headers.get("Content-Security-Policy")).toContain("worker-src 'self' blob: https://cdn.jsdelivr.net");
+  expect(scan.headers.get("X-Robots-Tag")).toContain("noindex");
+  const boutique = proxy(new NextRequest("https://riftboundfrance.fr/boutique", { headers: { host: "riftboundfrance.fr" } }));
+  expect(boutique.headers.get("Permissions-Policy")).toContain("camera=()");
+  expect(boutique.headers.get("Content-Security-Policy")).not.toContain("jsdelivr");
+});

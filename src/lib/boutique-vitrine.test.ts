@@ -1,8 +1,22 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, type Exemplaire, type ArticlePanier,
 } from "./boutique";
+
+describe("lireNumeroSeul", () => {
+  it("garde numéro, suffixe et total quand l'extension est illisible", () => {
+    expect(lireNumeroSeul("GN 310/298")).toEqual({ numero: 310, suffixe: "", total: 298 });
+    expect(lireNumeroSeul("0 164a/298")).toEqual({ numero: 164, suffixe: "a", total: 298 });
+    expect(lireNumeroSeul("L")).toBeNull();
+  });
+  it("variante d'une carte de la base", () => {
+    expect(varianteDeCarte("ogn-164a-298")).toBe("ALT_ART");
+    expect(varianteDeCarte("unl-237*-219")).toBe("SIGNED");
+    expect(varianteDeCarte("unl-238-219")).toBe("OVERNUMBERED");
+    expect(varianteDeCarte("ven-sp4-006")).toBe("NORMAL");
+  });
+});
 
 describe("repartirDeck", () => {
   const offre = (p: object) => ({ id: "o", cardId: "c1", condition: "NM" as const, language: "FR" as const, variant: "NORMAL" as const, price: 100, dispo: 1, maxPerOrder: null, ...p });
