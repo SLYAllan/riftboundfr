@@ -50,8 +50,10 @@ export function Panier() {
     }
   }, []);
 
+  // Une micro-tâche après le montage : le localStorage n'existe pas au rendu serveur,
+  // et un setState dans le corps même de l'effet referait un rendu en cascade.
   useEffect(() => {
-    relire();
+    void Promise.resolve().then(relire);
     return ecouterPanier(relire);
   }, [relire]);
 

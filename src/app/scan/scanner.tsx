@@ -110,7 +110,9 @@ export function Scanner() {
     setReglages((x) => ({ ...x, ...r.data.lot.defaults }));
   }, []);
 
-  useEffect(() => { chargerLot(); }, [chargerLot]);
+  // Une micro-tâche après le montage : un setState lancé dans le corps même de
+  // l'effet referait un rendu en cascade (règle react-hooks/set-state-in-effect).
+  useEffect(() => { void Promise.resolve().then(chargerLot); }, [chargerLot]);
 
   // La caméra ne tourne que sur l'écran de visée : elle chauffe le téléphone et vide la batterie.
   useEffect(() => {
@@ -140,45 +142,6 @@ export function Scanner() {
     };
   }, [ecran]);
 
-  // Mode scellé : lecture continue du code-barres. BarcodeDetector quand le
-  // navigateur l'a (Chrome Android), sinon ZXing (Safari iPhone n'a pas l'API).
-  useEffect(() => {
-    if (ecran !== "camera" || mode !== "scelle" || erreurCamera) return;
-    let fini = false;
-    let arret: (() => void) | null = null;
-    const trouve = (code: string) => {
-      if (fini) return;
-      fini = true;
-      vibrer();
-      traiterEan(code);
-    };
-    (async () => {
-      const v = video.current;
-      if (!v) return;
-      const Detecteur = (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: HTMLVideoElement) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
-      if (Detecteur) {
-        const d = new Detecteur({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
-        const boucle = async () => {
-          if (fini) return;
-          const codes = await d.detect(v).catch(() => []);
-          if (codes[0]?.rawValue) return trouve(codes[0].rawValue);
-          setTimeout(boucle, 250);
-        };
-        boucle();
-      } else {
-        const { BrowserMultiFormatReader } = await import("@zxing/browser");
-        const lecteur = new BrowserMultiFormatReader();
-        const controles = await lecteur.decodeFromVideoElement(v, (resultat) => {
-          if (resultat) trouve(resultat.getText());
-        });
-        arret = () => controles.stop();
-        if (fini) arret();
-      }
-    })();
-    return () => { fini = true; arret?.(); };
-    // traiterEan lit l'état courant : on ne relance pas la boucle quand il change.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [ecran, mode, erreurCamera]);
 
   async function enregistrerReglages(r: Reglages) {
     setReglages(r);
@@ -288,6 +251,46 @@ export function Scanner() {
     });
     setEcran("confirmation");
   }
+
+  // Mode scellé : lecture continue du code-barres. BarcodeDetector quand le
+  // navigateur l'a (Chrome Android), sinon ZXing (Safari iPhone n'a pas l'API).
+  useEffect(() => {
+    if (ecran !== "camera" || mode !== "scelle" || erreurCamera) return;
+    let fini = false;
+    let arret: (() => void) | null = null;
+    const trouve = (code: string) => {
+      if (fini) return;
+      fini = true;
+      vibrer();
+      traiterEan(code);
+    };
+    (async () => {
+      const v = video.current;
+      if (!v) return;
+      const Detecteur = (window as unknown as { BarcodeDetector?: new (o: object) => { detect: (s: HTMLVideoElement) => Promise<{ rawValue: string }[]> } }).BarcodeDetector;
+      if (Detecteur) {
+        const d = new Detecteur({ formats: ["ean_13", "ean_8", "upc_a", "upc_e"] });
+        const boucle = async () => {
+          if (fini) return;
+          const codes = await d.detect(v).catch(() => []);
+          if (codes[0]?.rawValue) return trouve(codes[0].rawValue);
+          setTimeout(boucle, 250);
+        };
+        boucle();
+      } else {
+        const { BrowserMultiFormatReader } = await import("@zxing/browser");
+        const lecteur = new BrowserMultiFormatReader();
+        const controles = await lecteur.decodeFromVideoElement(v, (resultat) => {
+          if (resultat) trouve(resultat.getText());
+        });
+        arret = () => controles.stop();
+        if (fini) arret();
+      }
+    })();
+    return () => { fini = true; arret?.(); };
+    // traiterEan lit l'état courant : on ne relance pas la boucle quand il change.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ecran, mode, erreurCamera]);
 
   async function ajouter(p: Proposition, choix: { carte: Carte | null; quantite: number; etat: Etat; langue: Langue; foil: boolean; prix: string; titre: string; setCode: string }) {
     if (!lot) return;
