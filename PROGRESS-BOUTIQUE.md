@@ -1,7 +1,7 @@
 # Boutique : où on en est
 
-Branche `feature/boutique`, dans le worktree `.claude/worktrees/boutique`. Rien n'est
-poussé, rien n'est en production. Base locale à part : `riftbound_boutique` (copie de
+Branche `feature/boutique`, dans le worktree `.claude/worktrees/boutique`, poussée sur
+GitHub le 3 décembre 2026. Rien n'est fusionné dans `main`, rien n'est en production. Base locale à part : `riftbound_boutique` (copie de
 `riftbound` sur le conteneur `riftbound-db`, port 5433), pour ne pas toucher la tienne.
 
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
@@ -31,25 +31,32 @@ chargé et passe avec `--testTimeout=120000`, il ne touche pas la boutique. Lint
 ## Reste à faire
 
 1. **Les sélecteurs de l'extension** (`extension/src/selectors.ts`) : aucun n'a été vu sur
-   une vraie page Cardmarket. À corriger page par page avant le premier usage.
-2. **Les pages légales** : chaque `[À COMPLÉTER]` attend une information (SIRET, adresse,
+   une vraie page Cardmarket. Une lecture automatique d'une page publique a été essayée le
+   3 décembre : Cardmarket répond 403 et un contrôle anti-robot Cloudflare, qu'il ne faut
+   pas contourner. À corriger page par page, connecté à ton compte, avant le premier usage.
+2. **La nouvelle palette de `main`** (commit `9e2751b14`, autre session) : `corail` devient
+   la couleur de l'achat, des prix et des badges, `gold` ne sert plus qu'à la compétition.
+   La boutique, partie de l'ancien `main`, emploie encore `gold` pour « Acheter sur
+   CardNexus », « Dernier exemplaire », « Plus que N », le badge Précommande et la barre de
+   livraison offerte. À repasser en `corail` en fusionnant `main` dans la branche.
+3. **Les pages légales** : chaque `[À COMPLÉTER]` attend une information (SIRET, adresse,
    médiateur, délais, rétractation) et une relecture. Rien de juridique n'a été inventé.
-3. **Un vrai paiement en mode test** : la Stripe CLI n'est pas installée ici et je n'ai
+4. **Un vrai paiement en mode test** : la Stripe CLI n'est pas installée ici et je n'ai
    pas de clé. Le webhook a été essayé avec des événements signés à la main, pas avec Stripe.
-4. **Le scan sur téléphone** : la caméra, l'OCR sur une photo réelle et le code-barres
+5. **Le scan sur téléphone** : la caméra, l'OCR sur une photo réelle et le code-barres
    n'ont pas tourné sur un iPhone ni un Android. Sur les 5 images officielles, la zone
    serrée lit 3 codes sur 5 ; le reste passe par le choix des impressions, l'IA ou le nom.
-5. **Les noms français des cartes** : la base n'a que les noms anglais. Titres, recherche
+6. **Les noms français des cartes** : la base n'a que les noms anglais. Titres, recherche
    et autocomplétion sont donc en anglais.
-6. **Les symboles d'extension** (OGN, VEN…) : absents du dépôt, je n'en ai pas inventé.
+7. **Les symboles d'extension** (OGN, VEN…) : absents du dépôt, je n'en ai pas inventé.
    Fournis les fichiers et je les pose à côté du code d'extension.
-7. **Le guide des états** : une photo par état reste à prendre.
-8. **Un avoir** pour une commande remboursée : la facture ne bouge pas, l'avoir est à
+8. **Le guide des états** : une photo par état reste à prendre.
+9. **Un avoir** pour une commande remboursée : la facture ne bouge pas, l'avoir est à
    faire à la main.
-9. **L'API vendeur de CardNexus** existe (`public-api.cardnexus.com/v1`, clé `cnk_live_`
+10. **L'API vendeur de CardNexus** existe (`public-api.cardnexus.com/v1`, clé `cnk_live_`
    créée dans Settings > API keys, import en masse, y compris d'un export Cardmarket).
    Pas branchée, comme demandé.
-10. **L'export CSV CardNexus** suit leurs en-têtes (`cardmarketId`, `finish`,
+11. **L'export CSV CardNexus** suit leurs en-têtes (`cardmarketId`, `finish`,
     `condition`…). Deux points à vérifier au premier import : le prix est écrit en euros
     (`12.50`), et les états sont convertis vers leur échelle (MT et NM → NM, EX → LP,
     GD et LP → MP, PL → HP).
