@@ -211,7 +211,7 @@ export default async function ReglesPage({
           )}
 
           {erratas.length > 0 && (
-            <Section title={t("Texte corrigé par un errata")} tone="text-gold">
+            <Section title={t("Texte corrigé par un errata")} tone="text-corail">
               {erratas.map((e) => (
                 <div key={e.name} className={CARD}>
                   <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">

@@ -22,9 +22,9 @@ interface PropsGraphique {
 }
 
 const COULEURS_TYPE: Record<string, string> = {
-  Unit: "#0ea5e9",
+  Unit: "#85ced1",
   Spell: "#8b5cf6",
-  Gear: "#f59e0b",
+  Gear: "#f99f90",
   Signature: "#ec4899",
 };
 
@@ -68,7 +68,7 @@ export function EnergyCurve({ cartes, compact = false }: PropsGraphique) {
                     className="w-full"
                     style={{
                       height: `${(count / total) * 100}%`,
-                      backgroundColor: DOMAIN_COLORS[domain] ?? "#0ea5e9",
+                      backgroundColor: DOMAIN_COLORS[domain] ?? "#85ced1",
                       opacity: compact ? 0.8 : 0.85,
                     }}
                   />

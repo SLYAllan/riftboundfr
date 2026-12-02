@@ -124,7 +124,7 @@ export default async function DecksPasChersPage() {
                   <>
                     <div className="mr-auto">
                       <div className="text-[11px] text-ink-muted">{t("Le deck complet")}</div>
-                      <div className="text-xl font-bold tabular-nums text-gold" style={rubik}>{euros.format(d.prix)}</div>
+                      <div className="text-xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(d.prix)}</div>
                     </div>
                     {/* Les deux boutons restent côte à côte : sur téléphone, « Acheter »
                         passait seul à la ligne, loin de « Voir le deck ». */}
@@ -141,7 +141,7 @@ export default async function DecksPasChersPage() {
                           target="_blank"
                           rel="sponsored nofollow noopener"
                           aria-label={`${t("Acheter ce deck")} : ${displayLegendName(d.legende)}`}
-                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-gold px-3 text-sm font-bold text-canvas transition-colors hover:bg-gold-light max-sm:flex-1 sm:min-h-9"
+                          className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-lg bg-corail px-3 text-sm font-bold text-canvas transition-colors hover:bg-corail-light max-sm:flex-1 sm:min-h-9"
                         >
                           <ShoppingCart size={15} aria-hidden="true" />
                           {t("Acheter")}

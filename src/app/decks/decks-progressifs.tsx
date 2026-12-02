@@ -51,7 +51,7 @@ function CarteDeck({ deck }: { deck: DeckListe }) {
             <div className="relative z-20 flex shrink-0 items-center gap-1">
               <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
               <span className="text-[10px] font-semibold uppercase tracking-wide text-white/70">{deck.setTag}</span>
-              {deck.featured && <span className="rounded-full bg-gold/80 px-2 py-0.5 text-[10px] font-bold text-canvas">Best of</span>}
+              {deck.featured && <span className="rounded-full bg-corail/80 px-2 py-0.5 text-[10px] font-bold text-canvas">Best of</span>}
             </div>
           </div>
         </div>

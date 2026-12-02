@@ -16,11 +16,11 @@ import { allowSvgInSharp } from "./og-sharp";
 
 export const TAILLE_APERCU = { width: 1200, height: 630 };
 
-const FOND = "#1c1c1e";
-const SURFACE = "#232328";
-const ENCRE = "#f1f5f9";
-const ENCRE_DOUCE = "#a3afc0";
-const ACCENT = "#38bdf8";
+const FOND = "#121b1e";
+const SURFACE = "#182427";
+const ENCRE = "#eff6f7";
+const ENCRE_DOUCE = "#a7bfc4";
+const ACCENT = "#85ced1";
 const MARGE = 60;
 
 // Les couleurs de palier de la tier list du site (scripts/gen-tierlist-image.mts).

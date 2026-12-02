@@ -63,7 +63,7 @@ export async function LigneDeck({
             target="_blank"
             rel="sponsored nofollow noopener"
             aria-label={`${t("Acheter ce deck")} : ${titre}`}
-            className="inline-flex min-h-11 items-center rounded-lg bg-gold px-3 text-sm font-bold text-canvas transition-colors hover:bg-gold-light sm:min-h-9"
+            className="inline-flex min-h-11 items-center rounded-lg bg-corail px-3 text-sm font-bold text-canvas transition-colors hover:bg-corail-light sm:min-h-9"
           >
             {t("Acheter")}
           </a>

@@ -207,7 +207,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
           />
           {deckA && <div className="mt-1 text-xs text-arcane">{displayLegendName(deckA.legend)}</div>}
           {invalidA && <p role="alert" className="mt-1 text-xs text-error-light">{t("Code du deck A invalide")}</p>}
-          {manquantesA.length > 0 && <p role="alert" className="mt-1 text-xs text-gold">{t("Cartes absentes de la base")} : {manquantesA.join(", ")}</p>}
+          {manquantesA.length > 0 && <p role="alert" className="mt-1 text-xs text-warning">{t("Cartes absentes de la base")} : {manquantesA.join(", ")}</p>}
         </div>
         {/* order-last : en une colonne le bouton tombait entre les deux champs */}
         <Bouton disabled={!codeA.trim() || !codeB.trim()} onClick={handleCompare} icone={<ArrowLeftRight />} className="order-last sm:order-none">
@@ -224,7 +224,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
           />
           {deckB && <div className="mt-1 text-xs text-violet-light">{displayLegendName(deckB.legend)}</div>}
           {invalidB && <p role="alert" className="mt-1 text-xs text-error-light">{t("Code du deck B invalide")}</p>}
-          {manquantesB.length > 0 && <p role="alert" className="mt-1 text-xs text-gold">{t("Cartes absentes de la base")} : {manquantesB.join(", ")}</p>}
+          {manquantesB.length > 0 && <p role="alert" className="mt-1 text-xs text-warning">{t("Cartes absentes de la base")} : {manquantesB.join(", ")}</p>}
         </div>
       </div>
 

@@ -54,16 +54,16 @@ function RangeSlider({
       </div>
       <div className="relative h-4 flex items-center">
         <div className="absolute inset-x-0 h-1 rounded-full bg-surface-raised" />
-        <div className="absolute h-1 rounded-full bg-gold" style={{ left: `${pctLow}%`, right: `${100 - pctHigh}%` }} />
+        <div className="absolute h-1 rounded-full bg-corail" style={{ left: `${pctLow}%`, right: `${100 - pctHigh}%` }} />
         <input type="range" min={min} max={max} value={valueLow}
           onChange={(e) => onChange(Math.min(Number(e.target.value), valueHigh), valueHigh)}
           aria-label={`${label} minimum`}
-          className="absolute inset-x-0 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gold [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-canvas [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6"
+          className="absolute inset-x-0 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-corail [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-canvas [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6"
         />
         <input type="range" min={min} max={max} value={valueHigh}
           onChange={(e) => onChange(valueLow, Math.max(Number(e.target.value), valueLow))}
           aria-label={`${label} maximum`}
-          className="absolute inset-x-0 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-gold [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-canvas [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6"
+          className="absolute inset-x-0 appearance-none bg-transparent pointer-events-none [&::-webkit-slider-thumb]:pointer-events-auto [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:h-6 [&::-webkit-slider-thumb]:w-6 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-corail [&::-webkit-slider-thumb]:border-2 [&::-webkit-slider-thumb]:border-canvas [&::-webkit-slider-thumb]:cursor-pointer [&::-moz-range-thumb]:pointer-events-auto [&::-moz-range-thumb]:h-6 [&::-moz-range-thumb]:w-6"
         />
       </div>
     </div>
@@ -146,7 +146,7 @@ function CardTile({
         {showSideButton && (
           <button
             onClick={(e) => { e.stopPropagation(); onAddSide(); }}
-            className="rounded-md bg-gold/90 px-2 py-1.5 text-xs font-semibold text-canvas hover:bg-gold transition-colors shadow-lg [@media(hover:none)]:min-h-11"
+            className="rounded-md bg-corail/90 px-2 py-1.5 text-xs font-semibold text-canvas hover:bg-corail transition-colors shadow-lg [@media(hover:none)]:min-h-11"
           >
             Side
           </button>
@@ -352,7 +352,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
                     active
                       ? "border-current bg-surface-raised shadow-sm"
                       : isLegendDomain
-                        ? "border-transparent text-ink-secondary ring-1 ring-gold/30 hover:text-ink"
+                        ? "border-transparent text-ink-secondary ring-1 ring-corail/30 hover:text-ink"
                         : "border-transparent text-ink-muted hover:text-ink",
                   )}
                   style={active ? { color } : undefined}
@@ -377,7 +377,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
               onClick={() => setShowSliders(!showSliders)}
               aria-label={t("Filtres")}
               aria-expanded={showSliders}
-              className={cn("min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 rounded-lg p-1.5 border transition-colors", showSliders ? "border-gold text-gold" : "border-hairline text-ink-muted hover:text-ink")}
+              className={cn("min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 rounded-lg p-1.5 border transition-colors", showSliders ? "border-corail text-corail" : "border-hairline text-ink-muted hover:text-ink")}
             >
               <SlidersHorizontal size={14} />
             </button>
@@ -405,13 +405,13 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
 
       <div className="flex-1 overflow-y-auto thin-scrollbar p-3">
         {activeTab === "legend" && !hasLegend && !searchQuery && selectedDomains.size === 0 && (
-          <div className="mb-3 rounded-lg bg-surface-raised border border-gold/20 p-2.5 text-center text-sm text-gold">
+          <div className="mb-3 rounded-lg bg-surface-raised border border-corail/20 p-2.5 text-center text-sm text-corail">
             {t("Choisissez une Légende pour commencer votre deck")}
           </div>
         )}
 
         {activeTab !== "legend" && !hasLegend && (
-          <div className="mb-3 rounded-lg bg-surface-raised border border-gold/20 p-2.5 text-center text-sm text-gold">
+          <div className="mb-3 rounded-lg bg-surface-raised border border-corail/20 p-2.5 text-center text-sm text-corail">
             {t("Sélectionnez d’abord une Légende dans l’onglet Légende")}
           </div>
         )}

@@ -225,9 +225,9 @@ function DomainsChart({ cards }: { cards: DecklistCard[] }) {
 function TypesChart({ cards }: { cards: DecklistCard[] }) {
   const t = useT();
   const typeColors: Record<string, string> = {
-    Unit: "#0ea5e9",
+    Unit: "#85ced1",
     Spell: "#8b5cf6",
-    Gear: "#f59e0b",
+    Gear: "#f99f90",
     Rune: "#22c55e",
     Battlefield: "#ec4899",
   };

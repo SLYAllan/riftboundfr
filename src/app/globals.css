@@ -37,20 +37,33 @@
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Canvas & Surfaces */
-  --color-canvas: #1c1c1e;
-  --color-surface: #232328;
-  --color-surface-raised: #2c2c34;
-  --color-surface-overlay: #363640;
-  --color-surface-glass: rgba(28, 28, 30, 0.85);
+  /* Canvas & Surfaces. Gris d'eau profonde, teinte 218 en OKLCH, mêmes
+     luminosités que les anciens gris violacés : les contrastes mesurés ailleurs
+     dans ce fichier tiennent toujours. DA du 2 décembre 2026, autour de l'aqua. */
+  --color-canvas: #121b1e;
+  --color-surface: #182427;
+  --color-surface-raised: #1f2e32;
+  --color-surface-overlay: #293a3f;
+  --color-surface-glass: rgba(18, 27, 30, 0.85);
 
-  /* Arcane Blue */
-  --color-arcane: #0ea5e9;
-  --color-arcane-light: #38bdf8;
-  --color-arcane-dark: #0284c7;
-  --color-arcane-glow: rgba(14, 165, 233, 0.15);
+  /* Couleur principale : Pantone Aqua Splash (#85CED1), choix d'Allan du
+     2 décembre 2026. Le nom « arcane » reste : 500 classes le portent. Claire
+     (L 0,8), elle prend un texte sombre (text-canvas, 9,8:1), jamais du blanc. */
+  --color-arcane: #85ced1;
+  --color-arcane-light: #a9e2e4;
+  --color-arcane-dark: #56aeb4;
+  --color-arcane-glow: rgba(133, 206, 209, 0.15);
 
-  /* Runic Gold */
+  /* Couleur secondaire : corail doux, à l'opposé de l'aqua sur le cercle OKLCH
+     (teinte 30 contre 199). Choix d'Allan du 2 décembre 2026, à la place de
+     l'orange : achat, prix, badges, titres des guides. Texte sombre dessus (8,6:1). */
+  --color-corail: #f99f90;
+  --color-corail-light: #ffb7aa;
+  --color-corail-glow: rgba(249, 159, 144, 0.12);
+
+  /* L'or ne dit plus que la compétition : médailles, vainqueurs, trophées,
+     niveau d'un tournoi. Le passer au corail mettait la 1re place hors du
+     podium or, argent, bronze. L'overlay et le compagnon le gardent aussi. */
   --color-gold: #f59e0b;
   --color-gold-light: #fbbf24;
   --color-gold-dark: #d97706;
@@ -61,7 +74,7 @@
   --color-violet-light: #a78bfa;
   --color-violet-dark: #7c3aed;
 
-  /* Tiers. Les valeurs servent de texte sur surface-raised (#2c2c34) : la
+  /* Tiers. Les valeurs servent de texte sur surface-raised (#1f2e32) : la
      luminosité est réglée pour tenir 4,5:1, teinte et saturation inchangées. */
   /* Teintes des bandeaux de tier (S rouge, A orange, B jaune, C turquoise), en
      version claire pour tenir 4,5:1 en texte. Le rouge voulait dire S sur les
@@ -88,20 +101,20 @@
   /* Ink (Text). ink-muted porte des dates, des compteurs et des libellés à 10-12px :
      il lui faut 4,5:1 sur le fond le plus clair où il apparaît (surface-raised).
      ink-disabled ne sert qu'aux contrôles réellement inactifs. */
-  --color-ink: #f1f5f9;
-  --color-ink-secondary: #94a3b8;
-  --color-ink-muted: #8596ae;
-  --color-ink-disabled: #475569;
+  --color-ink: #eff6f7;
+  --color-ink-secondary: #9eb8be;
+  --color-ink-muted: #89a4ab;
+  --color-ink-disabled: #455d63;
 
   /* Hairline (Borders) */
-  --color-hairline: rgba(148, 163, 184, 0.1);
-  --color-hairline-strong: rgba(148, 163, 184, 0.2);
-  --color-hairline-accent: rgba(14, 165, 233, 0.3);
+  --color-hairline: rgba(158, 184, 190, 0.1);
+  --color-hairline-strong: rgba(158, 184, 190, 0.2);
+  --color-hairline-accent: rgba(133, 206, 209, 0.3);
   /* Bordure des CHAMPS de saisie. hairline et hairline-strong tiennent 1,2 et
      1,4:1 : sur un fond sombre on ne voyait pas où finissait le champ. Celle-ci
      tient 3:1 sur surface-raised, la plus claire des surfaces où un champ vit.
      Les séparations décoratives gardent la ligne fine, exprès. */
-  --color-hairline-field: rgba(148, 163, 184, 0.65);
+  --color-hairline-field: rgba(158, 184, 190, 0.65);
 
   /* Semantic */
   --color-success: #22c55e;
@@ -110,7 +123,7 @@
   /* Rouge de TEXTE. error (#ef4444) tombe à 2,8:1 en petit texte sur les
      surfaces sombres : illisible. Celui-ci tient 4,9:1 sur surface-raised. */
   --color-error-light: #ff6b6b;
-  --color-info: #0ea5e9;
+  --color-info: #85ced1;
 
   /* Radii */
   --radius-card: 12px;
@@ -199,24 +212,24 @@
 
 .dark, :root {
   --radius: 0.625rem;
-  --background: #1c1c1e;
-  --foreground: #f1f5f9;
-  --card: #232328;
-  --card-foreground: #f1f5f9;
-  --popover: #2c2c34;
-  --popover-foreground: #f1f5f9;
-  --primary: #0ea5e9;
-  --primary-foreground: #ffffff;
-  --secondary: #2c2c34;
-  --secondary-foreground: #f1f5f9;
-  --muted: #363640;
-  --muted-foreground: #64748b;
-  --accent: #2c2c34;
-  --accent-foreground: #f1f5f9;
+  --background: #121b1e;
+  --foreground: #eff6f7;
+  --card: #182427;
+  --card-foreground: #eff6f7;
+  --popover: #1f2e32;
+  --popover-foreground: #eff6f7;
+  --primary: #85ced1;
+  --primary-foreground: #121b1e;
+  --secondary: #1f2e32;
+  --secondary-foreground: #eff6f7;
+  --muted: #293a3f;
+  --muted-foreground: #89a4ab;
+  --accent: #1f2e32;
+  --accent-foreground: #eff6f7;
   --destructive: #ef4444;
-  --border: rgba(148, 163, 184, 0.12);
-  --input: rgba(148, 163, 184, 0.18);
-  --ring: #0ea5e9;
+  --border: rgba(158, 184, 190, 0.12);
+  --input: rgba(158, 184, 190, 0.18);
+  --ring: #85ced1;
 }
 
 
@@ -388,7 +401,7 @@ main[data-gabarit="site"] .text-\[11px\] {
   }
   .thin-scrollbar {
     scrollbar-width: thin;
-    scrollbar-color: rgba(148, 163, 184, 0.15) transparent;
+    scrollbar-color: rgba(158, 184, 190, 0.15) transparent;
   }
   .thin-scrollbar::-webkit-scrollbar {
     width: 4px;
@@ -397,11 +410,11 @@ main[data-gabarit="site"] .text-\[11px\] {
     background: transparent;
   }
   .thin-scrollbar::-webkit-scrollbar-thumb {
-    background: rgba(148, 163, 184, 0.2);
+    background: rgba(158, 184, 190, 0.2);
     border-radius: 2px;
   }
   .thin-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: rgba(148, 163, 184, 0.35);
+    background: rgba(158, 184, 190, 0.35);
   }
 }
 
@@ -550,7 +563,7 @@ main[data-gabarit="site"] .text-\[11px\] {
     --texte-rond: var(--color-canvas);
   }
   .bouton-achat {
-    --fond: var(--color-gold);
+    --fond: var(--color-corail);
   }
   .bouton-neutre {
     --fond: transparent;

@@ -105,8 +105,8 @@ export default function ImportDeckPage() {
             <strong>{result.matched}</strong> cartes matchees et ajoutees.
           </div>
           {result.notFound.length > 0 && (
-            <div className="rounded-lg bg-gold/5 border border-gold/20 p-3">
-              <div className="text-sm font-semibold text-gold mb-1">
+            <div className="rounded-lg bg-corail/5 border border-corail/20 p-3">
+              <div className="text-sm font-semibold text-corail mb-1">
                 <AlertCircle size={14} className="inline mr-1" />
                 {result.notFound.length} carte{result.notFound.length > 1 ? "s" : ""} non trouvee{result.notFound.length > 1 ? "s" : ""}
               </div>
@@ -180,7 +180,7 @@ export default function ImportDeckPage() {
                       onClick={() => setTournamentTier(tournamentTier === t ? "" : t)}
                       className={`flex-1 h-9 rounded-lg border text-sm font-bold transition-colors ${
                         tournamentTier === t
-                          ? t === "P" ? "border-gold bg-gold/10 text-gold"
+                          ? t === "P" ? "border-corail bg-corail/10 text-corail"
                             : t === "S" ? "border-arcane bg-arcane/10 text-arcane"
                             : t === "A" ? "border-violet bg-violet/10 text-violet-light"
                             : "border-ink-muted bg-surface-raised text-ink-secondary"

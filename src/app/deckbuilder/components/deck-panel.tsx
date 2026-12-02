@@ -112,7 +112,7 @@ function DeckCardTile({
           </>
         )}
         {showMove && onMove && (
-          <button onClick={onMove} className={tileBtn("hover:text-gold hover:bg-canvas")} aria-label={t("Déplacer vers l’autre section")}>
+          <button onClick={onMove} className={tileBtn("hover:text-corail hover:bg-canvas")} aria-label={t("Déplacer vers l’autre section")}>
             <ArrowRightLeft size={13} />
           </button>
         )}

@@ -65,7 +65,7 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
                 {card.power != null && (
                   <div className="rounded-lg bg-surface-raised p-3 text-center">
                     <div className="text-xs uppercase tracking-wider text-ink-muted font-semibold">Pouvoir</div>
-                    <div className="text-3xl font-bold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.power}</div>
+                    <div className="text-3xl font-bold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.power}</div>
                   </div>
                 )}
                 {card.might != null && (
@@ -88,7 +88,7 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
               <div className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">Information</div>
               <div className="text-sm text-ink-secondary">Set : <span className="text-ink font-medium">{card.setName}</span></div>
               <div className="text-sm text-ink-secondary">ID : <span className="text-ink font-mono">{card.id}</span></div>
-              {card.signature && <div className="text-sm text-gold font-semibold">Carte Signature</div>}
+              {card.signature && <div className="text-sm text-corail font-semibold">Carte Signature</div>}
             </div>
           </div>
         </div>

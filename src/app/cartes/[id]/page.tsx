@@ -174,7 +174,7 @@ export default async function CardDetailPage({ params }: PageProps) {
                 href={lienProduit(prixCarte.productId, prixCarte.nom)}
                 target="_blank"
                 rel="sponsored noopener"
-                className="ml-auto inline-flex min-h-11 items-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
+                className="ml-auto inline-flex min-h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
               >
                 {t("Acheter cette carte")}
               </a>
@@ -228,7 +228,7 @@ export default async function CardDetailPage({ params }: PageProps) {
                 {card.might !== null && (
                   <div className="rounded-lg bg-surface-raised p-3 text-center">
                     <div className="text-xs text-ink-muted">Puissance</div>
-                    <div className="text-2xl font-bold text-gold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.might}</div>
+                    <div className="text-2xl font-bold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.might}</div>
                   </div>
                 )}
                 {card.power !== null && (
