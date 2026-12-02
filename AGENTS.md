@@ -528,7 +528,9 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
 ## Points d'entrée
 
 - **`src/proxy.ts`** tourne avant toute page. Il fait quatre choses :
-  1. refuse les écritures API cross-origin (403) ;
+  1. refuse les écritures API cross-origin (403), sauf `/api/ext/*` : l'extension
+     Cardmarket de la boutique écrit depuis `chrome-extension://` avec un jeton en
+     Bearer, jamais un cookie, et un site tiers ne peut donc rien y forger ;
   2. réécrit `/en/...` vers la page française et pose les en-têtes `x-langue` et
      `x-chemin` que lit `i18n-server.ts` — aucune page n'est dupliquée. Un lien
      construit à la main (`${origin}/overlay/…`) rate ce préfixe : passer par
@@ -541,6 +543,8 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
      direct du tableau de bord : les pages `/overlay/` acceptent d'être encadrées par le
      site seul (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`), et seul
      `/profil/overlay` peut encadrer le site (`frame-src 'self'`). `proxy.test.ts` le tient.
+     La page de scan de la boutique (`/scan`) a la sienne : la caméra
+     (`camera=(self)`) et jsDelivr, d'où tesseract.js tire son moteur.
 - **`src/app/layout.tsx`** — coquille du site, `metadataBase`, polices, analytics.
 - **`entrypoint.sh`** — démarrage du conteneur : `node migrate.mjs` puis
   `node server.js`. **Deux échecs, deux codes de sortie** : sortie 1 = schéma vide
@@ -569,9 +573,36 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   s'écrire dans les journaux du serveur à chaque point marqué.
 - `/api/image-proxy` — sert les images distantes en respectant la CSP.
 
+## Boutique (branche `feature/boutique`)
+
+Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui reste :
+`PROGRESS-BOUTIQUE.md`. Ce qui sert à travailler dessus :
+
+- **Règles pures et testées : `src/lib/boutique.ts`.** Canal d'un article et bouton
+  affiché (`actionArticle`), stock (`stockDisponible`), panier relu côté serveur
+  (`verifierPanier`), tuiles et filtres de la vitrine, code collector du scan,
+  CSV CardNexus, lignes de l'extension. Le navigateur l'importe aussi : rien qui lise
+  le disque ou la base n'y entre.
+- **Commandes : `src/lib/boutique-serveur.ts`.** Réservation dans une transaction,
+  Stripe Checkout, webhook idempotent (`StripeEvent`), facture au paiement
+  (compteur sans trou dans `ShopSettings`), remboursement, précommandes, mails.
+  `scripts/boutique-essai-webhook.mts` rejoue un paiement en local sans compte Stripe.
+- **Stock hors paiement : `src/lib/boutique-stock.ts`** (jetons, lot de scan, import
+  CSV et Cardmarket). Vitrine chargée une fois par requête : `boutique-vitrine.ts`.
+- **Liens CardNexus de la boutique : `lienArticleBoutique` dans `cardnexus.ts`**, comme
+  tous les liens affiliés. L'identifiant de partenaire y reste en dur ; il n'y a pas
+  de variable `CARDNEXUS_MP_ID`, qui en aurait fait une seconde source.
+- **Prix seulement dans la boutique.** Une fiche carte dit « Disponible en boutique »,
+  sans prix ; une page de deck renvoie vers `/boutique/deck`.
+- **Extension Chrome : `extension/`**, son propre `package.json` et son build. Tous les
+  sélecteurs Cardmarket vivent dans `extension/src/selectors.ts`, à vérifier sur les
+  vraies pages (aucun ne l'a été).
+- Les tables de la boutique sont hors de `TABLES_ATTENDUES`, comme `Abonnement`.
+  `prisma/boutique.sql` ne contient que leurs `CREATE`.
+
 ## Base de données
 
-19 modèles dans `prisma/schema.prisma`. Les axes :
+30 modèles dans `prisma/schema.prisma` (dont les 10 de la boutique, voir plus haut). Les axes :
 
 - **Cartes** : `Card`, `CardSet`.
 - **Decks officiels** : `Deck` + `DeckCard`, rattachés à un `Event`.

@@ -1,0 +1,148 @@
+# Boutique : où on en est
+
+Branche `feature/boutique`, dans le worktree `.claude/worktrees/boutique`. Rien n'est
+poussé, rien n'est en production. Base locale à part : `riftbound_boutique` (copie de
+`riftbound` sur le conteneur `riftbound-db`, port 5433), pour ne pas toucher la tienne.
+
+Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
+première mise en page), puis « drapeaux et logos Riftbound ».
+
+## Fait
+
+| Partie | Où | Vérifié par |
+|---|---|---|
+| Données (10 tables) | `prisma/schema.prisma`, `prisma/boutique.sql` | SQL appliqué à la base d'essai, aucun `DROP` |
+| Règles (canal, stock, panier, filtres, recherche, scan, CSV, extension) | `src/lib/boutique.ts` | `boutique.test.ts`, `boutique-vitrine.test.ts` |
+| Admin : articles, canal par lot, consignes à faire à la main, import CSV, export CardNexus | `src/app/admin/boutique/` | captures, appels d'API |
+| Admin : commandes (expédition, remboursement, export compta), précommandes, réglages, jetons | idem | appels d'API |
+| Vitrine : hub, rayons, fiche produit, tiroir panier, panier, merci, guide des états | `src/app/boutique/` | captures 1440 et 375 px |
+| Paiement Stripe Checkout, webhook idempotent, cron de libération | `src/lib/boutique-serveur.ts`, `src/app/api/stripe/webhook` | `scripts/boutique-essai-webhook.mts` : 7 contrôles verts |
+| Factures PDF (mention 293 B) | `src/lib/facture.ts` | PDF généré et relu |
+| Précommandes, alertes de retour en stock, « Acheter un deck » | `boutique-serveur.ts`, `/boutique/deck` | tests de `repartirDeck`, captures |
+| Pages légales (brouillons) | `/cgv`, `/livraison`, `/mentions-legales` | à relire par toi |
+| Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
+| Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
+| Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+
+Porte : `npm run verify` sort en 0. `npx vitest run` : 643 tests verts sur 644 ; le
+dernier (`scripts/decklists-index.test.ts`) dépasse son délai de 5 s quand le disque est
+chargé et passe avec `--testTimeout=120000`, il ne touche pas la boutique. Lint : 0 erreur.
+
+## Reste à faire
+
+1. **Les sélecteurs de l'extension** (`extension/src/selectors.ts`) : aucun n'a été vu sur
+   une vraie page Cardmarket. À corriger page par page avant le premier usage.
+2. **Les pages légales** : chaque `[À COMPLÉTER]` attend une information (SIRET, adresse,
+   médiateur, délais, rétractation) et une relecture. Rien de juridique n'a été inventé.
+3. **Un vrai paiement en mode test** : la Stripe CLI n'est pas installée ici et je n'ai
+   pas de clé. Le webhook a été essayé avec des événements signés à la main, pas avec Stripe.
+4. **Le scan sur téléphone** : la caméra, l'OCR sur une photo réelle et le code-barres
+   n'ont pas tourné sur un iPhone ni un Android. Sur les 5 images officielles, la zone
+   serrée lit 3 codes sur 5 ; le reste passe par le choix des impressions, l'IA ou le nom.
+5. **Les noms français des cartes** : la base n'a que les noms anglais. Titres, recherche
+   et autocomplétion sont donc en anglais.
+6. **Les symboles d'extension** (OGN, VEN…) : absents du dépôt, je n'en ai pas inventé.
+   Fournis les fichiers et je les pose à côté du code d'extension.
+7. **Le guide des états** : une photo par état reste à prendre.
+8. **Un avoir** pour une commande remboursée : la facture ne bouge pas, l'avoir est à
+   faire à la main.
+9. **L'API vendeur de CardNexus** existe (`public-api.cardnexus.com/v1`, clé `cnk_live_`
+   créée dans Settings > API keys, import en masse, y compris d'un export Cardmarket).
+   Pas branchée, comme demandé.
+10. **L'export CSV CardNexus** suit leurs en-têtes (`cardmarketId`, `finish`,
+    `condition`…). Deux points à vérifier au premier import : le prix est écrit en euros
+    (`12.50`), et les états sont convertis vers leur échelle (MT et NM → NM, EX → LP,
+    GD et LP → MP, PL → HP).
+
+## Décisions prises en route
+
+- **La spec de design l'emporte** sur ma première mise en page libre ; la liste en lignes
+  reste comme « vue liste » des cartes à l'unité.
+- **Pas de variable `CARDNEXUS_MP_ID`** : l'identifiant de partenaire vit déjà dans
+  `cardnexus.ts`, seul endroit autorisé pour les liens affiliés (règle d'`AGENTS.md`).
+- **Appel direct à l'API Claude** (fetch) pour le repli du scan, sans le SDK : ta spec
+  limite les dépendances. Modèle `claude-opus-5-5`, effort bas, sortie en JSON imposé.
+- **Photos des articles en base** (`ShopImage`), comme les logos de l'overlay : le site
+  n'a pas d'autre stockage.
+- **Places d'une précommande limitée = sa quantité**, décomptée comme du stock ; une
+  précommande sans limite ne manque jamais.
+- **Numéros de facture `F000001`…**, un seul compteur continu, attribué dans la même
+  transaction que le paiement.
+- **« Acheter ce deck en boutique »** s'ajoute sous le bouton CardNexus des pages de deck
+  au lieu de le remplacer : le clic CardNexus est mesuré et rapporte aujourd'hui.
+- **`host_permissions` de l'extension** limités à cardmarket.com et riftboundfrance.fr.
+- **« Boutique » entre dans la barre de navigation** du site : visible par tous dès la
+  fusion de la branche.
+- `prisma/boutique.sql` est ajouté de force : `*.sql` est ignoré pour les dumps de base,
+  celui-ci n'en est pas un.
+
+## Mettre en place
+
+### Base
+
+Le schéma est additif. Sur une base sans les tables de la boutique :
+
+```bash
+psql "$DATABASE_URL" -f prisma/boutique.sql
+npx prisma generate
+```
+
+`prisma db push` marche aussi, mais **pas sur ta base locale `riftbound`** : elle porte une
+table `BulkStorageLocation` d'une autre branche, que `db push` voudrait supprimer.
+
+### Variables d'environnement (Coolify)
+
+| Variable | Pour quoi | Obligatoire |
+|---|---|---|
+| `STRIPE_SECRET_KEY` | paiement (`sk_test_…` d'abord) | oui |
+| `STRIPE_WEBHOOK_SECRET` | signature du webhook (`whsec_…`) | oui |
+| `NEXT_PUBLIC_SITE_URL` | adresses de retour Stripe, liens des mails (existe déjà) | oui |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | mails transactionnels | oui |
+| `BOUTIQUE_VENDEUR`, `BOUTIQUE_SIRET`, `BOUTIQUE_ADRESSE` (lignes séparées par `|`), `BOUTIQUE_EMAIL` | factures | oui, sinon pas de facture |
+| `BOUTIQUE_ADMIN_EMAIL` | « M'envoyer le lien de scan » | pour ce bouton |
+| `BOUTIQUE_CRON_TOKEN` | route de libération des réservations | oui |
+| `EXTENSION_ORIGIN` | `chrome-extension://<id>`, seule origine acceptée en CORS | conseillée |
+| `ANTHROPIC_API_KEY` | repli du scan par l'IA | non |
+
+Tâche planifiée Coolify, toutes les 15 minutes :
+
+```bash
+curl -X POST -H "Authorization: Bearer $BOUTIQUE_CRON_TOKEN" https://riftboundfrance.fr/api/boutique/cron/liberer
+```
+
+### Tableau de bord Stripe
+
+- **Webhook** : `https://riftboundfrance.fr/api/stripe/webhook`, événements
+  `checkout.session.completed`, `checkout.session.expired`,
+  `checkout.session.async_payment_succeeded`, `checkout.session.async_payment_failed`.
+  Le secret de signature va dans `STRIPE_WEBHOOK_SECRET`.
+- **Paramètres publics de l'entreprise** : URL des conditions d'utilisation
+  `https://riftboundfrance.fr/cgv`. Sans elle, Stripe refuse la case « J'accepte les CGV ».
+- **Moyens de paiement** : cartes, Apple Pay, Google Pay activés ; le code laisse Stripe
+  choisir (moyens dynamiques).
+- **Essai en local** : `stripe listen --forward-to localhost:3000/api/stripe/webhook`, puis
+  copier le `whsec_…` affiché. Sans Stripe : `scripts/boutique-essai-webhook.mts`.
+
+### Réglages de la boutique (admin)
+
+Tout est coupé au départ : vente directe et précommandes désactivées, aucun tarif de
+livraison. Dans « Réglages et accès » : tarifs (lettre suivie pour les cartes, colis
+pour le scellé), pays livrés, seuil de livraison offerte, délai d'expédition affiché.
+
+### Extension Chrome
+
+```bash
+cd extension
+npm install
+npm run build
+```
+
+`chrome://extensions`, mode développeur, « Charger l'extension non empaquetée »,
+dossier `extension/dist`. Jeton à créer dans l'admin, à coller dans les options.
+Détail : `extension/README.md`.
+
+## Essayer en local
+
+`.claude/launch.json` lance le site sur le port 3100 avec la base `riftbound_boutique`
+et des valeurs d'essai (mot de passe admin `essai-boutique`). Des articles d'essai y sont
+déjà (ids `essai-…`).

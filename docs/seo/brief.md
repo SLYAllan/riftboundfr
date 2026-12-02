@@ -17,6 +17,10 @@ règles. Une visite ne vaut que si elle mène à l'une de ces actions, par ordre
    disent qu'une page a servi.
 4. Overlay et outils : `copie_lien_overlay`, `copie_lien_overlay_compact`,
    `copie_lien_compagnon`, `partage_tier_list`.
+5. Boutique (branche `feature/boutique`, pas encore en ligne) : `boutique_ajout_panier`,
+   `boutique_ajout_deck` (bloc « En stock chez nous » d'un deck), `boutique_paiement`
+   (départ vers Stripe), `deck_vers_boutique` (lien d'une page de deck vers son récap).
+   La vente elle-même se lit dans Stripe, pas dans GA4.
 
 Tous partent d'un seul écouteur (`src/components/analytics.tsx`, règle dans
 `src/lib/suivi-clics.ts`) et ne comptent que les visiteurs qui acceptent les cookies :
