@@ -40,6 +40,17 @@ export const NOM_VARIANTE: Record<Variante, string> = {
 export const NOM_LANGUE: Record<Langue, string> = { FR: "Français", EN: "Anglais", CN: "Chinois" };
 export const NOM_CANAL: Record<Canal, string> = { DIRECT: "Vente directe", CARDNEXUS: "CardNexus", CARDMARKET: "Cardmarket" };
 
+export type StatutCommande = "PENDING" | "PAID" | "PREORDER_PAID" | "READY_TO_SHIP" | "SHIPPED" | "CANCELLED" | "REFUNDED";
+export const NOM_STATUT_COMMANDE: Record<StatutCommande, string> = {
+  PENDING: "En attente de paiement",
+  PAID: "Payée",
+  PREORDER_PAID: "Précommande payée",
+  READY_TO_SHIP: "Prête à partir",
+  SHIPPED: "Expédiée",
+  CANCELLED: "Annulée",
+  REFUNDED: "Remboursée",
+};
+
 export function formatEuros(centimes: number): string {
   return new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(centimes / 100);
 }
