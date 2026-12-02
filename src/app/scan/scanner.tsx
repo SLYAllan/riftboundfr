@@ -371,7 +371,7 @@ export function Scanner() {
                     className="relative rounded-xl border-2 border-arcane shadow-[0_0_0_200vmax_rgba(0,0,0,0.55)]"
                     style={{ width: `min(78vw, calc(62dvh * ${RATIO_CARTE}))`, aspectRatio: `${RATIO_CARTE}` }}
                   >
-                    <span className="absolute bottom-[1%] left-[1%] h-[8.5%] w-[57%] rounded border border-dashed border-gold" aria-hidden="true" />
+                    <span className="absolute bottom-[1%] left-[1%] h-[8.5%] w-[57%] rounded border border-dashed border-corail" aria-hidden="true" />
                     <span className="absolute -bottom-8 left-0 right-0 text-center text-xs text-ink">Le code en bas à gauche dans le cadre doré</span>
                   </div>
                 ) : (

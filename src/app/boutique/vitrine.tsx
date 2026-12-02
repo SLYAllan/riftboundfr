@@ -28,7 +28,7 @@ export function Badge({ children, titre, ton = "neutre" }: { children: React.Rea
   return (
     <span
       title={titre}
-      className={`inline-flex h-6 items-center rounded-md px-1.5 text-xs font-semibold ${ton === "or" ? "bg-gold text-canvas" : "bg-surface-overlay text-ink"}`}
+      className={`inline-flex h-6 items-center rounded-md px-1.5 text-xs font-semibold ${ton === "or" ? "bg-corail text-canvas" : "bg-surface-overlay text-ink"}`}
     >
       {children}
     </span>
@@ -70,8 +70,8 @@ export function Gemme({ rarete, taille = 16 }: { rarete: string | null; taille?:
 export function Stock({ n, precommande = false }: { n: number; precommande?: boolean }) {
   if (!Number.isFinite(n)) return null;
   if (n <= 0) return <span className="text-sm text-ink-muted">Épuisé</span>;
-  if (n === 1) return <span className="text-sm font-semibold text-gold">{precommande ? "Dernière place" : "Dernier exemplaire"}</span>;
-  if (n <= 3) return <span className="text-sm font-semibold text-gold">Plus que {n}</span>;
+  if (n === 1) return <span className="text-sm font-semibold text-corail">{precommande ? "Dernière place" : "Dernier exemplaire"}</span>;
+  if (n <= 3) return <span className="text-sm font-semibold text-corail">Plus que {n}</span>;
   return <span className="text-sm tabular-nums text-ink-muted">{n} {precommande ? "places" : "en stock"}</span>;
 }
 
@@ -180,7 +180,7 @@ export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVi
       );
     case "cardnexus":
       return e.lien ? (
-        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas hover:bg-gold-light">
+        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas hover:bg-corail-light">
           Acheter sur CardNexus
         </a>
       ) : null;
@@ -501,7 +501,7 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
                 {f.q && duRayon.length > 0 && (
                   <p className="mt-2 text-sm text-ink-secondary">Vérifie l&apos;orthographe, ou cherche un mot plus court.</p>
                 )}
-                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas">
+                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas">
                   Chercher sur CardNexus
                 </a>
               </div>

@@ -162,7 +162,7 @@ export function ArticlesAdmin({ articles, sansIdCardmarket }: { articles: Ligne[
                       <img src={a.image} alt="" className="h-12 w-9 rounded object-cover" loading="lazy" />
                     ) : <span className="h-12 w-9 rounded bg-surface-overlay" />}
                     <Link href={`/admin/boutique/article/${a.id}`} className="text-ink hover:text-arcane">
-                      {a.title}{a.isPreorder && <span className="ml-1 text-xs text-gold">précommande</span>}
+                      {a.title}{a.isPreorder && <span className="ml-1 text-xs text-corail">précommande</span>}
                     </Link>
                   </div>
                 </td>

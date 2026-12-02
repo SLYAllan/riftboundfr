@@ -132,7 +132,7 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
               {manquantes.map((c) => <li key={c.cardId} className="break-inside-avoid py-0.5"><span className="tabular-nums text-ink">{c.quantity}</span> {c.name}</li>)}
             </ul>
             {lienReste && (
-              <a href={lienReste} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-12 items-center rounded-lg bg-gold px-5 font-semibold text-canvas hover:bg-gold-light">
+              <a href={lienReste} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-12 items-center rounded-lg bg-corail px-5 font-semibold text-canvas hover:bg-corail-light">
                 Acheter le reste sur CardNexus
               </a>
             )}

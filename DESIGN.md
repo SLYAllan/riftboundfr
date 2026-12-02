@@ -1,21 +1,22 @@
 ---
 version: alpha
 name: Riftbound France
-description: Site communautaire francophone du TCG Riftbound, thème sombre unique. Tiré de src/app/globals.css le 2 décembre 2026 ; les valeurs y restent la source, ce fichier les décrit.
+description: Site communautaire francophone du TCG Riftbound, thème sombre unique. Tiré de src/app/globals.css le 3 décembre 2026, après la palette aqua et corail ; les valeurs y restent la source, ce fichier les décrit.
 colors:
-  canvas: "#1c1c1e"
-  surface: "#232328"
-  surface-raised: "#2c2c34"
-  surface-overlay: "#363640"
-  ink: "#f1f5f9"
-  ink-secondary: "#94a3b8"
-  ink-muted: "#8596ae"
-  ink-disabled: "#475569"
-  arcane: "#0ea5e9"
-  arcane-light: "#38bdf8"
-  arcane-dark: "#0284c7"
+  canvas: "#121b1e"
+  surface: "#182427"
+  surface-raised: "#1f2e32"
+  surface-overlay: "#293a3f"
+  ink: "#eff6f7"
+  ink-secondary: "#9eb8be"
+  ink-muted: "#89a4ab"
+  ink-disabled: "#455d63"
+  arcane: "#85ced1"
+  arcane-light: "#a9e2e4"
+  arcane-dark: "#56aeb4"
+  corail: "#f99f90"
+  corail-light: "#ffb7aa"
   gold: "#f59e0b"
-  gold-light: "#fbbf24"
   success: "#22c55e"
   error: "#ef4444"
 typography:
@@ -76,7 +77,7 @@ components:
     backgroundColor: "{colors.arcane-light}"
     textColor: "{colors.canvas}"
   button-buy:
-    backgroundColor: "{colors.gold}"
+    backgroundColor: "{colors.corail}"
     textColor: "{colors.canvas}"
     rounded: "{rounded.lg}"
     typography: "{typography.label}"
@@ -100,22 +101,23 @@ components:
     textColor: "{colors.canvas}"
   badge-stock-low:
     backgroundColor: "{colors.surface-raised}"
-    textColor: "{colors.gold}"
+    textColor: "{colors.corail}"
 ---
 
 ## Overview
 
-Un site de joueurs, sombre, dense en données, qui laisse les illustrations des cartes faire le spectacle. L'interface se tient en retrait : surfaces grises à peine plus claires que le fond, filets fins, un seul bleu pour agir et un or pour acheter. Le goût de référence est celui des sites de statistiques de jeux (dpm.lol, op.gg), pas celui d'une vitrine de marque.
+Un site de joueurs, sombre, dense en données, qui laisse les illustrations des cartes faire le spectacle. L'interface se tient en retrait : surfaces d'un gris bleuté à peine plus clair que le fond, filets fins, l'aqua pour agir et le corail pour acheter. Le goût de référence est celui des sites de statistiques de jeux (dpm.lol, op.gg), pas celui d'une vitrine de marque.
 
 Dans la boutique, l'image de la carte est le héros : elle occupe la plus grande part de chaque tuile, l'interface autour reste discrète.
 
 ## Colors
 
-- **Canvas (#1c1c1e)** : le fond de toutes les pages. Jamais de noir pur.
-- **Surface (#232328), Surface raised (#2c2c34), Surface overlay (#363640)** : trois marches de gris pour les blocs, les survols et les menus.
+- **Canvas (#121b1e)** : le fond de toutes les pages, un gris d'eau profonde. Jamais de noir pur.
+- **Surface (#182427), Surface raised (#1f2e32), Surface overlay (#293a3f)** : trois marches de gris bleuté pour les blocs, les survols et les menus.
 - **Ink (#f1f5f9)** : le texte principal. **Ink secondary** et **Ink muted** portent le texte d'appoint ; ink-muted tient 4,5:1 sur surface-raised.
-- **Arcane (#0ea5e9)** : la seule couleur d'action (liens, boutons principaux, onglet actif). Le texte posé dessus est sombre (canvas), jamais blanc.
-- **Gold (#f59e0b)** : l'achat (« Acheter sur CardNexus ») et la rareté (« Dernier exemplaire », précommande). Texte sombre dessus.
+- **Arcane (#85ced1, Aqua Splash)** : la couleur principale et d'action (liens, boutons principaux, onglet actif). Le texte posé dessus est sombre (canvas), jamais blanc.
+- **Corail (#f99f90)** : la couleur secondaire, celle de l'achat et des prix (« Acheter sur CardNexus », « Dernier exemplaire », précommande). Texte sombre dessus.
+- **Gold (#f59e0b)** : la compétition seulement (médailles, vainqueurs, trophées). Jamais dans la boutique.
 
 Règle du site : une pastille de couleur unie avec un texte neutre, ou un texte coloré sur fond neutre. Jamais un fond teinté sous un texte de la même couleur, jamais de dégradé décoratif. Seule exception : le reflet holographique des cartes foil au survol, qui imite l'objet.
 

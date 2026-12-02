@@ -88,7 +88,7 @@ export function LienPanier() {
     <Link href="/boutique/panier" className="inline-flex h-11 items-center gap-2 rounded-lg border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised">
       <ShoppingCart className="h-4 w-4" aria-hidden="true" />
       Panier
-      {n > 0 && <span className="rounded-full bg-gold px-2 text-xs font-bold tabular-nums text-canvas">{n}</span>}
+      {n > 0 && <span className="rounded-full bg-corail px-2 text-xs font-bold tabular-nums text-canvas">{n}</span>}
     </Link>
   );
 }
@@ -162,7 +162,7 @@ export function TiroirPanier() {
               {reste > 0 ? <>Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</> : "La livraison est offerte."}
             </p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-gold" style={{ width: `${Math.min(100, Math.round(((panier!.sousTotal ?? 0) / panier!.seuil!) * 100))}%` }} />
+              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.min(100, Math.round(((panier!.sousTotal ?? 0) / panier!.seuil!) * 100))}%` }} />
             </div>
           </div>
         )}

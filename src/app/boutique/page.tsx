@@ -53,7 +53,7 @@ function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
               </div>
               <div className="min-w-0">
                 {p.releaseDate && (
-                  <p className="text-sm font-semibold text-gold">
+                  <p className="text-sm font-semibold text-corail">
                     Sortie le {p.releaseDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}
                   </p>
                 )}
@@ -103,7 +103,7 @@ export default async function Boutique() {
       {vitrine && produits.length === 0 && (
         <div className="mt-10 rounded-xl border border-dashed border-hairline-field p-8 text-center">
           <p className="text-ink">La boutique ouvre bientôt.</p>
-          <a href={lienBoutique()} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas">
+          <a href={lienBoutique()} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas">
             Chercher sur CardNexus
           </a>
         </div>

@@ -102,7 +102,7 @@ export function Panier() {
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         {serveur?.mixte && (
-          <div role="alert" className="rounded-xl border border-gold p-4 text-sm">
+          <div role="alert" className="rounded-xl border border-corail p-4 text-sm">
             <p className="text-ink">
               Une précommande se paie à part : elle part à sa date de sortie, le reste part tout de suite. Garde une moitié, tu commanderas l&apos;autre ensuite.
             </p>
@@ -127,7 +127,7 @@ export function Panier() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <p className="font-semibold text-ink">{a?.title ?? (serveur ? "Article retiré de la vente" : "…")}</p>
                   {a && <p className="text-sm text-ink-muted">{a.details}</p>}
-                  {a?.isPreorder && <p className="text-sm text-gold">Précommande{a.releaseDate ? `, sortie prévue le ${new Date(a.releaseDate).toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : ""}</p>}
+                  {a?.isPreorder && <p className="text-sm text-corail">Précommande{a.releaseDate ? `, sortie prévue le ${new Date(a.releaseDate).toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : ""}</p>}
                   {a && !a.enVente && <p className="text-sm text-error">Plus en vente : retire-le pour continuer.</p>}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-2">
                     <div className="flex items-center gap-1">
@@ -162,7 +162,7 @@ export function Panier() {
           <div>
             <p className="text-sm text-ink-secondary">Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-gold" style={{ width: `${Math.round(((serveur!.sousTotal ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
+              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.round(((serveur!.sousTotal ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
             </div>
           </div>
         )}

@@ -212,7 +212,7 @@ export default async function Fiche({ params }: Props) {
               {p.numero && <span className="tabular-nums">N° {p.numero}</span>}
               {carte?.rarity && <span className="inline-flex items-center gap-1.5"><Gemme rarete={carte.rarity} /> {RARITY_LABELS_FR[carte.rarity] ?? carte.rarity}</span>}
               {p.isPreorder && p.releaseDate && (
-                <span className="font-semibold text-gold">Sortie prévue le {p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}</span>
+                <span className="font-semibold text-corail">Sortie prévue le {p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}</span>
               )}
             </div>
           </div>
