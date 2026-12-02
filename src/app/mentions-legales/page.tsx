@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
+import { aCompleter, vendeur } from "@/lib/vendeur";
 
 // Brouillon à faire relire. Le site n'avait pas de page de mentions légales.
 const metadata: Metadata = {
@@ -15,6 +16,7 @@ const h2 = "mt-10 text-xl font-bold text-ink";
 const p = "mt-3 text-ink-secondary leading-relaxed";
 
 export default function MentionsLegales() {
+  const v = vendeur();
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Mentions légales", href: "/mentions-legales" }]} />
@@ -27,12 +29,15 @@ export default function MentionsLegales() {
       </p>
 
       <h2 className={h2}>Hébergeur</h2>
-      <p className={p}>[À COMPLÉTER : nom, adresse et téléphone de l&apos;hébergeur.]</p>
+      <p className={p}>
+        Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen, Allemagne. Site : hetzner.com.
+      </p>
 
       <h2 className={h2}>Vendeur de la boutique</h2>
       <p className={p}>
-        Les articles de la <Link href="/boutique" className="text-arcane underline">boutique</Link> sont vendus par
-        UwUTCG, micro-entreprise, SIRET [À COMPLÉTER], [À COMPLÉTER : adresse]. TVA non applicable, art. 293 B du CGI.
+        Les articles de la <Link href="/boutique" className="text-arcane underline">boutique</Link> sont vendus par{" "}
+        {v.nom ?? "UwUTCG"}, micro-entreprise, SIRET {v.siret ?? aCompleter("SIRET")},{" "}
+        {v.adresse.length ? v.adresse.join(", ") : aCompleter("adresse")}. TVA non applicable, art. 293 B du CGI.
         Conditions de vente : <Link href="/cgv" className="text-arcane underline">CGV</Link>.
       </p>
 

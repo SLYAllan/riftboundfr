@@ -34,8 +34,13 @@ la boutique). Lint : 0 erreur.
    une vraie page Cardmarket. Une lecture automatique d'une page publique a été essayée le
    3 décembre : Cardmarket répond 403 et un contrôle anti-robot Cloudflare, qu'il ne faut
    pas contourner. À corriger page par page, connecté à ton compte, avant le premier usage.
-2. **Les pages légales** : chaque `[À COMPLÉTER]` attend une information (SIRET, adresse,
-   médiateur, délais, rétractation) et une relecture. Rien de juridique n'a été inventé.
+2. **Les pages légales** : l'identité du vendeur et le médiateur se remplissent seuls dès
+   que les variables `BOUTIQUE_*` sont posées (`src/lib/vendeur.ts`, la même source que la
+   facture) ; le délai d'expédition vient du réglage de l'admin ; l'hébergeur (Hetzner) et
+   l'emballage sont écrits. Restent à écrire et à faire relire : la date d'entrée en
+   vigueur, l'éditeur et le directeur de la publication, la rétractation (exceptions,
+   retour, remboursement), les garanties, les données personnelles, le colis perdu.
+   Rien de juridique n'a été inventé.
 3. **Un vrai paiement en mode test** : la Stripe CLI n'est pas installée ici et je n'ai
    pas de clé. Le webhook a été essayé avec des événements signés à la main, pas avec Stripe.
 4. **Le scan sur téléphone** : la caméra, l'OCR sur une photo réelle et le code-barres
@@ -103,7 +108,8 @@ table `BulkStorageLocation` d'une autre branche, que `db push` voudrait supprime
 | `STRIPE_WEBHOOK_SECRET` | signature du webhook (`whsec_…`) | oui |
 | `NEXT_PUBLIC_SITE_URL` | adresses de retour Stripe, liens des mails (existe déjà) | oui |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | mails transactionnels | oui |
-| `BOUTIQUE_VENDEUR`, `BOUTIQUE_SIRET`, `BOUTIQUE_ADRESSE` (lignes séparées par `|`), `BOUTIQUE_EMAIL` | factures | oui, sinon pas de facture |
+| `BOUTIQUE_VENDEUR`, `BOUTIQUE_SIRET`, `BOUTIQUE_ADRESSE` (lignes séparées par `|`), `BOUTIQUE_EMAIL` | factures, CGV, mentions légales | oui, sinon pas de facture |
+| `BOUTIQUE_MEDIATEUR` | médiateur de la consommation dans les CGV (nom, site, adresse, séparés par `|`) | oui avant d'ouvrir la vente |
 | `BOUTIQUE_ADMIN_EMAIL` | « M'envoyer le lien de scan » | pour ce bouton |
 | `BOUTIQUE_CRON_TOKEN` | route de libération des réservations | oui |
 | `EXTENSION_ORIGIN` | `chrome-extension://<id>`, seule origine acceptée en CORS | conseillée |

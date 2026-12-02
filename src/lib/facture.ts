@@ -1,5 +1,6 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { formatEuros } from "@/lib/boutique";
+import { vendeur as identiteVendeur } from "@/lib/vendeur";
 
 /**
  * Facture PDF d'une commande payée. Elle se refait à la demande depuis la commande :
@@ -24,12 +25,6 @@ export interface CommandeFacture {
   items: { titleSnapshot: string; unitPrice: number; quantity: number }[];
 }
 
-function exiger(nom: string): string {
-  const v = process.env[nom];
-  if (!v) throw new Error(`${nom} environment variable is required`);
-  return v;
-}
-
 /** Les lignes d'une adresse Stripe (`line1`, `postal_code`…), dans l'ordre d'une enveloppe. */
 export function lignesAdresse(adresse: unknown): string[] {
   const a = (adresse ?? {}) as Record<string, string | null | undefined>;
@@ -46,10 +41,14 @@ function winAnsi(texte: string): string {
 
 export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   if (!c.invoiceNumber || !c.paidAt) throw new Error("Commande non payée : pas de facture.");
-  const vendeur = exiger("BOUTIQUE_VENDEUR");
-  const siret = exiger("BOUTIQUE_SIRET");
-  const adresseVendeur = exiger("BOUTIQUE_ADRESSE").split("|").map((l) => l.trim());
-  const emailVendeur = process.env.BOUTIQUE_EMAIL ?? "";
+  const v = identiteVendeur();
+  if (!v.nom || !v.siret || v.adresse.length === 0) {
+    throw new Error("BOUTIQUE_VENDEUR, BOUTIQUE_SIRET et BOUTIQUE_ADRESSE sont obligatoires pour une facture");
+  }
+  const vendeur = v.nom;
+  const siret = v.siret;
+  const adresseVendeur = v.adresse;
+  const emailVendeur = v.email ?? "";
 
   const doc = await PDFDocument.create();
   const page = doc.addPage([595, 842]);

@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
+import { aCompleter, vendeur } from "@/lib/vendeur";
 
 // Brouillon à faire relire : chaque [À COMPLÉTER] attend une information
 // qu'aucun fichier du dépôt ne donne. Rien de juridique n'a été inventé ici.
+// L'identité du vendeur et le médiateur viennent de l'environnement (src/lib/vendeur.ts).
 const metadata: Metadata = {
   title: { absolute: "Conditions générales de vente - Riftbound France" },
   description: "Conditions générales de vente de la boutique UwUTCG sur Riftbound France : commande, paiement, livraison, rétractation, garanties.",
@@ -16,6 +18,9 @@ const h2 = "mt-10 text-xl font-bold text-ink";
 const p = "mt-3 text-ink-secondary leading-relaxed";
 
 export default function Cgv() {
+  const v = vendeur();
+  const adresse = v.adresse.length ? v.adresse.join(", ") : aCompleter("adresse");
+  const email = v.email ?? aCompleter("adresse mail");
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "CGV", href: "/cgv" }]} />
@@ -24,9 +29,9 @@ export default function Cgv() {
 
       <h2 className={h2}>1. Le vendeur</h2>
       <p className={p}>
-        Les articles de la boutique sont vendus par UwUTCG, micro-entreprise, SIRET [À COMPLÉTER], dont le siège est
-        au [À COMPLÉTER : adresse]. Contact : [À COMPLÉTER : adresse mail]. Riftbound France héberge la boutique ; il
-        n&apos;est pas le vendeur.
+        Les articles de la boutique sont vendus par {v.nom ?? "UwUTCG"}, micro-entreprise, SIRET {v.siret ?? aCompleter("SIRET")},
+        dont le siège est au {adresse}. Contact : {email}. Riftbound France héberge la boutique ; il n&apos;est pas le
+        vendeur.
       </p>
 
       <h2 className={h2}>2. Les articles</h2>
@@ -72,7 +77,7 @@ export default function Cgv() {
       <div className="mt-4 rounded-xl border border-hairline bg-surface p-5 text-sm text-ink-secondary">
         <p className="font-semibold text-ink">Formulaire de rétractation</p>
         <p className="mt-2">(à remplir et renvoyer uniquement si tu souhaites te rétracter du contrat)</p>
-        <p className="mt-2">À l&apos;attention de UwUTCG, [À COMPLÉTER : adresse], [À COMPLÉTER : adresse mail] :</p>
+        <p className="mt-2">À l&apos;attention de {v.nom ?? "UwUTCG"}, {adresse}, {email} :</p>
         <p className="mt-2">
           Je vous notifie par la présente ma rétractation du contrat portant sur la vente du bien ci-dessous :
         </p>
@@ -92,8 +97,8 @@ export default function Cgv() {
 
       <h2 className={h2}>9. Médiation</h2>
       <p className={p}>
-        En cas de litige, tu peux recourir gratuitement au médiateur de la consommation : [À COMPLÉTER : nom, site et
-        adresse du médiateur].
+        En cas de litige, tu peux recourir gratuitement au médiateur de la consommation :{" "}
+        {v.mediateur.length ? v.mediateur.join(", ") : aCompleter("nom, site et adresse du médiateur")}.
       </p>
 
       <h2 className={h2}>10. Données personnelles</h2>

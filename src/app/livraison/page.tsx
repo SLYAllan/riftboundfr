@@ -40,14 +40,15 @@ export default async function Livraison() {
 
       <h2 className="mt-8 text-xl font-bold text-ink">Délais</h2>
       <p className="mt-3 text-ink-secondary">
-        [À COMPLÉTER : délai de préparation, délai d&apos;acheminement par mode, jours d&apos;expédition.]
+        {r?.shippingDelay ? `Expédition ${r.shippingDelay}. ` : "[À COMPLÉTER : délai de préparation, à régler dans l'admin.] "}
+        [À COMPLÉTER : délai d&apos;acheminement par mode.]
         Les précommandes partent dès que le stock arrive ; tu reçois un mail à ce moment-là, puis le numéro de suivi.
       </p>
 
       <h2 className="mt-8 text-xl font-bold text-ink">Emballage et colis perdu</h2>
       <p className="mt-3 text-ink-secondary">
-        [À COMPLÉTER : protection des cartes (sleeve, toploader), assurance, que faire si le colis n&apos;arrive pas ou
-        arrive abîmé.]
+        Les cartes partent sous sleeve et toploader, dans une enveloppe rigide ; le scellé part en colis protégé.
+        [À COMPLÉTER : assurance, que faire si le colis n&apos;arrive pas ou arrive abîmé.]
       </p>
     </div>
   );
