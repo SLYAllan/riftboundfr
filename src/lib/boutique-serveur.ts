@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, numeroFacture, formatEuros,
+  verifierPanier, lireTarifs, tarifsPourPanier, numeroFacture, formatEuros, slugProduit,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
 import { envoyerSansBloquer } from "@/lib/mail";
@@ -43,7 +43,7 @@ export function versArticle(l: ShopListing): ArticlePanier {
     id: l.id, title: l.title, type: l.type, channel: l.channel, status: l.status, price: l.price,
     quantity: l.quantity, reservedQuantity: l.reservedQuantity, isPreorder: l.isPreorder,
     preorderLimit: l.preorderLimit, cardnexusUrl: l.cardnexusUrl, cardmarketUrl: l.cardmarketUrl,
-    cardmarketProductId: l.cardmarketProductId,
+    cardmarketProductId: l.cardmarketProductId, maxPerOrder: l.maxPerOrder,
   };
 }
 
@@ -59,7 +59,7 @@ export async function creerCommande(lignes: LignePanier[]): Promise<{ url: strin
   const { tarifs, rejets } = lireTarifs(r.shippingRates);
   if (rejets) console.error(`[boutique] ${rejets} tarif(s) de livraison mal formé(s) écarté(s).`);
   // Stripe refuse plus de cinq options de livraison.
-  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type)).slice(0, 5);
+  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold).slice(0, 5);
   if (options.length === 0) throw new ErreurBoutique("Aucun mode de livraison n'est réglé pour ce panier.");
   const site = urlSite();
 
@@ -394,6 +394,7 @@ export async function rembourser(orderId: string, montant: number | null, remett
       }
     }
   });
+  if (remettreEnStock) await prevenirRetour(c.items.map((i) => i.listingId));
   if (c.email) {
     await envoyerSansBloquer({
       a: c.email,
@@ -402,6 +403,38 @@ export async function rembourser(orderId: string, montant: number | null, remett
     });
   }
   return somme;
+}
+
+// ─── Retour en stock ───────────────────────────────────────────────────────────
+
+/**
+ * Prévient les inscrits d'un article revenu en vente. À appeler après toute
+ * hausse de stock (admin, remboursement avec remise en stock, lot de scan).
+ * Chaque adresse n'est prévenue qu'une fois par retour.
+ */
+export async function prevenirRetour(listingIds: string[]): Promise<number> {
+  if (listingIds.length === 0) return 0;
+  const articles = await prisma.shopListing.findMany({
+    where: { id: { in: listingIds }, status: "AVAILABLE" },
+    include: { stockAlerts: { where: { notifiedAt: null } }, card: { select: { id: true } } },
+  });
+  let envoyes = 0;
+  for (const a of articles) {
+    if (a.quantity - a.reservedQuantity <= 0 || a.stockAlerts.length === 0) continue;
+    const lien = `${urlSite()}/boutique/${slugProduit(a.title, a.card?.id ?? a.id)}`;
+    for (const alerte of a.stockAlerts) {
+      const ok = await envoyerSansBloquer({
+        a: alerte.email,
+        sujet: `${a.title} est de retour`,
+        texte: [`Bonjour,`, "", `« ${a.title} » est de nouveau disponible :`, lien, "", "Tu reçois ce mail parce que tu as demandé à être prévenu de son retour. C'est le seul.", "", "UwUTCG"].join("\n"),
+      });
+      if (ok) {
+        await prisma.stockAlert.update({ where: { id: alerte.id }, data: { notifiedAt: new Date() } });
+        envoyes++;
+      }
+    }
+  }
+  return envoyes;
 }
 
 // ─── Précommandes ──────────────────────────────────────────────────────────────

@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { actionArticle, lireLignes, stockDisponible, verifierPanier } from "@/lib/boutique";
+import {
+  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireLignes, lireTarifs, stockDisponible, tarifsPourPanier, verifierPanier,
+} from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 
 /** Le panier relu en base : ce que le navigateur affiche vient d'ici, pas du localStorage. */
@@ -10,21 +12,32 @@ export async function POST(req: NextRequest) {
   const r = await reglages();
   const articles = await prisma.shopListing.findMany({ where: { id: { in: lignes.map((l) => l.listingId) } } });
   const verdict = lignes.length ? verifierPanier(lignes, articles.map(versArticle), r) : null;
+  const sousTotal = verdict?.ok ? verdict.sousTotal : null;
+  // Les mêmes tarifs que ceux que Stripe proposera : le moins cher sert d'estimation.
+  const tarifs = verdict?.ok
+    ? tarifsPourPanier(lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold)
+    : [];
   return NextResponse.json({
     articles: articles.map((a) => {
       const dispo = stockDisponible(a);
       return {
         id: a.id,
         title: a.title,
+        details: [a.setCode, NOM_LANGUE[a.language], a.condition ? NOM_ETAT[a.condition] : null, a.variant !== "NORMAL" ? NOM_VARIANTE[a.variant] : null]
+          .filter(Boolean).join(", "),
         price: a.price,
         image: a.images[0] ?? null,
         isPreorder: a.isPreorder,
         releaseDate: a.releaseDate,
         disponible: Number.isFinite(dispo) ? dispo : null,
+        maxPerOrder: a.maxPerOrder,
         enVente: actionArticle(versArticle(a), r)?.genre === "panier",
       };
     }),
     erreur: verdict && !verdict.ok ? verdict.erreur : null,
-    sousTotal: verdict?.ok ? verdict.sousTotal : null,
+    mixte: verdict && !verdict.ok && articles.some((a) => a.isPreorder) && articles.some((a) => !a.isPreorder),
+    sousTotal,
+    livraisonDes: tarifs.length ? Math.min(...tarifs.map((t) => t.amount)) : null,
+    seuilLivraisonOfferte: r.freeShippingThreshold,
   });
 }

@@ -21,6 +21,7 @@ const mainLinks = [
   { href: "/tournois", label: "Tournois" },
   { href: "/articles", label: "Articles" },
   { href: "/profil/overlay", label: "Overlay" },
+  { href: "/boutique", label: "Boutique" },
 ];
 
 const outilsLinks = [

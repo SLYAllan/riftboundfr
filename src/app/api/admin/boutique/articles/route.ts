@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { CANAUX, STATUTS, consignesChangementCanal, validerArticle, type Canal, type Statut } from "@/lib/boutique";
+import { CANAUX, STATUTS, consignesChangementCanal, photosManquantes, validerArticle, type Canal, type Statut } from "@/lib/boutique";
+import { prevenirRetour, reglages } from "@/lib/boutique-serveur";
 
 export async function POST(req: NextRequest) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
@@ -10,6 +11,8 @@ export async function POST(req: NextRequest) {
   const v = validerArticle(d);
   if (!v.ok) return NextResponse.json({ error: v.erreur }, { status: 400 });
   const a = v.article;
+  const manque = photosManquantes(a, (await reglages()).realPhotosThreshold);
+  if (manque) return NextResponse.json({ error: manque }, { status: 400 });
   // Une précommande limitée porte ses places dans `quantity` : elles se décomptent
   // comme du stock (voir stockDisponible).
   const quantity = a.isPreorder && a.preorderLimit != null ? a.preorderLimit : a.quantity;
@@ -51,5 +54,6 @@ export async function PATCH(req: NextRequest) {
       if (c.length) consignes.push({ id: a.id, title: a.title, consignes: c });
     }
   }
+  if (status === "AVAILABLE") await prevenirRetour(articles.map((a) => a.id));
   return NextResponse.json({ modifies: articles.length - refus.length, refus, consignes });
 }

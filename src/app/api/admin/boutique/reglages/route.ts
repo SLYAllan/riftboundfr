@@ -20,6 +20,17 @@ export async function PATCH(req: NextRequest) {
     if (new Set(tarifs.map((t) => t.id)).size !== tarifs.length) return NextResponse.json({ error: "Deux tarifs ont le même identifiant." }, { status: 400 });
     data.shippingRates = tarifs;
   }
+  for (const cle of ["freeShippingThreshold", "realPhotosThreshold"] as const) {
+    if (cle in d) {
+      const v = d[cle] == null || d[cle] === "" ? null : Number(d[cle]);
+      if (v != null && (!Number.isInteger(v) || v < 0)) return NextResponse.json({ error: `${cle} invalide` }, { status: 400 });
+      if (cle === "realPhotosThreshold" && v == null) return NextResponse.json({ error: "Le seuil des photos réelles est obligatoire." }, { status: 400 });
+      data[cle] = v;
+    }
+  }
+  if ("shippingDelay" in d) {
+    data.shippingDelay = typeof d.shippingDelay === "string" && d.shippingDelay.trim() ? d.shippingDelay.trim().slice(0, 80) : null;
+  }
   if ("allowedCountries" in d) {
     const pays = Array.isArray(d.allowedCountries) ? d.allowedCountries : [];
     if (pays.length === 0 || !pays.every((p: unknown) => typeof p === "string" && /^[A-Z]{2}$/.test(p))) {

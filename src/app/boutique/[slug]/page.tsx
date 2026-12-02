@@ -1,0 +1,293 @@
+import type { Metadata } from "next";
+import { notFound, permanentRedirect } from "next/navigation";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import Link from "@/components/lien";
+import { prisma, safeQuery } from "@/lib/prisma";
+import { jsonLdHtml } from "@/lib/json-ld";
+import { legendHref } from "@/lib/legend-fiche";
+import { NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
+import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
+import { resized } from "@/lib/utils";
+import { AlerteStock, ZoomImage } from "../boutons";
+import { Badge, BoutonExemplaire, Grille, MentionAffiliation, RAYONS, Stock, texteAlt } from "../vitrine";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
+
+type Props = { params: Promise<{ slug: string }> };
+
+async function trouver(slug: string) {
+  const cle = cleDuSlug(slug);
+  const vitrine = await chargerVitrine();
+  if (!cle || !vitrine) return null;
+  const p = vitrine.produits.find((x) => x.cle === cle);
+  return p ? { p, vitrine } : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const t = await trouver((await params).slug);
+  if (!t) return { title: { absolute: "Article introuvable - Boutique Riftbound France" }, robots: { index: false } };
+  const { p } = t;
+  const prix = prixMin(p);
+  const titre = `${p.titre}${p.setCode ? ` (${p.setCode}${p.numero ? ` ${p.numero}` : ""})` : ""}`;
+  return {
+    title: { absolute: `${titre} - Boutique Riftbound France` },
+    description: `${p.isPreorder ? "Précommande" : p.type === "SEALED" ? "Produit scellé" : "Carte à l'unité"} Riftbound ${p.titre}${prix != null ? `, à partir de ${formatEuros(prix)}` : ""}. Vendu par UwUTCG, expédié depuis la France.`,
+    alternates: { canonical: `/boutique/${p.slug}` },
+    openGraph: p.image ? { images: [p.image.startsWith("/") ? `${SITE}${p.image}` : p.image] } : undefined,
+  };
+}
+
+const nomDeBase = (titre: string) => titre.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
+
+function TableExemplaires({ p }: { p: ProduitVitrine }) {
+  const scelle = p.type === "SEALED";
+  return (
+    <div className="overflow-hidden rounded-xl border border-hairline">
+      <table className="w-full text-sm">
+        <caption className="sr-only">Exemplaires disponibles</caption>
+        <thead className="bg-surface text-left text-ink-muted">
+          <tr>
+            {!scelle && <th scope="col" className="px-3 py-2 font-medium">État</th>}
+            <th scope="col" className="px-3 py-2 font-medium">Langue</th>
+            <th scope="col" className="px-3 py-2 text-right font-medium">Prix</th>
+            <th scope="col" className="hidden px-3 py-2 font-medium sm:table-cell">Stock</th>
+          </tr>
+        </thead>
+        {p.exemplaires.map((e) => (
+          <tbody key={e.id} className="border-t border-hairline">
+            <tr>
+              {!scelle && (
+                <td className="px-3 pt-3">
+                  {e.condition ? (
+                    <Link href={`/boutique/etats#${e.condition}`} title={NOM_ETAT[e.condition]} className="font-semibold text-ink underline decoration-dotted underline-offset-4">
+                      {e.condition}
+                    </Link>
+                  ) : "-"}
+                  {e.variant !== "NORMAL" && <span className="ml-2"><Badge>{NOM_VARIANTE[e.variant]}</Badge></span>}
+                </td>
+              )}
+              <td className="px-3 pt-3 text-ink">
+                {NOM_LANGUE[e.language]}
+                <span className="block sm:hidden"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
+              </td>
+              <td className="px-3 pt-3 text-right font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>{e.price != null ? formatEuros(e.price) : ""}</td>
+              <td className="hidden px-3 pt-3 sm:table-cell"><Stock n={e.dispo} precommande={e.isPreorder} /></td>
+            </tr>
+            <tr>
+              <td colSpan={scelle ? 3 : 4} className="px-3 pb-3 pt-2">
+                <BoutonExemplaire p={p} e={e} choixQuantite />
+                <DetailsAction e={e} />
+              </td>
+            </tr>
+          </tbody>
+        ))}
+      </table>
+    </div>
+  );
+}
+
+function DetailsAction({ e }: { e: ExemplaireVitrine }) {
+  if (e.action.genre === "cardnexus") {
+    return <p className="mt-1.5 text-xs text-ink-muted">Tu seras redirigé vers CardNexus. Lien affilié : Riftbound France touche une commission, sans surcoût pour toi.</p>;
+  }
+  if (e.action.genre === "cardmarket") return <p className="mt-1.5 text-xs text-ink-muted">L&apos;article est en vente sur notre compte Cardmarket.</p>;
+  if (e.action.genre === "panier" && e.isPreorder) {
+    return (
+      <p className="mt-1.5 text-xs text-ink-secondary">
+        Débité aujourd&apos;hui.{e.preorderLimit != null && Number.isFinite(e.dispo) ? ` ${e.dispo} place${e.dispo > 1 ? "s" : ""} restante${e.dispo > 1 ? "s" : ""} sur ${e.preorderLimit}.` : ""}{" "}
+        Si la date change, tu es prévenu et tu peux annuler pour être remboursé en entier.{" "}
+        <Link href="/cgv" className="underline">Conditions</Link>
+      </p>
+    );
+  }
+  if (e.action.genre === "panier" && e.maxPerOrder != null) return <p className="mt-1.5 text-xs text-ink-secondary">Limité à {e.maxPerOrder} par commande.</p>;
+  return null;
+}
+
+export default async function Fiche({ params }: Props) {
+  const { slug } = await params;
+  const t = await trouver(slug);
+  if (!t) notFound();
+  const { p, vitrine } = t;
+  if (slug !== p.slug) permanentRedirect(`/boutique/${p.slug}`);
+  const r = vitrine.reglages;
+  const rayon = RAYONS.find((x) => x.cle === rayonDe(p))!;
+  const carte = p.cardId
+    ? await safeQuery(() => prisma.card.findUnique({ where: { id: p.cardId! }, select: { name: true, riftboundId: true, rarity: true, setName: true, type: true } }), null, "carte de la fiche")
+    : null;
+  const champion = carte?.name.includes(",") ? carte.name.split(",")[0].trim() : null;
+  const legende = champion
+    ? await safeQuery(
+        () => prisma.card.findFirst({ where: { type: "Legend", name: { startsWith: `${champion},`, mode: "insensitive" } }, select: { name: true } }),
+        null,
+        "légende de la fiche",
+      )
+    : null;
+
+  const autres = vitrine.produits.filter((x) => x.cle !== p.cle && x.type === "SINGLE" && !x.isPreorder);
+  const variantes = p.type === "SINGLE" ? autres.filter((x) => nomDeBase(x.titre) === nomDeBase(p.titre)).slice(0, 5) : [];
+  const memeChampion = champion
+    ? autres.filter((x) => x.titre.toLowerCase().startsWith(`${champion.toLowerCase()},`) && !variantes.includes(x)).slice(0, 5)
+    : [];
+
+  const stock = stockProduit(p);
+  const photos = [...new Set(p.exemplaires.flatMap((e) => e.realPhotos))];
+  const exemplaireVendable = p.exemplaires.find((e) => e.action.genre === "panier" && e.dispo > 0);
+  const scelle = p.type === "SEALED";
+  const description = p.exemplaires.find((e) => e.description)?.description ?? null;
+  const prix = prixMin(p);
+  const limite = p.exemplaires.find((e) => e.maxPerOrder != null)?.maxPerOrder ?? null;
+
+  const faq = scelle
+    ? [
+        prix != null ? { q: `Combien coûte ${p.titre} ?`, r: `${formatEuros(prix)}, frais de port en plus, affichés avant le paiement.` } : null,
+        description ? { q: "Que contient ce produit ?", r: description } : null,
+        { q: "En quelle langue est-il ?", r: [...new Set(p.exemplaires.map((e) => NOM_LANGUE[e.language]))].join(" ou ") + "." },
+        p.releaseDate ? { q: "Quand sort-il ?", r: `La sortie est prévue le ${p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}, date annoncée par l'éditeur.` } : null,
+      ].filter((x): x is { q: string; r: string } => !!x)
+    : [];
+
+  const jsonLd = [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: p.titre,
+      ...(p.image ? { image: p.image.startsWith("/") ? `${SITE}${p.image}` : p.image } : {}),
+      ...(p.setCode ? { sku: [p.setCode, p.numero].filter(Boolean).join(" ") } : {}),
+      brand: { "@type": "Brand", name: "Riftbound" },
+      offers: p.exemplaires.filter((e) => e.price != null).map((e) => ({
+        "@type": "Offer",
+        price: (e.price! / 100).toFixed(2),
+        priceCurrency: "EUR",
+        url: `${SITE}/boutique/${p.slug}`,
+        availability: e.isPreorder ? "https://schema.org/PreOrder" : e.dispo > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
+        ...(e.condition ? { itemCondition: e.condition === "MT" || e.condition === "NM" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } : {}),
+        seller: { "@type": "Organization", name: "UwUTCG" },
+      })),
+    },
+    ...(faq.length
+      ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })) }]
+      : []),
+  ];
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 pb-32 pt-10 sm:px-6 md:pb-16">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      <Breadcrumbs items={[{ name: "Boutique", href: "/boutique" }, { name: rayon.label, href: rayon.chemin }, { name: p.titre, href: `/boutique/${p.slug}` }]} />
+
+      <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">
+        <div className="space-y-4">
+          {p.image ? (
+            <ZoomImage
+              src={resized(p.image, 480)}
+              grand={resized(p.image, 900)}
+              alt={texteAlt(p.titre, p.exemplaires[0])}
+              holo={p.premium || p.exemplaires.some((e) => e.variant === "FOIL")}
+            />
+          ) : (
+            <div className="flex aspect-square items-center justify-center rounded-xl bg-surface-raised text-5xl font-bold text-ink-disabled" aria-hidden="true">{p.setCode}</div>
+          )}
+          {photos.length > 0 && (
+            <div>
+              <p className="mb-2 text-sm text-ink-secondary">Photos de l&apos;exemplaire vendu</p>
+              <div className="grid grid-cols-2 gap-2">
+                {photos.map((src, i) => (
+                  <a key={src} href={src} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg bg-surface-raised">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={src} alt={`${p.titre}, photo ${i === 0 ? "recto" : i === 1 ? "verso" : i + 1}`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
+        <div className="min-w-0 space-y-6">
+          <div>
+            {p.isPreorder && <Badge ton="or">Précommande</Badge>}
+            <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl" style={{ fontFamily: "var(--font-rubik)" }}>{p.titre}</h1>
+            <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-secondary">
+              {(carte?.setName || p.setCode) && <span>{carte?.setName ?? p.setCode}</span>}
+              {p.numero && <span className="tabular-nums">N° {p.numero}</span>}
+              {carte?.rarity && <span>{carte.rarity}</span>}
+              {p.isPreorder && p.releaseDate && (
+                <span className="font-semibold text-gold">Sortie prévue le {p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}</span>
+              )}
+            </div>
+          </div>
+
+          <TableExemplaires p={p} />
+
+          {stock <= 0 && !p.isPreorder && p.exemplaires[0] && <AlerteStock listingId={p.exemplaires[0].id} />}
+
+          <ul className="space-y-1.5 rounded-xl bg-surface p-4 text-sm text-ink-secondary">
+            {scelle ? <li>Expédié en colis protégé.</li> : <li>Envoi soigné : sleeve, toploader et enveloppe rigide.</li>}
+            {r.shippingDelay && <li>Expédition {r.shippingDelay}.</li>}
+            {!scelle && <li>État vérifié à la main. <Link href="/boutique/etats" className="text-arcane underline">Guide des états</Link></li>}
+            <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
+          </ul>
+
+          {scelle && description && (
+            <section aria-labelledby="contenu">
+              <h2 id="contenu" className="titre-bloc text-lg font-semibold text-ink">Que contient ce produit</h2>
+              <p className="mt-2 whitespace-pre-line text-ink-secondary">{description}</p>
+              {limite != null && <p className="mt-2 text-sm text-ink-secondary">Max {limite} par commande.</p>}
+            </section>
+          )}
+
+          {carte && (
+            <section aria-labelledby="rbf" className="rounded-xl border border-hairline p-4">
+              <h2 id="rbf" className="titre-bloc text-base font-semibold text-ink">Sur Riftbound France</h2>
+              <ul className="mt-2 space-y-1 text-sm">
+                <li><Link href={`/cartes/${carte.riftboundId}`} className="text-arcane underline">La fiche de {carte.name}</Link> : texte, règles, decks qui la jouent</li>
+                {legende && <li><Link href={legendHref(legende.name)} className="text-arcane underline">{legende.name}</Link> : la Légende, ses decks et sa place dans la méta</li>}
+                <li><Link href="/guides" className="text-arcane underline">Les guides</Link> pour bien débuter et construire un deck</li>
+              </ul>
+            </section>
+          )}
+        </div>
+      </div>
+
+      {faq.length > 0 && (
+        <section aria-labelledby="faq" className="mt-14 max-w-3xl">
+          <h2 id="faq" className="text-2xl font-bold text-ink">Questions fréquentes</h2>
+          <dl className="mt-4 divide-y divide-hairline">
+            {faq.map((f) => (
+              <div key={f.q} className="py-3">
+                <dt className="font-semibold text-ink">{f.q}</dt>
+                <dd className="mt-1 whitespace-pre-line text-ink-secondary">{f.r}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
+
+      {variantes.length > 0 && (
+        <section aria-labelledby="variantes" className="mt-14">
+          <h2 id="variantes" className="mb-5 text-2xl font-bold text-ink">Autres versions de cette carte</h2>
+          <Grille produits={variantes} />
+        </section>
+      )}
+      {memeChampion.length > 0 && (
+        <section aria-labelledby="champion" className="mt-14">
+          <h2 id="champion" className="mb-5 text-2xl font-bold text-ink">Autres cartes de {champion}</h2>
+          <Grille produits={memeChampion} />
+        </section>
+      )}
+
+      <div className="mt-14 border-t border-hairline pt-6"><MentionAffiliation /></div>
+
+      {exemplaireVendable && (
+        <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-hairline bg-surface p-3 md:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
+          <span className="shrink-0 text-lg font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+            {exemplaireVendable.price != null ? formatEuros(exemplaireVendable.price) : ""}
+          </span>
+          <div className="min-w-0 flex-1">
+            {/* Sans la date, le libellé « Précommander » tient dans la barre ; elle reste écrite plus haut. */}
+            <BoutonExemplaire p={p} e={{ ...exemplaireVendable, releaseDate: null }} />
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

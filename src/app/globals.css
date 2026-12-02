@@ -574,3 +574,36 @@ main[data-gabarit="site"] .text-\[11px\] {
     transform: translateY(-4px) scale(0.98);
   }
 }
+
+/* Boutique : la tuile grandit à peine au survol, et les foils et variantes rares
+   prennent un reflet qui imite la carte réelle. C'est la seule entorse à la règle
+   « pas de dégradé » : il représente l'objet, il ne décore pas. Tout s'arrête si
+   l'utilisateur réduit les animations. */
+.tuile-produit .tuile-visuel {
+  transition: scale 200ms var(--ease-out);
+}
+.tuile-holo .tuile-visuel {
+  position: relative;
+  overflow: hidden;
+}
+.tuile-holo .tuile-visuel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 120, 200, 0.22) 42%, rgba(120, 220, 255, 0.22) 50%, rgba(255, 240, 140, 0.22) 58%, transparent 70%);
+  background-size: 250% 250%;
+  background-position: 100% 100%;
+  mix-blend-mode: color-dodge;
+  opacity: 0;
+  transition: opacity 200ms var(--ease-out), background-position 700ms var(--ease-out);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .tuile-produit:hover .tuile-visuel {
+    scale: 1.03;
+  }
+  .tuile-holo:hover .tuile-visuel::after {
+    opacity: 1;
+    background-position: 0% 0%;
+  }
+}

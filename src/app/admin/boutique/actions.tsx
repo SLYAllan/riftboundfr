@@ -99,10 +99,17 @@ export function ActionsPrecommande({ id, payees }: { id: string; payees: number 
 }
 
 export function FormulaireReglages({ initial }: {
-  initial: { directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; shippingRates: TarifLivraison[]; allowedCountries: string[] };
+  initial: {
+    directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; shippingRates: TarifLivraison[]; allowedCountries: string[];
+    freeShippingThreshold: number | null; realPhotosThreshold: number; shippingDelay: string | null;
+  };
 }) {
   const router = useRouter();
   const [r, setR] = useState(initial);
+  const euros = (c: number | null) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
+  const [seuilOffert, setSeuilOffert] = useState(euros(initial.freeShippingThreshold));
+  const [seuilPhotos, setSeuilPhotos] = useState(euros(initial.realPhotosThreshold));
+  const [delai, setDelai] = useState(initial.shippingDelay ?? "");
   const [tarifs, setTarifs] = useState(initial.shippingRates.map((t) => ({ ...t, prix: (t.amount / 100).toFixed(2).replace(".", ",") })));
   const [pays, setPays] = useState(initial.allowedCountries.join(", "));
   const [message, setMessage] = useState<string | null>(null);
@@ -110,6 +117,9 @@ export function FormulaireReglages({ initial }: {
   async function enregistrer() {
     const lus = tarifs.map((t) => ({ id: t.id, label: t.label, pour: t.pour, amount: lireEuros(t.prix) }));
     if (lus.some((t) => t.amount == null)) return setMessage("Un montant de livraison est illisible.");
+    const offert = seuilOffert.trim() ? lireEuros(seuilOffert) : null;
+    const photos = lireEuros(seuilPhotos);
+    if ((seuilOffert.trim() && offert == null) || photos == null) return setMessage("Un seuil est illisible.");
     const res = await appel("/api/admin/boutique/reglages", {
       method: "PATCH",
       body: JSON.stringify({
@@ -118,6 +128,9 @@ export function FormulaireReglages({ initial }: {
         showCardmarketItems: r.showCardmarketItems,
         shippingRates: lus,
         allowedCountries: pays.split(/[\s,;]+/).map((p) => p.trim().toUpperCase()).filter(Boolean),
+        freeShippingThreshold: offert,
+        realPhotosThreshold: photos,
+        shippingDelay: delai,
       }),
     });
     setMessage(res.ok ? "Réglages enregistrés." : res.erreur);
@@ -158,6 +171,17 @@ export function FormulaireReglages({ initial }: {
       <label className="flex flex-col gap-1 text-sm text-ink-muted">Pays livrés (codes à deux lettres)
         <input className={CHAMP} value={pays} onChange={(e) => setPays(e.target.value)} />
       </label>
+      <div className="grid gap-4 sm:grid-cols-3">
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Livraison offerte dès (€, vide = jamais)
+          <input className={CHAMP} inputMode="decimal" value={seuilOffert} onChange={(e) => setSeuilOffert(e.target.value)} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Photos réelles exigées au-delà de (€)
+          <input className={CHAMP} inputMode="decimal" value={seuilPhotos} onChange={(e) => setSeuilPhotos(e.target.value)} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Délai d&apos;expédition affiché
+          <input className={CHAMP} value={delai} onChange={(e) => setDelai(e.target.value)} placeholder="sous 48 h ouvrées" />
+        </label>
+      </div>
       <button className={BOUTON_FORT} onClick={enregistrer}>Enregistrer les réglages</button>
     </div>
   );

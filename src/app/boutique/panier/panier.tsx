@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { Lock, Trash2 } from "lucide-react";
 import Link from "@/components/lien";
 import { formatEuros, type LignePanier } from "@/lib/boutique";
 import { ecouterPanier, ecrirePanier, lirePanier } from "@/lib/panier";
@@ -9,14 +10,23 @@ import { resized } from "@/lib/utils";
 interface ArticleServeur {
   id: string;
   title: string;
+  details: string;
   price: number | null;
   image: string | null;
   isPreorder: boolean;
   releaseDate: string | null;
   disponible: number | null;
+  maxPerOrder: number | null;
   enVente: boolean;
 }
-interface Reponse { articles: ArticleServeur[]; erreur: string | null; sousTotal: number | null }
+interface Reponse {
+  articles: ArticleServeur[];
+  erreur: string | null;
+  mixte: boolean;
+  sousTotal: number | null;
+  livraisonDes: number | null;
+  seuilLivraisonOfferte: number | null;
+}
 
 export function Panier() {
   // null tant que le localStorage n'est pas lu : le rendu serveur n'y a pas accès.
@@ -28,7 +38,7 @@ export function Panier() {
   const relire = useCallback(async () => {
     const actuelles = lirePanier();
     setLignes(actuelles);
-    if (actuelles.length === 0) return setServeur({ articles: [], erreur: null, sousTotal: null });
+    if (actuelles.length === 0) return setServeur(null);
     try {
       const r = await fetch("/api/boutique/panier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: actuelles }) });
       const data = await r.json().catch(() => null);
@@ -45,8 +55,13 @@ export function Panier() {
     return ecouterPanier(relire);
   }, [relire]);
 
-  function changer(id: string, quantite: number) {
+  const changer = (id: string, quantite: number) =>
     ecrirePanier(lirePanier().map((l) => (l.listingId === id ? { ...l, quantity: quantite } : l)));
+
+  /** Panier mixte : on garde l'une des deux moitiés, l'autre se commandera ensuite. */
+  function garder(precommandes: boolean) {
+    const parId = new Map(serveur?.articles.map((a) => [a.id, a]));
+    ecrirePanier(lirePanier().filter((l) => (parId.get(l.listingId)?.isPreorder ?? false) === precommandes));
   }
 
   async function payer() {
@@ -70,65 +85,105 @@ export function Panier() {
   if (lignes === null) return <p className="mt-8 text-ink-muted">Chargement du panier…</p>;
   if (lignes.length === 0) {
     return (
-      <p className="mt-8 text-ink-secondary">
-        Ton panier est vide. <Link href="/boutique" className="font-semibold text-arcane underline">Retour à la boutique</Link>
-      </p>
+      <div className="mt-8 rounded-xl border border-dashed border-hairline-field p-8 text-center">
+        <p className="text-ink">Ton panier est vide.</p>
+        <Link href="/boutique" className="mt-4 inline-flex h-11 items-center rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">Voir la boutique</Link>
+      </div>
     );
   }
 
   const parId = new Map(serveur?.articles.map((a) => [a.id, a]));
-  return (
-    <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
-      <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
-        {lignes.map((l) => {
-          const a = parId.get(l.listingId);
-          return (
-            <li key={l.listingId} className="flex items-center gap-4 p-4">
-              <div className="h-20 w-14 shrink-0 overflow-hidden rounded bg-surface-raised">
-                {a?.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={resized(a.image, 56)} alt="" className="h-full w-full object-contain" />
-                )}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="font-semibold text-ink">{a?.title ?? (serveur ? "Article retiré de la vente" : "…")}</p>
-                {a?.isPreorder && <p className="text-xs text-gold">Précommande{a.releaseDate ? `, sortie prévue le ${new Date(a.releaseDate).toLocaleDateString("fr-FR")}` : ""}</p>}
-                {a && !a.enVente && <p className="text-xs text-error">Plus en vente</p>}
-                {a?.price != null && <p className="text-sm tabular-nums text-ink-secondary">{formatEuros(a.price)} l&apos;unité</p>}
-              </div>
-              <div className="flex items-center gap-1">
-                <button className="h-9 w-9 rounded-lg bg-surface-raised text-ink" aria-label="Retirer un exemplaire" onClick={() => changer(l.listingId, l.quantity - 1)}>−</button>
-                <span className="w-8 text-center tabular-nums text-ink">{l.quantity}</span>
-                <button
-                  className="h-9 w-9 rounded-lg bg-surface-raised text-ink disabled:opacity-40"
-                  aria-label="Ajouter un exemplaire"
-                  disabled={a?.disponible != null && l.quantity >= a.disponible}
-                  onClick={() => changer(l.listingId, l.quantity + 1)}
-                >+</button>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+  const reste = serveur?.seuilLivraisonOfferte != null && serveur.sousTotal != null ? serveur.seuilLivraisonOfferte - serveur.sousTotal : null;
+  const total = serveur?.sousTotal != null && serveur.livraisonDes != null ? serveur.sousTotal + serveur.livraisonDes : null;
 
-      <aside className="h-fit space-y-4 rounded-xl border border-hairline bg-surface p-5">
-        <div className="flex items-baseline justify-between">
-          <span className="text-ink-secondary">Sous-total</span>
-          <span className="text-xl font-bold tabular-nums text-ink">{serveur?.sousTotal != null ? formatEuros(serveur.sousTotal) : "…"}</span>
-        </div>
-        <p className="text-xs text-ink-muted">Les frais de port se choisissent à l&apos;étape suivante, avec ton adresse.</p>
-        {(erreur || serveur?.erreur) && <p role="alert" className="text-sm text-error">{erreur ?? serveur?.erreur}</p>}
+  return (
+    <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
+      <div className="space-y-4">
+        {serveur?.mixte && (
+          <div role="alert" className="rounded-xl border border-gold p-4 text-sm">
+            <p className="text-ink">
+              Une précommande se paie à part : elle part à sa date de sortie, le reste part tout de suite. Garde une moitié, tu commanderas l&apos;autre ensuite.
+            </p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <button onClick={() => garder(false)} className="h-11 rounded-lg bg-surface-raised px-4 font-semibold text-ink">Garder les articles en stock</button>
+              <button onClick={() => garder(true)} className="h-11 rounded-lg bg-surface-raised px-4 font-semibold text-ink">Garder les précommandes</button>
+            </div>
+          </div>
+        )}
+        <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+          {lignes.map((l) => {
+            const a = parId.get(l.listingId);
+            const plafond = Math.min(a?.disponible ?? 99, a?.maxPerOrder ?? 99);
+            return (
+              <li key={l.listingId} className="flex gap-4 p-4">
+                <div className="h-24 w-[68px] shrink-0 overflow-hidden rounded bg-surface-raised">
+                  {a?.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={resized(a.image, 68)} alt="" className="h-full w-full object-contain" />
+                  )}
+                </div>
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <p className="font-semibold text-ink">{a?.title ?? (serveur ? "Article retiré de la vente" : "…")}</p>
+                  {a && <p className="text-sm text-ink-muted">{a.details}</p>}
+                  {a?.isPreorder && <p className="text-sm text-gold">Précommande{a.releaseDate ? `, sortie prévue le ${new Date(a.releaseDate).toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : ""}</p>}
+                  {a && !a.enVente && <p className="text-sm text-error">Plus en vente : retire-le pour continuer.</p>}
+                  <div className="mt-auto flex items-center justify-between gap-3 pt-2">
+                    <div className="flex items-center gap-1">
+                      <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink" aria-label="Retirer un exemplaire" onClick={() => changer(l.listingId, l.quantity - 1)}>−</button>
+                      <span className="w-8 text-center tabular-nums text-ink" aria-label="Quantité">{l.quantity}</span>
+                      <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink disabled:opacity-40" aria-label="Ajouter un exemplaire" disabled={l.quantity >= plafond} onClick={() => changer(l.listingId, l.quantity + 1)}>+</button>
+                      <button className="ml-1 flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted hover:text-error" aria-label="Supprimer du panier" onClick={() => changer(l.listingId, 0)}>
+                        <Trash2 className="h-4 w-4" />
+                      </button>
+                    </div>
+                    {a?.price != null && <span className="font-bold tabular-nums text-ink">{formatEuros(a.price * l.quantity)}</span>}
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+
+      <aside className="h-fit space-y-4 rounded-xl border border-hairline bg-surface p-5 lg:sticky lg:top-24">
+        <dl className="space-y-2 text-sm">
+          <div className="flex justify-between"><dt className="text-ink-secondary">Sous-total</dt><dd className="tabular-nums text-ink">{serveur?.sousTotal != null ? formatEuros(serveur.sousTotal) : "…"}</dd></div>
+          <div className="flex justify-between">
+            <dt className="text-ink-secondary">Livraison estimée</dt>
+            <dd className="tabular-nums text-ink">{serveur?.livraisonDes != null ? (serveur.livraisonDes === 0 ? "Offerte" : `dès ${formatEuros(serveur.livraisonDes)}`) : "…"}</dd>
+          </div>
+          <div className="flex justify-between border-t border-hairline pt-2 text-base font-bold">
+            <dt className="text-ink">Total estimé</dt><dd className="tabular-nums text-ink">{total != null ? formatEuros(total) : "…"}</dd>
+          </div>
+        </dl>
+        {reste != null && reste > 0 && (
+          <div>
+            <p className="text-sm text-ink-secondary">Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
+              <div className="h-full rounded-full bg-gold" style={{ width: `${Math.round(((serveur!.sousTotal ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
+            </div>
+          </div>
+        )}
+        <p className="text-xs text-ink-muted">Lettre suivie pour les cartes seules, colis dès qu&apos;il y a du scellé. Tu choisis le mode à l&apos;étape suivante.</p>
+        {(erreur || (serveur?.erreur && !serveur.mixte)) && <p role="alert" className="text-sm text-error">{erreur ?? serveur?.erreur}</p>}
         <button
-          className="h-11 w-full rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50"
           disabled={paiement || !serveur || !!serveur.erreur}
           onClick={payer}
           data-suivi="boutique_paiement"
         >
+          <Lock className="h-4 w-4" aria-hidden="true" />
           {paiement ? "Redirection vers le paiement…" : "Payer"}
         </button>
-        <p className="text-xs text-ink-muted">
-          Paiement sécurisé par Stripe. En payant, tu acceptes nos <Link href="/cgv" className="underline">conditions générales de vente</Link>.
-        </p>
+        <div className="space-y-2 text-xs text-ink-muted">
+          <p>Paiement sécurisé par Stripe.</p>
+          <ul className="flex flex-wrap gap-1.5" aria-label="Moyens de paiement">
+            {["Carte bancaire", "Apple Pay", "Google Pay"].map((m) => (
+              <li key={m} className="rounded-md border border-hairline-field px-2 py-1 text-ink-secondary">{m}</li>
+            ))}
+          </ul>
+          <p>En payant, tu acceptes les <Link href="/cgv" className="underline">conditions générales de vente</Link>.</p>
+        </div>
       </aside>
     </div>
   );

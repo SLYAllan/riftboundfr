@@ -1,0 +1,490 @@
+import { Search, X } from "lucide-react";
+import Link from "@/components/lien";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import { jsonLdHtml } from "@/lib/json-ld";
+import { lienBoutique } from "@/lib/cardnexus";
+import {
+  ETATS, LANGUES, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, TRIS, VARIANTES, compterFacette, filtrerProduits, formatEuros,
+  lireFiltres, prixMin, stockProduit, trierProduits, type Facette, type Filtres, type Tri,
+} from "@/lib/boutique";
+import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
+import { resized } from "@/lib/utils";
+import { BarrePanierMobile, BoutonPanier, FiltresMobile, LienPanier } from "./boutons";
+
+export type Params = Record<string, string | string[] | undefined>;
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
+
+export const RAYONS: { cle: Rayon; label: string; court: string; chemin: string }[] = [
+  { cle: "cartes", label: "Cartes à l'unité", court: "Cartes", chemin: "/boutique/cartes" },
+  { cle: "scelle", label: "Scellé", court: "Scellé", chemin: "/boutique/scelle" },
+  { cle: "precommandes", label: "Précommandes", court: "Précommandes", chemin: "/boutique/precommandes" },
+];
+
+// ─── Petits morceaux ───────────────────────────────────────────────────────────
+
+export function Badge({ children, titre, ton = "neutre" }: { children: React.ReactNode; titre?: string; ton?: "neutre" | "or" }) {
+  return (
+    <span
+      title={titre}
+      className={`inline-flex h-6 items-center rounded-md px-1.5 text-xs font-semibold ${ton === "or" ? "bg-gold text-canvas" : "bg-surface-overlay text-ink"}`}
+    >
+      {children}
+    </span>
+  );
+}
+
+export function Stock({ n, precommande = false }: { n: number; precommande?: boolean }) {
+  if (!Number.isFinite(n)) return null;
+  if (n <= 0) return <span className="text-sm text-ink-muted">Épuisé</span>;
+  if (n === 1) return <span className="text-sm font-semibold text-gold">{precommande ? "Dernière place" : "Dernier exemplaire"}</span>;
+  if (n <= 3) return <span className="text-sm font-semibold text-gold">Plus que {n}</span>;
+  return <span className="text-sm tabular-nums text-ink-muted">{n} {precommande ? "places" : "en stock"}</span>;
+}
+
+export function texteAlt(titre: string, e?: Pick<ExemplaireVitrine, "variant" | "language">): string {
+  return [titre, e && e.variant !== "NORMAL" ? NOM_VARIANTE[e.variant] : null, e ? NOM_LANGUE[e.language] : null].filter(Boolean).join(", ");
+}
+
+export function dateCourte(d: Date): string {
+  return d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+}
+
+// ─── Tuile ─────────────────────────────────────────────────────────────────────
+
+export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritaire?: boolean }) {
+  const langues = [...new Set(p.exemplaires.map((e) => e.language))];
+  const variantes = [...new Set(p.exemplaires.map((e) => e.variant))].filter((v) => v !== "NORMAL");
+  const prix = prixMin(p);
+  const plusieursPrix = new Set(p.exemplaires.map((e) => e.price)).size > 1;
+  const stock = stockProduit(p);
+  const holo = p.premium || variantes.includes("FOIL");
+  const scelle = p.type === "SEALED";
+
+  return (
+    <li className={`tuile-produit ${holo ? "tuile-holo" : ""} group relative flex flex-col`}>
+      <div className={`tuile-visuel overflow-hidden rounded-xl bg-surface-raised ${scelle ? "aspect-square p-4" : "aspect-[744/1039]"}`}>
+        {p.image ? (
+          // eslint-disable-next-line @next/next/no-img-element
+          <img
+            src={resized(p.image, 260)}
+            alt={texteAlt(p.titre, p.exemplaires[0])}
+            loading={prioritaire ? "eager" : "lazy"}
+            className="h-full w-full object-contain"
+          />
+        ) : (
+          <span className="flex h-full items-center justify-center text-4xl font-bold text-ink-disabled" style={{ fontFamily: "var(--font-rubik)" }} aria-hidden="true">
+            {p.setCode}
+          </span>
+        )}
+        {(p.isPreorder || (scelle && langues.length === 1)) && (
+          <span className="absolute left-2 top-2 flex gap-1">
+            {p.isPreorder && <Badge ton="or">Précommande</Badge>}
+            {scelle && langues.length === 1 && <span className="inline-flex h-8 items-center rounded-md bg-canvas px-2 text-base font-bold text-ink">{langues[0]}</span>}
+          </span>
+        )}
+      </div>
+      <div className="flex flex-1 flex-col gap-1 pt-3">
+        {/* La règle des titres du site (globals.css) met tout h3 à 18 px : le style en
+            ligne passe devant, et un nom de carte doit tenir sur une tuile étroite. */}
+        <h3 className="titre-bloc font-semibold text-ink" style={{ fontSize: "0.9375rem", lineHeight: "1.3" }}>
+          <Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
+            {p.titre}
+          </Link>
+        </h3>
+        <p className="text-xs tabular-nums text-ink-muted">
+          {p.isPreorder && p.releaseDate ? `Sortie le ${p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : [p.setCode, p.numero].filter(Boolean).join(" ")}
+        </p>
+        <div className="flex flex-wrap gap-1 pt-1">
+          {!scelle && langues.map((l) => <Badge key={l} titre={NOM_LANGUE[l]}>{l}</Badge>)}
+          {variantes.map((v) => <Badge key={v}>{NOM_VARIANTE[v]}</Badge>)}
+        </div>
+        <div className="mt-auto flex flex-col gap-0.5 pt-2 sm:flex-row sm:items-baseline sm:justify-between sm:gap-2">
+          <span className="text-base font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+            {prix != null ? `${plusieursPrix ? "dès " : ""}${formatEuros(prix)}` : ""}
+          </span>
+          <Stock n={stock} precommande={p.isPreorder} />
+        </div>
+      </div>
+    </li>
+  );
+}
+
+export function Grille({ produits, prioritaires = 0 }: { produits: ProduitVitrine[]; prioritaires?: number }) {
+  return (
+    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+      {produits.map((p, i) => <Tuile key={p.cle} p={p} prioritaire={i < prioritaires} />)}
+    </ul>
+  );
+}
+
+// ─── Vue liste (playsets) ─────────────────────────────────────────────────────
+
+export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVitrine; e: ExemplaireVitrine; choixQuantite?: boolean }) {
+  const apercu = {
+    titre: p.titre,
+    details: [p.setCode, p.numero, NOM_LANGUE[e.language], e.condition ? NOM_ETAT[e.condition] : null, e.variant !== "NORMAL" ? NOM_VARIANTE[e.variant] : null].filter(Boolean).join(", "),
+    prix: e.price,
+    image: p.image ? resized(p.image, 80) : null,
+  };
+  switch (e.action.genre) {
+    case "panier":
+      return (
+        <BoutonPanier
+          listingId={e.id}
+          titre={p.titre}
+          disponible={Number.isFinite(e.dispo) ? e.dispo : null}
+          max={e.maxPerOrder}
+          choixQuantite={choixQuantite}
+          verbe={e.isPreorder ? `Précommander${e.releaseDate ? ` · expédition prévue vers le ${dateCourte(e.releaseDate)}` : ""}` : "Ajouter au panier"}
+          apercu={apercu}
+        />
+      );
+    case "cardnexus":
+      return e.lien ? (
+        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas hover:bg-gold-light">
+          Acheter sur CardNexus
+        </a>
+      ) : null;
+    case "cardmarket":
+      return e.lien ? (
+        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised">
+          Voir sur Cardmarket
+        </a>
+      ) : null;
+    case "bientot":
+      return <p className="flex h-11 items-center justify-center text-sm text-ink-muted">Bientôt de retour</p>;
+    default:
+      return <p className="flex h-11 items-center justify-center text-sm text-ink-muted">Épuisé</p>;
+  }
+}
+
+function Liste({ produits }: { produits: ProduitVitrine[] }) {
+  const lignes = produits.flatMap((p) => p.exemplaires.map((e) => ({ p, e })));
+  return (
+    <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+      {lignes.map(({ p, e }) => (
+        <li key={e.id} className="grid grid-cols-[48px_1fr] items-center gap-x-3 gap-y-2 p-3 md:grid-cols-[48px_1fr_170px_90px_120px_260px]">
+          <div className="row-span-2 h-[67px] w-12 overflow-hidden rounded bg-surface-raised md:row-span-1">
+            {p.image && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={resized(p.image, 48)} alt={texteAlt(p.titre, e)} loading="lazy" className="h-full w-full object-contain" />
+            )}
+          </div>
+          <div className="min-w-0">
+            <Link href={`/boutique/${p.slug}`} className="block truncate font-semibold text-ink hover:text-arcane">{p.titre}</Link>
+            <p className="text-xs tabular-nums text-ink-muted">{[p.setCode, p.numero].filter(Boolean).join(" ")}</p>
+          </div>
+          <div className="col-start-2 flex flex-wrap items-center gap-1 md:col-start-auto">
+            <Badge titre={NOM_LANGUE[e.language]}>{e.language}</Badge>
+            {e.condition && <Badge titre={NOM_ETAT[e.condition]}>{e.condition}</Badge>}
+            {e.variant !== "NORMAL" && <Badge>{NOM_VARIANTE[e.variant]}</Badge>}
+          </div>
+          <div className="col-span-2 flex items-center justify-between gap-3 md:contents">
+            <span className="font-bold tabular-nums text-ink md:text-right" style={{ fontFamily: "var(--font-rubik)" }}>{e.price != null ? formatEuros(e.price) : ""}</span>
+            <span className="whitespace-nowrap"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
+            <div className="w-56 md:w-auto"><BoutonExemplaire p={p} e={e} choixQuantite /></div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+// ─── Filtres ───────────────────────────────────────────────────────────────────
+
+function urlAvec(base: string, p: Params, changement: Params): string {
+  const q = new URLSearchParams();
+  for (const [k, v] of Object.entries({ ...p, ...changement })) {
+    if (typeof v === "string" && v) q.set(k, v);
+  }
+  const s = q.toString();
+  return s ? `${base}?${s}` : base;
+}
+
+function basculer(valeurs: string[], v: string): string | undefined {
+  const n = valeurs.includes(v) ? valeurs.filter((x) => x !== v) : [...valeurs, v];
+  return n.length ? n.join(",") : undefined;
+}
+
+function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Params; f: Filtres; produits: ProduitVitrine[]; rayon: Rayon }) {
+  const groupe = (titre: string, facette: Facette, valeurs: string[], nom: (v: string) => string) => {
+    const comptes = compterFacette(produits, f, facette);
+    const choisies = f[facette] as string[];
+    const visibles = valeurs.filter((v) => comptes.has(v) || choisies.includes(v) || produits.some((pr) => facette === "set" ? pr.setCode === v : pr.exemplaires.some((e) => (facette === "langue" ? e.language : facette === "variante" ? e.variant : e.condition) === v)));
+    if (visibles.length === 0) return null;
+    return (
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold text-ink">{titre}</legend>
+        <ul className="space-y-0.5">
+          {visibles.map((v) => {
+            const n = comptes.get(v) ?? 0;
+            const actif = choisies.includes(v);
+            return (
+              <li key={v}>
+                <Link
+                  href={urlAvec(base, p, { [facette]: basculer(choisies, v) })}
+                  aria-current={actif ? "true" : undefined}
+                  className={`flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm md:min-h-9 ${n === 0 && !actif ? "text-ink-disabled" : "text-ink-secondary hover:bg-surface-raised hover:text-ink"}`}
+                >
+                  <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${actif ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
+                    {actif && <span className="h-1.5 w-1.5 rounded-sm bg-canvas" />}
+                  </span>
+                  <span className="flex-1">{nom(v)}</span>
+                  <span className="tabular-nums text-xs text-ink-muted">{n}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </fieldset>
+    );
+  };
+  const sets = [...new Set(produits.map((pr) => pr.setCode).filter((s): s is string => !!s))].sort();
+  return (
+    <div className="space-y-6">
+      {groupe("Extension", "set", sets, (v) => v)}
+      {groupe("Langue", "langue", [...LANGUES], (v) => NOM_LANGUE[v as keyof typeof NOM_LANGUE])}
+      {rayon === "cartes" && groupe("Variante", "variante", [...VARIANTES], (v) => NOM_VARIANTE[v as keyof typeof NOM_VARIANTE])}
+      {rayon === "cartes" && groupe("État", "etat", [...ETATS], (v) => `${v} · ${NOM_ETAT[v as keyof typeof NOM_ETAT]}`)}
+      <form method="get" action={base} className="space-y-2">
+        {Object.entries(p).filter(([k]) => k !== "prixMin" && k !== "prixMax").map(([k, v]) => typeof v === "string" && <input key={k} type="hidden" name={k} value={v} />)}
+        <p className="text-sm font-semibold text-ink">Prix (€)</p>
+        <div className="flex items-center gap-2">
+          <input name="prixMin" inputMode="decimal" defaultValue={typeof p.prixMin === "string" ? p.prixMin : ""} placeholder="min" aria-label="Prix minimum" className="h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9" />
+          <span className="text-ink-muted" aria-hidden="true">à</span>
+          <input name="prixMax" inputMode="decimal" defaultValue={typeof p.prixMax === "string" ? p.prixMax : ""} placeholder="max" aria-label="Prix maximum" className="h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9" />
+          <button className="h-11 shrink-0 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">OK</button>
+        </div>
+      </form>
+      <Link
+        href={urlAvec(base, p, { stock: f.stock ? undefined : "1" })}
+        aria-current={f.stock ? "true" : undefined}
+        className="flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm text-ink-secondary hover:bg-surface-raised hover:text-ink md:min-h-9"
+      >
+        <span className={`flex h-4 w-4 items-center justify-center rounded border ${f.stock ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
+          {f.stock && <span className="h-1.5 w-1.5 rounded-sm bg-canvas" />}
+        </span>
+        En stock uniquement
+      </Link>
+    </div>
+  );
+}
+
+function ChipsActifs({ base, p, f }: { base: string; p: Params; f: Filtres }) {
+  const chips: { label: string; href: string }[] = [];
+  for (const facette of ["set", "langue", "variante", "etat"] as const) {
+    for (const v of f[facette] as string[]) {
+      const label = facette === "langue" ? NOM_LANGUE[v as keyof typeof NOM_LANGUE] : facette === "variante" ? NOM_VARIANTE[v as keyof typeof NOM_VARIANTE] : v;
+      chips.push({ label, href: urlAvec(base, p, { [facette]: basculer(f[facette] as string[], v) }) });
+    }
+  }
+  if (f.prixMin != null || f.prixMax != null) {
+    chips.push({
+      label: `${f.prixMin != null ? formatEuros(f.prixMin) : "0 €"} à ${f.prixMax != null ? formatEuros(f.prixMax) : "∞"}`,
+      href: urlAvec(base, p, { prixMin: undefined, prixMax: undefined }),
+    });
+  }
+  if (f.stock) chips.push({ label: "En stock", href: urlAvec(base, p, { stock: undefined }) });
+  if (f.q) chips.push({ label: `« ${f.q} »`, href: urlAvec(base, p, { q: undefined }) });
+  if (chips.length === 0) return null;
+  return (
+    <div className="mb-4 flex flex-wrap items-center gap-2">
+      {chips.map((c) => (
+        <Link key={c.href + c.label} href={c.href} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface-raised px-3 text-sm text-ink hover:bg-surface-overlay" aria-label={`Retirer le filtre ${c.label}`}>
+          {c.label} <X className="h-3.5 w-3.5" aria-hidden="true" />
+        </Link>
+      ))}
+      <Link href={urlAvec(base, {}, { vue: typeof p.vue === "string" ? p.vue : undefined, tri: typeof p.tri === "string" ? p.tri : undefined })} className="text-sm text-arcane underline">
+        Tout effacer
+      </Link>
+    </div>
+  );
+}
+
+const NOM_TRI: Record<Tri, string> = {
+  nouveautes: "Nouveautés",
+  prix: "Prix croissant",
+  "prix-desc": "Prix décroissant",
+  ventes: "Meilleures ventes",
+  numero: "Numéro de collection",
+};
+
+/** Le tri est un vrai formulaire : il marche sans JavaScript, et se valide d'un clic. */
+function BarreTri({ base, p, tri, rayon }: { base: string; p: Params; tri: Tri; rayon: Rayon }) {
+  const tris = TRIS.filter((t) => t !== "numero" || rayon === "cartes");
+  return (
+    <form method="get" action={base} className="flex items-center gap-2">
+      {Object.entries(p).filter(([k]) => k !== "tri").map(([k, v]) => typeof v === "string" && <input key={k} type="hidden" name={k} value={v} />)}
+      <label htmlFor="tri" className="sr-only">Trier</label>
+      <select id="tri" name="tri" defaultValue={tri} className="h-11 min-w-0 max-w-40 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9">
+        {tris.map((t) => <option key={t} value={t}>{NOM_TRI[t]}</option>)}
+      </select>
+      <button className="h-11 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">Trier</button>
+    </form>
+  );
+}
+
+export function Recherche({ base, p, suggestions }: { base: string; p: Params; suggestions: string[] }) {
+  return (
+    <form method="get" action={base} role="search" className="flex w-full max-w-xl gap-2">
+      {Object.entries(p).filter(([k]) => k === "vue" || k === "tri").map(([k, v]) => typeof v === "string" && <input key={k} type="hidden" name={k} value={v} />)}
+      <label htmlFor="recherche-boutique" className="sr-only">Chercher dans la boutique</label>
+      <input
+        id="recherche-boutique"
+        name="q"
+        type="search"
+        list="suggestions-boutique"
+        defaultValue={typeof p.q === "string" ? p.q : ""}
+        placeholder="Nom d'une carte ou d'un produit"
+        className="h-11 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-3 text-ink"
+      />
+      <datalist id="suggestions-boutique">
+        {suggestions.slice(0, 300).map((s) => <option key={s} value={s} />)}
+      </datalist>
+      <button className="inline-flex h-11 items-center gap-2 rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">
+        <Search className="h-4 w-4" aria-hidden="true" /> Chercher
+      </button>
+    </form>
+  );
+}
+
+// ─── En-tête commun ─────────────────────────────────────────────────────────────
+
+export function EnteteBoutique({ titre, intro, fil }: { titre: string; intro?: string; fil: { name: string; href: string }[] }) {
+  return (
+    <>
+      <Breadcrumbs items={fil} />
+      <header className="mt-4 flex flex-wrap items-start justify-between gap-4">
+        <div className="max-w-2xl">
+          <h1 className="text-3xl font-bold text-ink sm:text-4xl" style={{ fontFamily: "var(--font-rubik)" }}>{titre}</h1>
+          {intro && <p className="mt-2 text-ink-secondary">{intro}</p>}
+        </div>
+        <div className="hidden md:block"><LienPanier /></div>
+      </header>
+    </>
+  );
+}
+
+export function MentionAffiliation() {
+  return (
+    <p className="text-sm text-ink-muted">
+      Vendu par UwUTCG. Certains liens sont affiliés : Riftbound France touche une commission, sans surcoût pour toi.
+    </p>
+  );
+}
+
+export function NavRayons({ actif, comptes }: { actif: Rayon | null; comptes: Record<Rayon, number> }) {
+  return (
+    <nav aria-label="Rayons" className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1">
+      {RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0).map((r) => (
+        <Link
+          key={r.cle}
+          href={r.chemin}
+          aria-current={r.cle === actif ? "page" : undefined}
+          className={`flex h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold ${r.cle === actif ? "bg-surface-raised text-ink" : "text-ink-muted hover:text-ink"}`}
+        >
+          <span className="sm:hidden">{r.court}</span><span className="hidden sm:inline">{r.label}</span>
+          <span className="text-xs font-normal tabular-nums text-ink-muted">{comptes[r.cle]}</span>
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export function jsonLdProduits(produits: ProduitVitrine[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    itemListElement: produits.slice(0, 60).map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${SITE}/boutique/${p.slug}`, name: p.titre })),
+  };
+}
+
+// ─── Page de rayon ─────────────────────────────────────────────────────────────
+
+export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
+  const base = RAYONS.find((r) => r.cle === rayon)!.chemin;
+  const vitrine = await chargerVitrine();
+  const tous = vitrine?.produits ?? [];
+  const comptes = { cartes: 0, scelle: 0, precommandes: 0 } as Record<Rayon, number>;
+  for (const pr of tous) comptes[rayonDe(pr)]++;
+  const duRayon = tous.filter((pr) => rayonDe(pr) === rayon);
+  const f = lireFiltres(p);
+  const tri: Tri = (TRIS as readonly string[]).includes(p.tri as string) ? (p.tri as Tri) : rayon === "precommandes" ? "nouveautes" : "nouveautes";
+  let produits = trierProduits(filtrerProduits(duRayon, f), tri, { ventes: (pr) => pr.ventes, numero: (pr) => pr.riftboundId ?? pr.titre });
+  // Les précommandes se lisent dans l'ordre des sorties, la plus proche d'abord.
+  if (rayon === "precommandes" && !p.tri) {
+    produits = [...produits].sort((a, b) => (a.releaseDate?.getTime() ?? Infinity) - (b.releaseDate?.getTime() ?? Infinity));
+  }
+  const vue = p.vue === "liste" && rayon === "cartes" ? "liste" : "grille";
+  const actifs = f.set.length + f.langue.length + f.variante.length + f.etat.length + (f.stock ? 1 : 0) + (f.prixMin != null || f.prixMax != null ? 1 : 0);
+  const titre = RAYONS.find((r) => r.cle === rayon)!.label;
+  const filtres = <PanneauFiltres base={base} p={p} f={f} produits={duRayon} rayon={rayon} />;
+
+  return (
+    <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 md:pb-16">
+      {produits.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLdProduits(produits)) }} />}
+      <EnteteBoutique
+        titre={titre}
+        intro={rayon === "precommandes" ? "Payées à la commande, expédiées dès que le stock arrive. Les dates sont celles annoncées par l'éditeur." : undefined}
+        fil={[{ name: "Boutique", href: "/boutique" }, { name: titre, href: base }]}
+      />
+      <div className="mt-6 space-y-4">
+        <NavRayons actif={rayon} comptes={comptes} />
+        <Recherche base={base} p={p} suggestions={[...new Set(duRayon.map((pr) => pr.titre))]} />
+      </div>
+
+      {!vitrine && <p className="mt-8 text-ink-secondary">La boutique ne répond pas pour le moment. Réessaie dans quelques minutes.</p>}
+
+      {vitrine && (
+        <div className="mt-8 grid gap-8 md:grid-cols-[220px_1fr]">
+          <aside className="hidden md:block" aria-label="Filtres">
+            <div className="sticky top-24">{filtres}</div>
+          </aside>
+
+          <section aria-label="Résultats" className="min-w-0">
+            <div className="sticky top-16 z-20 -mx-4 mb-4 flex items-center justify-between gap-2 bg-canvas px-4 py-2 md:static md:mx-0 md:bg-transparent md:p-0">
+              <FiltresMobile actifs={actifs} resultats={produits.length}>{filtres}</FiltresMobile>
+              <p className="hidden text-sm tabular-nums text-ink-muted md:block">{produits.length} résultat{produits.length > 1 ? "s" : ""}</p>
+              <div className="flex items-center gap-2">
+                {rayon === "cartes" && (
+                  <div className="hidden gap-1 rounded-lg bg-surface p-1 sm:flex" role="group" aria-label="Affichage">
+                    <Link href={urlAvec(base, p, { vue: undefined })} aria-current={vue === "grille" ? "true" : undefined} className={`rounded-md px-2.5 py-1 text-sm ${vue === "grille" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Grille</Link>
+                    <Link href={urlAvec(base, p, { vue: "liste" })} aria-current={vue === "liste" ? "true" : undefined} className={`rounded-md px-2.5 py-1 text-sm ${vue === "liste" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Liste</Link>
+                  </div>
+                )}
+                <BarreTri base={base} p={p} tri={tri} rayon={rayon} />
+              </div>
+            </div>
+            <ChipsActifs base={base} p={p} f={f} />
+
+            {produits.length === 0 ? (
+              <div className="rounded-xl border border-dashed border-hairline-field p-8 text-center">
+                <p className="text-ink">{duRayon.length === 0 ? "Ce rayon est vide pour l'instant." : "Aucun article ne correspond."}</p>
+                {f.q && duRayon.length > 0 && (
+                  <p className="mt-2 text-sm text-ink-secondary">Vérifie l&apos;orthographe, ou cherche un mot plus court.</p>
+                )}
+                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-gold px-4 text-sm font-semibold text-canvas">
+                  Chercher sur CardNexus
+                </a>
+              </div>
+            ) : vue === "liste" ? (
+              <Liste produits={produits} />
+            ) : (
+              <Grille produits={produits} prioritaires={4} />
+            )}
+
+            <div className="mt-10 space-y-2 border-t border-hairline pt-6">
+              <p className="text-sm text-ink-secondary">
+                Pas trouvé ?{" "}
+                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="font-semibold text-arcane underline">Chercher sur CardNexus</a>
+              </p>
+              <MentionAffiliation />
+            </div>
+          </section>
+        </div>
+      )}
+      <BarrePanierMobile />
+    </div>
+  );
+}

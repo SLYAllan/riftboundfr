@@ -21,6 +21,9 @@ export default async function Reglages() {
           showCardmarketItems: r.showCardmarketItems,
           shippingRates: lireTarifs(r.shippingRates).tarifs,
           allowedCountries: r.allowedCountries,
+          freeShippingThreshold: r.freeShippingThreshold,
+          realPhotosThreshold: r.realPhotosThreshold,
+          shippingDelay: r.shippingDelay,
         }}
       />
       <section className="space-y-3">

@@ -11,6 +11,7 @@ import { prisma } from "@/lib/prisma";
 import { legendsWithDecks } from "@/lib/legend-fiche";
 import { slugify } from "@/lib/utils";
 import { avecAnglais } from "@/lib/sitemap";
+import { chargerVitrine } from "@/lib/boutique-vitrine";
 
 // Graphies telles qu'elles arrivent du scrape : ordinaux anglais, y compris quand ils
 // sont fautifs plus loin dans le classement (« 1373th »).
@@ -42,6 +43,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/guides/decks-pas-chers`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/guides/decks-de-depart`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/boutique`, changeFrequency: "daily", priority: 0.7 },
+    { url: `${baseUrl}/boutique/cartes`, changeFrequency: "daily", priority: 0.6 },
+    { url: `${baseUrl}/boutique/scelle`, changeFrequency: "daily", priority: 0.6 },
+    { url: `${baseUrl}/boutique/precommandes`, changeFrequency: "weekly", priority: 0.5 },
+    { url: `${baseUrl}/boutique/etats`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${baseUrl}/cgv`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${baseUrl}/livraison`, changeFrequency: "yearly", priority: 0.2 },
     { url: `${baseUrl}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
@@ -132,7 +137,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
-    return avecAnglais([...staticPages, ...legendPages, ...articlePages, ...tournamentPages, ...cardPages, ...deckPages], baseUrl);
+    const vitrine = await chargerVitrine();
+    const boutiquePages: MetadataRoute.Sitemap = (vitrine?.produits ?? []).map((p) => ({
+      url: `${baseUrl}/boutique/${p.slug}`,
+      changeFrequency: "daily",
+      priority: 0.5,
+    }));
+
+    return avecAnglais([...staticPages, ...legendPages, ...articlePages, ...tournamentPages, ...cardPages, ...deckPages, ...boutiquePages], baseUrl);
   } catch {
     // DB unavailable (e.g. Docker build): emit at least the static + legend pages.
     return avecAnglais([...staticPages, ...legendPages], baseUrl);

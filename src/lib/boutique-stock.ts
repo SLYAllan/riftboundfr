@@ -97,8 +97,9 @@ function cle(a: ArticleFusion) {
  * stock (quantité ajoutée), sinon il devient un article. Un article sans prix
  * reste en brouillon : il paraît dans le filtre « À pricer » de l'admin.
  */
-export async function validerLot(batchId: string): Promise<{ fusionnes: number; crees: number; aPricer: number }> {
+export async function validerLot(batchId: string): Promise<{ fusionnes: number; crees: number; aPricer: number; reapprovisionnes: string[] }> {
   return prisma.$transaction(async (tx) => {
+    const reapprovisionnes: string[] = [];
     const lot = await tx.scanBatch.findUnique({ where: { id: batchId } });
     if (!lot || lot.status !== "OPEN") throw new Error("Lot introuvable ou déjà validé.");
     const brouillons = await tx.shopListing.findMany({ where: { batchId, status: "DRAFT" } });
@@ -126,6 +127,7 @@ export async function validerLot(batchId: string): Promise<{ fusionnes: number; 
           },
         });
         await tx.shopListing.delete({ where: { id: b.id } });
+        reapprovisionnes.push(cible.id);
         fusionnes++;
       } else {
         const statut = b.price != null ? "AVAILABLE" : "DRAFT";
@@ -136,7 +138,7 @@ export async function validerLot(batchId: string): Promise<{ fusionnes: number; 
       }
     }
     await tx.scanBatch.update({ where: { id: batchId }, data: { status: "VALIDATED" } });
-    return { fusionnes, crees, aPricer };
+    return { fusionnes, crees, aPricer, reapprovisionnes };
   });
 }
 

@@ -1391,6 +1391,13 @@ export const EN: Record<string, string> = {
   "Les liens « Acheter » mènent à CardNexus. Un achat passé par ces liens nous verse une commission, sans changer ton prix.":
     "The “Buy” links go to CardNexus. A purchase through these links earns us a commission and does not change your price.",
   "Acheter cette carte": "Buy this card",
+  "Disponible en boutique": "Available in our shop",
+  "Acheter ce deck en boutique": "Buy this deck in our shop",
+  "Voir l'article": "See the item",
+  "Boutique": "Shop",
+  "CGV": "Terms of sale",
+  "Livraison": "Shipping",
+  "Mentions légales": "Legal notice",
   "Acheter ce deck": "Buy this deck",
   "chez CardNexus": "on CardNexus",
   "relevé le": "as of",

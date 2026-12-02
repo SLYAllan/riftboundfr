@@ -1,0 +1,99 @@
+import { describe, it, expect } from "vitest";
+import {
+  grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, type Exemplaire, type ArticlePanier,
+} from "./boutique";
+
+describe("repartirDeck", () => {
+  const offre = (p: object) => ({ id: "o", cardId: "c1", condition: "NM" as const, language: "FR" as const, variant: "NORMAL" as const, price: 100, dispo: 1, maxPerOrder: null, ...p });
+  it("additionne les lignes, prend le moins cher, laisse le reste à CardNexus", () => {
+    const r = repartirDeck(
+      [
+        { cardId: "c1", riftboundId: "ogn-001-298", name: "A", quantity: 2 },
+        { cardId: "c1", riftboundId: "ogn-001-298", name: "A", quantity: 1 },
+        { cardId: "c2", riftboundId: "ogn-002-298", name: "B", quantity: 3 },
+      ],
+      [offre({ id: "cher", price: 500, dispo: 5 }), offre({ id: "pascher", price: 100, dispo: 1 }), offre({ id: "abime", cardId: "c2", condition: "PL", dispo: 9 })],
+      "NM",
+    );
+    expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["pascher", 1], ["cher", 2]]);
+    expect(r.manquantes).toEqual([{ cardId: "c2", riftboundId: "ogn-002-298", name: "B", quantity: 3 }]);
+  });
+  it("état minimum", () => {
+    expect(etatAuMoins("MT", "NM")).toBe(true);
+    expect(etatAuMoins("EX", "NM")).toBe(false);
+    expect(etatAuMoins(null, "PL")).toBe(false);
+  });
+});
+
+const ex = (p: Partial<Exemplaire>): Exemplaire => ({
+  id: "e", language: "FR", condition: "NM", variant: "NORMAL", price: 100, dispo: 1,
+  action: { genre: "panier" }, isPreorder: false, createdAt: 1, ...p,
+});
+const produits = grouperProduits([
+  { cardId: "c1", type: "SINGLE", titre: "Jinx, Rebel", setCode: "OGN", exemplaire: ex({ id: "a", price: 300 }) },
+  { cardId: "c1", type: "SINGLE", titre: "Jinx, Rebel", setCode: "OGN", exemplaire: ex({ id: "b", language: "EN", price: 200, createdAt: 5 }) },
+  { cardId: "c2", type: "SINGLE", titre: "Kai'Sa, Survivor", setCode: "VEN", exemplaire: ex({ id: "c", variant: "FOIL", price: 900 }) },
+  { cardId: null, type: "SEALED", titre: "Display", setCode: "VEN", exemplaire: ex({ id: "d", price: 12000, dispo: 0, action: { genre: "epuise" } }) },
+]);
+
+describe("vitrine", () => {
+  it("une tuile par carte, les exemplaires regroupés", () => {
+    expect(produits.map((p) => [p.cle, p.exemplaires.length])).toEqual([["c1", 2], ["c2", 1], ["d", 1]]);
+    expect(prixMin(produits[0])).toBe(200);
+    expect(stockProduit(produits[0])).toBe(2);
+    expect(stockProduit(produits[2])).toBe(0);
+  });
+
+  it("filtre par exemplaire : le « dès » suit la langue choisie", () => {
+    const r = filtrerProduits(produits, lireFiltres({ langue: "FR" }));
+    expect(r.map((p) => p.cle)).toEqual(["c1", "c2", "d"]);
+    expect(prixMin(r[0])).toBe(300);
+    expect(filtrerProduits(produits, lireFiltres({ stock: "1" })).map((p) => p.cle)).toEqual(["c1", "c2"]);
+    expect(filtrerProduits(produits, lireFiltres({ set: "ogn,ven", prixMax: "5" })).map((p) => p.cle)).toEqual(["c1"]);
+  });
+
+  it("compte une facette sans s'appliquer à elle-même", () => {
+    const f = lireFiltres({ langue: "EN" });
+    expect(Object.fromEntries(compterFacette(produits, f, "langue"))).toEqual({ FR: 3, EN: 1 });
+    expect(Object.fromEntries(compterFacette(produits, f, "set"))).toEqual({ OGN: 1 });
+  });
+
+  it("ignore les valeurs inconnues de l'adresse", () => {
+    expect(lireFiltres({ langue: "FR,XX", variante: "HOLO", set: "<script>" })).toMatchObject({ langue: ["FR"], variante: [], set: [] });
+  });
+
+  it("trie par prix, nouveautés et numéro", () => {
+    expect(trierProduits(produits, "prix").map((p) => p.cle)).toEqual(["c1", "c2", "d"]);
+    expect(trierProduits(produits, "nouveautes")[0].cle).toBe("c1");
+    expect(trierProduits(produits, "numero", { numero: (p) => (p.cle === "c2" ? "9" : "10") })[0].cle).toBe("c2");
+  });
+
+  it("recherche tolérante aux fautes", () => {
+    expect(correspond("Jinx, Rebel", "jimx")).toBe(true);
+    expect(correspond("Kai'Sa, Survivor", "kaisa")).toBe(true);
+    expect(correspond("Kai'Sa, Survivor", "survivr")).toBe(true);
+    expect(correspond("Jinx, Rebel", "ahri")).toBe(false);
+    expect(correspond("Shen, Scourge of Shadows", "shen")).toBe(true);
+  });
+
+  it("slug et clé", () => {
+    const s = slugProduit("Kai'Sa, Survivor", "69bc5becd308c64675ca898d");
+    expect(s).toBe("kai-sa-survivor--69bc5becd308c64675ca898d");
+    expect(cleDuSlug(s)).toBe("69bc5becd308c64675ca898d");
+    expect(cleDuSlug("rien")).toBeNull();
+  });
+
+  it("livraison offerte au-delà du seuil, limite par commande", () => {
+    const t = [{ id: "l", label: "Lettre", amount: 250, pour: "SINGLE" as const }];
+    expect(tarifsPourPanier(t, ["SINGLE"], 5000, 4000)[0]).toMatchObject({ amount: 0, label: "Lettre (offerte)" });
+    expect(tarifsPourPanier(t, ["SINGLE"], 3000, 4000)[0].amount).toBe(250);
+    const a: ArticlePanier = {
+      id: "a", title: "Jinx", type: "SINGLE", channel: "DIRECT", status: "AVAILABLE", price: 500, quantity: 5,
+      reservedQuantity: 0, isPreorder: false, preorderLimit: null, cardnexusUrl: null, cardmarketUrl: null,
+      cardmarketProductId: null, maxPerOrder: 1,
+    };
+    const r = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
+    expect(verifierPanier([{ listingId: "a", quantity: 2 }], [a], r)).toEqual({ ok: false, erreur: "« Jinx » est limité à 1 par commande." });
+  });
+});

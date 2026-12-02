@@ -1,7 +1,8 @@
 export const revalidate = 3600;
 
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/prisma";
+import { prisma, safeQuery } from "@/lib/prisma";
+import { slugProduit } from "@/lib/boutique";
 import { CardImage } from "@/components/card-image";
 import { CarteInclinable } from "@/components/carte-inclinable";
 import { RarityBadge } from "@/components/rarity-badge";
@@ -91,6 +92,13 @@ export default async function CardDetailPage({ params }: PageProps) {
   // l'identifiant d'affiliation. 1 441 cartes sur 1 494 en ont un (2 novembre 2026).
   const prixCarte = chargerPrix()?.cards[card.riftboundId] ?? null;
   const releveLe = chargerPrix()?.fetchedAt ?? null;
+  // La boutique se signale sans son prix : les prix de la boutique ne vivent que dans
+  // la boutique. La fiche boutique redirige vers son adresse exacte si le titre diffère.
+  const enBoutique = await safeQuery(
+    () => prisma.shopListing.findFirst({ where: { cardId: card.id, status: "AVAILABLE", quantity: { gt: 0 }, isPreorder: false }, select: { id: true } }),
+    null,
+    "carte en boutique",
+  );
 
   // JSON-LD d'entité (M14) : rend la fiche carte citable (Google rich results / GEO).
   const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
@@ -182,6 +190,15 @@ export default async function CardDetailPage({ params }: PageProps) {
                 {t("Un achat passé par ce lien nous verse une commission, sans changer ton prix.")}
               </p>
             </div>
+          )}
+          {enBoutique && (
+            <Link
+              href={`/boutique/${slugProduit(card.name, card.id)}`}
+              className="mt-3 flex items-center justify-between gap-3 rounded-card border border-hairline bg-surface p-3 text-sm hover:border-hairline-strong"
+            >
+              <span className="text-ink">{t("Disponible en boutique")}</span>
+              <span className="font-semibold text-arcane">{t("Voir l'article")}</span>
+            </Link>
           )}
           <CardCollectionQuantity cardId={card.id} />
           <div className="mt-6 space-y-4">

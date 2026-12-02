@@ -165,6 +165,7 @@ export interface ArticlePanier extends ArticleVitrine {
   id: string;
   title: string;
   type: TypeArticle;
+  maxPerOrder?: number | null;
 }
 
 export type VerdictPanier =
@@ -196,6 +197,9 @@ export function verifierPanier(
     if (!article) return { ok: false, erreur: "Un article du panier n'existe plus." };
     const action = actionArticle(article, r);
     if (action?.genre !== "panier") return { ok: false, erreur: `« ${article.title} » n'est plus en vente ici.` };
+    if (article.maxPerOrder != null && quantity > article.maxPerOrder) {
+      return { ok: false, erreur: `« ${article.title} » est limité à ${article.maxPerOrder} par commande.` };
+    }
     if (quantity > stockDisponible(article)) {
       return { ok: false, erreur: `Il ne reste que ${stockDisponible(article)} « ${article.title} ».` };
     }
@@ -213,6 +217,256 @@ export function lireLignes(d: unknown): LignePanier[] | null {
   if (!Array.isArray(lignes) || lignes.length > 100) return null;
   if (!lignes.every((l) => typeof l?.listingId === "string" && Number.isInteger(l?.quantity))) return null;
   return lignes.map((l) => ({ listingId: l.listingId, quantity: l.quantity }));
+}
+
+// ─── Vitrine : produits, filtres, recherche ────────────────────────────────────
+
+/** Un exemplaire en vente : une ligne de ShopListing vue depuis la vitrine. */
+export interface Exemplaire {
+  id: string;
+  language: Langue;
+  condition: Etat | null;
+  variant: Variante;
+  price: number | null;
+  dispo: number;
+  action: ActionArticle;
+  isPreorder: boolean;
+  createdAt: number;
+}
+
+/**
+ * Un produit = une tuile. Les cartes à l'unité se regroupent par carte de la base
+ * (une alt-art est une autre carte, donc une autre tuile) ; scellé et précommandes
+ * restent un article chacun.
+ */
+export interface Produit<E extends Exemplaire = Exemplaire> {
+  cle: string;
+  type: TypeArticle;
+  titre: string;
+  setCode: string | null;
+  exemplaires: E[];
+}
+
+export function grouperProduits<E extends Exemplaire>(
+  entrees: { cardId: string | null; type: TypeArticle; titre: string; setCode: string | null; exemplaire: E }[],
+): Produit<E>[] {
+  const parCle = new Map<string, Produit<E>>();
+  for (const e of entrees) {
+    const cle = e.type === "SINGLE" && e.cardId && !e.exemplaire.isPreorder ? e.cardId : e.exemplaire.id;
+    const p = parCle.get(cle);
+    if (p) p.exemplaires.push(e.exemplaire);
+    else parCle.set(cle, { cle, type: e.type, titre: e.titre, setCode: e.setCode, exemplaires: [e.exemplaire] });
+  }
+  return [...parCle.values()];
+}
+
+const vendable = (e: Exemplaire) => e.action.genre === "panier" || e.action.genre === "cardnexus" || e.action.genre === "cardmarket";
+
+export function prixMin(p: Produit): number | null {
+  const prix = p.exemplaires.filter(vendable).map((e) => e.price).filter((x): x is number => x != null);
+  const tous = prix.length ? prix : p.exemplaires.map((e) => e.price).filter((x): x is number => x != null);
+  return tous.length ? Math.min(...tous) : null;
+}
+
+/** Le stock vendable d'une tuile ; Infinity pour une précommande sans limite. */
+export function stockProduit(p: Produit): number {
+  return p.exemplaires.filter(vendable).reduce((s, e) => s + e.dispo, 0);
+}
+
+export function plusRecent(p: Produit): number {
+  return Math.max(...p.exemplaires.map((e) => e.createdAt));
+}
+
+export interface Filtres {
+  set: string[];
+  langue: Langue[];
+  variante: Variante[];
+  etat: Etat[];
+  prixMin: number | null;
+  prixMax: number | null;
+  stock: boolean;
+  q: string;
+}
+
+const liste = (v: string | string[] | undefined) =>
+  (Array.isArray(v) ? v.join(",") : v ?? "").split(",").map((x) => x.trim()).filter(Boolean);
+
+/** Les filtres lus dans l'adresse ; une valeur inconnue est ignorée, pas acceptée. */
+export function lireFiltres(p: Record<string, string | string[] | undefined>): Filtres {
+  const euros = (v: string | string[] | undefined) => {
+    const c = typeof v === "string" && v ? lireEuros(v) : null;
+    return c;
+  };
+  return {
+    set: liste(p.set).map((s) => s.toUpperCase()).filter((s) => /^[A-Z0-9]{2,5}$/.test(s)),
+    langue: liste(p.langue).filter((x): x is Langue => (LANGUES as readonly string[]).includes(x)),
+    variante: liste(p.variante).filter((x): x is Variante => (VARIANTES as readonly string[]).includes(x)),
+    etat: liste(p.etat).filter((x): x is Etat => (ETATS as readonly string[]).includes(x)),
+    prixMin: euros(p.prixMin),
+    prixMax: euros(p.prixMax),
+    stock: p.stock === "1",
+    q: typeof p.q === "string" ? p.q.trim().slice(0, 80) : "",
+  };
+}
+
+export type Facette = "set" | "langue" | "variante" | "etat";
+
+function exemplaireRetenu(e: Exemplaire, f: Filtres, sauf?: Facette): boolean {
+  if (sauf !== "langue" && f.langue.length && !f.langue.includes(e.language)) return false;
+  if (sauf !== "variante" && f.variante.length && !f.variante.includes(e.variant)) return false;
+  if (sauf !== "etat" && f.etat.length && (!e.condition || !f.etat.includes(e.condition))) return false;
+  if (f.stock && !(vendable(e) && e.dispo > 0)) return false;
+  if (f.prixMin != null && (e.price == null || e.price < f.prixMin)) return false;
+  if (f.prixMax != null && (e.price == null || e.price > f.prixMax)) return false;
+  return true;
+}
+
+/**
+ * Les tuiles qui passent les filtres, réduites à leurs exemplaires retenus : le
+ * « dès X € » d'une tuile filtrée sur le français est le prix du français.
+ */
+export function filtrerProduits<P extends Produit>(produits: P[], f: Filtres, sauf?: Facette): P[] {
+  const sortie: P[] = [];
+  for (const p of produits) {
+    if (sauf !== "set" && f.set.length && (!p.setCode || !f.set.includes(p.setCode))) continue;
+    if (f.q && !correspond(p.titre, f.q)) continue;
+    const ex = p.exemplaires.filter((e) => exemplaireRetenu(e, f, sauf));
+    if (ex.length) sortie.push({ ...p, exemplaires: ex });
+  }
+  return sortie;
+}
+
+/** Combien de tuiles chaque valeur d'une facette donnerait, les autres filtres appliqués. */
+export function compterFacette(produits: Produit[], f: Filtres, facette: Facette): Map<string, number> {
+  const n = new Map<string, number>();
+  for (const p of filtrerProduits(produits, f, facette)) {
+    const valeurs = new Set<string>(
+      facette === "set"
+        ? [p.setCode ?? ""]
+        : p.exemplaires.map((e) => (facette === "langue" ? e.language : facette === "variante" ? e.variant : e.condition ?? "")),
+    );
+    for (const v of valeurs) if (v) n.set(v, (n.get(v) ?? 0) + 1);
+  }
+  return n;
+}
+
+export const TRIS = ["nouveautes", "prix", "prix-desc", "ventes", "numero"] as const;
+export type Tri = (typeof TRIS)[number];
+
+export function trierProduits<P extends Produit>(
+  produits: P[],
+  tri: Tri,
+  infos: { ventes?: (p: P) => number; numero?: (p: P) => string } = {},
+): P[] {
+  const copie = [...produits];
+  const prix = (p: P) => prixMin(p) ?? Number.POSITIVE_INFINITY;
+  switch (tri) {
+    case "prix": return copie.sort((a, b) => prix(a) - prix(b));
+    case "prix-desc": return copie.sort((a, b) => (prixMin(b) ?? -1) - (prixMin(a) ?? -1));
+    case "ventes": return copie.sort((a, b) => (infos.ventes?.(b) ?? 0) - (infos.ventes?.(a) ?? 0) || plusRecent(b) - plusRecent(a));
+    case "numero": {
+      const n = (p: P) => infos.numero?.(p) ?? "";
+      return copie.sort((a, b) => n(a).localeCompare(n(b), "fr", { numeric: true }));
+    }
+    default: return copie.sort((a, b) => plusRecent(b) - plusRecent(a));
+  }
+}
+
+const normaliser = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+
+/** Distance d'édition (Levenshtein), bornée : au-delà de `max`, la valeur exacte n'importe pas. */
+export function distance(a: string, b: string, max = 3): number {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let prec = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const cour = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    prec = cour;
+  }
+  return prec[b.length];
+}
+
+/**
+ * La recherche accepte une faute de frappe par mot de quatre lettres ou plus,
+ * deux à partir de huit : « jimx » trouve Jinx, « kaisa » trouve Kai'Sa.
+ */
+export function correspond(titre: string, requete: string): boolean {
+  const t = normaliser(titre);
+  const q = normaliser(requete);
+  if (!q) return true;
+  if (t.includes(q) || t.replace(/ /g, "").includes(q.replace(/ /g, ""))) return true;
+  const mots = t.split(" ");
+  return q.split(" ").every((m) => {
+    if (mots.some((w) => w.startsWith(m))) return true;
+    const tolere = m.length >= 8 ? 2 : m.length >= 4 ? 1 : 0;
+    return tolere > 0 && mots.some((w) => distance(w, m, tolere) <= tolere || distance(w.slice(0, m.length), m, tolere) <= tolere);
+  });
+}
+
+/** L'adresse d'une fiche : un nom lisible, puis la clé après « -- ». */
+export function slugProduit(titre: string, cle: string): string {
+  const nom = titre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+  return `${nom || "article"}--${cle}`;
+}
+
+export function cleDuSlug(slug: string): string | null {
+  const i = slug.lastIndexOf("--");
+  const cle = i >= 0 ? slug.slice(i + 2) : "";
+  return /^[a-z0-9]{8,40}$/i.test(cle) ? cle : null;
+}
+
+// ─── Acheter un deck ───────────────────────────────────────────────────────────
+
+/** Du meilleur au moins bon : « état minimum NM » accepte MT et NM. */
+export function etatAuMoins(e: Etat | null, minimum: Etat): boolean {
+  return e != null && ETATS.indexOf(e) <= ETATS.indexOf(minimum);
+}
+
+export interface CarteDeck {
+  cardId: string;
+  riftboundId: string;
+  name: string;
+  quantity: number;
+}
+
+export interface OffreDeck {
+  id: string;
+  cardId: string;
+  condition: Etat | null;
+  language: Langue;
+  variant: Variante;
+  price: number;
+  dispo: number;
+  maxPerOrder: number | null;
+}
+
+/**
+ * Ce que la boutique couvre d'un deck, le moins cher d'abord, et ce qui reste à
+ * acheter ailleurs. Les lignes d'une même carte sont additionnées avant tout.
+ */
+export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: Etat) {
+  const besoin = new Map<string, CarteDeck>();
+  for (const c of cartes) {
+    const deja = besoin.get(c.cardId);
+    besoin.set(c.cardId, deja ? { ...deja, quantity: deja.quantity + c.quantity } : { ...c });
+  }
+  const enStock: { carte: CarteDeck; offre: OffreDeck; quantite: number }[] = [];
+  const manquantes: CarteDeck[] = [];
+  for (const c of besoin.values()) {
+    let reste = c.quantity;
+    const possibles = offres
+      .filter((o) => o.cardId === c.cardId && o.dispo > 0 && etatAuMoins(o.condition, etatMin))
+      .sort((a, b) => a.price - b.price);
+    for (const o of possibles) {
+      if (reste === 0) break;
+      const q = Math.min(reste, o.dispo, o.maxPerOrder ?? Infinity);
+      if (q > 0) { enStock.push({ carte: c, offre: o, quantite: q }); reste -= q; }
+    }
+    if (reste > 0) manquantes.push({ ...c, quantity: reste });
+  }
+  return { enStock, manquantes };
 }
 
 // ─── Livraison ─────────────────────────────────────────────────────────────────
@@ -243,10 +497,21 @@ export function lireTarifs(json: unknown): { tarifs: TarifLivraison[]; rejets: n
   return { tarifs, rejets };
 }
 
-/** Un panier qui contient du scellé prend les tarifs du scellé : une lettre suivie n'y suffit pas. */
-export function tarifsPourPanier(tarifs: TarifLivraison[], types: TypeArticle[]): TarifLivraison[] {
+/**
+ * Un panier qui contient du scellé prend les tarifs du scellé : une lettre suivie
+ * n'y suffit pas. Au-delà du seuil de livraison offerte, chaque mode devient gratuit.
+ */
+export function tarifsPourPanier(
+  tarifs: TarifLivraison[],
+  types: TypeArticle[],
+  sousTotal = 0,
+  seuilGratuit: number | null = null,
+): TarifLivraison[] {
   const genre = types.includes("SEALED") ? "SEALED" : "SINGLE";
-  return tarifs.filter((t) => t.pour === genre || t.pour === "ALL");
+  const gratuit = seuilGratuit != null && sousTotal >= seuilGratuit;
+  return tarifs
+    .filter((t) => t.pour === genre || t.pour === "ALL")
+    .map((t) => (gratuit ? { ...t, amount: 0, label: `${t.label} (offerte)` } : t));
 }
 
 // ─── Factures ──────────────────────────────────────────────────────────────────
@@ -421,6 +686,9 @@ export interface ArticleSaisi {
   preorderLimit: number | null;
   status: Statut;
   notes: string | null;
+  realPhotos: string[];
+  maxPerOrder: number | null;
+  description: string | null;
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -455,6 +723,9 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       preorderLimit: entierOuNull(d.preorderLimit),
       status: choix(d.status ?? "DRAFT", STATUTS, "Statut"),
       notes: texteOuNull(d.notes),
+      realPhotos: Array.isArray(d.realPhotos) ? d.realPhotos.filter((x): x is string => typeof x === "string" && x.length > 0) : [],
+      maxPerOrder: entierOuNull(d.maxPerOrder),
+      description: texteOuNull(d.description),
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };
     if (a.price != null && (!Number.isInteger(a.price) || a.price < 0)) return { ok: false, erreur: "Prix invalide." };
@@ -469,13 +740,23 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
     for (const [nom, url] of [["CardNexus", a.cardnexusUrl], ["Cardmarket", a.cardmarketUrl]] as const) {
       if (url && !/^https:\/\//.test(url)) return { ok: false, erreur: `Le lien ${nom} doit commencer par https://.` };
     }
-    if (a.images.some((u) => !/^(https:\/\/|\/api\/boutique\/images\/)/.test(u))) return { ok: false, erreur: "Image invalide." };
+    if ([...a.images, ...a.realPhotos].some((u) => !/^(https:\/\/|\/api\/boutique\/images\/)/.test(u))) return { ok: false, erreur: "Image invalide." };
+    if (a.maxPerOrder != null && (!Number.isInteger(a.maxPerOrder) || a.maxPerOrder < 1)) return { ok: false, erreur: "Limite par commande invalide." };
     if (a.isPreorder && a.channel !== "DIRECT") return { ok: false, erreur: "Une précommande se vend toujours en direct." };
     if (a.status === "AVAILABLE" && a.price == null) return { ok: false, erreur: "Un article en vente doit avoir un prix." };
     return { ok: true, article: a };
   } catch (e) {
     return { ok: false, erreur: e instanceof Error ? e.message : "Article invalide." };
   }
+}
+
+/**
+ * Une carte chère ne se met en vente qu'avec ses photos réelles, recto et verso :
+ * l'acheteur doit voir l'exemplaire, pas l'illustration officielle.
+ */
+export function photosManquantes(a: Pick<ArticleSaisi, "type" | "status" | "price" | "realPhotos">, seuil: number): string | null {
+  if (a.type !== "SINGLE" || a.status !== "AVAILABLE" || a.price == null || a.price <= seuil) return null;
+  return a.realPhotos.length >= 2 ? null : `Au-delà de ${formatEuros(seuil)}, ajoute deux photos réelles (recto et verso) avant la mise en vente.`;
 }
 
 /** Une ligne d'inventaire importée : les en-têtes sont reconnus sans casse ni accents. */

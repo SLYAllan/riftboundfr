@@ -470,6 +470,13 @@ model ShopListing {
   quantity            Int               @default(0)
   reservedQuantity    Int               @default(0)
   images              String[]
+  // Photos de l'exemplaire lui-même, recto et verso : exigées au-delà de
+  // ShopSettings.realPhotosThreshold.
+  realPhotos          String[]
+  maxPerOrder         Int?
+  // Texte libre de la fiche (contenu d'un scellé, taux de tirage) : écrit par Allan,
+  // jamais déduit.
+  description         String?
   channel             ShopChannel       @default(DIRECT)
   cardnexusUrl        String?
   cardmarketUrl       String?
@@ -489,6 +496,7 @@ model ShopListing {
 
   orderItems    OrderItem[]
   externalSales ExternalSale[]
+  stockAlerts   StockAlert[]
 
   @@index([type, status])
   @@index([channel])
@@ -564,6 +572,22 @@ model ShopSettings {
   shippingRates       Json     @default("[]")
   allowedCountries    String[] @default(["FR"])
   invoiceCounter      Int      @default(0)
+  freeShippingThreshold Int?
+  realPhotosThreshold   Int    @default(5000)
+  // « sous 48 h ouvrées » : affiché sur les fiches tel qu'Allan l'écrit, caché s'il est vide.
+  shippingDelay         String?
+}
+
+// « Me prévenir du retour » : un mail part quand l'article repasse en stock.
+model StockAlert {
+  id         String      @id @default(cuid())
+  listingId  String
+  listing    ShopListing @relation(fields: [listingId], references: [id], onDelete: Cascade)
+  email      String
+  createdAt  DateTime    @default(now())
+  notifiedAt DateTime?
+
+  @@unique([listingId, email])
 }
 
 enum ApiTokenScope {

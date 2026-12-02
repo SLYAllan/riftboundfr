@@ -320,6 +320,9 @@ export default async function DeckDetailPage({ params }: PageProps) {
         <aside aria-label={t("Résumé du deck")}>
           <div className="grid gap-4 lg:sticky lg:top-22">
             <EncartAchat total={prix.total} lien={lienAchat} />
+            <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
+              {t("Acheter ce deck en boutique")}
+            </Link>
             <DeckStatsPanel cards={decklistCards} />
           </div>
         </aside>

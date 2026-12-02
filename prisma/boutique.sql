@@ -42,6 +42,9 @@ CREATE TABLE "ShopListing" (
     "quantity" INTEGER NOT NULL DEFAULT 0,
     "reservedQuantity" INTEGER NOT NULL DEFAULT 0,
     "images" TEXT[],
+    "realPhotos" TEXT[],
+    "maxPerOrder" INTEGER,
+    "description" TEXT,
     "channel" "ShopChannel" NOT NULL DEFAULT 'DIRECT',
     "cardnexusUrl" TEXT,
     "cardmarketUrl" TEXT,
@@ -106,8 +109,22 @@ CREATE TABLE "ShopSettings" (
     "shippingRates" JSONB NOT NULL DEFAULT '[]',
     "allowedCountries" TEXT[] DEFAULT ARRAY['FR']::TEXT[],
     "invoiceCounter" INTEGER NOT NULL DEFAULT 0,
+    "freeShippingThreshold" INTEGER,
+    "realPhotosThreshold" INTEGER NOT NULL DEFAULT 5000,
+    "shippingDelay" TEXT,
 
     CONSTRAINT "ShopSettings_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "StockAlert" (
+    "id" TEXT NOT NULL,
+    "listingId" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "notifiedAt" TIMESTAMP(3),
+
+    CONSTRAINT "StockAlert_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateTable
@@ -197,6 +214,9 @@ CREATE INDEX "OrderItem_orderId_idx" ON "OrderItem"("orderId");
 CREATE INDEX "OrderItem_listingId_idx" ON "OrderItem"("listingId");
 
 -- CreateIndex
+CREATE UNIQUE INDEX "StockAlert_listingId_email_key" ON "StockAlert"("listingId", "email");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "ApiToken_tokenHash_key" ON "ApiToken"("tokenHash");
 
 -- AddForeignKey
@@ -210,6 +230,9 @@ ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_orderId_fkey" FOREIGN KEY ("or
 
 -- AddForeignKey
 ALTER TABLE "OrderItem" ADD CONSTRAINT "OrderItem_listingId_fkey" FOREIGN KEY ("listingId") REFERENCES "ShopListing"("id") ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "StockAlert" ADD CONSTRAINT "StockAlert_listingId_fkey" FOREIGN KEY ("listingId") REFERENCES "ShopListing"("id") ON DELETE CASCADE ON UPDATE CASCADE;
 
 -- AddForeignKey
 ALTER TABLE "ExternalSale" ADD CONSTRAINT "ExternalSale_listingId_fkey" FOREIGN KEY ("listingId") REFERENCES "ShopListing"("id") ON DELETE CASCADE ON UPDATE CASCADE;

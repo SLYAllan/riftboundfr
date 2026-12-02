@@ -60,8 +60,27 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
           )}
         </>
       )}
-      <p className="mt-8">
-        <Link href="/boutique" className="text-arcane underline">Retour à la boutique</Link>
+      {commande && (
+        <section className="mt-10" aria-labelledby="ensuite">
+          <h2 id="ensuite" className="titre-bloc text-lg font-semibold text-ink">Et maintenant</h2>
+          <ol className="mt-3 space-y-2 text-ink-secondary">
+            {commande.type === "PREORDER" ? (
+              <>
+                <li>Je t&apos;écris dès que le stock arrive.</li>
+                <li>Si la date de sortie change, tu es prévenu et tu peux annuler pour être remboursé.</li>
+                <li>Le numéro de suivi part par mail à l&apos;expédition.</li>
+              </>
+            ) : (
+              <>
+                <li>Je prépare ta commande et je vérifie chaque carte.</li>
+                <li>Le numéro de suivi part par mail à l&apos;expédition.</li>
+              </>
+            )}
+          </ol>
+        </section>
+      )}
+      <p className="mt-8 flex flex-wrap gap-3">
+        <Link href="/boutique" className="inline-flex h-11 items-center rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">Voir les nouveautés</Link>
       </p>
     </div>
   );

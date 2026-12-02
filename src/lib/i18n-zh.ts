@@ -222,6 +222,7 @@ export const ZH: Record<string, string> = {
   "Tournois": "賽事",
   "Articles": "文章",
   "Overlay": "Overlay",
+  "Boutique": "商店",
   "Cartes": "卡牌",
   "Deckbuilder": "牌組編輯器",
   "Ma collection": "我的收藏",

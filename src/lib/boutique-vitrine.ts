@@ -1,0 +1,115 @@
+import { cache } from "react";
+import { prisma, safeQuery } from "@/lib/prisma";
+import { lienArticleBoutique } from "@/lib/cardnexus";
+import { reglages, versArticle } from "@/lib/boutique-serveur";
+import {
+  actionArticle, grouperProduits, slugProduit, stockDisponible,
+  type Exemplaire, type Produit, type ReglagesVitrine,
+} from "@/lib/boutique";
+
+/**
+ * La vitrine chargée une fois par requête (le `cache` de React : le hub, un rayon
+ * et une fiche la lisent sans relancer la base). Le stock reste petit (quelques
+ * milliers d'articles au plus) : tout se trie et se filtre en mémoire.
+ * ponytail: tout en mémoire ; passer aux requêtes paginées au-delà de ~5 000 articles.
+ */
+
+export interface ExemplaireVitrine extends Exemplaire {
+  title: string;
+  lien: string | null;
+  releaseDate: Date | null;
+  preorderLimit: number | null;
+  maxPerOrder: number | null;
+  images: string[];
+  realPhotos: string[];
+  description: string | null;
+}
+
+export interface ProduitVitrine extends Produit<ExemplaireVitrine> {
+  slug: string;
+  image: string | null;
+  cardId: string | null;
+  riftboundId: string | null;
+  numero: string | null;
+  rarity: string | null;
+  isPreorder: boolean;
+  releaseDate: Date | null;
+  ventes: number;
+  premium: boolean;
+}
+
+export type Rayon = "cartes" | "scelle" | "precommandes";
+
+export function rayonDe(p: ProduitVitrine): Rayon {
+  return p.isPreorder ? "precommandes" : p.type === "SEALED" ? "scelle" : "cartes";
+}
+
+export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrine & Awaited<ReturnType<typeof reglages>>; produits: ProduitVitrine[] } | null> => {
+  const r = await safeQuery(() => reglages(), null, "réglages boutique");
+  if (!r) return null;
+  const [articles, ventes] = await Promise.all([
+    safeQuery(
+      () => prisma.shopListing.findMany({
+        where: { status: { in: ["AVAILABLE", "SOLD_OUT"] } },
+        include: { card: { select: { id: true, riftboundId: true, rarity: true, imageUrl: true, alternateArt: true, overnumbered: true, signature: true } } },
+        orderBy: { createdAt: "desc" },
+        take: 5000,
+      }),
+      null,
+      "articles boutique",
+    ),
+    safeQuery(
+      () => prisma.orderItem.groupBy({
+        by: ["listingId"],
+        where: { order: { status: { in: ["PAID", "PREORDER_PAID", "READY_TO_SHIP", "SHIPPED"] } } },
+        _sum: { quantity: true },
+      }),
+      [],
+      "ventes boutique",
+    ),
+  ]);
+  if (!articles) return null;
+  const vendus = new Map(ventes.map((v) => [v.listingId, v._sum.quantity ?? 0]));
+  const cartes = new Map(articles.filter((a) => a.card).map((a) => [a.card!.id, a.card!]));
+
+  const entrees = [];
+  for (const a of articles) {
+    const action = actionArticle(versArticle(a), r);
+    if (!action) continue;
+    entrees.push({
+      cardId: a.cardId,
+      type: a.type,
+      titre: a.title,
+      setCode: a.setCode,
+      exemplaire: {
+        id: a.id, title: a.title, language: a.language, condition: a.condition, variant: a.variant, price: a.price,
+        dispo: stockDisponible(a), action, isPreorder: a.isPreorder, createdAt: a.createdAt.getTime(),
+        lien: action.genre === "cardnexus" ? lienArticleBoutique(a) : action.genre === "cardmarket" ? action.url : null,
+        releaseDate: a.releaseDate, preorderLimit: a.preorderLimit, maxPerOrder: a.maxPerOrder,
+        images: a.images, realPhotos: a.realPhotos, description: a.description,
+      } satisfies ExemplaireVitrine,
+    });
+  }
+
+  const produits: ProduitVitrine[] = grouperProduits(entrees).map((p) => {
+    const carte = p.type === "SINGLE" && p.cle !== p.exemplaires[0].id ? cartes.get(p.cle) ?? null : null;
+    const premier = p.exemplaires[0];
+    return {
+      ...p,
+      slug: slugProduit(p.titre, p.cle),
+      image: carte?.imageUrl ?? p.exemplaires.find((e) => e.images[0])?.images[0] ?? null,
+      cardId: carte?.id ?? null,
+      riftboundId: carte?.riftboundId ?? null,
+      // « ogn-164a-298 » → « 164a/298 », comme imprimé sur la carte.
+      numero: carte ? carte.riftboundId.split("-").slice(1).map((x) => x.replace(/^0+(?=\d)/, "")).join("/") : null,
+      rarity: carte?.rarity ?? null,
+      isPreorder: premier.isPreorder,
+      releaseDate: premier.releaseDate,
+      ventes: p.exemplaires.reduce((s, e) => s + (vendus.get(e.id) ?? 0), 0),
+      premium:
+        !!(carte?.alternateArt || carte?.overnumbered || carte?.signature) ||
+        p.exemplaires.some((e) => e.variant === "ALT_ART" || e.variant === "OVERNUMBERED" || e.variant === "SIGNED"),
+    };
+  });
+  return { reglages: r, produits };
+});

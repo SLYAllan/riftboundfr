@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { consignesChangementCanal, validerArticle } from "@/lib/boutique";
-import { changerDateSortie } from "@/lib/boutique-serveur";
+import { consignesChangementCanal, photosManquantes, validerArticle } from "@/lib/boutique";
+import { changerDateSortie, prevenirRetour, reglages } from "@/lib/boutique-serveur";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -18,6 +18,8 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
   const v = validerArticle({ ...avant, ...d });
   if (!v.ok) return NextResponse.json({ error: v.erreur }, { status: 400 });
   const a = v.article;
+  const manque = photosManquantes(a, (await reglages()).realPhotosThreshold);
+  if (manque) return NextResponse.json({ error: manque }, { status: 400 });
   if (a.quantity < avant.reservedQuantity) {
     return NextResponse.json({ error: `${avant.reservedQuantity} exemplaire(s) sont réservés par un paiement en cours.` }, { status: 409 });
   }
@@ -32,6 +34,9 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
     data: { ...a, status: epuise ? "SOLD_OUT" : reapprovisionne ? "AVAILABLE" : a.status },
   });
   const prevenus = dateChange ? await changerDateSortie(id, a.releaseDate!) : 0;
+  if (article.quantity > avant.quantity || (article.status === "AVAILABLE" && avant.status !== "AVAILABLE")) {
+    await prevenirRetour([id]);
+  }
   return NextResponse.json({
     article,
     consignes: consignesChangementCanal(avant.channel, a.channel, avant),
