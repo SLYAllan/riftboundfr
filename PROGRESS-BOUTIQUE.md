@@ -41,8 +41,15 @@ la boutique). Lint : 0 erreur.
    vigueur, l'éditeur et le directeur de la publication, la rétractation (exceptions,
    retour, remboursement), les garanties, les données personnelles, le colis perdu.
    Rien de juridique n'a été inventé.
-3. **Un vrai paiement en mode test** : la Stripe CLI n'est pas installée ici et je n'ai
-   pas de clé. Le webhook a été essayé avec des événements signés à la main, pas avec Stripe.
+3. **Un vrai paiement en mode test** : la Stripe CLI est connectée au bac à sable
+   « Riftbound France » (`acct_1Uhuhl…`) depuis le 3 décembre, et `.env.local` porte déjà
+   le secret de `stripe listen`. Il manque la clé `sk_test_…` sur sa ligne vide. Le webhook
+   a été essayé avec des événements signés à la main, pas encore avec Stripe.
+   Le plan de Stripe (`stripe tools plan`) recommande Checkout hébergé et le webhook
+   `checkout.session.completed`, ce que fait déjà la branche. Il conseille aussi Link, les
+   moyens de paiement dynamiques et Adaptive Pricing, qui se règlent dans le tableau de bord.
+   **Stripe Tax n'est pas activé** : en franchise de TVA, voir avec le comptable avant
+   d'ajouter `automatic_tax`.
 4. **Le scan sur téléphone** : la caméra, l'OCR sur une photo réelle et le code-barres
    n'ont pas tourné sur un iPhone ni un Android. Sur les 5 images officielles, la zone
    serrée lit 3 codes sur 5 ; le reste passe par le choix des impressions, l'IA ou le nom.
