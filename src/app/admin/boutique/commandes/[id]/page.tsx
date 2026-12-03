@@ -11,7 +11,7 @@ import { ActionsCommande } from "../../actions";
 export default async function Commande({ params }: { params: Promise<{ id: string }> }) {
   await verifyAdmin();
   const { id } = await params;
-  const c = await prisma.order.findUnique({ where: { id }, include: { items: true } });
+  const c = await prisma.order.findUnique({ where: { id }, include: { items: true, withdrawals: { orderBy: { createdAt: "asc" } } } });
   if (!c) notFound();
   return (
     <div className="space-y-6">
@@ -19,6 +19,14 @@ export default async function Commande({ params }: { params: Promise<{ id: strin
         Commande {c.invoiceNumber ?? c.id.slice(-8)}
       </h1>
       <OngletsBoutique actif="/admin/boutique/commandes" />
+      {c.withdrawals.map((w) => (
+        <div key={w.id} role="alert" className="rounded-xl border-2 border-corail bg-surface p-4 text-sm">
+          <p className="font-semibold text-ink">
+            Rétractation reçue. {w.ackSentAt ? "Accusé de réception envoyé." : `Accusé NON envoyé : envoie ce texte à ${w.email}.`}
+          </p>
+          <p className="mt-2 whitespace-pre-line text-ink-secondary">{w.content}</p>
+        </div>
+      ))}
       <div className="grid gap-6 md:grid-cols-2">
         <div className="space-y-1 text-sm">
           <p className="font-semibold text-ink">{NOM_STATUT_COMMANDE[c.status]}{c.type === "PREORDER" ? " (précommande)" : ""}</p>

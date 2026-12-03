@@ -547,10 +547,27 @@ model Order {
   paidAt                DateTime?
   shippedAt             DateTime?
 
-  items OrderItem[]
+  items       OrderItem[]
+  withdrawals Withdrawal[]
 
   @@index([status])
   @@index([createdAt])
+}
+
+// Une déclaration de rétractation envoyée par la fonction en ligne (art. D. 221-5).
+// Le texte est figé tel que l'acheteur l'a confirmé : c'est la preuve, d'où le
+// Restrict, une commande ne s'efface pas en emportant sa rétractation.
+model Withdrawal {
+  id        String    @id @default(cuid())
+  orderId   String
+  order     Order     @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  email     String
+  content   String
+  createdAt DateTime  @default(now())
+  // Vide : l'accusé de réception n'est pas parti, il reste à envoyer à la main.
+  ackSentAt DateTime?
+
+  @@index([orderId])
 }
 
 model OrderItem {

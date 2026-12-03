@@ -15,6 +15,8 @@ const liens = [
   { href: "/cgv", label: "CGV" },
   { href: "/livraison", label: "Livraison" },
   { href: "/boutique/commande", label: "Suivre une commande" },
+  // Mots imposés par l'art. D. 221-5 : la rétractation en ligne reste visible partout.
+  { href: "/boutique/retractation", label: "Renoncer au contrat ici" },
   { href: "/mentions-legales", label: "Mentions légales" },
 ];
 

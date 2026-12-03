@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { rateLimit } from "@/lib/rate-limit";
-import { etapesCommande, formatEuros, type StatutCommande } from "@/lib/boutique";
-import { cheminSuivi, cleCommandeValide, retrouverCommande } from "@/lib/boutique-serveur";
+import { etapesCommande, formatEuros, retractationPossible, type StatutCommande } from "@/lib/boutique";
+import { cheminRetractation, cheminSuivi, cleCommandeValide } from "@/lib/boutique-serveur";
 import { lignesAdresse } from "@/lib/facture";
 import { vendeur } from "@/lib/vendeur";
-import { Bouton } from "@/components/bouton";
+import { BoutonLien } from "@/components/bouton";
 import { EtapesCommande } from "../etapes-commande";
+import { chercherCommande, FormulaireRetrouver } from "../retrouver-commande";
 
 export const metadata: Metadata = { title: { absolute: "Suivre ma commande - Boutique Riftbound France" }, robots: { index: false } };
 
@@ -25,23 +24,15 @@ const STATUT: Record<StatutCommande, string> = {
 };
 
 const titre = "text-3xl font-bold text-ink";
-const champ = "mt-1 h-11 w-full rounded-lg border border-hairline-field bg-surface px-3 text-ink placeholder:text-ink-muted";
 
 export default async function SuiviCommande({ searchParams }: { searchParams: Promise<Params> }) {
   const { commande: id, cle, numero, email } = await searchParams;
 
   let refus: string | null = null;
   if (numero && email) {
-    // Le numéro de facture se devine (F000001, F000002…) : sans limite, il suffirait
-    // d'essayer des mails à la chaîne.
-    const req = new Request("http://local", { headers: await headers() });
-    if (!rateLimit(req, { bucket: "suivi-commande", limit: 10, windowMs: 10 * 60_000 })) {
-      refus = "Trop d'essais. Réessaie dans quelques minutes.";
-    } else {
-      const trouve = await retrouverCommande(numero, email);
-      if (trouve) redirect(cheminSuivi(trouve));
-      refus = "Aucune commande ne correspond à ce numéro et à ce mail.";
-    }
+    const trouve = await chercherCommande(numero, email);
+    if ("id" in trouve) redirect(cheminSuivi(trouve.id));
+    refus = trouve.refus;
   }
 
   const c =
@@ -56,20 +47,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
             ? "Ce lien n'est pas valable. Retrouve ta commande avec le numéro écrit dans le mail de confirmation."
             : "Le numéro de commande (F000123) est dans le mail de confirmation et sur la facture."}
         </p>
-        <form method="get" className="mt-6 grid max-w-xl gap-4 sm:grid-cols-2">
-          <label className="text-sm font-medium text-ink">
-            Numéro de commande
-            <input name="numero" required defaultValue={numero} placeholder="F000123" autoComplete="off" className={champ} />
-          </label>
-          <label className="text-sm font-medium text-ink">
-            Mail utilisé pour la commande
-            <input name="email" type="email" required defaultValue={email} autoComplete="email" className={champ} />
-          </label>
-          {refus && <p role="alert" className="text-sm text-corail sm:col-span-2">{refus}</p>}
-          <div className="sm:col-span-2">
-            <Bouton type="submit">Retrouver ma commande</Bouton>
-          </div>
-        </form>
+        <FormulaireRetrouver numero={numero} email={email} refus={refus} />
       </div>
     );
   }
@@ -108,6 +86,12 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
                   ? `Tu as été remboursé de ${formatEuros(c.refundedAmount)} sur ton moyen de paiement.`
                   : "Le paiement n'a pas abouti : rien n'a été débité."}
             </p>
+          )}
+
+          {c.invoiceNumber && retractationPossible(c) && (
+            <div className="mt-10">
+              <BoutonLien href={cheminRetractation(c.id)} variante="contour">Renoncer au contrat ici</BoutonLien>
+            </div>
           )}
 
           <section aria-labelledby="contact" className="mt-10 rounded-xl border border-hairline p-5">

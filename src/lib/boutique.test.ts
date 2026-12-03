@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  actionArticle, delaiExpedition, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
+  actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
   prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, type ArticlePanier, type ReglagesVitrine,
@@ -266,5 +266,46 @@ describe("delaiExpedition", () => {
     expect(delaiExpedition(" sous 48 h ")).toBe("sous 48 h");
     expect(delaiExpedition(null)).toBe("sous 5 jours ouvrés");
     expect(delaiExpedition("  ")).toBe("sous 5 jours ouvrés");
+  });
+});
+
+describe("rétractation en ligne", () => {
+  const items = [{ id: "a" }, { id: "b" }];
+
+  it("s'ouvre à toute commande payée qu'on n'a pas fini de rembourser", () => {
+    const c = { total: 1000, refundedAmount: 0 };
+    for (const status of ["PAID", "PREORDER_PAID", "READY_TO_SHIP", "SHIPPED"] as const) {
+      expect(retractationPossible({ ...c, status })).toBe(true);
+    }
+    expect(retractationPossible({ ...c, status: "PENDING" })).toBe(false);
+    expect(retractationPossible({ ...c, status: "CANCELLED" })).toBe(false);
+    expect(retractationPossible({ status: "REFUNDED", total: 1000, refundedAmount: 400 })).toBe(true);
+    expect(retractationPossible({ status: "REFUNDED", total: 1000, refundedAmount: 1000 })).toBe(false);
+  });
+
+  it("tient le nom sur une ligne et ne garde que les articles de la commande", () => {
+    expect(lireRetractation({ nom: "  Ana\n  Test ", email: " a@exemple.test ", articles: ["b", "zzz"] }, items)).toEqual({
+      ok: true,
+      saisie: { nom: "Ana Test", email: "a@exemple.test", articles: ["b"] },
+    });
+  });
+
+  it("refuse un nom vide, un mail faux ou aucun article", () => {
+    const bonne = { nom: "Ana Test", email: "a@exemple.test", articles: ["a"] };
+    for (const faute of [{ nom: " " }, { email: "a@" }, { articles: ["zzz"] }, { articles: "a" }]) {
+      expect(lireRetractation({ ...bonne, ...faute }, items).ok).toBe(false);
+    }
+    expect(lireRetractation(null, items).ok).toBe(false);
+  });
+
+  it("écrit le contenu avec la date et l'heure de Paris", () => {
+    const texte = texteRetractation({
+      numero: "F000002", nom: "Ana Test", email: "a@exemple.test",
+      articles: [{ titleSnapshot: "Display Origins", quantity: 2 }],
+      envoyeeLe: new Date("2026-12-03T23:30:05Z"),
+    });
+    expect(texte).toContain("Commande : F000002");
+    expect(texte).toContain("- 2 x Display Origins");
+    expect(texte).toMatch(/4 décembre 2026.*00:30:05 \(heure de Paris\)/);
   });
 });

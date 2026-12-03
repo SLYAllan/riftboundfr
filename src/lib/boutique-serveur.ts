@@ -4,10 +4,12 @@ import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   verifierPanier, lireTarifs, tarifsPourPanier, numeroFacture, formatEuros, slugProduit,
+  retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
 import { envoyerSansBloquer } from "@/lib/mail";
 import { facturePdf } from "@/lib/facture";
+import { vendeur } from "@/lib/vendeur";
 
 /**
  * Commandes de la boutique : réservation, paiement Stripe, libération,
@@ -334,6 +336,7 @@ async function mailConfirmation(orderId: string): Promise<void> {
       "",
       `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
       `Facture : ${urlSite()}/api/boutique/facture?commande=${c.id}&cle=${cleCommande(c.id)}`,
+      `Renoncer au contrat ici : ${urlSite()}${cheminRetractation(c.id)}`,
       "",
       "UwUTCG",
     ].join("\n"),
@@ -369,6 +372,7 @@ export async function expedier(orderId: string, suivi: string): Promise<boolean>
         "Ta commande vient de partir.",
         suivi ? `Numéro de suivi : ${suivi}` : "",
         `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
+        `Renoncer au contrat ici : ${urlSite()}${cheminRetractation(c.id)}`,
         "",
         recapitulatif(c),
         "",
@@ -540,4 +544,79 @@ export async function annulerParClient(orderId: string, cle: string): Promise<vo
   const c = await prisma.order.findUnique({ where: { id: orderId } });
   if (c?.status !== "PREORDER_PAID") throw new ErreurBoutique("Cette précommande ne peut plus être annulée en ligne.");
   await rembourser(orderId, null, true);
+}
+
+// ─── Rétractation en ligne ─────────────────────────────────────────────────────
+
+export function cheminRetractation(orderId: string): string {
+  return `/boutique/retractation?commande=${orderId}&cle=${cleCommande(orderId)}`;
+}
+
+// Chaque déclaration envoie un mail : sans plafond, un lien suffirait à en envoyer sans fin.
+const DECLARATIONS_MAX = 5;
+
+/**
+ * Enregistre une déclaration de rétractation et envoie son accusé de réception. La
+ * déclaration est écrite AVANT le mail : un envoi raté ne la perd pas, et
+ * `accuseEnvoye` le dit à l'acheteur comme à l'admin. Elle ne rembourse ni n'annule
+ * rien : le remboursement peut attendre le retour des articles, c'est Allan qui le fait.
+ */
+export async function declarerRetractation(
+  orderId: string,
+  cle: string,
+  donnees: unknown,
+): Promise<{ texte: string; email: string; accuseEnvoye: boolean }> {
+  if (!cleCommandeValide(orderId, cle)) throw new ErreurBoutique("Lien invalide.");
+  const c = await prisma.order.findUnique({ where: { id: orderId }, include: { items: true, _count: { select: { withdrawals: true } } } });
+  if (!c?.invoiceNumber || !retractationPossible(c)) throw new ErreurBoutique("Cette commande n'a rien à rétracter.");
+  if (c._count.withdrawals >= DECLARATIONS_MAX) {
+    throw new ErreurBoutique("Plusieurs déclarations sont déjà arrivées pour cette commande. Écris-nous par mail.");
+  }
+  const lecture = lireRetractation(donnees, c.items);
+  if (!lecture.ok) throw new ErreurBoutique(lecture.erreur);
+  const { nom, email, articles } = lecture.saisie;
+
+  const envoyeeLe = new Date();
+  const texte = texteRetractation({
+    numero: c.invoiceNumber, nom, email, envoyeeLe,
+    articles: c.items.filter((i) => articles.includes(i.id)),
+  });
+  const declaration = await prisma.withdrawal.create({ data: { orderId, email, content: texte, createdAt: envoyeeLe } });
+
+  const v = vendeur();
+  const accuseEnvoye = await envoyerSansBloquer({
+    a: email,
+    sujet: `Accusé de réception de ta rétractation (${c.invoiceNumber})`,
+    texte: [
+      "Bonjour,",
+      "",
+      "Ta déclaration de rétractation est arrivée. Voici son contenu :",
+      "",
+      texte,
+      "",
+      `Renvoie les articles au plus tard 14 jours après cette déclaration, ${v.adresse.length ? `à : ${v.adresse.join(", ")}` : "à l'adresse écrite dans les conditions de vente"}.`,
+      "Les frais de retour sont à ta charge. Un produit scellé ouvert ne se reprend pas au prix payé.",
+      `Conditions de vente : ${urlSite()}/cgv`,
+      "",
+      "UwUTCG",
+    ].join("\n"),
+  });
+  if (accuseEnvoye) await prisma.withdrawal.update({ where: { id: declaration.id }, data: { ackSentAt: new Date() } });
+
+  if (v.email) {
+    await envoyerSansBloquer({
+      a: v.email,
+      sujet: `Rétractation reçue : ${c.invoiceNumber}`,
+      texte: [
+        texte,
+        "",
+        c.shippedAt ? "La commande est déjà partie." : "La commande n'est pas partie : ne l'expédie pas sans relire cette déclaration.",
+        accuseEnvoye ? "L'accusé de réception est parti." : `L'ACCUSÉ DE RÉCEPTION N'EST PAS PARTI : envoie ce texte à ${email}.`,
+        `${urlSite()}/admin/boutique/commandes/${c.id}`,
+      ].join("\n"),
+    });
+  } else {
+    console.error(`[boutique] rétractation de ${c.invoiceNumber} : BOUTIQUE_EMAIL absent, vendeur non prévenu.`);
+  }
+  return { texte, email, accuseEnvoye };
 }

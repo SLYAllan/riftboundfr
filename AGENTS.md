@@ -614,6 +614,11 @@ Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui re
   seul le médiateur peut manquer. Le délai d'expédition affiché partout sort de
   `delaiExpedition` (`boutique.ts`). L'encadré des garanties est imposé par la loi
   (annexe à l'art. D. 211-2) : ne pas le réécrire.
+- **Rétractation en ligne : `/boutique/retractation`** (art. L. 221-21 et D. 221-5).
+  Les mots « Renoncer au contrat ici » (pied de page, suivi, mails) et « Confirmer la
+  rétractation » sont imposés. `declarerRetractation` (`boutique-serveur.ts`) écrit la
+  déclaration (table `Withdrawal`) avant d'envoyer l'accusé ; elle ne rembourse rien.
+  Essai en base locale : `scripts/boutique-essai-retractation.mts`.
 - Les tables de la boutique sont hors de `TABLES_ATTENDUES`, comme `Abonnement`.
   `prisma/boutique.sql` ne contient que leurs `CREATE`.
 

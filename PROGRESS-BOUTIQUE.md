@@ -37,10 +37,6 @@ la boutique). Lint : 0 erreur.
 2. **Les pages légales** (`/cgv`, `/livraison`, `/mentions-legales`) sont rédigées le
    3 décembre. Elles lèvent une erreur tant qu'une variable `BOUTIQUE_*` manque, sauf le
    médiateur, qui s'affiche `[À COMPLÉTER]`. Restent, avant d'ouvrir la vente :
-   - **la fonctionnalité de rétractation en ligne** (« renoncer au contrat ici », puis
-     « confirmer la rétractation », accusé de réception daté), obligatoire depuis le
-     19 juin 2026 (ordonnance n° 2026-2 et décret n° 2026-3). Pas construite ; les CGV
-     ne la mentionnent donc pas encore ;
    - adhérer à un médiateur de la consommation et poser `BOUTIQUE_MEDIATEUR` ;
    - régler les deux tarifs « Lettre suivie » et « Colissimo » : les textes n'annoncent
      que ces deux modes, l'admin n'en interdit pas d'autres ;
@@ -50,6 +46,11 @@ la boutique). Lint : 0 erreur.
    - vérifier l'identifiant unique REP des emballages (art. L. 541-10-13 du code de
      l'environnement), à afficher dans les CGV une fois obtenu ;
    - faire relire les trois pages par un juriste.
+   La **rétractation en ligne** (`/boutique/retractation`, obligatoire depuis le 19 juin
+   2026) est construite le 3 décembre, essayée sans navigateur et sans SMTP
+   (`scripts/boutique-essai-retractation.mts`). Restent à voir à l'écran la page et un
+   vrai mail d'accusé. Elle demande la table `Withdrawal` (`prisma/boutique.sql`,
+   rejouable sur ce bloc).
 3. **Paiement de test Stripe : fait le 3 décembre**, bac à sable « Riftbound France »
    (`acct_1Uhuhl…`), `stripe listen` branché sur le webhook local. Un panier de 3 cartes,
    payé par carte 4242 : commande payée, 10,50 € dont 2,50 € de lettre suivie, facture

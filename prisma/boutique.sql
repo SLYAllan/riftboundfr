@@ -240,3 +240,17 @@ ALTER TABLE "ExternalSale" ADD CONSTRAINT "ExternalSale_listingId_fkey" FOREIGN 
 -- Prix automatique depuis CardNexus (3 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "autoPrice" BOOLEAN NOT NULL DEFAULT true;
 ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "pricePending" INTEGER;
+
+-- Declarations de retractation en ligne (3 decembre 2026) : ajout seul, rejouable.
+CREATE TABLE IF NOT EXISTS "Withdrawal" (
+    "id" TEXT NOT NULL,
+    "orderId" TEXT NOT NULL,
+    "email" TEXT NOT NULL,
+    "content" TEXT NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "ackSentAt" TIMESTAMP(3),
+
+    CONSTRAINT "Withdrawal_pkey" PRIMARY KEY ("id"),
+    CONSTRAINT "Withdrawal_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE RESTRICT ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "Withdrawal_orderId_idx" ON "Withdrawal"("orderId");

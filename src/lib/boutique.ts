@@ -607,6 +607,63 @@ export function delaiExpedition(reglage: string | null | undefined): string {
   return reglage?.trim() || "sous 5 jours ouvrés";
 }
 
+// ─── Rétractation en ligne ─────────────────────────────────────────────────────
+
+/** Il faut une commande payée à laquelle il reste quelque chose à rembourser. */
+export function retractationPossible(c: { status: StatutCommande; total: number; refundedAmount: number }): boolean {
+  if (c.status === "PENDING" || c.status === "CANCELLED") return false;
+  return !(c.status === "REFUNDED" && c.refundedAmount >= c.total);
+}
+
+export interface SaisieRetractation {
+  nom: string;
+  email: string;
+  articles: string[];
+}
+
+/**
+ * Ce que l'art. D. 221-5 demande de pouvoir fournir ou confirmer : nom et prénom, le
+ * contrat visé (la commande et ses articles) et l'adresse de l'accusé de réception.
+ * Aucun texte libre sur plusieurs lignes : il repart dans un mail signé de la boutique.
+ */
+export function lireRetractation(
+  d: unknown,
+  items: { id: string }[],
+): { ok: true; saisie: SaisieRetractation } | { ok: false; erreur: string } {
+  const o = (d ?? {}) as Record<string, unknown>;
+  const nom = typeof o.nom === "string" ? o.nom.replace(/\s+/g, " ").trim() : "";
+  if (!nom || nom.length > 100) return { ok: false, erreur: "Écris ton nom et ton prénom (100 caractères au plus)." };
+  const email = typeof o.email === "string" ? o.email.trim() : "";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 200) {
+    return { ok: false, erreur: "Adresse mail invalide pour l'accusé de réception." };
+  }
+  const voulus = Array.isArray(o.articles) ? o.articles : [];
+  const articles = items.map((i) => i.id).filter((id) => voulus.includes(id));
+  if (articles.length === 0) return { ok: false, erreur: "Choisis au moins un article." };
+  return { ok: true, saisie: { nom, email, articles } };
+}
+
+/** Le contenu de la déclaration, avec la date et l'heure de son envoi : l'accusé le reprend tel quel. */
+export function texteRetractation(d: {
+  numero: string;
+  nom: string;
+  email: string;
+  articles: { titleSnapshot: string; quantity: number }[];
+  envoyeeLe: Date;
+}): string {
+  const quand = d.envoyeeLe.toLocaleString("fr-FR", { timeZone: "Europe/Paris", dateStyle: "long", timeStyle: "medium" });
+  return [
+    "Je vous notifie par la présente ma rétractation du contrat de vente portant sur les articles ci-dessous.",
+    "",
+    `Commande : ${d.numero}`,
+    `Nom et prénom : ${d.nom}`,
+    "Articles :",
+    ...d.articles.map((a) => `- ${a.quantity} x ${a.titleSnapshot}`),
+    `Accusé de réception demandé à : ${d.email}`,
+    `Déclaration envoyée le ${quand} (heure de Paris).`,
+  ].join("\n");
+}
+
 // ─── Factures ──────────────────────────────────────────────────────────────────
 
 export function numeroFacture(n: number): string {

@@ -17,7 +17,7 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
     where: filtre ? { status: filtre } : { status: { notIn: ["PENDING", "CANCELLED"] } },
     orderBy: { createdAt: "desc" },
     take: 300,
-    include: { _count: { select: { items: true } } },
+    include: { _count: { select: { items: true, withdrawals: true } } },
   });
 
   return (
@@ -47,7 +47,10 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
                 <td className="px-3 py-2 text-ink">{c.name || c.email || "?"}</td>
                 <td className="px-3 py-2 text-ink-secondary">{c._count.items}{c.type === "PREORDER" ? " (précommande)" : ""}</td>
                 <td className="px-3 py-2 text-right tabular-nums text-ink">{formatEuros(c.total)}</td>
-                <td className="px-3 py-2 text-ink-secondary">{NOM_STATUT_COMMANDE[c.status]}</td>
+                <td className="px-3 py-2 text-ink-secondary">
+                  {NOM_STATUT_COMMANDE[c.status]}
+                  {c._count.withdrawals > 0 && <span className="block font-semibold text-corail">Rétractation reçue</span>}
+                </td>
               </tr>
             ))}
             {commandes.length === 0 && <tr><td colSpan={6} className="px-3 py-8 text-center text-ink-muted">Aucune commande</td></tr>}

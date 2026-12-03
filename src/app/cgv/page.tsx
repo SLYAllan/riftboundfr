@@ -136,8 +136,12 @@ export default async function Cgv() {
       </p>
       <h3 className={h3}>Prévenir le vendeur</h3>
       <p className={p}>
-        Avant la fin de ces 14 jours, envoie une déclaration claire à {mail} ou par courrier à {adresse}. Tu peux utiliser
-        le formulaire en annexe, sans y être obligé. Refuser le colis ou le renvoyer sans un mot ne suffit pas.
+        Avant la fin de ces 14 jours, utilise la fonction{" "}
+        <Link href="/boutique/retractation" className={lien}>Renoncer au contrat ici</Link>, en lien au bas de chaque page,
+        dans tes mails de commande et sur la page de suivi. Tu confirmes ta déclaration, et un accusé de réception avec son
+        contenu, sa date et son heure part à l’adresse mail que tu indiques. Tu peux aussi envoyer une déclaration claire à{" "}
+        {mail} ou par courrier à {adresse}, avec ou sans le formulaire en annexe. Refuser le colis ou le renvoyer sans un mot
+        ne suffit pas.
       </p>
       <h3 className={h3}>Renvoyer les articles</h3>
       <p className={p}>
