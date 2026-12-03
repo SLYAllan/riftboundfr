@@ -6,7 +6,7 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
-import { NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
+import { NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
@@ -223,7 +223,8 @@ export default async function Fiche({ params }: Props) {
 
           <ul className="space-y-1.5 rounded-xl bg-surface p-4 text-sm text-ink-secondary">
             {scelle ? <li>Expédié en colis protégé.</li> : <li>Envoi soigné : sleeve, toploader et enveloppe rigide.</li>}
-            {r.shippingDelay && <li>Expédition {r.shippingDelay}.</li>}
+            <li>Expédition {delaiExpedition(r.shippingDelay)}.</li>
+            {scelle && <li>Un produit scellé ouvert ne se reprend pas au prix payé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></li>}
             {!scelle && <li>État vérifié à la main. <Link href="/boutique/etats" className="text-arcane underline">Guide des états</Link></li>}
             <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
           </ul>

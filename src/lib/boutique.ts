@@ -596,6 +596,17 @@ export function tarifsPourPanier(
     .map((t) => (gratuit ? { ...t, amount: 0, label: `${t.label} (offerte)` } : t));
 }
 
+// ─── Expédition ────────────────────────────────────────────────────────────────
+
+/**
+ * Le délai annoncé, le même sur la fiche, la page livraison et les CGV : celui du
+ * réglage de l'admin, ou 5 jours ouvrés (choix d'Allan, 3 décembre 2026) tant qu'il
+ * est vide. Un contrat de vente doit donner un délai : un vide n'en est pas un.
+ */
+export function delaiExpedition(reglage: string | null | undefined): string {
+  return reglage?.trim() || "sous 5 jours ouvrés";
+}
+
 // ─── Factures ──────────────────────────────────────────────────────────────────
 
 export function numeroFacture(n: number): string {

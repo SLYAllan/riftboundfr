@@ -34,13 +34,22 @@ la boutique). Lint : 0 erreur.
    une vraie page Cardmarket. Une lecture automatique d'une page publique a été essayée le
    3 décembre : Cardmarket répond 403 et un contrôle anti-robot Cloudflare, qu'il ne faut
    pas contourner. À corriger page par page, connecté à ton compte, avant le premier usage.
-2. **Les pages légales** : l'identité du vendeur et le médiateur se remplissent seuls dès
-   que les variables `BOUTIQUE_*` sont posées (`src/lib/vendeur.ts`, la même source que la
-   facture) ; le délai d'expédition vient du réglage de l'admin ; l'hébergeur (Hetzner) et
-   l'emballage sont écrits. Restent à écrire et à faire relire : la date d'entrée en
-   vigueur, l'éditeur et le directeur de la publication, la rétractation (exceptions,
-   retour, remboursement), les garanties, les données personnelles, le colis perdu.
-   Rien de juridique n'a été inventé.
+2. **Les pages légales** (`/cgv`, `/livraison`, `/mentions-legales`) sont rédigées le
+   3 décembre. Elles lèvent une erreur tant qu'une variable `BOUTIQUE_*` manque, sauf le
+   médiateur, qui s'affiche `[À COMPLÉTER]`. Restent, avant d'ouvrir la vente :
+   - **la fonctionnalité de rétractation en ligne** (« renoncer au contrat ici », puis
+     « confirmer la rétractation », accusé de réception daté), obligatoire depuis le
+     19 juin 2026 (ordonnance n° 2026-2 et décret n° 2026-3). Pas construite ; les CGV
+     ne la mentionnent donc pas encore ;
+   - adhérer à un médiateur de la consommation et poser `BOUTIQUE_MEDIATEUR` ;
+   - régler les deux tarifs « Lettre suivie » et « Colissimo » : les textes n'annoncent
+     que ces deux modes, l'admin n'en interdit pas d'autres ;
+   - glisser dans chaque colis un mot qui rappelle le droit d'émettre des réserves
+     (art. L. 216-5) ;
+   - ajouter le numéro RCS à la facture (`src/lib/facture.ts`) ;
+   - vérifier l'identifiant unique REP des emballages (art. L. 541-10-13 du code de
+     l'environnement), à afficher dans les CGV une fois obtenu ;
+   - faire relire les trois pages par un juriste.
 3. **Paiement de test Stripe : fait le 3 décembre**, bac à sable « Riftbound France »
    (`acct_1Uhuhl…`), `stripe listen` branché sur le webhook local. Un panier de 3 cartes,
    payé par carte 4242 : commande payée, 10,50 € dont 2,50 € de lettre suivie, facture
@@ -119,7 +128,8 @@ table `BulkStorageLocation` d'une autre branche, que `db push` voudrait supprime
 | `STRIPE_WEBHOOK_SECRET` | signature du webhook (`whsec_…`) | oui |
 | `NEXT_PUBLIC_SITE_URL` | adresses de retour Stripe, liens des mails (existe déjà) | oui |
 | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM` | mails transactionnels | oui |
-| `BOUTIQUE_VENDEUR`, `BOUTIQUE_SIRET`, `BOUTIQUE_ADRESSE` (lignes séparées par `|`), `BOUTIQUE_EMAIL` | factures, CGV, mentions légales | oui, sinon pas de facture |
+| `BOUTIQUE_VENDEUR` (prénom, nom, « EI »), `BOUTIQUE_SIRET`, `BOUTIQUE_ADRESSE` (lignes séparées par `|`), `BOUTIQUE_EMAIL` | factures, CGV, livraison, mentions légales | oui, sinon pas de facture et pages légales en erreur |
+| `BOUTIQUE_FORME`, `BOUTIQUE_RCS`, `BOUTIQUE_APE`, `BOUTIQUE_TVA`, `BOUTIQUE_TELEPHONE` | CGV, mentions légales | oui, à poser avant le Deploy |
 | `BOUTIQUE_MEDIATEUR` | médiateur de la consommation dans les CGV (nom, site, adresse, séparés par `|`) | oui avant d'ouvrir la vente |
 | `BOUTIQUE_ADMIN_EMAIL` | « M'envoyer le lien de scan » | pour ce bouton |
 | `BOUTIQUE_CRON_TOKEN` | route de libération des réservations | oui |
@@ -162,7 +172,7 @@ est « Standard » reste sans prix automatique (elle apparaît dans « sans prix
 
 Tout est coupé au départ : vente directe et précommandes désactivées, aucun tarif de
 livraison. Dans « Réglages et accès » : tarifs (lettre suivie pour les cartes, colis
-pour le scellé), pays livrés, seuil de livraison offerte, délai d'expédition affiché.
+pour le scellé), pays livrés, seuil de livraison offerte, délai d'expédition affiché. Vide, le délai vaut « sous 5 jours ouvrés ».
 
 ### Extension Chrome
 

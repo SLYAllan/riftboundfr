@@ -1,31 +1,45 @@
 import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
+import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
 import { safeQuery } from "@/lib/prisma";
 import { reglages } from "@/lib/boutique-serveur";
-import { formatEuros, lireTarifs } from "@/lib/boutique";
+import { delaiExpedition, formatEuros, lireTarifs } from "@/lib/boutique";
+import { vendeurObligatoire } from "@/lib/vendeur";
 
 const metadata: Metadata = {
   title: { absolute: "Livraison - Boutique Riftbound France" },
-  description: "Modes de livraison, tarifs et délais de la boutique UwUTCG sur Riftbound France.",
+  description: "Modes de livraison, tarifs, délais et colis perdu à la boutique UwUTCG sur Riftbound France.",
   alternates: { canonical: "/livraison" },
 };
 export const generateMetadata = () => metaTraduite(metadata);
 
 const POUR = { SINGLE: "Cartes à l'unité", SEALED: "Scellé", ALL: "Toutes les commandes" } as const;
+const h2 = "mt-8 text-xl font-bold text-ink";
+const p = "mt-3 text-ink-secondary leading-relaxed";
+const ul = "mt-3 list-disc space-y-2 pl-5 text-ink-secondary leading-relaxed";
+const lien = "text-arcane underline";
 
 export default async function Livraison() {
+  const v = vendeurObligatoire();
   // Les tarifs affichés sont ceux que Stripe proposera : la même ligne de réglages.
   const r = await safeQuery(() => reglages(), null, "réglages boutique");
   const tarifs = r ? lireTarifs(r.shippingRates).tarifs : [];
+  const delai = delaiExpedition(r?.shippingDelay);
+  const horsFrance = r?.allowedCountries.some((pays) => pays !== "FR");
+  const mail = <a href={`mailto:${v.email}`} className={lien}>{v.email}</a>;
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Livraison", href: "/livraison" }]} />
       <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Livraison</h1>
+      <p className={p}>
+        Les colis partent par La Poste, en Lettre suivie ou en Colissimo. Les modes proposés pour ta commande s’affichent
+        au moment de payer.
+      </p>
 
-      <h2 className="mt-8 text-xl font-bold text-ink">Tarifs</h2>
+      <h2 className={h2}>Tarifs</h2>
       {tarifs.length === 0 ? (
-        <p className="mt-3 text-ink-secondary">Les tarifs ne sont pas encore publiés.</p>
+        <p className={p}>Les tarifs ne sont pas encore publiés.</p>
       ) : (
         <ul className="mt-3 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
           {tarifs.map((t) => (
@@ -38,17 +52,43 @@ export default async function Livraison() {
       )}
       {r && <p className="mt-3 text-sm text-ink-muted">Pays desservis : {r.allowedCountries.join(", ")}.</p>}
 
-      <h2 className="mt-8 text-xl font-bold text-ink">Délais</h2>
-      <p className="mt-3 text-ink-secondary">
-        {r?.shippingDelay ? `Expédition ${r.shippingDelay}. ` : "[À COMPLÉTER : délai de préparation, à régler dans l'admin.] "}
-        [À COMPLÉTER : délai d&apos;acheminement par mode.]
-        Les précommandes partent dès que le stock arrive ; tu reçois un mail à ce moment-là, puis le numéro de suivi.
+      <h2 className={h2}>Délais</h2>
+      <p className={p}>
+        Ta commande est expédiée {delai} après le paiement. Une précommande est expédiée {delai} après la réception du
+        stock. S’ajoute ensuite le temps de La Poste :
+      </p>
+      <ul className={ul}>
+        <li>Lettre suivie : environ 3 jours ouvrables en France métropolitaine.</li>
+        <li>Colissimo : environ 2 jours ouvrables (48 heures) en France métropolitaine.</li>
+        {horsFrance && <li>Hors de France métropolitaine, c’est plus long : La Poste annonce 3 à 15 jours ouvrables pour un Colissimo à l’international, hors passage en douane.</li>}
+      </ul>
+      <p className={p}>
+        Ce sont les délais indicatifs de La Poste, sans garantie de sa part. Si ta commande ne part pas à temps, tes droits
+        sont à la section 7 des <Link href="/cgv" className={lien}>conditions de vente</Link>.
       </p>
 
-      <h2 className="mt-8 text-xl font-bold text-ink">Emballage et colis perdu</h2>
-      <p className="mt-3 text-ink-secondary">
-        Les cartes partent sous sleeve et toploader, dans une enveloppe rigide ; le scellé part en colis protégé.
-        [À COMPLÉTER : assurance, que faire si le colis n&apos;arrive pas ou arrive abîmé.]
+      <h2 className={h2}>Suivi</h2>
+      <p className={p}>
+        Tu reçois le numéro de suivi par mail quand le colis part. Il fait foi de l’expédition. La page{" "}
+        <Link href="/boutique/commande" className={lien}>Suivre une commande</Link> montre où en est ta commande.
+      </p>
+
+      <h2 className={h2}>Emballage</h2>
+      <p className={p}>Les cartes partent sous sleeve et toploader, dans une enveloppe rigide ; le scellé part en colis protégé.</p>
+
+      <h2 className={h2}>À la réception</h2>
+      <ul className={ul}>
+        <li>Regarde l’état du colis avant de l’ouvrir. S’il est abîmé ou ouvert et qu’on te fait signer, écris des réserves précises.</li>
+        <li>Vérifie le film ou le scellé avant d’ouvrir un produit : un produit scellé ouvert ne se reprend pas au prix payé.</li>
+        <li>En cas de problème, écris à {mail} dans les 48 heures avec des photos du colis, de l’étiquette et du contenu. Passé ce délai, tes droits restent les mêmes.</li>
+      </ul>
+
+      <h2 className={h2}>Colis perdu ou abîmé</h2>
+      <p className={p}>
+        Le colis voyage aux risques du vendeur jusqu’à ce que tu l’aies entre les mains. Si le suivi n’avance plus, ou
+        annonce une livraison que tu n’as pas reçue, écris-nous : nous ouvrons une réclamation auprès de La Poste. Pour un
+        colis perdu ou un article abîmé pendant le transport, nous le renvoyons à nos frais s’il est encore disponible, ou
+        nous te remboursons, frais de port compris. S’il faut nous retourner l’article abîmé, le retour est à notre charge.
       </p>
     </div>
   );

@@ -6,7 +6,7 @@
       "runtimeExecutable": "cmd",
       "runtimeArgs": [
         "/c",
-        "set DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/riftbound_boutique&& set SESSION_SECRET=essai-local-boutique-0123456789abcdef&& set ADMIN_PASSWORD=essai-boutique&& set NEXT_PUBLIC_SITE_URL=http://localhost:3100&& set BOUTIQUE_VENDEUR=UwUTCG&& set BOUTIQUE_SIRET=[A COMPLETER]&& set BOUTIQUE_ADRESSE=[Adresse a completer]&& set BOUTIQUE_CRON_TOKEN=essai-cron&& npx next dev -p 3100"
+        "set DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:5433/riftbound_boutique&& set SESSION_SECRET=essai-local-boutique-0123456789abcdef&& set ADMIN_PASSWORD=essai-boutique&& set NEXT_PUBLIC_SITE_URL=http://localhost:3100&& set BOUTIQUE_VENDEUR=Prenom NOM EI (essai)&& set BOUTIQUE_FORME=Entrepreneur individuel&& set BOUTIQUE_SIRET=000 000 000 00000&& set BOUTIQUE_RCS=000 000 000 R.C.S. Essai&& set BOUTIQUE_APE=00.00Z&& set BOUTIQUE_TVA=FR00000000000&& set BOUTIQUE_ADRESSE=1 rue d Essai, 00000 Essai&& set BOUTIQUE_TELEPHONE=00 00 00 00 00&& set BOUTIQUE_EMAIL=essai@exemple.test&& set BOUTIQUE_CRON_TOKEN=essai-cron&& npx next dev -p 3100"
       ],
       "port": 3100
     }

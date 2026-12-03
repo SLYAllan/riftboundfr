@@ -179,7 +179,7 @@ export function FormulaireReglages({ initial }: {
           <input className={CHAMP} inputMode="decimal" value={seuilPhotos} onChange={(e) => setSeuilPhotos(e.target.value)} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Délai d&apos;expédition affiché
-          <input className={CHAMP} value={delai} onChange={(e) => setDelai(e.target.value)} placeholder="sous 48 h ouvrées" />
+          <input className={CHAMP} value={delai} onChange={(e) => setDelai(e.target.value)} placeholder="vide : sous 5 jours ouvrés" />
         </label>
       </div>
       <button className={BOUTON_FORT} onClick={enregistrer}>Enregistrer les réglages</button>

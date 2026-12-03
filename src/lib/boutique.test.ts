@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  actionArticle, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
+  actionArticle, delaiExpedition, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
   prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, type ArticlePanier, type ReglagesVitrine,
@@ -258,5 +258,13 @@ describe("etapesCommande", () => {
     expect(etapesCommande("STANDARD", "PENDING")).toBeNull();
     expect(etapesCommande("STANDARD", "CANCELLED")).toBeNull();
     expect(etapesCommande("PREORDER", "REFUNDED")).toBeNull();
+  });
+});
+
+describe("delaiExpedition", () => {
+  it("reprend le réglage de l'admin, ou 5 jours ouvrés s'il est vide", () => {
+    expect(delaiExpedition(" sous 48 h ")).toBe("sous 48 h");
+    expect(delaiExpedition(null)).toBe("sous 5 jours ouvrés");
+    expect(delaiExpedition("  ")).toBe("sous 5 jours ouvrés");
   });
 });

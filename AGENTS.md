@@ -609,6 +609,11 @@ Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui re
 - **Extension Chrome : `extension/`**, son propre `package.json` et son build. Tous les
   sélecteurs Cardmarket vivent dans `extension/src/selectors.ts`, à vérifier sur les
   vraies pages (aucun ne l'a été).
+- **Textes légaux : `/cgv`, `/livraison`, `/mentions-legales`.** L'identité vient de
+  `src/lib/vendeur.ts` : `vendeurObligatoire` lève en nommant les variables absentes,
+  seul le médiateur peut manquer. Le délai d'expédition affiché partout sort de
+  `delaiExpedition` (`boutique.ts`). L'encadré des garanties est imposé par la loi
+  (annexe à l'art. D. 211-2) : ne pas le réécrire.
 - Les tables de la boutique sont hors de `TABLES_ATTENDUES`, comme `Abonnement`.
   `prisma/boutique.sql` ne contient que leurs `CREATE`.
 

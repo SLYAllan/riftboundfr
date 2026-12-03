@@ -579,7 +579,8 @@ model ShopSettings {
   invoiceCounter      Int      @default(0)
   freeShippingThreshold Int?
   realPhotosThreshold   Int    @default(5000)
-  // « sous 48 h ouvrées » : affiché sur les fiches tel qu'Allan l'écrit, caché s'il est vide.
+  // « sous 48 h ouvrées » : repris tel quel sur les fiches, la page livraison et les CGV.
+  // Vide : le délai par défaut de delaiExpedition (boutique.ts).
   shippingDelay         String?
 }
 
