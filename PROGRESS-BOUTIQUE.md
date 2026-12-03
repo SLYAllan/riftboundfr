@@ -41,10 +41,14 @@ la boutique). Lint : 0 erreur.
    vigueur, l'éditeur et le directeur de la publication, la rétractation (exceptions,
    retour, remboursement), les garanties, les données personnelles, le colis perdu.
    Rien de juridique n'a été inventé.
-3. **Un vrai paiement en mode test** : la Stripe CLI est connectée au bac à sable
-   « Riftbound France » (`acct_1Uhuhl…`) depuis le 3 décembre, et `.env.local` porte déjà
-   le secret de `stripe listen`. Il manque la clé `sk_test_…` sur sa ligne vide. Le webhook
-   a été essayé avec des événements signés à la main, pas encore avec Stripe.
+3. **Paiement de test Stripe : fait le 3 décembre**, bac à sable « Riftbound France »
+   (`acct_1Uhuhl…`), `stripe listen` branché sur le webhook local. Un panier de 3 cartes,
+   payé par carte 4242 : commande payée, 10,50 € dont 2,50 € de lettre suivie, facture
+   F000002 (PDF relu, mention 293 B), stock décompté et réserve vidée. Le même événement
+   renvoyé par `stripe events resend` ne change rien. Une seconde session expirée par
+   l'API annule la commande et rend les cartes au stock. Seul le mail de confirmation
+   n'est pas parti : pas de SMTP en local, et l'échec est écrit dans le journal.
+   Les clés de l'essai sont dans `.env.local` (ignoré par Git).
    Le plan de Stripe (`stripe tools plan`) recommande Checkout hébergé et le webhook
    `checkout.session.completed`, ce que fait déjà la branche. Il conseille aussi Link, les
    moyens de paiement dynamiques et Adaptive Pricing, qui se règlent dans le tableau de bord.
