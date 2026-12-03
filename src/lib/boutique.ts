@@ -602,6 +602,48 @@ export function numeroFacture(n: number): string {
   return `F${String(n).padStart(6, "0")}`;
 }
 
+// ─── Prix automatique (CardNexus) ──────────────────────────────────────────────
+
+// Choix d'Allan du 3 décembre 2026 : 20 % sous CardNexus, jamais sous 0,05 €,
+// arrondi aux 5 centimes.
+export const REMISE_CARDNEXUS = 0.2;
+export const PRIX_PLANCHER = 5;
+const PAS_ARRONDI = 5;
+// ponytail: seuils fixes. Gelé si le prix bouge d'au moins 50 % ET d'au moins 1 € :
+// sans le second, une carte à 0,10 € gelait pour 5 centimes.
+const GEL_RELATIF = 0.5;
+const GEL_ABSOLU = 100;
+
+/** Le prix de vente (centimes) tiré d'un prix CardNexus en euros. */
+export function prixDepuisCardnexus(eur: number): number {
+  const brut = eur * 100 * (1 - REMISE_CARDNEXUS);
+  return Math.max(PRIX_PLANCHER, Math.round(brut / PAS_ARRONDI) * PAS_ARRONDI);
+}
+
+/**
+ * Le prix CardNexus (euros) qui vaut pour un exemplaire. Une carte normale prend le
+ * prix « Standard », une foil le prix « Foil » : le relevé ne garde sinon que la
+ * finition la moins chère, et une foil partait au prix de la normale. Une signée
+ * n'a pas de prix de marché : elle reste à la main.
+ */
+export function prixCardnexusExemplaire(
+  p: { eur: number; finition: string; finitions?: Record<string, number> } | undefined,
+  variante: Variante,
+): number | null {
+  if (!p || variante === "SIGNED") return null;
+  const voulue = variante === "NORMAL" ? "Standard" : variante === "FOIL" ? "Foil" : null;
+  if (!voulue) return p.eur;
+  return p.finitions?.[voulue] ?? (p.finition === voulue ? p.eur : null);
+}
+
+/** Que faire du prix calculé : l'appliquer, le geler pour validation, ou rien. */
+export function decisionPrix(actuel: number | null, cible: number): "appliquer" | "geler" | "rien" {
+  if (actuel === cible) return "rien";
+  if (actuel == null) return "appliquer";
+  const ecart = Math.abs(cible - actuel);
+  return ecart >= GEL_ABSOLU && ecart >= actuel * GEL_RELATIF ? "geler" : "appliquer";
+}
+
 // ─── Suivi d'une commande ──────────────────────────────────────────────────────
 
 export interface EtapeCommande {
@@ -827,6 +869,7 @@ export interface ArticleSaisi {
   realPhotos: string[];
   maxPerOrder: number | null;
   description: string | null;
+  autoPrice: boolean;
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -864,6 +907,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       realPhotos: Array.isArray(d.realPhotos) ? d.realPhotos.filter((x): x is string => typeof x === "string" && x.length > 0) : [],
       maxPerOrder: entierOuNull(d.maxPerOrder),
       description: texteOuNull(d.description),
+      autoPrice: d.autoPrice !== false,
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };
     if (a.price != null && (!Number.isInteger(a.price) || a.price < 0)) return { ok: false, erreur: "Prix invalide." };

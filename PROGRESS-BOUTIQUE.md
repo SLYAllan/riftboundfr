@@ -132,6 +132,19 @@ Tâche planifiée Coolify, toutes les 15 minutes :
 curl -X POST -H "Authorization: Bearer $BOUTIQUE_CRON_TOKEN" https://riftboundfrance.fr/api/boutique/cron/liberer
 ```
 
+Seconde tâche, chaque matin (par exemple `0 7 * * *`), pour le prix des cartes. Elle
+relève CardNexus avant de calculer et demande `CARDNEXUS_API_KEY`, déjà posée pour le
+site ; sans elle, le calcul part du dernier relevé et le dit.
+
+```bash
+curl -X POST -H "Authorization: Bearer $BOUTIQUE_CRON_TOKEN" https://riftboundfrance.fr/api/boutique/cron/prix
+```
+
+Le prix d'une foil demande le détail des finitions, écrit par le relevé depuis le
+3 décembre. Le fichier `data/prices/card-prices.json` du dépôt date d'avant : tant
+que `npm run sync-prices` ne l'a pas refait, une foil dont la finition la moins chère
+est « Standard » reste sans prix automatique (elle apparaît dans « sans prix »).
+
 ### Tableau de bord Stripe
 
 - **Webhook** : `https://riftboundfrance.fr/api/stripe/webhook`, événements

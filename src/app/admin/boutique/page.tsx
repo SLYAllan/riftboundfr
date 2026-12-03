@@ -6,6 +6,7 @@ import { verifyAdmin } from "@/lib/auth";
 import { CANAUX, NOM_CANAL, STATUTS, TYPES } from "@/lib/boutique";
 import { OngletsBoutique } from "./ui";
 import { ArticlesAdmin } from "./articles-admin";
+import { PrixAValider } from "./prix-a-valider";
 
 const NOM_STATUT = { DRAFT: "Brouillon", AVAILABLE: "En vente", SOLD_OUT: "Épuisé", ARCHIVED: "Archivé" } as const;
 
@@ -20,11 +21,16 @@ export default async function AdminBoutique({ searchParams }: { searchParams: Pr
   if (p.apricer) { where.price = null; where.status = { not: "ARCHIVED" }; }
   if (p.q) where.title = { contains: p.q, mode: "insensitive" };
 
-  const [articles, sansIdCardmarket] = await Promise.all([
+  const [articles, sansIdCardmarket, geles] = await Promise.all([
     prisma.shopListing.findMany({ where, orderBy: { updatedAt: "desc" }, take: 500 }),
     prisma.shopListing.findMany({
       where: { channel: "CARDNEXUS", cardmarketProductId: null, status: { not: "ARCHIVED" } },
       select: { title: true },
+    }),
+    prisma.shopListing.findMany({
+      where: { pricePending: { not: null }, status: { not: "ARCHIVED" } },
+      select: { id: true, title: true, price: true, pricePending: true },
+      orderBy: { title: "asc" },
     }),
   ]);
 
@@ -32,6 +38,7 @@ export default async function AdminBoutique({ searchParams }: { searchParams: Pr
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Boutique</h1>
       <OngletsBoutique actif="/admin/boutique" />
+      <PrixAValider geles={geles.map((g) => ({ ...g, pricePending: g.pricePending! }))} />
 
       <form className="flex flex-wrap items-end gap-2 text-sm" method="get">
         <label className="flex flex-col gap-1 text-ink-muted">Recherche

@@ -34,6 +34,7 @@ interface Initial {
   realPhotos: string[];
   maxPerOrder: number | null;
   description: string | null;
+  autoPrice: boolean;
   carte: Carte | null;
 }
 
@@ -65,6 +66,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
     realPhotos: initial?.realPhotos ?? [],
     maxPerOrder: initial?.maxPerOrder?.toString() ?? "",
     description: initial?.description ?? "",
+    autoPrice: initial?.autoPrice ?? true,
   }));
   const [carte, setCarte] = useState<Carte | null>(initial?.carte ?? null);
   const [recherche, setRecherche] = useState("");
@@ -117,7 +119,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
       cardnexusUrl: f.cardnexusUrl, cardmarketUrl: f.cardmarketUrl, cardmarketProductId: f.cardmarketProductId,
       cardmarketArticleId: f.cardmarketArticleId, ean: f.ean, isPreorder: f.isPreorder, releaseDate: f.releaseDate,
       preorderLimit: f.preorderLimit, status: f.status, notes: f.notes,
-      realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description,
+      realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description, autoPrice: f.autoPrice,
     };
     setOccupe(true);
     const r = initial
@@ -206,7 +208,22 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
             {VARIANTES.map((v) => <option key={v} value={v}>{NOM_VARIANTE[v]}</option>)}
           </select>
         ))}
-        {champ("Prix (€)", <input className={CHAMP} inputMode="decimal" value={f.prix} onChange={maj("prix")} placeholder="vide = à pricer" />)}
+        {champ("Prix (€)", (
+          <input
+            className={CHAMP}
+            inputMode="decimal"
+            value={f.prix}
+            // Un prix tapé à la main serait écrasé le lendemain matin : il coupe le calcul.
+            onChange={(e) => setF((x) => ({ ...x, prix: e.target.value, autoPrice: false }))}
+            placeholder={f.type === "SINGLE" && f.autoPrice ? "calculé chaque matin" : "vide = à pricer"}
+          />
+        ))}
+        {f.type === "SINGLE" && (
+          <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink">
+            <input type="checkbox" checked={f.autoPrice} onChange={(e) => setF((x) => ({ ...x, autoPrice: e.target.checked }))} />
+            Prix auto (20 % sous CardNexus)
+          </label>
+        )}
         {champ(f.isPreorder && f.preorderLimit ? "Places restantes" : "Quantité", <input className={CHAMP} type="number" min={0} value={f.quantity} onChange={maj("quantity")} />)}
         {f.type === "SEALED" && champ("EAN (code-barres)", <input className={CHAMP} value={f.ean} onChange={maj("ean")} />)}
       </fieldset>

@@ -236,3 +236,7 @@ ALTER TABLE "StockAlert" ADD CONSTRAINT "StockAlert_listingId_fkey" FOREIGN KEY 
 
 -- AddForeignKey
 ALTER TABLE "ExternalSale" ADD CONSTRAINT "ExternalSale_listingId_fkey" FOREIGN KEY ("listingId") REFERENCES "ShopListing"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- Prix automatique depuis CardNexus (3 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "autoPrice" BOOLEAN NOT NULL DEFAULT true;
+ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "pricePending" INTEGER;

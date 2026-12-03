@@ -467,6 +467,11 @@ model ShopListing {
   condition           ShopCondition?
   variant             ShopVariant       @default(NORMAL)
   price               Int?
+  // Prix recalculé chaque matin depuis CardNexus (cartes seulement). Coupé, le prix
+  // reste celui qu'Allan a écrit.
+  autoPrice           Boolean           @default(true)
+  // Prix calculé mais gelé : trop loin du prix en cours, il attend qu'Allan le valide.
+  pricePending        Int?
   quantity            Int               @default(0)
   reservedQuantity    Int               @default(0)
   images              String[]

@@ -123,6 +123,18 @@ export interface PrixCarte {
   source: string;
   /** La finition qui porte ce prix. */
   finition: string;
+  /** Le prix de chaque finition (Standard, Foil) : la boutique vend une finition précise. */
+  finitions?: Record<string, number>;
+}
+
+/** Le prix de chaque finition, selon la même règle que `prixRetenu`. */
+export function prixParFinition(parFinition: Record<string, BlocPrix> | undefined): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [finition, bloc] of Object.entries(parFinition ?? {})) {
+    const px = prixRetenu({ [finition]: bloc });
+    if (px) out[finition] = px.eur;
+  }
+  return out;
 }
 
 export interface FichierPrix {
@@ -188,6 +200,27 @@ export function prixPerimes(prix: FichierPrix | null, maintenant = Date.now()): 
   if (!prix?.fetchedAt) return false;
   const age = maintenant - new Date(prix.fetchedAt).getTime();
   return Number.isFinite(age) && age > JOURS_PRIX_PERIMES * 86_400_000;
+}
+
+/**
+ * Relève les prix tout de suite et attend la réponse : le prix des cartes de la
+ * boutique se recalcule chaque matin, et un relevé de la veille donnait le prix
+ * d'hier. Sans clé, ou si le relevé échoue ou maigrit, rend le dernier connu et dit
+ * pourquoi.
+ */
+export async function prixFrais(): Promise<{ prix: FichierPrix | null; avertissement: string | null }> {
+  const cle = process.env.CARDNEXUS_API_KEY;
+  if (!cle) return { prix: chargerPrix(), avertissement: "CARDNEXUS_API_KEY absente : prix du dernier relevé." };
+  try {
+    const { releverPrix } = await import("./cardnexus-releve");
+    const { prix } = await releverPrix(cle);
+    const ancien = chargerPrix();
+    if (releveAMaigri(ancien, prix)) return { prix: ancien, avertissement: "Relevé CardNexus trop maigre : prix du dernier relevé." };
+    cache = prix;
+    return { prix, avertissement: null };
+  } catch (e) {
+    return { prix: chargerPrix(), avertissement: `Relevé CardNexus échoué (${e instanceof Error ? e.message : e}) : prix du dernier relevé.` };
+  }
 }
 
 export function chargerPrix(): FichierPrix | null {

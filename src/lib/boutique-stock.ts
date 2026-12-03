@@ -3,8 +3,9 @@ import { cookies } from "next/headers";
 import { isAdmin } from "@/lib/auth";
 import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
+import type { FichierPrix } from "@/lib/cardnexus";
 import {
-  cleFusion, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
+  cleFusion, decisionPrix, prixCardnexusExemplaire, prixDepuisCardnexus, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
 } from "@/lib/boutique";
 
 /**
@@ -348,4 +349,52 @@ export async function synchroniserVentes(ventes: VenteCardmarket[]) {
     bilan.decomptees++;
   }
   return bilan;
+}
+
+// ─── Prix automatique ──────────────────────────────────────────────────────────
+
+/**
+ * Recalcule le prix des cartes depuis CardNexus (règle : `prixDepuisCardnexus`).
+ * Un écart trop grand ne touche pas au prix en vente : le nouveau attend dans
+ * `pricePending` qu'Allan le valide depuis l'admin.
+ */
+export async function recalculerPrix(prix: FichierPrix) {
+  const articles = await prisma.shopListing.findMany({
+    where: { type: "SINGLE", autoPrice: true, status: { not: "ARCHIVED" }, cardId: { not: null } },
+    select: { id: true, title: true, price: true, pricePending: true, variant: true, card: { select: { riftboundId: true } } },
+  });
+  let modifies = 0;
+  let geles = 0;
+  const sansPrix: string[] = [];
+  for (const a of articles) {
+    const eur = prixCardnexusExemplaire(prix.cards[a.card!.riftboundId], a.variant);
+    if (eur == null) {
+      sansPrix.push(a.title);
+      continue;
+    }
+    const cible = prixDepuisCardnexus(eur);
+    const decision = decisionPrix(a.price, cible);
+    if (decision === "geler") {
+      if (a.pricePending !== cible) {
+        await prisma.shopListing.update({ where: { id: a.id }, data: { pricePending: cible } });
+        geles++;
+      }
+    } else if (decision === "appliquer" || a.pricePending != null) {
+      // Revenu près du prix en vente : le prix gelé n'a plus lieu d'attendre.
+      await prisma.shopListing.update({ where: { id: a.id }, data: { price: cible, pricePending: null } });
+      if (decision === "appliquer") modifies++;
+    }
+  }
+  return { modifies, geles, sansPrix, releve: prix.fetchedAt };
+}
+
+/** Allan tranche un prix gelé : l'appliquer, ou garder le sien et couper le calcul. */
+export async function trancherPrix(id: string, choix: "appliquer" | "garder"): Promise<boolean> {
+  const a = await prisma.shopListing.findUnique({ where: { id }, select: { pricePending: true } });
+  if (a?.pricePending == null) return false;
+  await prisma.shopListing.update({
+    where: { id },
+    data: choix === "appliquer" ? { price: a.pricePending, pricePending: null } : { autoPrice: false, pricePending: null },
+  });
+  return true;
 }

@@ -1,5 +1,5 @@
 import { prisma } from "./prisma";
-import { cleCatalogue, prixRetenu, type BlocPrix, type FichierPrix, type PrixCarte } from "./cardnexus";
+import { cleCatalogue, prixParFinition, prixRetenu, type BlocPrix, type FichierPrix, type PrixCarte } from "./cardnexus";
 
 // Le relevé de prix CardNexus, partagé par `scripts/sync-prices.mts` et par le
 // serveur lui-même, qui se relève tout seul une fois par jour. Tant que seul le
@@ -104,7 +104,10 @@ export async function releverPrix(cle: string): Promise<Releve> {
       sansPrix.push(`${c.set} ${c.name}`);
       continue;
     }
-    cards[c.riftboundId] = { eur: px.eur, productId: p.id, nom: p.name, source: px.source, finition: px.finition };
+    cards[c.riftboundId] = {
+      eur: px.eur, productId: p.id, nom: p.name, source: px.source, finition: px.finition,
+      finitions: prixParFinition(p.pricesByFinish),
+    };
   }
 
   return {

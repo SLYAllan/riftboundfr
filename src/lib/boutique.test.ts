@@ -2,7 +2,8 @@ import { describe, it, expect } from "vitest";
 import {
   actionArticle, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
-  consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande, type ArticlePanier, type ReglagesVitrine,
+  consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -188,6 +189,46 @@ describe("divers", () => {
     const c = consignesChangementCanal("CARDNEXUS", "DIRECT", { cardnexusUrl: "https://cn", cardmarketUrl: null, cardmarketListedAt: null });
     expect(c).toEqual([{ texte: "Retire l'annonce CardNexus", lien: "https://cn" }]);
     expect(consignesChangementCanal("DIRECT", "DIRECT", { cardnexusUrl: null, cardmarketUrl: null, cardmarketListedAt: null })).toEqual([]);
+  });
+});
+
+describe("prix automatique", () => {
+  it("20 % sous CardNexus, arrondi aux 5 centimes", () => {
+    expect(prixDepuisCardnexus(10)).toBe(800);
+    expect(prixDepuisCardnexus(1.23)).toBe(100); // 0,984 € → 1,00 €
+    expect(prixDepuisCardnexus(3.1)).toBe(250); // 2,48 € → 2,50 €
+  });
+
+  it("jamais sous 0,05 €", () => {
+    expect(prixDepuisCardnexus(0.02)).toBe(5);
+    expect(prixDepuisCardnexus(0)).toBe(5);
+  });
+
+  it("une foil prend le prix foil, une normale le prix standard", () => {
+    const p = { eur: 0.5, finition: "Standard", finitions: { Standard: 0.5, Foil: 4 } };
+    expect(prixCardnexusExemplaire(p, "NORMAL")).toBe(0.5);
+    expect(prixCardnexusExemplaire(p, "FOIL")).toBe(4);
+  });
+
+  it("sans détail des finitions, la finition retenue doit être la bonne", () => {
+    expect(prixCardnexusExemplaire({ eur: 0.5, finition: "Standard" }, "FOIL")).toBeNull();
+    expect(prixCardnexusExemplaire({ eur: 2, finition: "Foil" }, "FOIL")).toBe(2);
+    expect(prixCardnexusExemplaire({ eur: 30, finition: "Foil" }, "ALT_ART")).toBe(30);
+  });
+
+  it("une signée ou une carte sans prix reste à la main", () => {
+    expect(prixCardnexusExemplaire({ eur: 30, finition: "Foil" }, "SIGNED")).toBeNull();
+    expect(prixCardnexusExemplaire(undefined, "NORMAL")).toBeNull();
+  });
+
+  it("gèle un gros écart, applique un petit", () => {
+    expect(decisionPrix(null, 300)).toBe("appliquer");
+    expect(decisionPrix(300, 300)).toBe("rien");
+    expect(decisionPrix(300, 350)).toBe("appliquer");
+    expect(decisionPrix(300, 600)).toBe("geler");
+    expect(decisionPrix(600, 250)).toBe("geler");
+    // +150 % mais 15 centimes : pas de quoi déranger Allan.
+    expect(decisionPrix(10, 25)).toBe("appliquer");
   });
 });
 

@@ -596,6 +596,13 @@ Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui re
 - **Liens CardNexus de la boutique : `lienArticleBoutique` dans `cardnexus.ts`**, comme
   tous les liens affiliés. L'identifiant de partenaire y reste en dur ; il n'y a pas
   de variable `CARDNEXUS_MP_ID`, qui en aurait fait une seconde source.
+- **Prix des cartes calculé chaque matin** (demande d'Allan, 3 décembre 2026, une
+  exception de plus à la règle sur le prix) : 20 % sous CardNexus, 0,05 € minimum,
+  arrondi aux 5 centimes, la finition de l'exemplaire (Standard ou Foil). Règles dans
+  `boutique.ts` (`prixDepuisCardnexus`, `decisionPrix`), passage en base dans
+  `recalculerPrix` (`boutique-stock.ts`), tâche `POST /api/boutique/cron/prix`. Un
+  écart d'au moins 50 % et 1 € gèle le prix (`pricePending`) jusqu'à la validation
+  d'Allan dans l'admin ; un prix tapé à la main coupe le calcul (`autoPrice`).
 - **Prix seulement dans la boutique.** Une fiche carte dit « Disponible en boutique »,
   sans prix ; une page de deck renvoie vers `/boutique/deck`.
 - **Extension Chrome : `extension/`**, son propre `package.json` et son build. Tous les

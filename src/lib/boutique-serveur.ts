@@ -30,6 +30,13 @@ export function stripe(): Stripe {
   return clientStripe;
 }
 
+/** Les tâches planifiées de Coolify s'annoncent par `BOUTIQUE_CRON_TOKEN` en Bearer. */
+export function cronAutorise(req: Request): boolean {
+  const attendu = Buffer.from(exiger("BOUTIQUE_CRON_TOKEN"));
+  const recu = Buffer.from((req.headers.get("authorization") ?? "").replace(/^Bearer /, ""));
+  return recu.length === attendu.length && crypto.timingSafeEqual(recu, attendu);
+}
+
 export function urlSite(): string {
   return exiger("NEXT_PUBLIC_SITE_URL").replace(/\/+$/, "");
 }
