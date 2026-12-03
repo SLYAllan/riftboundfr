@@ -14,6 +14,7 @@ const liens = [
   { href: "/a-propos", label: "À propos" },
   { href: "/cgv", label: "CGV" },
   { href: "/livraison", label: "Livraison" },
+  { href: "/boutique/commande", label: "Suivre une commande" },
   { href: "/mentions-legales", label: "Mentions légales" },
 ];
 

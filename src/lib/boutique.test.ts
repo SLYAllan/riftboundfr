@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   actionArticle, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
-  consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, type ArticlePanier, type ReglagesVitrine,
+  consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -188,5 +188,28 @@ describe("divers", () => {
     const c = consignesChangementCanal("CARDNEXUS", "DIRECT", { cardnexusUrl: "https://cn", cardmarketUrl: null, cardmarketListedAt: null });
     expect(c).toEqual([{ texte: "Retire l'annonce CardNexus", lien: "https://cn" }]);
     expect(consignesChangementCanal("DIRECT", "DIRECT", { cardnexusUrl: null, cardmarketUrl: null, cardmarketListedAt: null })).toEqual([]);
+  });
+});
+
+describe("etapesCommande", () => {
+  const etats = (e: ReturnType<typeof etapesCommande>) => e?.map((x) => x.etat);
+
+  it("une commande payée est en préparation", () => {
+    expect(etats(etapesCommande("STANDARD", "PAID"))).toEqual(["fait", "en_cours", "a_venir"]);
+  });
+
+  it("une commande expédiée a tout fait", () => {
+    expect(etats(etapesCommande("STANDARD", "SHIPPED"))).toEqual(["fait", "fait", "fait"]);
+  });
+
+  it("une précommande attend la sortie, puis se prépare", () => {
+    expect(etats(etapesCommande("PREORDER", "PREORDER_PAID"))).toEqual(["fait", "en_cours", "a_venir", "a_venir"]);
+    expect(etats(etapesCommande("PREORDER", "READY_TO_SHIP"))).toEqual(["fait", "fait", "en_cours", "a_venir"]);
+  });
+
+  it("rien à suivre avant le paiement ni après une annulation", () => {
+    expect(etapesCommande("STANDARD", "PENDING")).toBeNull();
+    expect(etapesCommande("STANDARD", "CANCELLED")).toBeNull();
+    expect(etapesCommande("PREORDER", "REFUNDED")).toBeNull();
   });
 });

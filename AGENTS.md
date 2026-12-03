@@ -587,6 +587,10 @@ Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui re
   Stripe Checkout, webhook idempotent (`StripeEvent`), facture au paiement
   (compteur sans trou dans `ShopSettings`), remboursement, précommandes, mails.
   `scripts/boutique-essai-webhook.mts` rejoue un paiement en local sans compte Stripe.
+- **Suivi d'une commande sans compte : `/boutique/commande`.** Ouverte par le lien des
+  mails (clé HMAC de `cleCommande`), ou retrouvée par numéro de facture ET mail, avec une
+  limite d'essais : les numéros se suivent. Les étapes affichées sur cette page et sur la
+  page de remerciement sortent de `etapesCommande` (`boutique.ts`), une seule fois.
 - **Stock hors paiement : `src/lib/boutique-stock.ts`** (jetons, lot de scan, import
   CSV et Cardmarket). Vitrine chargée une fois par requête : `boutique-vitrine.ts`.
 - **Liens CardNexus de la boutique : `lienArticleBoutique` dans `cardnexus.ts`**, comme

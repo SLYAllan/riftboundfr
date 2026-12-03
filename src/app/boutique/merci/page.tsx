@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
-import Link from "@/components/lien";
 import { prisma, safeQuery } from "@/lib/prisma";
-import { formatEuros } from "@/lib/boutique";
+import { etapesCommande, formatEuros } from "@/lib/boutique";
+import { cheminSuivi } from "@/lib/boutique-serveur";
+import { BoutonLien } from "@/components/bouton";
+import { EtapesCommande } from "../etapes-commande";
 import { ViderPanier } from "./vider-panier";
 
 export const metadata: Metadata = { title: { absolute: "Merci - Boutique Riftbound France" }, robots: { index: false } };
@@ -15,6 +17,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
         "commande de la page merci",
       )
     : null;
+  const etapes = commande && etapesCommande(commande.type, commande.status);
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -30,9 +33,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
           <p className="mt-4 text-ink-secondary">
             {commande.status === "PENDING"
               ? "Ton paiement est en cours de confirmation. Le mail récapitulatif arrive d'ici quelques minutes."
-              : commande.type === "PREORDER"
-                ? "Ta précommande est payée. Je t'écris dès que le stock arrive."
-                : "Ta commande est payée. Je t'écris dès qu'elle part, avec le numéro de suivi."}
+              : `${commande.type === "PREORDER" ? "Ta précommande" : "Ta commande"} ${commande.invoiceNumber ?? ""} est confirmée. Le récapitulatif et la facture partent à ${commande.email}.`}
           </p>
           <ul className="mt-6 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
             {commande.items.map((i) => (
@@ -60,27 +61,15 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
           )}
         </>
       )}
-      {commande && (
+      {etapes && (
         <section className="mt-10" aria-labelledby="ensuite">
-          <h2 id="ensuite" className="titre-bloc text-lg font-semibold text-ink">Et maintenant</h2>
-          <ol className="mt-3 space-y-2 text-ink-secondary">
-            {commande.type === "PREORDER" ? (
-              <>
-                <li>Je t&apos;écris dès que le stock arrive.</li>
-                <li>Si la date de sortie change, tu es prévenu et tu peux annuler pour être remboursé.</li>
-                <li>Le numéro de suivi part par mail à l&apos;expédition.</li>
-              </>
-            ) : (
-              <>
-                <li>Je prépare ta commande et je vérifie chaque carte.</li>
-                <li>Le numéro de suivi part par mail à l&apos;expédition.</li>
-              </>
-            )}
-          </ol>
+          <h2 id="ensuite" className="titre-bloc text-lg font-semibold text-ink">La suite</h2>
+          <EtapesCommande etapes={etapes} />
         </section>
       )}
-      <p className="mt-8 flex flex-wrap gap-3">
-        <Link href="/boutique" className="inline-flex h-11 items-center rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">Voir les nouveautés</Link>
+      <p className="mt-10 flex flex-wrap gap-3">
+        {commande && <BoutonLien href={cheminSuivi(commande.id)}>Suivre ma commande</BoutonLien>}
+        <BoutonLien href="/boutique" variante="contour">Retour à la boutique</BoutonLien>
       </p>
     </div>
   );

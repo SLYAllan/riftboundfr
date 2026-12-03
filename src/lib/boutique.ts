@@ -602,6 +602,42 @@ export function numeroFacture(n: number): string {
   return `F${String(n).padStart(6, "0")}`;
 }
 
+// ─── Suivi d'une commande ──────────────────────────────────────────────────────
+
+export interface EtapeCommande {
+  titre: string;
+  detail: string;
+  etat: "fait" | "en_cours" | "a_venir";
+}
+
+const PAIEMENT = { titre: "Paiement reçu", detail: "Le récapitulatif et la facture partent par mail." };
+const PREPARATION = {
+  titre: "Vérification et préparation",
+  detail:
+    "Je contrôle chaque carte (état, langue, édition) avant de l'emballer. Si l'une d'elles ne correspond pas à sa fiche, je t'écris avant l'envoi.",
+};
+const EXPEDITION = { titre: "Expédition", detail: "Le numéro de suivi part par mail et s'affiche sur la page de ta commande." };
+const SORTIE = {
+  titre: "Attente de la sortie",
+  detail: "Je t'écris dès que le stock arrive. Si la date de sortie change, tu peux annuler et être remboursé.",
+};
+
+/**
+ * Le parcours d'une commande payée, tel que le client le suit (page de
+ * remerciement et page de suivi). `null` quand il n'y a rien à suivre : paiement
+ * pas encore confirmé, commande annulée ou remboursée.
+ */
+export function etapesCommande(type: "STANDARD" | "PREORDER", statut: StatutCommande): EtapeCommande[] | null {
+  const etapes = type === "PREORDER" ? [PAIEMENT, SORTIE, PREPARATION, EXPEDITION] : [PAIEMENT, PREPARATION, EXPEDITION];
+  const position: Partial<Record<StatutCommande, number>> =
+    type === "PREORDER"
+      ? { PREORDER_PAID: 1, READY_TO_SHIP: 2, SHIPPED: etapes.length }
+      : { PAID: 1, READY_TO_SHIP: 1, SHIPPED: etapes.length };
+  const i = position[statut];
+  if (i === undefined) return null;
+  return etapes.map((e, k) => ({ ...e, etat: k < i ? "fait" : k === i ? "en_cours" : "a_venir" }));
+}
+
 // ─── Code collector (scan) ─────────────────────────────────────────────────────
 
 export interface CodeCollector {

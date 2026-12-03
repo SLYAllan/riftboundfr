@@ -321,10 +321,11 @@ async function mailConfirmation(orderId: string): Promise<void> {
       "",
       precommande
         ? "Ta précommande est payée. Je t'écris dès que le stock arrive, puis à l'expédition."
-        : "Ta commande est payée. Je t'écris dès qu'elle part, avec le numéro de suivi.",
+        : "Ta commande est payée. Je vérifie chaque carte avant de l'emballer, puis je t'écris dès qu'elle part, avec le numéro de suivi. Si une carte ne correspond pas à sa fiche, je t'écris avant l'envoi.",
       "",
       recapitulatif(c),
       "",
+      `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
       `Facture : ${urlSite()}/api/boutique/facture?commande=${c.id}&cle=${cleCommande(c.id)}`,
       "",
       "UwUTCG",
@@ -355,7 +356,17 @@ export async function expedier(orderId: string, suivi: string): Promise<boolean>
     await envoyerSansBloquer({
       a: c.email,
       sujet: `Ta commande ${c.invoiceNumber} est partie`,
-      texte: [`Bonjour ${c.name},`, "", "Ta commande vient de partir.", suivi ? `Numéro de suivi : ${suivi}` : "", "", recapitulatif(c), "", "UwUTCG"].join("\n"),
+      texte: [
+        `Bonjour ${c.name},`,
+        "",
+        "Ta commande vient de partir.",
+        suivi ? `Numéro de suivi : ${suivi}` : "",
+        `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
+        "",
+        recapitulatif(c),
+        "",
+        "UwUTCG",
+      ].join("\n"),
     });
   }
   return true;
@@ -448,6 +459,21 @@ function commandesDePrecommande(listingId: string) {
 
 export function lienAnnulation(orderId: string): string {
   return `${urlSite()}/boutique/annuler?commande=${orderId}&cle=${cleCommande(orderId)}`;
+}
+
+/** Page de suivi d'une commande, ouverte sans compte grâce à la clé. */
+export function cheminSuivi(orderId: string): string {
+  return `/boutique/commande?commande=${orderId}&cle=${cleCommande(orderId)}`;
+}
+
+/**
+ * Retrouve une commande payée par son numéro de facture et le mail de l'acheteur,
+ * les deux écrits dans le mail de confirmation. Les deux doivent concorder : le
+ * numéro seul se devine, les factures se suivent.
+ */
+export async function retrouverCommande(numero: string, email: string): Promise<string | null> {
+  const c = await prisma.order.findUnique({ where: { invoiceNumber: numero.trim().toUpperCase() }, select: { id: true, email: true } });
+  return c && c.email && c.email.trim().toLowerCase() === email.trim().toLowerCase() ? c.id : null;
 }
 
 export async function stockRecu(listingId: string): Promise<number> {
