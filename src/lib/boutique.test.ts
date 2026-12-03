@@ -193,10 +193,16 @@ describe("divers", () => {
 });
 
 describe("prix automatique", () => {
-  it("20 % sous CardNexus, arrondi aux 5 centimes", () => {
+  it("20 % sous CardNexus, arrondi aux 50 centimes dès 5 €", () => {
+    expect(prixDepuisCardnexus(46)).toBe(3700); // 36,80 € → 37 €
+    expect(prixDepuisCardnexus(46.5)).toBe(3700); // 37,20 € → 37 €
     expect(prixDepuisCardnexus(10)).toBe(800);
+  });
+
+  it("sous 5 €, arrondi aux 5 centimes", () => {
     expect(prixDepuisCardnexus(1.23)).toBe(100); // 0,984 € → 1,00 €
     expect(prixDepuisCardnexus(3.1)).toBe(250); // 2,48 € → 2,50 €
+    expect(prixDepuisCardnexus(0.3)).toBe(25); // 0,24 € → 0,25 €, ni 0 ni 0,50 €
   });
 
   it("jamais sous 0,05 €", () => {

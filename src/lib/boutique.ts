@@ -605,10 +605,12 @@ export function numeroFacture(n: number): string {
 // ─── Prix automatique (CardNexus) ──────────────────────────────────────────────
 
 // Choix d'Allan du 3 décembre 2026 : 20 % sous CardNexus, jamais sous 0,05 €,
-// arrondi aux 5 centimes.
+// arrondi aux 50 centimes (46 € donne 36,80 €, vendu 37 €). Sous 5 €, aux 5 centimes :
+// à 50 centimes près, une carte à 0,24 € tombait à 0 ou montait à 0,50 €.
 export const REMISE_CARDNEXUS = 0.2;
 export const PRIX_PLANCHER = 5;
-const PAS_ARRONDI = 5;
+// ponytail: seuil fixe, à déplacer dans les réglages si Allan veut le changer souvent.
+const SEUIL_GROS_ARRONDI = 500;
 // ponytail: seuils fixes. Gelé si le prix bouge d'au moins 50 % ET d'au moins 1 € :
 // sans le second, une carte à 0,10 € gelait pour 5 centimes.
 const GEL_RELATIF = 0.5;
@@ -617,7 +619,8 @@ const GEL_ABSOLU = 100;
 /** Le prix de vente (centimes) tiré d'un prix CardNexus en euros. */
 export function prixDepuisCardnexus(eur: number): number {
   const brut = eur * 100 * (1 - REMISE_CARDNEXUS);
-  return Math.max(PRIX_PLANCHER, Math.round(brut / PAS_ARRONDI) * PAS_ARRONDI);
+  const pas = brut >= SEUIL_GROS_ARRONDI ? 50 : 5;
+  return Math.max(PRIX_PLANCHER, Math.round(brut / pas) * pas);
 }
 
 /**

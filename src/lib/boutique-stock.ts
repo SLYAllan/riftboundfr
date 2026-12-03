@@ -360,7 +360,9 @@ export async function synchroniserVentes(ventes: VenteCardmarket[]) {
  */
 export async function recalculerPrix(prix: FichierPrix) {
   const articles = await prisma.shopListing.findMany({
-    where: { type: "SINGLE", autoPrice: true, status: { not: "ARCHIVED" }, cardId: { not: null } },
+    // Pas le canal CardNexus (choix d'Allan, 3 décembre 2026) : on y vendrait 20 % sous
+    // le prix de CardNexus, sur CardNexus même.
+    where: { type: "SINGLE", autoPrice: true, channel: { not: "CARDNEXUS" }, status: { not: "ARCHIVED" }, cardId: { not: null } },
     select: { id: true, title: true, price: true, pricePending: true, variant: true, card: { select: { riftboundId: true } } },
   });
   let modifies = 0;

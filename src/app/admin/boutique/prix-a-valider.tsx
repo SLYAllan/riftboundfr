@@ -51,8 +51,8 @@ export function PrixAValider({ geles }: { geles: Gele[] }) {
             {geles.length > 0 && <span className="ml-2 rounded-full bg-corail px-2 py-0.5 text-xs font-bold text-canvas">{geles.length} à valider</span>}
           </h2>
           <p className="text-sm text-ink-muted">
-            Chaque matin : 20 % sous CardNexus, 0,05 € minimum, arrondi aux 5 centimes. Un prix qui bouge d&apos;au moins
-            50 % et 1 € reste gelé ici.
+            Chaque matin : 20 % sous CardNexus, arrondi aux 50 centimes (aux 5 centimes sous 5 €), 0,05 € minimum.
+            Les cartes en vente sur CardNexus n&apos;y passent pas. Un prix qui bouge d&apos;au moins 50 % et 1 € reste gelé ici.
           </p>
         </div>
         <button className={BOUTON} disabled={occupe} onClick={recalculer}>{occupe ? "Calcul…" : "Recalculer maintenant"}</button>
