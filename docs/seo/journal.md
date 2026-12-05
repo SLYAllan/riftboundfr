@@ -5,6 +5,57 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-05 · semaine 3, deux pages inconnues de Google
+
+**Fait**
+- Relevés du 5 décembre ajoutés dans `etat.json` : Search Console sur deux fenêtres de
+  14 jours (5 au 18 novembre, 19 novembre au 2 décembre) et jour par jour du 1er novembre
+  au 3 décembre ; inspection d'URL des trois pages guides neuves ; clics d'achat et vues
+  GA4 ; DataForSEO (66 requêtes classées, contre 55 le 19 novembre).
+- Vérifié en ligne le 5 décembre, en Googlebot : `/guides/apres-ban` et
+  `/guides/decks-pas-chers` rendent 200, `index, follow`, canonical sur elles-mêmes,
+  94 et 58 liens `af.cardnexus.link`. Les deux sont dans `sitemap.xml` et liées depuis
+  `/guides`.
+
+**Le site ne chute pas.** 5 867 puis 4 296 clics, mais la première fenêtre porte le pic
+de l'annonce du ban (13 novembre : 1 255 clics). Sans la ban list, 4 035 puis 3 691, et
+de 200 à 390 clics par jour sur les deux fenêtres. Du 28 novembre au 2 décembre, la
+position moyenne monte jusqu'à 15,7 avec plus d'impressions : ce sont des pages de deck
+et d'articles vues vers la 27e place, pas des clics perdus. Les fiches Légende gagnent
+(1 813 puis 2 014 clics, 15 435 puis 22 440 impressions, position 4,4 puis 4,7).
+
+**Conversions** (GA4, `clic_cardnexus`) : 165 puis 131. Les pages de deck montent (62
+puis 76), les fiches Légende baissent (78 puis 49) : le ban du 23 a rendu injouables les
+listes qu'elles mettaient en tête, comme noté le 19 novembre.
+
+**Les deux pages du 19 novembre, à mi-chemin**
+- `/guides/apres-ban` : connue de Google (première impression le 20 novembre), 33 clics,
+  348 impressions, position 5,3 en fenêtre 2. 31 vues GA4, 0 clic d'achat. Deux semaines
+  pile : rien à conclure avant la passe suivante.
+- `/guides/decks-pas-chers` : **inconnue de Google** (« URL is unknown to Google », aucun
+  lien référent vu), 0 impression en deux semaines, 21 vues GA4. Même verdict pour
+  `/guides/decks-de-depart`. Le plan du site a été soumis le 14 juin ; il compte 20 356
+  adresses.
+
+**Recommandation : un seul geste, aucun texte changé.** Dans Search Console, inspection
+d'URL, « Demander une indexation » pour `https://riftboundfrance.fr/guides/decks-pas-chers`
+puis `https://riftboundfrance.fr/guides/decks-de-depart`. Source : l'inspection du
+5 décembre ci-dessus. Pas de changement de page cette semaine : `/guides/apres-ban` est
+en mesure, et la boutique n'est pas en ligne. La passe suivante dira si les deux pages
+sortent.
+
+**Boutique (contrôle `/seo`, branche `feature/boutique`, pas en ligne)** : fiches produit
+en `Product` avec offres (prix, devise, disponibilité, état, vendeur), et maintenant la
+politique de retour des CGV (`MerchantReturnPolicy`, 14 jours, retour par courrier, frais
+à la charge de l'acheteur). Panier, merci, suivi, annulation et rétractation sont en
+`noindex`. Boutique fermée, ses pages sortent du plan du site et répondent comme une page
+introuvable. Les frais de port ne sont pas décrits en données structurées : ils suivent le
+poids, un prix unique serait faux.
+
+**Attend :** ton geste dans Search Console.
+
+---
+
 ## 2026-11-19 · hors passe, deux pages neuves : `/guides/apres-ban` et `/guides/decks-pas-chers`
 
 Demandées par Allan le 19 novembre, après la passe du jour (pistes 1 et 3). Ce sont des

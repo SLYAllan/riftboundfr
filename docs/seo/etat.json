@@ -1,5 +1,5 @@
 {
-  "maj": "2026-11-19",
+  "maj": "2026-12-05",
   "note": "Point de départ, AVANT tout changement. Ne pas écraser : ajouter un relevé daté dans `releves`.",
   "releves": [
     {
@@ -1878,6 +1878,268 @@
           "volume": 170,
           "rang": 7,
           "url": "/guides/deckbuilding"
+        }
+      ]
+    },
+    {
+      "date": "2026-12-05",
+      "source": "Search Console, sc-domain:riftboundfrance.fr, web, tous pays",
+      "note": "Deux fenêtres de 14 jours. La première porte le pic de l'annonce du ban (13 novembre : 1 255 clics, dont la ban list). Hors ban list, 200 à 390 clics par jour sur les deux fenêtres. Du 28 novembre au 2 décembre, la position moyenne monte (7,3 à 15,7) avec plus d'impressions : pages de deck et d'articles en position 27 environ, pas de clics perdus.",
+      "fenetres": {
+        "2026-11-05/2026-11-18": {
+          "totaux": {
+            "clics": 5867,
+            "impressions": 71611
+          },
+          "familles": {
+            "/guides/ban-list": {
+              "clics": 1832,
+              "impressions": 19074,
+              "position": 6.4
+            },
+            "/legendes/[x]": {
+              "clics": 1813,
+              "impressions": 15435,
+              "position": 4.4
+            },
+            "/": {
+              "clics": 474,
+              "impressions": 5389,
+              "position": 5.6
+            },
+            "/cartes": {
+              "clics": 310,
+              "impressions": 3113,
+              "position": 5.7
+            },
+            "/decks/[x]": {
+              "clics": 289,
+              "impressions": 6434,
+              "position": 8.1
+            },
+            "/guides/jouer-en-ligne": {
+              "clics": 209,
+              "impressions": 2776,
+              "position": 4.8
+            },
+            "/decks": {
+              "clics": 138,
+              "impressions": 5051,
+              "position": 6.5
+            },
+            "/guides/debuter": {
+              "clics": 136,
+              "impressions": 2216,
+              "position": 6.3
+            },
+            "/tier-list": {
+              "clics": 133,
+              "impressions": 3109,
+              "position": 7.2
+            },
+            "/legendes": {
+              "clics": 101,
+              "impressions": 723,
+              "position": 5.6
+            },
+            "/meta": {
+              "clics": 85,
+              "impressions": 1306,
+              "position": 5.7
+            },
+            "/guides/glossaire": {
+              "clics": 67,
+              "impressions": 1195,
+              "position": 5.6
+            },
+            "/articles/[x]": {
+              "clics": 65,
+              "impressions": 927,
+              "position": 6.1
+            },
+            "/guides/deckbuilding": {
+              "clics": 57,
+              "impressions": 894,
+              "position": 5.4
+            },
+            "/tournois": {
+              "clics": 52,
+              "impressions": 908,
+              "position": 6.2
+            },
+            "/cartes/[x]": {
+              "clics": 40,
+              "impressions": 1488,
+              "position": 5.8
+            }
+          }
+        },
+        "2026-11-19/2026-12-02": {
+          "totaux": {
+            "clics": 4296,
+            "impressions": 57686
+          },
+          "familles": {
+            "/legendes/[x]": {
+              "clics": 2014,
+              "impressions": 22440,
+              "position": 4.7
+            },
+            "/guides/ban-list": {
+              "clics": 605,
+              "impressions": 4486,
+              "position": 6.6
+            },
+            "/": {
+              "clics": 437,
+              "impressions": 6391,
+              "position": 6.3
+            },
+            "/decks/[x]": {
+              "clics": 299,
+              "impressions": 6048,
+              "position": 13.5
+            },
+            "/cartes": {
+              "clics": 190,
+              "impressions": 2561,
+              "position": 6.3
+            },
+            "/guides/jouer-en-ligne": {
+              "clics": 125,
+              "impressions": 1817,
+              "position": 5.7
+            },
+            "/guides/debuter": {
+              "clics": 98,
+              "impressions": 1761,
+              "position": 9.6
+            },
+            "/decks": {
+              "clics": 88,
+              "impressions": 2313,
+              "position": 8.2
+            },
+            "/tier-list": {
+              "clics": 62,
+              "impressions": 1434,
+              "position": 8.5
+            },
+            "/legendes": {
+              "clics": 55,
+              "impressions": 468,
+              "position": 6.4
+            },
+            "/cartes/[x]": {
+              "clics": 55,
+              "impressions": 1859,
+              "position": 7.3
+            },
+            "/guides/deckbuilding": {
+              "clics": 43,
+              "impressions": 737,
+              "position": 7.5
+            },
+            "/guides/glossaire": {
+              "clics": 40,
+              "impressions": 925,
+              "position": 8.7
+            },
+            "/tournois/[x]": {
+              "clics": 39,
+              "impressions": 707,
+              "position": 13.7
+            },
+            "/articles/[x]": {
+              "clics": 35,
+              "impressions": 1135,
+              "position": 14.9
+            },
+            "/guides/apres-ban": {
+              "clics": 33,
+              "impressions": 348,
+              "position": 5.3
+            }
+          }
+        }
+      },
+      "indexation": {
+        "/guides/apres-ban": "connue, verdict PASS, première impression le 20 novembre",
+        "/guides/decks-pas-chers": "URL is unknown to Google (inspection du 5 décembre)",
+        "/guides/decks-de-depart": "URL is unknown to Google (inspection du 5 décembre)",
+        "sitemap": "https://riftboundfrance.fr/sitemap.xml, soumis le 14 juin 2026, 20 356 adresses"
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "source": "GA4, propriété 539561452, API Data (eventName, pagePath), visiteurs qui acceptent les cookies",
+      "clic_cardnexus": {
+        "2026-11-05/2026-11-18": {
+          "site": 165,
+          "/legendes/[x]": 78,
+          "/decks/[x]": 62,
+          "/cartes/[x]": 20,
+          "/cartes": 3,
+          "/d/[x]": 2
+        },
+        "2026-11-19/2026-12-02": {
+          "site": 131,
+          "/decks/[x]": 76,
+          "/legendes/[x]": 49,
+          "/cartes/[x]": 4,
+          "/d/[x]": 2,
+          "/guides/*": 0
+        }
+      },
+      "vues_2026-11-19/2026-12-02": {
+        "/decks/[x]": 4582,
+        "/legendes/[x]": 4293,
+        "/cartes": 2041,
+        "/cartes/[x]": 1054,
+        "/guides/apres-ban (fr + en)": 31,
+        "/guides/decks-pas-chers (fr + en)": 21
+      }
+    },
+    {
+      "date": "2026-12-05",
+      "source": "DataForSEO Labs, ranked_keywords, Google France, langue fr (estimations, pas Search Console)",
+      "requetes_classees": 66,
+      "top_volume": [
+        {
+          "requete": "cartes riftbound",
+          "volume": 1600,
+          "position": 9,
+          "page": "/cartes"
+        },
+        {
+          "requete": "deck riftbound",
+          "volume": 1300,
+          "position": 9,
+          "page": "/"
+        },
+        {
+          "requete": "riftbound fr",
+          "volume": 720,
+          "position": 5,
+          "page": "/"
+        },
+        {
+          "requete": "riftbound cartes",
+          "volume": 720,
+          "position": 7,
+          "page": "/cartes"
+        },
+        {
+          "requete": "riftbound online",
+          "volume": 720,
+          "position": 8,
+          "page": "/en/guides/jouer-en-ligne"
+        },
+        {
+          "requete": "tcg arena riftbound",
+          "volume": 390,
+          "position": 2,
+          "page": "/en/guides/jouer-en-ligne"
         }
       ]
     }

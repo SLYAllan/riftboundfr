@@ -21,7 +21,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 8 | Boutique « très pro » | **Fait** pour ce palier : barre du haut réparée à 1 024 px (logo écrasé à 0 px, 50 px de débordement), livraison offerte sur la fiche, barre d'achat mobile au bon prix |
 | 9 | Pastilles de confiance Stripe (comme Shopify) | **Cherché** : voir « Étude des sites » |
 | 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | **Fait** : voir « Étude des sites » |
-| 11 | Passe `/seo` et `/seo-semaine` | À faire |
+| 11 | Passe `/seo` et `/seo-semaine` | **Fait** (entrée du 5 décembre dans `docs/seo/journal.md`) ; attend ton geste dans Search Console |
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
 | 13 | Option « deck monté » (prébuild) | **Fait** : article lié à un deck du site, bouton sur la page du deck, demande sur mesure au service client |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |

@@ -110,6 +110,17 @@ function DetailsAction({ e }: { e: ExemplaireVitrine }) {
 
 const NOM_FINITION: Record<Finition, string> = { normale: "Normale", foil: "Foil" };
 
+// La rétractation des CGV (section 9) : 14 jours, retour par courrier, frais à la charge de
+// l'acheteur. Google la demande pour les fiches marchandes ; la changer oblige à changer les CGV.
+const RETOURS = {
+  "@type": "MerchantReturnPolicy",
+  applicableCountry: "FR",
+  returnPolicyCategory: "https://schema.org/MerchantReturnFiniteReturnWindow",
+  merchantReturnDays: 14,
+  returnMethod: "https://schema.org/ReturnByMail",
+  returnFees: "https://schema.org/ReturnFeesCustomerResponsibility",
+};
+
 const SECTIONS_DECK = [
   ["legend", "Légende"], ["champion", "Champion"], ["battlefield", "Champs de bataille"],
   ["main", "Deck"], ["rune", "Runes"], ["side", "Réserve"],
@@ -247,6 +258,7 @@ export default async function Fiche({ params, searchParams }: Props) {
         availability: e.isPreorder ? "https://schema.org/PreOrder" : e.dispo > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
         ...(e.condition ? { itemCondition: e.condition === "MT" || e.condition === "NM" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } : {}),
         seller: { "@type": "Organization", name: "UwUTCG" },
+        hasMerchantReturnPolicy: RETOURS,
       })),
     },
     ...(faq.length
