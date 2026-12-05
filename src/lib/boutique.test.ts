@@ -188,6 +188,14 @@ describe("validerArticle", () => {
     expect(validerArticle({ ...enVente, type: "SEALED", weightGrams: "25" })).toMatchObject({ ok: true, article: { weightGrams: 25 } });
     expect(validerArticle({ ...base, weightGrams: 0 }).ok).toBe(false);
   });
+  it("deck monté : un scellé hors précommande, un slug d'adresse", () => {
+    const scelle = { ...base, type: "SEALED", status: "DRAFT" };
+    expect(validerArticle({ ...scelle, deckSlug: "viktor-top-8" })).toMatchObject({ ok: true, article: { deckSlug: "viktor-top-8" } });
+    expect(validerArticle({ ...base, deckSlug: "viktor-top-8" }).ok).toBe(false);
+    expect(validerArticle({ ...scelle, isPreorder: true, deckSlug: "viktor-top-8" }).ok).toBe(false);
+    expect(validerArticle({ ...scelle, deckSlug: "../admin" }).ok).toBe(false);
+    expect(validerArticle({ ...scelle, deckSlug: "" })).toMatchObject({ ok: true, article: { deckSlug: null } });
+  });
 });
 
 describe("divers", () => {

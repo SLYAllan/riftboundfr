@@ -47,6 +47,14 @@ export function reglages() {
   return prisma.shopSettings.upsert({ where: { id: "boutique" }, create: { id: "boutique" }, update: {} });
 }
 
+/** Un deck monté vend la liste d'un deck publié du site : un slug inconnu est refusé, jamais deviné. */
+export async function erreurDeckMonte(slug: string | null): Promise<string | null> {
+  if (!slug) return null;
+  const deck = await prisma.deck.findUnique({ where: { slug }, select: { published: true } });
+  if (!deck) return `Aucun deck du site à l'adresse /decks/${slug}.`;
+  return deck.published ? null : "Ce deck n'est pas publié sur le site.";
+}
+
 export function versArticle(l: ShopListing): ArticlePanier {
   return {
     id: l.id, title: l.title, type: l.type, channel: l.channel, status: l.status, price: l.price,

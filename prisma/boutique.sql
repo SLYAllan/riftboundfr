@@ -261,3 +261,7 @@ ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "shopOpen" BOOLEAN NOT NULL 
 -- Livraison selon le poids (5 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "weightGrams" INTEGER;
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "singleWeightGrams" INTEGER;
+
+-- Decks montes (5 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "deckSlug" TEXT;
+CREATE INDEX IF NOT EXISTS "ShopListing_deckSlug_idx" ON "ShopListing"("deckSlug");

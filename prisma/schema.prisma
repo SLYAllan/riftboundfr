@@ -481,6 +481,9 @@ model ShopListing {
   maxPerOrder         Int?
   // Grammes, protection comprise. Vide pour une carte : ShopSettings.singleWeightGrams.
   weightGrams         Int?
+  // Deck monté : le slug d'un deck du site (/decks/<slug>). La liste affichée vient de ce
+  // deck en base, jamais d'une saisie : une liste de tournoi ne s'invente pas.
+  deckSlug            String?
   // Texte libre de la fiche (contenu d'un scellé, taux de tirage) : écrit par Allan,
   // jamais déduit.
   description         String?
@@ -510,6 +513,7 @@ model ShopListing {
   @@index([cardId])
   @@index([cardmarketProductId])
   @@index([ean])
+  @@index([deckSlug])
 }
 
 enum OrderType {

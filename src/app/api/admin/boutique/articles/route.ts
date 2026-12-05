@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
 import { CANAUX, STATUTS, consignesChangementCanal, photosManquantes, validerArticle, type Canal, type Statut } from "@/lib/boutique";
-import { prevenirRetour, reglages } from "@/lib/boutique-serveur";
+import { erreurDeckMonte, prevenirRetour, reglages } from "@/lib/boutique-serveur";
 
 export async function POST(req: NextRequest) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
@@ -13,6 +13,8 @@ export async function POST(req: NextRequest) {
   const a = v.article;
   const manque = photosManquantes(a, (await reglages()).realPhotosThreshold);
   if (manque) return NextResponse.json({ error: manque }, { status: 400 });
+  const deckFaux = await erreurDeckMonte(a.deckSlug);
+  if (deckFaux) return NextResponse.json({ error: deckFaux }, { status: 400 });
   // Une précommande limitée porte ses places dans `quantity` : elles se décomptent
   // comme du stock (voir stockDisponible).
   const quantity = a.isPreorder && a.preorderLimit != null ? a.preorderLimit : a.quantity;

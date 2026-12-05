@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
 import { consignesChangementCanal, photosManquantes, validerArticle } from "@/lib/boutique";
-import { changerDateSortie, prevenirRetour, reglages } from "@/lib/boutique-serveur";
+import { changerDateSortie, erreurDeckMonte, prevenirRetour, reglages } from "@/lib/boutique-serveur";
 
 type Ctx = { params: Promise<{ id: string }> };
 
@@ -20,6 +20,8 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
   const a = v.article;
   const manque = photosManquantes(a, (await reglages()).realPhotosThreshold);
   if (manque) return NextResponse.json({ error: manque }, { status: 400 });
+  const deckFaux = await erreurDeckMonte(a.deckSlug);
+  if (deckFaux) return NextResponse.json({ error: deckFaux }, { status: 400 });
   if (a.quantity < avant.reservedQuantity) {
     return NextResponse.json({ error: `${avant.reservedQuantity} exemplaire(s) sont réservés par un paiement en cours.` }, { status: 409 });
   }

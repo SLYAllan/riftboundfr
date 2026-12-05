@@ -827,7 +827,7 @@ export const BLANC_IMPRESSION =
   "Sur les cartes imprimées en anglais, de petits points blancs apparaissent parfois sur les bords dès l'ouverture du booster. Ils viennent de l'impression, pas d'une usure : une carte qui n'a que ce défaut est classée Near Mint (NM).";
 export const BLANC_IMPRESSION_COURT = "Carte anglaise : des points blancs d'impression sur les bords sont possibles, sans changer son état.";
 
-export const SUJETS_CONTACT = ["Une commande", "La livraison", "L'état d'une carte", "Un retour ou une rétractation", "Autre chose"] as const;
+export const SUJETS_CONTACT = ["Une commande", "La livraison", "L'état d'une carte", "Un retour ou une rétractation", "Un deck monté sur mesure", "Autre chose"] as const;
 
 export interface MessageContact {
   nom: string;
@@ -1202,6 +1202,8 @@ export interface ArticleSaisi {
   autoPrice: boolean;
   /** Grammes, protection comprise (sleeve, toploader). Vide pour une carte : le poids du réglage. */
   weightGrams: number | null;
+  /** Deck monté : le slug du deck du site dont la liste est vendue. */
+  deckSlug: string | null;
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -1241,6 +1243,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       description: texteOuNull(d.description),
       autoPrice: d.autoPrice !== false,
       weightGrams: entierOuNull(d.weightGrams),
+      deckSlug: texteOuNull(d.deckSlug),
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };
     if (a.price != null && (!Number.isInteger(a.price) || a.price < 0)) return { ok: false, erreur: "Prix invalide." };
@@ -1260,6 +1263,8 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
     if (a.weightGrams != null && (!Number.isInteger(a.weightGrams) || a.weightGrams < 1)) return { ok: false, erreur: "Poids invalide (en grammes)." };
     // Sans poids, le port d'un panier qui le contient ne se calcule pas : mieux vaut le savoir à la mise en vente qu'au paiement.
     if (a.type === "SEALED" && a.status === "AVAILABLE" && a.weightGrams == null) return { ok: false, erreur: "Un scellé en vente doit avoir son poids : il fixe le prix du port." };
+    if (a.deckSlug && (a.type !== "SEALED" || a.isPreorder)) return { ok: false, erreur: "Un deck monté se vend comme un scellé, hors précommande." };
+    if (a.deckSlug && !/^[a-z0-9-]+$/.test(a.deckSlug)) return { ok: false, erreur: "Slug de deck invalide : la fin de l'adresse /decks/…" };
     if (a.isPreorder && a.channel !== "DIRECT") return { ok: false, erreur: "Une précommande se vend toujours en direct." };
     if (a.status === "AVAILABLE" && a.price == null) return { ok: false, erreur: "Un article en vente doit avoir un prix." };
     return { ok: true, article: a };

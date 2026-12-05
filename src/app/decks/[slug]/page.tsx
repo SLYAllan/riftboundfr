@@ -2,7 +2,8 @@ export const revalidate = 300;
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
 import { notFound } from "next/navigation";
-import { prisma } from "@/lib/prisma";
+import { prisma, safeQuery } from "@/lib/prisma";
+import { formatEuros, slugProduit } from "@/lib/boutique";
 import { slugify, displayLegendName } from "@/lib/utils";
 import { afficherPlacement } from "@/lib/deck-listing-params";
 import { DecklistInteractive } from "@/components/decklist-interactive";
@@ -85,6 +86,13 @@ export default async function DeckDetailPage({ params }: PageProps) {
   const { slug } = await params;
   const deck = await chargerDeck(slug);
   if (!deck || !deck.published) notFound();
+  const deckMonte = boutique
+    ? await safeQuery(
+        () => prisma.shopListing.findFirst({ where: { deckSlug: slug, status: "AVAILABLE", type: "SEALED" }, select: { id: true, title: true, price: true }, orderBy: { price: "asc" } }),
+        null,
+        "deck monté du deck",
+      )
+    : null;
 
   const [setTagRow] = await prisma.$queryRaw<Array<{ setTag: string }>>`
     SELECT "setTag" FROM "Deck" WHERE id = ${deck.id}
@@ -322,6 +330,11 @@ export default async function DeckDetailPage({ params }: PageProps) {
         <aside aria-label={t("Résumé du deck")}>
           <div className="grid gap-4 lg:sticky lg:top-22">
             <EncartAchat total={prix.total} lien={lienAchat} />
+            {deckMonte && deckMonte.price != null && (
+              <Link href={`/boutique/${slugProduit(deckMonte.title, deckMonte.id)}`} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-corail text-sm font-semibold text-canvas hover:bg-corail-light" data-suivi="deck_vers_deck_monte">
+                {t("Recevoir ce deck monté")} <span className="tabular-nums">{formatEuros(deckMonte.price)}</span>
+              </Link>
+            )}
             {boutique && (
               <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
                 {t("Acheter ce deck en boutique")}

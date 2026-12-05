@@ -36,6 +36,8 @@ export interface ProduitVitrine extends Produit<ExemplaireVitrine> {
   releaseDate: Date | null;
   ventes: number;
   premium: boolean;
+  /** Deck monté : le deck du site dont la liste est vendue. */
+  deckSlug: string | null;
 }
 
 export type Rayon = "cartes" | "scelle" | "precommandes";
@@ -81,6 +83,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
       type: a.type,
       titre: a.title,
       setCode: a.setCode,
+      deckSlug: a.deckSlug,
       exemplaire: {
         id: a.id, title: a.title, language: a.language, condition: a.condition, variant: a.variant, price: a.price,
         dispo: stockDisponible(a), action, isPreorder: a.isPreorder, createdAt: a.createdAt.getTime(),
@@ -91,13 +94,16 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
     });
   }
 
+  const decks = new Map(entrees.map((e) => [e.exemplaire.id, e.deckSlug]));
   const produits: ProduitVitrine[] = grouperProduits(entrees).map((p) => {
     const carte = p.type === "SINGLE" && p.cle !== p.exemplaires[0].id ? cartes.get(p.cle) ?? null : null;
     const premier = p.exemplaires[0];
+    const deckSlug = decks.get(premier.id) ?? null;
     return {
       ...p,
       slug: slugProduit(p.titre, p.cle),
-      image: carte?.imageUrl ?? p.exemplaires.find((e) => e.images[0])?.images[0] ?? null,
+      // Sans photo, un deck monté prend LE visuel de deck du site, au format des aperçus.
+      image: carte?.imageUrl ?? p.exemplaires.find((e) => e.images[0])?.images[0] ?? (deckSlug ? `/api/decklist-image?slug=${encodeURIComponent(deckSlug)}&format=apercu` : null),
       cardId: carte?.id ?? null,
       riftboundId: carte?.riftboundId ?? null,
       // « ogn-164a-298 » → « 164a/298 », comme imprimé sur la carte.
@@ -109,6 +115,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
       premium:
         !!(carte?.alternateArt || carte?.overnumbered || carte?.signature) ||
         p.exemplaires.some((e) => e.variant === "ALT_ART" || e.variant === "OVERNUMBERED" || e.variant === "SIGNED"),
+      deckSlug,
     };
   });
   return { reglages: r, produits };

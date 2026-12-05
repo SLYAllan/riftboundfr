@@ -138,6 +138,11 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
             )}
           </>
         )}
+        <p className="mt-6 text-sm text-ink-secondary">
+          Tu préfères le recevoir monté, cartes manquantes comprises ?{" "}
+          <Link href={`/service-client?deck=${encodeURIComponent(deck.retour)}`} className="text-arcane underline" data-suivi="deck_monte_sur_mesure">Demande-le</Link> : je te dis le
+          prix et le délai.
+        </p>
         {deck.introuvables > 0 && (
           <p className="mt-3 text-sm text-warning">{deck.introuvables} carte(s) du deck n&apos;ont pas été reconnues : vérifie la liste avant de commander.</p>
         )}

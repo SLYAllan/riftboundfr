@@ -110,6 +110,56 @@ function DetailsAction({ e }: { e: ExemplaireVitrine }) {
 
 const NOM_FINITION: Record<Finition, string> = { normale: "Normale", foil: "Foil" };
 
+const SECTIONS_DECK = [
+  ["legend", "Légende"], ["champion", "Champion"], ["battlefield", "Champs de bataille"],
+  ["main", "Deck"], ["rune", "Runes"], ["side", "Réserve"],
+] as const;
+
+/** La liste d'un deck monté, lue dans le deck du site : rien n'est saisi à la main. */
+async function ListeDeckMonte({ slug }: { slug: string }) {
+  const deck = await safeQuery(
+    () => prisma.deck.findUnique({
+      where: { slug },
+      select: { slug: true, title: true, cards: { select: { quantity: true, section: true, card: { select: { name: true, riftboundId: true, type: true } } } } },
+    }),
+    null,
+    "liste du deck monté",
+  );
+  if (!deck) {
+    console.error(`[boutique] deck monté sans deck : ${slug}`);
+    return <p role="alert" className="text-sm text-ink">La liste de ce deck n&apos;est plus disponible. Écris au <Link href="/service-client" className="underline">service client</Link> avant d&apos;acheter.</p>;
+  }
+  return (
+    <section aria-labelledby="liste" className="space-y-3">
+      <h2 id="liste" className="titre-bloc text-lg font-semibold text-ink">La liste</h2>
+      <p className="text-sm text-ink-secondary">
+        Celle du deck <Link href={`/decks/${deck.slug}`} className="text-arcane underline">{deck.title}</Link>, carte pour carte.
+      </p>
+      <div className="grid gap-4 sm:grid-cols-2">
+        {SECTIONS_DECK.map(([section, nom]) => {
+          // La base range aussi le champion choisi dans « legend » : son type tranche.
+          const sectionDe = (c: (typeof deck.cards)[number]) => (c.section === "legend" && c.card.type !== "Legend" ? "champion" : c.section);
+          const lignes = deck.cards.filter((c) => sectionDe(c) === section).sort((a, b) => a.card.name.localeCompare(b.card.name));
+          if (!lignes.length) return null;
+          return (
+            <div key={section}>
+              <h3 className="text-sm font-semibold text-ink">{nom} <span className="tabular-nums text-ink-muted">({lignes.reduce((s, c) => s + c.quantity, 0)})</span></h3>
+              <ul className="mt-1 space-y-0.5 text-sm">
+                {lignes.map((c) => (
+                  <li key={c.card.riftboundId} className="flex gap-2">
+                    <span className="w-5 shrink-0 text-right tabular-nums text-ink-muted">{c.quantity}</span>
+                    <Link href={`/cartes/${c.card.riftboundId}`} className="text-ink-secondary hover:text-ink">{c.card.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 /** Normale ou foil, en liens : la fiche se rend côté serveur, et un lien se partage. */
 function ChoixFinition({ slug, finitions, choisie }: { slug: string; finitions: { finition: Finition; prix: number | null }[]; choisie: Finition | null }) {
   const choix = [{ cle: null, label: "Toutes", prix: null }, ...finitions.map((f) => ({ cle: f.finition, label: NOM_FINITION[f.finition], prix: f.prix }))];
@@ -239,6 +289,7 @@ export default async function Fiche({ params, searchParams }: Props) {
         <div className="min-w-0 space-y-6">
           <div>
             {p.isPreorder && <Badge ton="or">Précommande</Badge>}
+            {p.deckSlug && <Badge>Deck monté</Badge>}
             <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl" style={{ fontFamily: "var(--font-rubik)" }}>{p.titre}</h1>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-secondary">
               {(carte?.setName || p.setCode) && <span>{carte?.setName ?? p.setCode}</span>}
@@ -275,6 +326,8 @@ export default async function Fiche({ params, searchParams }: Props) {
               {limite != null && <p className="mt-2 text-sm text-ink-secondary">Max {limite} par commande.</p>}
             </section>
           )}
+
+          {p.deckSlug && <ListeDeckMonte slug={p.deckSlug} />}
 
           {carte && (
             <section aria-labelledby="rbf" className="rounded-xl border border-hairline p-4">

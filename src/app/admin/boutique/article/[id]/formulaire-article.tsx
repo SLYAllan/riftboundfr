@@ -34,6 +34,7 @@ interface Initial {
   realPhotos: string[];
   maxPerOrder: number | null;
   weightGrams: number | null;
+  deckSlug: string | null;
   description: string | null;
   autoPrice: boolean;
   carte: Carte | null;
@@ -67,6 +68,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
     realPhotos: initial?.realPhotos ?? [],
     maxPerOrder: initial?.maxPerOrder?.toString() ?? "",
     weightGrams: initial?.weightGrams?.toString() ?? "",
+    deckSlug: initial?.deckSlug ?? "",
     description: initial?.description ?? "",
     autoPrice: initial?.autoPrice ?? true,
   }));
@@ -123,6 +125,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
       preorderLimit: f.preorderLimit, status: f.status, notes: f.notes,
       realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description, autoPrice: f.autoPrice,
       weightGrams: f.weightGrams,
+      deckSlug: f.type === "SEALED" ? f.deckSlug : null,
     };
     setOccupe(true);
     const r = initial
@@ -298,6 +301,10 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
         {champ("Limite par commande (vide = aucune)", <input className={CHAMP} type="number" min={1} value={f.maxPerOrder} onChange={maj("maxPerOrder")} />)}
         {champ(f.type === "SEALED" ? "Poids en grammes (obligatoire pour la vente)" : "Poids en grammes (vide = poids d'une carte)", <input className={CHAMP} type="number" min={1} value={f.weightGrams} onChange={maj("weightGrams")} />)}
       </fieldset>
+      {f.type === "SEALED" && champ(
+        "Deck monté : fin de l'adresse du deck sur le site (/decks/…), sinon vide. La fiche montrera sa liste.",
+        <input className={CHAMP} value={f.deckSlug} onChange={maj("deckSlug")} placeholder="viktor-herald-of-the-arcane-top-8-rq-singapour" />,
+      )}
       {champ("Description publique (contenu d'un scellé, taux de tirage…)", <textarea className={`${CHAMP} h-24 py-1`} value={f.description} onChange={maj("description")} />)}
       {champ("Notes (privées)", <textarea className={`${CHAMP} h-20 py-1`} value={f.notes} onChange={maj("notes")} />)}
 

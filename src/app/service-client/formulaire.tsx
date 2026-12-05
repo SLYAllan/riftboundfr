@@ -7,8 +7,8 @@ import { SUJETS_CONTACT } from "@/lib/boutique";
 
 const champ = "mt-1 h-11 w-full rounded-lg border border-hairline-field bg-surface px-3 text-ink";
 
-export function FormulaireContact() {
-  const [saisie, setSaisie] = useState({ nom: "", email: "", commande: "", sujet: "", message: "", site: "" });
+export function FormulaireContact({ initial }: { initial?: { sujet: string; message: string } }) {
+  const [saisie, setSaisie] = useState({ nom: "", email: "", commande: "", sujet: initial?.sujet ?? "", message: initial?.message ?? "", site: "" });
   const [envoi, setEnvoi] = useState(false);
   const [erreur, setErreur] = useState<string | null>(null);
   const [parti, setParti] = useState(false);

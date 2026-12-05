@@ -16,13 +16,22 @@ const metadata: Metadata = {
 };
 export const generateMetadata = () => metaTraduite(metadata);
 
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 const h2 = "mt-10 text-xl font-bold text-ink";
 const h3 = "mt-6 font-semibold text-ink";
 const p = "mt-2 max-w-3xl leading-relaxed text-ink-secondary";
 const lien = "text-arcane underline";
 
-export default async function ServiceClient() {
+// Venu de « Acheter un deck » : le sujet et l'adresse du deck sont déjà écrits. Seule une
+// adresse de deck du site passe, pour ne pas laisser un lien écrire n'importe quoi dans le formulaire.
+function demandeDeck(deck: string | undefined) {
+  if (!deck || !/^\/(decks|d)\/[A-Za-z0-9_-]+$/.test(deck)) return undefined;
+  return { sujet: "Un deck monté sur mesure", message: `Bonjour, je voudrais recevoir ce deck monté : ${SITE}${deck}\n` };
+}
+
+export default async function ServiceClient({ searchParams }: { searchParams: Promise<{ deck?: string }> }) {
   await exigerBoutique();
+  const { deck } = await searchParams;
   const v = vendeurObligatoire();
   const r = await safeQuery(() => reglages(), null, "réglages boutique");
   const delai = delaiExpedition(r?.shippingDelay);
@@ -35,7 +44,7 @@ export default async function ServiceClient() {
         Une question sur une commande, une carte ou un envoi ? Écris-nous avec ce formulaire, ou à{" "}
         <a href={`mailto:${v.email}`} className={lien}>{v.email}</a>. Avec ton numéro de commande, la réponse va plus vite.
       </p>
-      <FormulaireContact />
+      <FormulaireContact initial={demandeDeck(deck)} />
 
       <h2 className={h2}>Questions courantes</h2>
 

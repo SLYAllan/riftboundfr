@@ -19,7 +19,9 @@ règles. Une visite ne vaut que si elle mène à l'une de ces actions, par ordre
    `copie_lien_compagnon`, `partage_tier_list`.
 5. Boutique (branche `feature/boutique`, pas encore en ligne) : `boutique_ajout_panier`,
    `boutique_ajout_deck` (bloc « En stock chez nous » d'un deck), `boutique_paiement`
-   (départ vers Stripe), `deck_vers_boutique` (lien d'une page de deck vers son récap).
+   (départ vers Stripe), `deck_vers_boutique` (lien d'une page de deck vers son récap),
+   `deck_vers_deck_monte` (bouton « Recevoir ce deck monté » d'une page de deck),
+   `deck_monte_sur_mesure` (demande d'un deck monté depuis « Acheter un deck »).
    La vente elle-même se lit dans Stripe, pas dans GA4.
 
 Tous partent d'un seul écouteur (`src/components/analytics.tsx`, règle dans

@@ -23,7 +23,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | **Fait** : voir « Étude des sites » |
 | 11 | Passe `/seo` et `/seo-semaine` | À faire |
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
-| 13 | Option « deck monté » (prébuild) | À faire |
+| 13 | Option « deck monté » (prébuild) | **Fait** : article lié à un deck du site, bouton sur la page du deck, demande sur mesure au service client |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |
 | 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
 
@@ -99,6 +99,7 @@ reçu, remboursement.
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Deck monté : un scellé lié à un deck publié (champ « Deck monté » de la fiche article), sa liste lue en base section par section, l'image de `/api/decklist-image` faute de photo ; « Recevoir ce deck monté » sur la page du deck ; « Demande-le » sur « Acheter un deck » ouvre le service client prérempli | `deckSlug` (`schema.prisma`, `boutique.sql`), `erreurDeckMonte` (`boutique-serveur.ts`), `ListeDeckMonte` (`boutique/[slug]/page.tsx`), `decks/[slug]/page.tsx` | `boutique.test.ts` ; le 5 décembre en local : slug inconnu refusé, fiche et bouton vus, champion rangé à part |
 | Précommandes : stock reçu en partie (premiers payés servis, les autres prévenus), alertes date passée et 150 jours, double remboursement refusé | `repartirStockPrecommandes`, `alertesPrecommande` (`boutique.ts`), `stockRecu`, `rembourser` (`boutique-serveur.ts`), `/admin/boutique/precommandes` | `boutique.test.ts` ; types et build. Pas essayé contre Stripe |
 | Fiche article : choix normal ou foil (liens, rendu serveur), effet holo sur la foil, livraison offerte dans les garanties, barre d'achat mobile sur l'exemplaire le moins cher | `finitionsProduit`, `exemplairesDeFinition` (`boutique.ts`), `src/app/boutique/[slug]/page.tsx` | `boutique-vitrine.test.ts` ; captures 1440, 1024 et 375 px |
 | Barre du haut à 1 024 px : logo protégé, liens resserrés, « Connexion » en logo seul jusqu'à 1 280 px | `navbar.tsx`, `user-menu.tsx` | mesuré : 0 px de débordement à 1 024 et 1 280 px, logo à 85 px |
@@ -176,6 +177,13 @@ la boutique). Lint : 0 erreur.
     GD et LP → MP, PL → HP).
 
 ## Décisions prises en route
+
+- **Deck monté = un article que tu publies, pas un devis automatique** (5 décembre). Tu choisis
+  le deck, le prix et le nombre d'exemplaires que tu peux monter ; la liste vient du deck en
+  base, jamais d'une saisie. Un deck que tu n'as pas publié passe par le service client
+  (sujet « Un deck monté sur mesure », adresse du deck préremplie) : son prix dépend de
+  cartes que tu n'as pas, et un prix calculé à ta place serait faux (mesuré le 21 novembre :
+  le prix plancher de CardNexus sous-estime un deck de 75 à 80 €).
 
 - **La spec de design l'emporte** sur ma première mise en page libre ; la liste en lignes
   reste comme « vue liste » des cartes à l'unité.
