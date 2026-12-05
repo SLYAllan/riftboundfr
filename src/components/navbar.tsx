@@ -62,7 +62,7 @@ function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?
           aria-current={langue === l.code ? "true" : undefined}
           className={cn(
             "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-1.5 text-xs font-bold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-            langue === l.code ? "bg-arcane text-canvas" : "text-ink-muted hover:text-ink",
+            langue === l.code ? "bg-arcane text-canvas" : "text-ink hover:bg-surface-raised",
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -143,7 +143,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
               aria-expanded={outilsOpen}
               className={cn(
                 "flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                isOutilsActive ? navigationActive : "text-ink-secondary hover:bg-surface-raised hover:text-ink"
+                isOutilsActive ? navigationActive : "text-ink hover:bg-surface-raised"
               )}
             >
               {t("Outils")}
@@ -161,7 +161,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
                       "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
                       pathname.startsWith(link.href)
                         ? navigationActive
-                        : "text-ink-secondary hover:text-ink hover:bg-surface-raised"
+                        : "text-ink hover:bg-surface-raised"
                     )}
                   >
                     {t(link.label)}
@@ -180,7 +180,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
                 "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
                 pathname.startsWith(link.href)
                   ? navigationActive
-                  : "text-ink-secondary hover:bg-surface-raised hover:text-ink"
+                  : "text-ink hover:bg-surface-raised"
               )}
             >
               {t(link.label)}
@@ -202,7 +202,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
           <button
           ref={boutonMobileRef}
           onClick={() => setMobileOpen(!mobileOpen)}
-          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-ink-secondary hover:bg-surface-raised hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane lg:hidden"
+          className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-ink hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane lg:hidden"
           aria-label={mobileOpen ? t("Fermer le menu") : t("Ouvrir le menu")}
           aria-expanded={mobileOpen}
           // Pas d'aria-controls : le panneau n'existe dans le DOM que lorsqu'il est
@@ -226,7 +226,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
                 aria-current={pathname.startsWith(link.href) ? "page" : undefined}
                 className={cn(
                   "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                  pathname.startsWith(link.href) ? navigationActive : "text-ink-secondary hover:bg-surface-raised hover:text-ink"
+                  pathname.startsWith(link.href) ? navigationActive : "text-ink hover:bg-surface-raised"
                 )}
               >
                 {t(link.label)}
@@ -243,7 +243,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
                 aria-current={pathname.startsWith(link.href) ? "page" : undefined}
                 className={cn(
                   "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                  pathname.startsWith(link.href) ? navigationActive : "text-ink-secondary hover:bg-surface-raised hover:text-ink"
+                  pathname.startsWith(link.href) ? navigationActive : "text-ink hover:bg-surface-raised"
                 )}
               >
                 {t(link.label)}
