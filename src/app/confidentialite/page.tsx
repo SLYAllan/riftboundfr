@@ -1,0 +1,82 @@
+import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/breadcrumbs";
+import Link from "@/components/lien";
+import { metaTraduite } from "@/lib/i18n-server";
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
+import { ChangerChoixCookies } from "./changer-choix";
+
+const metadata: Metadata = {
+  title: { absolute: "Confidentialité et cookies - Riftbound France" },
+  description: "Les données que Riftbound France garde, pourquoi, pour combien de temps, et comment les effacer.",
+  alternates: { canonical: "/confidentialite" },
+};
+export const generateMetadata = () => metaTraduite(metadata);
+
+const h2 = "mt-10 text-xl font-bold text-ink";
+const p = "mt-3 max-w-3xl leading-relaxed text-ink-secondary";
+const ul = "mt-3 max-w-3xl list-disc space-y-2 pl-5 leading-relaxed text-ink-secondary";
+const lien = "text-arcane underline";
+const CONTACT = "contact@riftboundfrance.fr";
+
+// Chaque phrase décrit ce que fait le code (5 décembre 2026) : analytics.tsx pour la
+// mesure d'audience, api/auth/discord pour le compte, api/auth/profile pour l'effacement.
+// Un changement de ces fichiers oblige à relire cette page.
+export default async function Confidentialite() {
+  const boutique = await boutiqueVisiblePourMoi();
+  const mail = <a href={`mailto:${CONTACT}`} className={lien}>{CONTACT}</a>;
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <Breadcrumbs items={[{ name: "Confidentialité", href: "/confidentialite" }]} />
+      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Confidentialité et cookies</h1>
+      <p className={p}>
+        Tu peux lire tout le site sans compte et sans rien nous donner. Cette page dit ce que nous gardons quand tu vas plus
+        loin, et comment l&apos;effacer. Pour toute question : {mail}.
+      </p>
+
+      <h2 className={h2}>Mesure d&apos;audience</h2>
+      <p className={p}>
+        Si tu l&apos;acceptes dans le bandeau, Google Analytics compte les visites et les clics (par exemple sur un lien
+        d&apos;achat) pour savoir quelles pages servent. Si tu refuses, rien n&apos;est chargé. Ton choix reste sur ton
+        appareil ; tu peux le changer ici :
+      </p>
+      <div className="mt-4"><ChangerChoixCookies /></div>
+
+      <h2 className={h2}>Ton compte</h2>
+      <p className={p}>
+        La connexion passe par Discord, qui nous donne ton identifiant, ton nom et ton avatar, rien d&apos;autre. S&apos;y
+        ajoute ce que tu choisis de faire sur le site : ton identifiant Riot si tu le renseignes, tes decks, tes
+        commentaires, ta collection, les réglages et les images de ton overlay.
+      </p>
+      <p className={p}>
+        Tu peux supprimer ton compte depuis ton <Link href="/profil" className={lien}>profil</Link>. Ton compte, tes
+        commentaires (et les réponses qu&apos;ils ont reçues), ta collection et ton overlay sont alors effacés ; tes decks
+        publics restent, signés « Anonyme ».
+      </p>
+
+      <h2 className={h2}>Ce qui reste sur ton appareil</h2>
+      <ul className={ul}>
+        <li>Un cookie de connexion, si tu te connectes : 30 jours.</li>
+        <li>Ton choix sur la mesure d&apos;audience, tes brouillons du deckbuilder{boutique ? " et ton panier" : ""}, gardés par ton navigateur.</li>
+      </ul>
+
+      {boutique && (
+        <>
+          <h2 className={h2}>Tes commandes</h2>
+          <p className={p}>
+            Ce que la boutique garde de tes commandes, et pour combien de temps, est dans les{" "}
+            <Link href="/cgv" className={lien}>conditions de vente</Link>, section 12.
+          </p>
+        </>
+      )}
+
+      <h2 className={h2}>Hébergement</h2>
+      <p className={p}>Le site et ses données sont hébergés par Hetzner.</p>
+
+      <h2 className={h2}>Tes droits</h2>
+      <p className={p}>
+        Tu peux demander à consulter, corriger, effacer ou recevoir tes données, ou à en limiter l&apos;usage, et tu peux
+        t&apos;y opposer, en écrivant à {mail}. Tu peux aussi saisir la CNIL (cnil.fr).
+      </p>
+    </div>
+  );
+}

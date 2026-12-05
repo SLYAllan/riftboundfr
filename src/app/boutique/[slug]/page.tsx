@@ -6,7 +6,7 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
-import { NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
+import { BLANC_IMPRESSION_COURT, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
@@ -226,6 +226,9 @@ export default async function Fiche({ params }: Props) {
             <li>Expédition {delaiExpedition(r.shippingDelay)}.</li>
             {scelle && <li>Un produit scellé ouvert ne se reprend pas au prix payé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></li>}
             {!scelle && <li>État vérifié à la main. <Link href="/boutique/etats" className="text-arcane underline">Guide des états</Link></li>}
+            {!scelle && p.exemplaires.some((e) => e.language === "EN") && (
+              <li>{BLANC_IMPRESSION_COURT} <Link href="/boutique/etats#impression" className="text-arcane underline">Pourquoi</Link></li>
+            )}
             <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
           </ul>
 

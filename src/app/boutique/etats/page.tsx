@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaTraduite } from "@/lib/i18n-server";
-import { ETATS, NOM_ETAT } from "@/lib/boutique";
+import { BLANC_IMPRESSION, ETATS, NOM_ETAT } from "@/lib/boutique";
 import { EnteteBoutique } from "../vitrine";
 
 const metadata: Metadata = {
@@ -40,6 +40,10 @@ export default function Etats() {
           </div>
         ))}
       </dl>
+      <section id="impression" className="mt-8 scroll-mt-24">
+        <h2 className="text-xl font-bold text-ink">Cartes anglaises : le blanc d&apos;impression</h2>
+        <p className="mt-2 max-w-3xl leading-relaxed text-ink-secondary">{BLANC_IMPRESSION}</p>
+      </section>
     </div>
   );
 }

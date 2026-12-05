@@ -737,6 +737,45 @@ export function simulerLivraison(
   });
 }
 
+// ─── Service client ────────────────────────────────────────────────────────────
+
+/**
+ * Dit une fois, repris sur le guide des états, le service client et les fiches des
+ * cartes anglaises (demande d'Allan, 5 décembre 2026) : trois rédactions finiraient
+ * par se contredire.
+ */
+export const BLANC_IMPRESSION =
+  "Sur les cartes imprimées en anglais, de petits points blancs apparaissent parfois sur les bords dès l'ouverture du booster. Ils viennent de l'impression, pas d'une usure : une carte qui n'a que ce défaut est classée Near Mint (NM).";
+export const BLANC_IMPRESSION_COURT = "Carte anglaise : des points blancs d'impression sur les bords sont possibles, sans changer son état.";
+
+export const SUJETS_CONTACT = ["Une commande", "La livraison", "L'état d'une carte", "Un retour ou une rétractation", "Autre chose"] as const;
+
+export interface MessageContact {
+  nom: string;
+  email: string;
+  commande: string | null;
+  sujet: (typeof SUJETS_CONTACT)[number];
+  message: string;
+}
+
+// Une seule ligne : un retour à la ligne dans le nom ou la commande finirait dans l'en-tête du mail.
+const ligne = (v: unknown, max: number) => (typeof v === "string" ? v.replace(/[\r\n]+/g, " ").trim().slice(0, max) : "");
+
+/** Le formulaire du service client relu côté serveur ; l'erreur dit quel champ corriger. */
+export function lireMessageContact(d: unknown): { ok: true; m: MessageContact } | { ok: false; erreur: string } {
+  const o = (d ?? {}) as Record<string, unknown>;
+  const nom = ligne(o.nom, 100);
+  const email = ligne(o.email, 200).toLowerCase();
+  const commande = ligne(o.commande, 40) || null;
+  const message = typeof o.message === "string" ? o.message.trim() : "";
+  if (!nom) return { ok: false, erreur: "Indique ton nom." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { ok: false, erreur: "Adresse mail invalide." };
+  if (!(SUJETS_CONTACT as readonly string[]).includes(o.sujet as string)) return { ok: false, erreur: "Choisis un sujet." };
+  if (message.length < 10) return { ok: false, erreur: "Ton message est trop court." };
+  if (message.length > 5000) return { ok: false, erreur: "Ton message dépasse 5 000 caractères." };
+  return { ok: true, m: { nom, email, commande, sujet: o.sujet as MessageContact["sujet"], message } };
+}
+
 // ─── Expédition ────────────────────────────────────────────────────────────────
 
 /**

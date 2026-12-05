@@ -30,6 +30,8 @@ export interface Mail {
   a: string;
   sujet: string;
   texte: string;
+  /** Le bouton « Répondre » vise cette adresse (le client qui écrit au service client). */
+  repondreA?: string;
   pieces?: { nom: string; contenu: Buffer | Uint8Array }[];
 }
 
@@ -38,6 +40,7 @@ export async function envoyerMail(m: Mail): Promise<void> {
     from: exiger("MAIL_FROM"),
     to: m.a,
     subject: m.sujet,
+    replyTo: m.repondreA,
     text: m.texte,
     attachments: m.pieces?.map((p) => ({ filename: p.nom, content: Buffer.from(p.contenu) })),
   });

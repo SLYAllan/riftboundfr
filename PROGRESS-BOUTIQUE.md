@@ -14,11 +14,11 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 1 | Retours et médiateur | Tu t'en occupes plus tard |
 | 2 | « Mode offline » : monter la boutique avant de l'ouvrir | **Fait** (boutique fermée au public, voir plus bas) |
 | 3 | Livraison : calculer tes frais, options selon le poids de la commande | **Fait** (onglet Livraison de l'admin) |
-| 4 | Service client : page de contact, infos légales dans le pied de page | À faire |
-| 5 | Service client : les cartes anglaises peuvent sortir d'impression avec du blanc sur les bords, considérées NM | À faire, avec 4 |
+| 4 | Service client : page de contact, infos légales dans le pied de page | **Fait** (`/service-client`, `/confidentialite`, pied de page) |
+| 5 | Service client : les cartes anglaises peuvent sortir d'impression avec du blanc sur les bords, considérées NM | **Fait** (`BLANC_IMPRESSION` : service client, guide des états, fiches des cartes anglaises) |
 | 6 | Fiche article : audit et améliorations | À faire |
 | 7 | Fiche article : choix normal ou foil | À faire, avec 6 |
-| 8 | Boutique « très pro » | À faire, avec 6 et 10 |
+| 8 | Boutique « très pro » | À faire, avec 6 et 10. Mesuré le 5 décembre : à 1 024 px, la barre du haut déborde de 50 px avec le lien « Boutique » (le bouton Discord sort de l'écran) |
 | 9 | Pastilles de confiance Stripe (comme Shopify) | À chercher |
 | 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | À faire |
 | 11 | Passe `/seo` et `/seo-semaine` | À faire |
@@ -43,6 +43,9 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Service client : formulaire (mail au vendeur, « Répondre » vise le client, rien n'est stocké), questions courantes | `/service-client`, `lireMessageContact` (`boutique.ts`), `/api/boutique/contact` | `boutique.test.ts` ; le 5 décembre en local : champ manquant refusé, robot écarté, sans SMTP un message qui donne l'adresse |
+| Confidentialité et cookies, visible boutique fermée ou non, avec « Changer mon choix » (aucun moyen de retirer son accord à Google Analytics avant) | `/confidentialite` | relue contre `analytics.tsx`, `api/auth/discord`, `api/auth/profile` |
+| Pied de page : une ligne pour le site, une pour l'aide et le légal, l'identité du vendeur dessous | `src/components/footer.tsx` | captures, admin et public |
 | Livraison selon le poids : tranches par mode, poids des articles, emballage, calcul des frais (port, envoi, commission Stripe) | `trancheDuPoids`, `poidsPanier`, `tarifsPourPanier`, `simulerLivraison` (`boutique.ts`), `/admin/boutique/livraison`, grilles dans `data/tarifs-la-poste.json` | `boutique.test.ts` ; le 5 décembre en local : grille Lettre suivie 2027 remplie, panier d'une carte à 2,17 €, de quatre à 3,84 €, page `/livraison` |
 | Boutique fermée au public (réglage « Boutique ouverte au public », coupé au départ) | `boutiqueVisible` (`boutique.ts`), `src/lib/boutique-acces.ts` | `boutique.test.ts` ; le 5 décembre en local : 404 pour le public, bandeau pour l'admin, lien et plan du site rendus à l'ouverture |
 
@@ -72,7 +75,11 @@ la boutique). Lint : 0 erreur.
    - ajouter le numéro RCS à la facture (`src/lib/facture.ts`) ;
    - vérifier l'identifiant unique REP des emballages (art. L. 541-10-13 du code de
      l'environnement), à afficher dans les CGV une fois obtenu ;
-   - faire relire les trois pages par un juriste.
+   - faire relire les trois pages par un juriste, et `/confidentialite`.
+   - **Les mentions légales du site** : la page `/mentions-legales` se cache avec la
+     boutique, parce qu'elle lit les variables `BOUTIQUE_*`. Or le site en doit déjà, boutique
+     ou pas (affiliation Impact, donc activité professionnelle). Décision à prendre : la
+     rendre visible tout le temps une fois les variables posées dans Coolify.
    La **rétractation en ligne** (`/boutique/retractation`, obligatoire depuis le 19 juin
    2026) est construite le 3 décembre, essayée sans navigateur et sans SMTP
    (`scripts/boutique-essai-retractation.mts`). Restent à voir à l'écran la page et un

@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -255,6 +255,20 @@ describe("divers", () => {
     expect(s.resteSurPort).toBe(300 - 257 - 5);
     expect(simulerLivraison(tarifs, 50, 1000, null)[0].portFacture).toBeNull();
     expect(simulerLivraison(tarifs, 5, 5000, 4000)[0].resteSurPort).toBe(0 - 257 - 0);
+  });
+  it("lireMessageContact : champs obligatoires, une ligne pour l'en-tête du mail", () => {
+    const bon = { nom: "Jinx", email: "Jinx@Exemple.fr", sujet: "Une commande", message: "Où est mon colis ?", commande: " F000012 " };
+    expect(lireMessageContact(bon)).toEqual({
+      ok: true,
+      m: { nom: "Jinx", email: "jinx@exemple.fr", sujet: "Une commande", message: "Où est mon colis ?", commande: "F000012" },
+    });
+    expect(lireMessageContact({ ...bon, commande: "" })).toMatchObject({ ok: true, m: { commande: null } });
+    // Un retour à la ligne glissé dans le nom ne doit pas ouvrir une ligne d'en-tête.
+    expect(lireMessageContact({ ...bon, nom: "Jinx\r\nBcc: x@y.z" })).toMatchObject({ ok: true, m: { nom: "Jinx Bcc: x@y.z" } });
+    expect(lireMessageContact({ ...bon, email: "pas-un-mail" }).ok).toBe(false);
+    expect(lireMessageContact({ ...bon, sujet: "Pub" }).ok).toBe(false);
+    expect(lireMessageContact({ ...bon, message: "court" }).ok).toBe(false);
+    expect(lireMessageContact(null).ok).toBe(false);
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");
