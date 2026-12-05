@@ -21,11 +21,11 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 8 | Boutique « très pro » | **Fait** pour ce palier : barre du haut réparée à 1 024 px (logo écrasé à 0 px, 50 px de débordement), livraison offerte sur la fiche, barre d'achat mobile au bon prix |
 | 9 | Pastilles de confiance Stripe (comme Shopify) | **Cherché** : voir « Étude des sites » |
 | 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | **Fait** : voir « Étude des sites » |
-| 11 | Passe `/seo` et `/seo-semaine` | **Fait** (entrée du 5 décembre dans `docs/seo/journal.md`) ; attend ton geste dans Search Console |
+| 11 | Passe `/seo` et `/seo-semaine` | **Fait** (entrées du 5 décembre dans `docs/seo/journal.md`), indexation demandée par toi le jour même |
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | **Fait**, fichier local hors du dépôt public (`Documents\Claude\plan-financement-boutique.html`) |
 | 13 | Option « deck monté » (prébuild) | **Fait** : article lié à un deck du site, bouton sur la page du deck, demande sur mesure au service client |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |
-| 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
+| 15 | Mondial Relay (il faut un choix du point relais au paiement) | **Étudié** (voir « Mondial Relay : ce qu'il faudrait ») ; sa grille est dans le calcul des frais. Construction quand tu le décides |
 
 ## Étude des sites (5 décembre 2026)
 
@@ -56,7 +56,47 @@ Pris pour la fiche : le choix normal ou foil avec le prix de départ de chacun, 
 offerte dans les garanties. Pas pris : les points de fidélité, « les clients ont aussi
 acheté », la valeur des cartes d'un scellé (règle du 22 septembre sur le prix).
 
-## Audit des précommandes (5 décembre 2026)
+## Mondial Relay : ce qu'il faudrait (5 décembre 2026)
+
+**L'offre qui te correspond : Start.** Sans engagement, sans frais d'abonnement, jusqu'à
+5 000 colis par an, payée par un compte prépayé, livraison en 3 jours ouvrés en point relais
+ou locker (mondialrelay.fr, page « Offre Start », onglet tarifs). Prix public HT, que tu
+paies TTC en franchise de TVA :
+
+| Poids | HT | Ton coût TTC | Colissimo 2027 au guichet |
+|---|---|---|---|
+| 500 g | 3,42 € | 4,10 € | 7,99 € (domicile), 7,29 € (point de retrait) |
+| 1 kg | 3,76 € | 4,51 € | 10,09 €, 9,39 € |
+| 2 kg | 5,27 € | 6,32 € | 11,79 €, 11,09 € |
+
+Un display (720 g, plus le carton) passerait de 10,09 € à 4,51 €. Pour une carte seule, la
+Lettre suivie reste moins chère (2,17 € jusqu'à 20 g en 2027). La grille est dans l'onglet
+Livraison de l'admin (« Mondial Relay, Offre Start ») : le calcul des frais peut déjà
+comparer, sans rien proposer aux acheteurs.
+
+**Ce que demande l'intégration, et pourquoi c'est un vrai chantier :**
+1. **Le choix du point relais se fait sur le site, avant Stripe.** La page de paiement
+   Stripe ne sait pas afficher une carte de points relais. Il faut donc, dans le panier,
+   quand l'acheteur choisit Mondial Relay, afficher le widget officiel (un script
+   JavaScript qui montre la carte et rend l'identifiant du point choisi, il demande ton
+   code client Mondial Relay : storage.mondialrelay.fr/widget-v-411.pdf), puis garder ce
+   point avec la commande.
+2. **La commande garde le point relais** (un champ de plus sur `Order`, son adresse sur la
+   facture et dans le mail de confirmation), et l'admin l'affiche pour l'étiquette.
+3. **La politique de sécurité du site doit accepter le script et la carte du widget**
+   (`src/proxy.ts`), seulement sur la page panier.
+4. **Les étiquettes.** Avec Start, rien ne dit que l'API (WSI) est ouverte : l'offre
+   Evolution annonce une « intégration directe ». Sans API, tu crées chaque étiquette à
+   la main sur ton compte Mondial Relay, avec le numéro du point choisi. Supportable à
+   quelques colis par semaine.
+5. **Les textes** : CGV (section 7), page Livraison et service client citent La Poste
+   seule ; ils devront citer Mondial Relay.
+6. **Les lockers** : un forum Shopify signale qu'ils s'affichent dans le widget même
+   filtrés. À vérifier au branchement, si tu ne veux que des points relais.
+
+**Ce qu'il me faudrait de toi** : créer le compte pro Start (c'est à toi de le faire),
+puis ton code client pour le widget, et savoir si ton compte donne accès à l'API.
+
 
 Lu de bout en bout : paiement, places, annulation par le client, nouvelle date, stock
 reçu, remboursement.

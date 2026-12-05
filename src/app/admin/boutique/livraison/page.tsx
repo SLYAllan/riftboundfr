@@ -24,8 +24,12 @@ export default async function Livraison() {
     orderBy: { title: "asc" },
     take: 50,
   });
+  // Une grille n'a pas toujours les deux années (Mondial Relay n'a publié que 2026) : on prend celles qui existent.
   const grilles: GrilleLaPoste[] = Object.entries(releve.grilles).flatMap(([cle, g]) =>
-    (["2026", "2027"] as const).map((annee) => ({ cle: `${cle}-${annee}`, nom: `${g.nom} ${annee}`, detail: g.detail, lignes: g[annee] as [number, number][] })),
+    (["2026", "2027"] as const).flatMap((annee) => {
+      const lignes = (g as Record<string, unknown>)[annee] as [number, number][] | undefined;
+      return lignes ? [{ cle: `${cle}-${annee}`, nom: `${g.nom} ${annee}`, detail: g.detail, lignes }] : [];
+    }),
   );
 
   return (

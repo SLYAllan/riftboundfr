@@ -5,6 +5,15 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-05 · demande d'indexation faite
+
+Allan a demandé l'indexation de `/guides/decks-pas-chers` et `/guides/decks-de-depart`
+dans Search Console (inspection d'URL), le 5 décembre, comme recommandé dans l'entrée
+précédente. Aucun texte changé. **À vérifier à la passe suivante** : les deux URL connues de
+Google, leurs premières impressions.
+
+---
+
 ## 2026-12-05 · semaine 3, deux pages inconnues de Google
 
 **Fait**

@@ -3,7 +3,8 @@
   "note": "Tarifs nets au guichet, relevés à la main sur laposte.fr le 5 décembre 2026. Poids en grammes (jusqu'à), prix en centimes. France métropolitaine, Monaco, Andorre. À relever de nouveau chaque fin d'année : La Poste change ses prix au 1er janvier.",
   "sources": {
     "lettreSuivie": "https://www.laposte.fr/tarif-lettre-suivie",
-    "colissimo": "https://www.laposte.fr/tarif-colissimo"
+    "colissimo": "https://www.laposte.fr/tarif-colissimo",
+    "mondialRelayStart": "https://www.mondialrelay.fr/solutions-professionnels/nos-offres-ecommercants/offre-start?tab=tarifs"
   },
   "grilles": {
     "lettre-suivie": {
@@ -29,6 +30,11 @@
       "detail": "Colissimo livré en bureau de poste, relais ou consigne. Jusqu'à 5 kg.",
       "2026": [[250, 479], [500, 689], [750, 859], [1000, 889], [2000, 1049], [5000, 1669]],
       "2027": [[250, 509], [500, 729], [750, 909], [1000, 939], [2000, 1109], [5000, 1759]]
+    },
+    "mondial-relay-start": {
+      "nom": "Mondial Relay, Offre Start (point relais)",
+      "detail": "Prix public de l'Offre Start (0 à 9 colis par mois), relevé le 5 décembre 2026 : 3,42 € HT jusqu'à 500 g. En franchise de TVA tu paies le prix TTC, soit HT + 20 % : c'est ce que donne cette grille. Livraison en point relais ou locker, 3 jours ouvrés. Pas encore proposé aux acheteurs : il faut un choix du point relais au paiement.",
+      "2026": [[500, 410], [1000, 451], [2000, 632], [4000, 671], [10000, 1336], [25000, 2096], [30000, 2399]]
     }
   }
 }
