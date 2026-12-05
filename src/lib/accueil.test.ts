@@ -26,6 +26,15 @@ describe("cartesALaUne", () => {
     expect(cartesALaUne(cartes, 6, "Lillia").map((c) => c.card.name)).toEqual(["Lillia, Fae Fawn", "Sprite Fountain", "Stupefy"]);
   });
 
+  it("prend le champion rangé avec la Légende, mais jamais la carte Légende", () => {
+    const cartes = [
+      { ...carte("Lillia, Bashful Bloom", "legend", 1, null), card: { name: "Lillia, Bashful Bloom", imageUrl: "x", energy: null, type: "Legend" } },
+      { ...carte("Lillia, Fae Fawn", "legend", 1, 4), card: { name: "Lillia, Fae Fawn", imageUrl: "y", energy: 4, type: "Unit" } },
+      carte("Stupefy", "main", 3, 1),
+    ];
+    expect(cartesALaUne(cartes, 6, "Lillia").map((c) => c.card.name)).toEqual(["Lillia, Fae Fawn", "Stupefy"]);
+  });
+
   it("saute les cartes sans image et s'arrête au maximum demandé", () => {
     const cartes = [carte("A", "main", 3, 1, null), carte("B", "main", 3, 1), carte("C", "main", 3, 1), carte("D", "main", 3, 1)];
     expect(cartesALaUne(cartes, 2).map((c) => c.card.name)).toEqual(["B", "C"]);

@@ -133,10 +133,12 @@ const getHomeData = unstable_cache(
     const deckUne = tournoiGagne?.vainqueur
       ? await prisma.deck.findUnique({
           where: { slug: tournoiGagne.vainqueur.slug },
-          select: { cards: { select: { section: true, quantity: true, card: { select: { name: true, imageUrl: true, energy: true, domains: true } } } } },
+          select: { cards: { select: { section: true, quantity: true, card: { select: { name: true, imageUrl: true, energy: true, domains: true, type: true } } } } },
         })
       : null;
-    const carteLegende = deckUne?.cards.find((c) => c.section === "legend")?.card ?? null;
+    // La section « legend » porte souvent aussi le champion : la Légende se lit sur son type.
+    const carteLegende =
+      (deckUne?.cards.find((c) => c.section === "legend" && c.card.type === "Legend") ?? deckUne?.cards.find((c) => c.section === "legend"))?.card ?? null;
     const une = tournoiGagne?.vainqueur
       ? {
           slug: tournoiGagne.vainqueur.slug,
