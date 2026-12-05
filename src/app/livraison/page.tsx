@@ -43,14 +43,36 @@ export default async function Livraison() {
       {tarifs.length === 0 ? (
         <p className={p}>Les tarifs ne sont pas encore publiés.</p>
       ) : (
-        <ul className="mt-3 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
-          {tarifs.map((t) => (
-            <li key={t.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
-              <span className="text-ink">{t.label} <span className="text-ink-muted">({POUR[t.pour]})</span></span>
-              <span className="tabular-nums text-ink">{formatEuros(t.amount)}</span>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="mt-3 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+            {tarifs.map((t) => (
+              <li key={t.id} className="px-4 py-3 text-sm">
+                <div className="flex justify-between gap-4">
+                  <span className="text-ink">{t.label} <span className="text-ink-muted">({POUR[t.pour]})</span></span>
+                  <span className="tabular-nums text-ink">
+                    {t.tranches.length ? `${formatEuros(t.tranches[0].amount)} à ${formatEuros(t.tranches[t.tranches.length - 1].amount)}` : formatEuros(t.amount)}
+                  </span>
+                </div>
+                {t.tranches.length > 0 && (
+                  <dl className="mt-2 grid grid-cols-2 gap-x-6 gap-y-1 text-ink-secondary sm:grid-cols-3">
+                    {t.tranches.map((x) => (
+                      <div key={x.jusqua} className="flex justify-between gap-2">
+                        <dt>jusqu’à {x.jusqua >= 1000 ? `${x.jusqua / 1000} kg` : `${x.jusqua} g`}</dt>
+                        <dd className="tabular-nums text-ink">{formatEuros(x.amount)}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+              </li>
+            ))}
+          </ul>
+          {tarifs.some((t) => t.tranches.length) && (
+            <p className="mt-3 text-sm text-ink-muted">Le prix suit le poids du colis, emballage compris. Le montant exact s’affiche au moment de payer.</p>
+          )}
+          {r?.freeShippingThreshold != null && (
+            <p className="mt-2 text-sm text-ink">Livraison offerte dès {formatEuros(r.freeShippingThreshold)} d’achat.</p>
+          )}
+        </>
       )}
       {r && <p className="mt-3 text-sm text-ink-muted">Pays desservis : {r.allowedCountries.join(", ")}.</p>}
 

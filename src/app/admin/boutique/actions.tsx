@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import qrcode from "qrcode-generator";
-import { formatEuros, lireEuros, type TarifLivraison } from "@/lib/boutique";
+import { formatEuros, lireEuros } from "@/lib/boutique";
 import { BOUTON, BOUTON_FORT, CHAMP, appel } from "./ui";
 
 function Message({ texte }: { texte: string | null }) {
@@ -100,26 +100,21 @@ export function ActionsPrecommande({ id, payees }: { id: string; payees: number 
 
 export function FormulaireReglages({ initial }: {
   initial: {
-    shopOpen: boolean; directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; shippingRates: TarifLivraison[]; allowedCountries: string[];
-    freeShippingThreshold: number | null; realPhotosThreshold: number; shippingDelay: string | null;
+    shopOpen: boolean; directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; allowedCountries: string[];
+    realPhotosThreshold: number; shippingDelay: string | null;
   };
 }) {
   const router = useRouter();
   const [r, setR] = useState(initial);
   const euros = (c: number | null) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
-  const [seuilOffert, setSeuilOffert] = useState(euros(initial.freeShippingThreshold));
   const [seuilPhotos, setSeuilPhotos] = useState(euros(initial.realPhotosThreshold));
   const [delai, setDelai] = useState(initial.shippingDelay ?? "");
-  const [tarifs, setTarifs] = useState(initial.shippingRates.map((t) => ({ ...t, prix: (t.amount / 100).toFixed(2).replace(".", ",") })));
   const [pays, setPays] = useState(initial.allowedCountries.join(", "));
   const [message, setMessage] = useState<string | null>(null);
 
   async function enregistrer() {
-    const lus = tarifs.map((t) => ({ id: t.id, label: t.label, pour: t.pour, amount: lireEuros(t.prix) }));
-    if (lus.some((t) => t.amount == null)) return setMessage("Un montant de livraison est illisible.");
-    const offert = seuilOffert.trim() ? lireEuros(seuilOffert) : null;
     const photos = lireEuros(seuilPhotos);
-    if ((seuilOffert.trim() && offert == null) || photos == null) return setMessage("Un seuil est illisible.");
+    if (photos == null) return setMessage("Le seuil des photos réelles est illisible.");
     const res = await appel("/api/admin/boutique/reglages", {
       method: "PATCH",
       body: JSON.stringify({
@@ -127,9 +122,7 @@ export function FormulaireReglages({ initial }: {
         directSalesEnabled: r.directSalesEnabled,
         preordersEnabled: r.preordersEnabled,
         showCardmarketItems: r.showCardmarketItems,
-        shippingRates: lus,
         allowedCountries: pays.split(/[\s,;]+/).map((p) => p.trim().toUpperCase()).filter(Boolean),
-        freeShippingThreshold: offert,
         realPhotosThreshold: photos,
         shippingDelay: delai,
       }),
@@ -153,30 +146,12 @@ export function FormulaireReglages({ initial }: {
       {interrupteur("preordersEnabled", "Précommandes", "Coupées, le rayon Précommandes disparaît de la boutique.")}
       {interrupteur("showCardmarketItems", "Montrer les articles Cardmarket", "Avec un bouton « Voir sur Cardmarket ».")}
 
-      <div className="space-y-2">
-        <p className="font-semibold text-ink">Tarifs de livraison</p>
-        <p className="text-sm text-ink-muted">Un panier qui contient du scellé prend les tarifs « Scellé » et « Tous » ; sinon « Cartes » et « Tous ». Stripe en montre cinq au plus.</p>
-        {tarifs.map((t, i) => (
-          <div key={i} className="flex flex-wrap gap-2">
-            <input className={`${CHAMP} w-28`} aria-label="Identifiant" placeholder="lettre" value={t.id} onChange={(e) => setTarifs((x) => x.map((y, j) => (j === i ? { ...y, id: e.target.value } : y)))} />
-            <input className={`${CHAMP} flex-1`} aria-label="Nom affiché" placeholder="Lettre suivie" value={t.label} onChange={(e) => setTarifs((x) => x.map((y, j) => (j === i ? { ...y, label: e.target.value } : y)))} />
-            <input className={`${CHAMP} w-24`} aria-label="Prix en euros" inputMode="decimal" value={t.prix} onChange={(e) => setTarifs((x) => x.map((y, j) => (j === i ? { ...y, prix: e.target.value } : y)))} />
-            <select className={CHAMP} aria-label="Pour" value={t.pour} onChange={(e) => setTarifs((x) => x.map((y, j) => (j === i ? { ...y, pour: e.target.value as TarifLivraison["pour"] } : y)))}>
-              <option value="SINGLE">Cartes</option><option value="SEALED">Scellé</option><option value="ALL">Tous</option>
-            </select>
-            <button className={BOUTON} aria-label="Retirer ce tarif" onClick={() => setTarifs((x) => x.filter((_, j) => j !== i))}>×</button>
-          </div>
-        ))}
-        <button className={BOUTON} onClick={() => setTarifs((x) => [...x, { id: "", label: "", amount: 0, prix: "", pour: "SINGLE" }])}>Ajouter un tarif</button>
-      </div>
+      <p className="text-sm text-ink-muted">Tarifs de livraison, poids et livraison offerte : onglet <a href="/admin/boutique/livraison" className="text-arcane underline">Livraison</a>.</p>
 
       <label className="flex flex-col gap-1 text-sm text-ink-muted">Pays livrés (codes à deux lettres)
         <input className={CHAMP} value={pays} onChange={(e) => setPays(e.target.value)} />
       </label>
       <div className="grid gap-4 sm:grid-cols-3">
-        <label className="flex flex-col gap-1 text-sm text-ink-muted">Livraison offerte dès (€, vide = jamais)
-          <input className={CHAMP} inputMode="decimal" value={seuilOffert} onChange={(e) => setSeuilOffert(e.target.value)} />
-        </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Photos réelles exigées au-delà de (€)
           <input className={CHAMP} inputMode="decimal" value={seuilPhotos} onChange={(e) => setSeuilPhotos(e.target.value)} />
         </label>

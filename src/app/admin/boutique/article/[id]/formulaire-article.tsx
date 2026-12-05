@@ -33,6 +33,7 @@ interface Initial {
   notes: string | null;
   realPhotos: string[];
   maxPerOrder: number | null;
+  weightGrams: number | null;
   description: string | null;
   autoPrice: boolean;
   carte: Carte | null;
@@ -65,6 +66,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
     notes: initial?.notes ?? "",
     realPhotos: initial?.realPhotos ?? [],
     maxPerOrder: initial?.maxPerOrder?.toString() ?? "",
+    weightGrams: initial?.weightGrams?.toString() ?? "",
     description: initial?.description ?? "",
     autoPrice: initial?.autoPrice ?? true,
   }));
@@ -120,6 +122,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
       cardmarketArticleId: f.cardmarketArticleId, ean: f.ean, isPreorder: f.isPreorder, releaseDate: f.releaseDate,
       preorderLimit: f.preorderLimit, status: f.status, notes: f.notes,
       realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description, autoPrice: f.autoPrice,
+      weightGrams: f.weightGrams,
     };
     setOccupe(true);
     const r = initial
@@ -293,6 +296,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
 
       <fieldset className="grid gap-4 sm:grid-cols-3">
         {champ("Limite par commande (vide = aucune)", <input className={CHAMP} type="number" min={1} value={f.maxPerOrder} onChange={maj("maxPerOrder")} />)}
+        {champ(f.type === "SEALED" ? "Poids en grammes (obligatoire pour la vente)" : "Poids en grammes (vide = poids d'une carte)", <input className={CHAMP} type="number" min={1} value={f.weightGrams} onChange={maj("weightGrams")} />)}
       </fieldset>
       {champ("Description publique (contenu d'un scellé, taux de tirage…)", <textarea className={`${CHAMP} h-24 py-1`} value={f.description} onChange={maj("description")} />)}
       {champ("Notes (privées)", <textarea className={`${CHAMP} h-20 py-1`} value={f.notes} onChange={maj("notes")} />)}

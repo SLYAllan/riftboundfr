@@ -123,7 +123,7 @@ describe("vitrine", () => {
   });
 
   it("livraison offerte au-delà du seuil, limite par commande", () => {
-    const t = [{ id: "l", label: "Lettre", amount: 250, pour: "SINGLE" as const }];
+    const t = [{ id: "l", label: "Lettre", amount: 250, pour: "SINGLE" as const, tranches: [], emballagePoids: 0, emballageCout: 0 }];
     expect(tarifsPourPanier(t, ["SINGLE"], 5000, 4000)[0]).toMatchObject({ amount: 0, label: "Lettre (offerte)" });
     expect(tarifsPourPanier(t, ["SINGLE"], 3000, 4000)[0].amount).toBe(250);
     const a: ArticlePanier = {

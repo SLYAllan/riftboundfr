@@ -479,6 +479,8 @@ model ShopListing {
   // ShopSettings.realPhotosThreshold.
   realPhotos          String[]
   maxPerOrder         Int?
+  // Grammes, protection comprise. Vide pour une carte : ShopSettings.singleWeightGrams.
+  weightGrams         Int?
   // Texte libre de la fiche (contenu d'un scellé, taux de tirage) : écrit par Allan,
   // jamais déduit.
   description         String?
@@ -602,6 +604,8 @@ model ShopSettings {
   // « sous 48 h ouvrées » : repris tel quel sur les fiches, la page livraison et les CGV.
   // Vide : le délai par défaut de delaiExpedition (boutique.ts).
   shippingDelay         String?
+  // Poids d'une carte protégée (sleeve, toploader), en grammes : celui des cartes sans poids propre.
+  singleWeightGrams     Int?
 }
 
 // « Me prévenir du retour » : un mail part quand l'article repasse en stock.

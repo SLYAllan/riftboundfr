@@ -178,6 +178,7 @@ export interface ArticlePanier extends ArticleVitrine {
   title: string;
   type: TypeArticle;
   maxPerOrder?: number | null;
+  weightGrams?: number | null;
 }
 
 export type VerdictPanier =
@@ -565,11 +566,44 @@ export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: 
 
 // ─── Livraison ─────────────────────────────────────────────────────────────────
 
+/** Une tranche de poids : jusqu'à `jusqua` grammes, emballage compris. */
+export interface TrancheLivraison {
+  jusqua: number;
+  /** Ce que paie l'acheteur, en centimes. */
+  amount: number;
+  /** Ce que coûte l'envoi chez La Poste, en centimes : pour le calcul des frais, jamais montré. */
+  cout: number | null;
+}
+
 export interface TarifLivraison {
   id: string;
   label: string;
+  /** Prix fixe, quand le mode n'a pas de tranches de poids. */
   amount: number;
   pour: "SINGLE" | "SEALED" | "ALL";
+  /** Vide : prix fixe. Sinon le prix suit le poids du colis, et au-delà de la dernière tranche le mode disparaît. */
+  tranches: TrancheLivraison[];
+  /** Enveloppe, carton, calage : ajouté au poids des articles. */
+  emballagePoids: number;
+  /** Coût de cet emballage, en centimes, pour le calcul des frais. */
+  emballageCout: number;
+}
+
+const entierOuZero = (v: unknown) => Number.isInteger(v) && (v as number) >= 0;
+
+function lireTranches(v: unknown): TrancheLivraison[] | null {
+  if (v == null) return [];
+  if (!Array.isArray(v)) return null;
+  const tranches: TrancheLivraison[] = [];
+  for (const x of v) {
+    const o = x as Partial<TrancheLivraison>;
+    if (!entierOuZero(o?.jusqua) || (o.jusqua as number) === 0 || !entierOuZero(o.amount)) return null;
+    if (o.cout != null && !entierOuZero(o.cout)) return null;
+    tranches.push({ jusqua: o.jusqua as number, amount: o.amount as number, cout: o.cout ?? null });
+  }
+  tranches.sort((a, b) => a.jusqua - b.jusqua);
+  // Deux tranches au même poids : laquelle vaut ? Refusé plutôt que deviné.
+  return tranches.every((x, i) => i === 0 || x.jusqua > tranches[i - 1].jusqua) ? tranches : null;
 }
 
 /** Les tarifs lus dans ShopSettings ; une entrée mal formée est écartée et signalée. */
@@ -579,33 +613,128 @@ export function lireTarifs(json: unknown): { tarifs: TarifLivraison[]; rejets: n
   let rejets = 0;
   for (const t of json) {
     const o = t as Partial<TarifLivraison>;
+    const tranches = lireTranches(o?.tranches);
     if (
       typeof o?.id === "string" && o.id &&
       typeof o.label === "string" && o.label &&
-      Number.isInteger(o.amount) && (o.amount as number) >= 0 &&
-      (o.pour === "SINGLE" || o.pour === "SEALED" || o.pour === "ALL")
+      entierOuZero(o.amount) &&
+      (o.pour === "SINGLE" || o.pour === "SEALED" || o.pour === "ALL") &&
+      tranches &&
+      (o.emballagePoids == null || entierOuZero(o.emballagePoids)) &&
+      (o.emballageCout == null || entierOuZero(o.emballageCout))
     ) {
-      tarifs.push({ id: o.id, label: o.label, amount: o.amount as number, pour: o.pour });
+      tarifs.push({
+        id: o.id, label: o.label, amount: o.amount as number, pour: o.pour, tranches,
+        emballagePoids: o.emballagePoids ?? 0, emballageCout: o.emballageCout ?? 0,
+      });
     } else rejets++;
   }
   return { tarifs, rejets };
 }
 
+/** La tranche d'un colis de ce poids (articles seuls, l'emballage du mode s'ajoute), ou null s'il est trop lourd. */
+export function trancheDuPoids(t: TarifLivraison, poidsArticles: number): TrancheLivraison | null {
+  const poids = poidsArticles + t.emballagePoids;
+  return t.tranches.find((x) => poids <= x.jusqua) ?? null;
+}
+
 /**
- * Un panier qui contient du scellé prend les tarifs du scellé : une lettre suivie
- * n'y suffit pas. Au-delà du seuil de livraison offerte, chaque mode devient gratuit.
+ * Le poids des articles d'un panier, en grammes. Une carte sans poids prend celui du
+ * réglage ; un scellé sans poids, ou une carte quand le réglage est vide, rend le
+ * poids inconnu (null) : le port ne se devine pas.
+ */
+export function poidsPanier(
+  lignes: { article: { type: TypeArticle; weightGrams?: number | null; title: string }; quantity: number }[],
+  poidsCarte: number | null,
+): { grammes: number | null; sansPoids: string[] } {
+  let grammes = 0;
+  const sansPoids: string[] = [];
+  for (const { article, quantity } of lignes) {
+    const unite = article.weightGrams ?? (article.type === "SINGLE" ? poidsCarte : null);
+    if (unite == null) sansPoids.push(article.title);
+    else grammes += unite * quantity;
+  }
+  return { grammes: sansPoids.length ? null : grammes, sansPoids };
+}
+
+/**
+ * Les modes proposés pour un panier. Un panier qui contient du scellé prend les tarifs
+ * du scellé : une lettre suivie n'y suffit pas. Un mode à tranches prend le prix de son
+ * poids, et disparaît si le colis est trop lourd ou si son poids est inconnu. Au-delà
+ * du seuil de livraison offerte, chaque mode devient gratuit.
  */
 export function tarifsPourPanier(
   tarifs: TarifLivraison[],
   types: TypeArticle[],
   sousTotal = 0,
   seuilGratuit: number | null = null,
+  poidsArticles: number | null = null,
 ): TarifLivraison[] {
   const genre = types.includes("SEALED") ? "SEALED" : "SINGLE";
   const gratuit = seuilGratuit != null && sousTotal >= seuilGratuit;
-  return tarifs
-    .filter((t) => t.pour === genre || t.pour === "ALL")
-    .map((t) => (gratuit ? { ...t, amount: 0, label: `${t.label} (offerte)` } : t));
+  const proposes: TarifLivraison[] = [];
+  for (const t of tarifs) {
+    if (t.pour !== genre && t.pour !== "ALL") continue;
+    let amount = t.amount;
+    if (t.tranches.length) {
+      const tranche = poidsArticles == null ? null : trancheDuPoids(t, poidsArticles);
+      if (!tranche) continue;
+      amount = tranche.amount;
+    }
+    proposes.push(gratuit ? { ...t, amount: 0, label: `${t.label} (offerte)` } : { ...t, amount });
+  }
+  return proposes;
+}
+
+/**
+ * Commission Stripe d'un paiement par carte standard de l'Espace économique européen :
+ * 1,5 % + 0,25 € (stripe.com/fr/pricing, relevé le 5 décembre 2026). Une carte premium
+ * coûte 2,8 % + 0,25 €, une carte britannique 2,5 % + 0,25 €.
+ */
+export function fraisStripe(montant: number): number {
+  return montant <= 0 ? 0 : Math.round(montant * 0.015) + 25;
+}
+
+export interface SimulationLivraison {
+  tarif: TarifLivraison;
+  poids: number;
+  /** Null : colis trop lourd pour ce mode. */
+  tranche: TrancheLivraison | null;
+  /** Ce que l'acheteur paie pour le port (0 au-delà du seuil). */
+  portFacture: number | null;
+  /** La Poste + emballage. Null si le coût La Poste de la tranche n'est pas rempli. */
+  coutEnvoi: number | null;
+  /** Commission Stripe sur toute la commande, articles et port. */
+  stripe: number | null;
+  /** Port facturé, moins l'envoi et la part de commission due au port. Négatif : le port te coûte. */
+  resteSurPort: number | null;
+}
+
+/** Ce que coûte et rapporte l'envoi d'un panier, pour chaque mode : l'écran « Frais de livraison » de l'admin. */
+export function simulerLivraison(
+  tarifs: TarifLivraison[],
+  poidsArticles: number,
+  sousTotal: number,
+  seuilGratuit: number | null,
+): SimulationLivraison[] {
+  const gratuit = seuilGratuit != null && sousTotal >= seuilGratuit;
+  return tarifs.map((tarif) => {
+    const tranche = tarif.tranches.length ? trancheDuPoids(tarif, poidsArticles) : null;
+    const poids = poidsArticles + tarif.emballagePoids;
+    if (tarif.tranches.length && !tranche) {
+      return { tarif, poids, tranche, portFacture: null, coutEnvoi: null, stripe: null, resteSurPort: null };
+    }
+    const portFacture = gratuit ? 0 : tranche ? tranche.amount : tarif.amount;
+    const cout = tranche ? tranche.cout : null;
+    const coutEnvoi = cout == null ? null : cout + tarif.emballageCout;
+    const stripe = fraisStripe(sousTotal + portFacture);
+    // La commission sur le port seul : ce qu'elle ajoute à celle des articles.
+    const stripePort = stripe - fraisStripe(sousTotal);
+    return {
+      tarif, poids, tranche, portFacture, coutEnvoi, stripe,
+      resteSurPort: coutEnvoi == null ? null : portFacture - coutEnvoi - stripePort,
+    };
+  });
 }
 
 // ─── Expédition ────────────────────────────────────────────────────────────────
@@ -953,6 +1082,8 @@ export interface ArticleSaisi {
   maxPerOrder: number | null;
   description: string | null;
   autoPrice: boolean;
+  /** Grammes, protection comprise (sleeve, toploader). Vide pour une carte : le poids du réglage. */
+  weightGrams: number | null;
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -991,6 +1122,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       maxPerOrder: entierOuNull(d.maxPerOrder),
       description: texteOuNull(d.description),
       autoPrice: d.autoPrice !== false,
+      weightGrams: entierOuNull(d.weightGrams),
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };
     if (a.price != null && (!Number.isInteger(a.price) || a.price < 0)) return { ok: false, erreur: "Prix invalide." };
@@ -1007,6 +1139,9 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
     }
     if ([...a.images, ...a.realPhotos].some((u) => !/^(https:\/\/|\/api\/boutique\/images\/)/.test(u))) return { ok: false, erreur: "Image invalide." };
     if (a.maxPerOrder != null && (!Number.isInteger(a.maxPerOrder) || a.maxPerOrder < 1)) return { ok: false, erreur: "Limite par commande invalide." };
+    if (a.weightGrams != null && (!Number.isInteger(a.weightGrams) || a.weightGrams < 1)) return { ok: false, erreur: "Poids invalide (en grammes)." };
+    // Sans poids, le port d'un panier qui le contient ne se calcule pas : mieux vaut le savoir à la mise en vente qu'au paiement.
+    if (a.type === "SEALED" && a.status === "AVAILABLE" && a.weightGrams == null) return { ok: false, erreur: "Un scellé en vente doit avoir son poids : il fixe le prix du port." };
     if (a.isPreorder && a.channel !== "DIRECT") return { ok: false, erreur: "Une précommande se vend toujours en direct." };
     if (a.status === "AVAILABLE" && a.price == null) return { ok: false, erreur: "Un article en vente doit avoir un prix." };
     return { ok: true, article: a };

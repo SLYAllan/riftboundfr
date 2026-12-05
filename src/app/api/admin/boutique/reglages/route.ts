@@ -16,14 +16,14 @@ export async function PATCH(req: NextRequest) {
   }
   if ("shippingRates" in d) {
     const { tarifs, rejets } = lireTarifs(d.shippingRates);
-    if (rejets) return NextResponse.json({ error: `${rejets} tarif(s) mal rempli(s) : nom, montant et type sont obligatoires.` }, { status: 400 });
+    if (rejets) return NextResponse.json({ error: `${rejets} tarif(s) mal rempli(s) : nom, identifiant, montants en centimes, tranches de poids croissantes et distinctes.` }, { status: 400 });
     if (new Set(tarifs.map((t) => t.id)).size !== tarifs.length) return NextResponse.json({ error: "Deux tarifs ont le même identifiant." }, { status: 400 });
     data.shippingRates = tarifs;
   }
-  for (const cle of ["freeShippingThreshold", "realPhotosThreshold"] as const) {
+  for (const cle of ["freeShippingThreshold", "realPhotosThreshold", "singleWeightGrams"] as const) {
     if (cle in d) {
       const v = d[cle] == null || d[cle] === "" ? null : Number(d[cle]);
-      if (v != null && (!Number.isInteger(v) || v < 0)) return NextResponse.json({ error: `${cle} invalide` }, { status: 400 });
+      if (v != null && (!Number.isInteger(v) || v < 0 || (cle === "singleWeightGrams" && v === 0))) return NextResponse.json({ error: `${cle} invalide` }, { status: 400 });
       if (cle === "realPhotosThreshold" && v == null) return NextResponse.json({ error: "Le seuil des photos réelles est obligatoire." }, { status: 400 });
       data[cle] = v;
     }

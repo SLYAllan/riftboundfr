@@ -13,7 +13,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 |---|---|---|
 | 1 | Retours et médiateur | Tu t'en occupes plus tard |
 | 2 | « Mode offline » : monter la boutique avant de l'ouvrir | **Fait** (boutique fermée au public, voir plus bas) |
-| 3 | Livraison : calculer tes frais, options selon le poids de la commande | À faire |
+| 3 | Livraison : calculer tes frais, options selon le poids de la commande | **Fait** (onglet Livraison de l'admin) |
 | 4 | Service client : page de contact, infos légales dans le pied de page | À faire |
 | 5 | Service client : les cartes anglaises peuvent sortir d'impression avec du blanc sur les bords, considérées NM | À faire, avec 4 |
 | 6 | Fiche article : audit et améliorations | À faire |
@@ -25,6 +25,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
 | 13 | Option « deck monté » (prébuild) | À faire |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | À faire |
+| 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
 
 ## Fait
 
@@ -42,6 +43,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Livraison selon le poids : tranches par mode, poids des articles, emballage, calcul des frais (port, envoi, commission Stripe) | `trancheDuPoids`, `poidsPanier`, `tarifsPourPanier`, `simulerLivraison` (`boutique.ts`), `/admin/boutique/livraison`, grilles dans `data/tarifs-la-poste.json` | `boutique.test.ts` ; le 5 décembre en local : grille Lettre suivie 2027 remplie, panier d'une carte à 2,17 €, de quatre à 3,84 €, page `/livraison` |
 | Boutique fermée au public (réglage « Boutique ouverte au public », coupé au départ) | `boutiqueVisible` (`boutique.ts`), `src/lib/boutique-acces.ts` | `boutique.test.ts` ; le 5 décembre en local : 404 pour le public, bandeau pour l'admin, lien et plan du site rendus à l'ouverture |
 
 Porte : `npm run verify` sort en 0. `npx vitest run` : 644 tests verts (avec `--testTimeout=60000` :
@@ -58,8 +60,13 @@ la boutique). Lint : 0 erreur.
    3 décembre. Elles lèvent une erreur tant qu'une variable `BOUTIQUE_*` manque, sauf le
    médiateur, qui s'affiche `[À COMPLÉTER]`. Restent, avant d'ouvrir la vente :
    - adhérer à un médiateur de la consommation et poser `BOUTIQUE_MEDIATEUR` ;
-   - régler les deux tarifs « Lettre suivie » et « Colissimo » : les textes n'annoncent
-     que ces deux modes, l'admin n'en interdit pas d'autres ;
+   - régler la livraison dans l'onglet **Livraison** : peser une carte protégée et chaque
+     emballage, remplir « Lettre suivie » et « Colissimo » depuis la grille La Poste 2027,
+     donner son poids à chaque scellé (obligatoire pour le mettre en vente). Les textes
+     n'annoncent que ces deux modes, l'admin n'en interdit pas d'autres. **Livrer la
+     France seule** : Stripe fait payer le même port partout, et les grilles sont celles
+     de la France (l'écran prévient sinon). `data/tarifs-la-poste.json` se relève chaque
+     fin d'année sur laposte.fr : La Poste change ses prix au 1er janvier ;
    - glisser dans chaque colis un mot qui rappelle le droit d'émettre des réserves
      (art. L. 216-5) ;
    - ajouter le numéro RCS à la facture (`src/lib/facture.ts`) ;
@@ -200,8 +207,9 @@ est « Standard » reste sans prix automatique (elle apparaît dans « sans prix
 ### Réglages de la boutique (admin)
 
 Tout est coupé au départ : boutique fermée au public, vente directe et précommandes
-désactivées, aucun tarif de livraison. On l'ouvre en dernier, une fois tout réglé. Dans « Réglages et accès » : tarifs (lettre suivie pour les cartes, colis
-pour le scellé), pays livrés, seuil de livraison offerte, délai d'expédition affiché. Vide, le délai vaut « sous 5 jours ouvrés ».
+désactivées, aucun tarif de livraison (onglet Livraison). On l'ouvre en dernier, une fois tout réglé. Dans « Livraison » : modes et tranches de poids, poids d'une carte, seuil de livraison
+offerte, et le calcul de tes frais. Dans « Réglages et accès » : pays livrés, délai
+d'expédition affiché. Vide, le délai vaut « sous 5 jours ouvrés ».
 
 ### Extension Chrome
 

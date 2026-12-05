@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
-  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireLignes, lireTarifs, stockDisponible, tarifsPourPanier, verifierPanier,
+  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireLignes, lireTarifs, poidsPanier, stockDisponible, tarifsPourPanier, verifierPanier,
 } from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
@@ -17,7 +17,10 @@ export async function POST(req: NextRequest) {
   const sousTotal = verdict?.ok ? verdict.sousTotal : null;
   // Les mêmes tarifs que ceux que Stripe proposera : le moins cher sert d'estimation.
   const tarifs = verdict?.ok
-    ? tarifsPourPanier(lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold)
+    ? tarifsPourPanier(
+        lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold,
+        poidsPanier(verdict.lignes, r.singleWeightGrams).grammes,
+      )
     : [];
   return NextResponse.json({
     articles: articles.map((a) => {

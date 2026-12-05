@@ -2,7 +2,6 @@ export const dynamic = "force-dynamic";
 
 import { prisma } from "@/lib/prisma";
 import { verifyAdmin } from "@/lib/auth";
-import { lireTarifs } from "@/lib/boutique";
 import { reglages } from "@/lib/boutique-serveur";
 import { OngletsBoutique } from "../ui";
 import { FormulaireReglages, Jetons } from "../actions";
@@ -20,9 +19,7 @@ export default async function Reglages() {
           directSalesEnabled: r.directSalesEnabled,
           preordersEnabled: r.preordersEnabled,
           showCardmarketItems: r.showCardmarketItems,
-          shippingRates: lireTarifs(r.shippingRates).tarifs,
           allowedCountries: r.allowedCountries,
-          freeShippingThreshold: r.freeShippingThreshold,
           realPhotosThreshold: r.realPhotosThreshold,
           shippingDelay: r.shippingDelay,
         }}

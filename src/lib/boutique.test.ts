@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -181,6 +181,13 @@ describe("validerArticle", () => {
     expect(validerArticle({ ...base, variant: "HOLO" })).toEqual({ ok: false, erreur: "Variante invalide" });
     expect(validerArticle({ ...base, quantity: -1 }).ok).toBe(false);
   });
+  it("poids : un scellé en vente en exige un, une carte non", () => {
+    const enVente = { ...base, status: "AVAILABLE", price: 500 };
+    expect(validerArticle(enVente).ok).toBe(true);
+    expect(validerArticle({ ...enVente, type: "SEALED" }).ok).toBe(false);
+    expect(validerArticle({ ...enVente, type: "SEALED", weightGrams: "25" })).toMatchObject({ ok: true, article: { weightGrams: 25 } });
+    expect(validerArticle({ ...base, weightGrams: 0 }).ok).toBe(false);
+  });
 });
 
 describe("divers", () => {
@@ -200,6 +207,54 @@ describe("divers", () => {
     expect(rejets).toBe(1);
     expect(tarifsPourPanier(tarifs, ["SINGLE"]).map((t) => t.id)).toEqual(["lettre", "relais"]);
     expect(tarifsPourPanier(tarifs, ["SINGLE", "SEALED"]).map((t) => t.id)).toEqual(["colis", "relais"]);
+  });
+  it("tarifs au poids : la tranche du colis, emballage compris ; trop lourd, le mode disparaît", () => {
+    const { tarifs, rejets } = lireTarifs([
+      // Grille Lettre suivie 2027 de La Poste, début (data/tarifs-la-poste.json).
+      { id: "lettre", label: "Lettre suivie", amount: 0, pour: "SINGLE", emballagePoids: 15, emballageCout: 40,
+        tranches: [{ jusqua: 100, amount: 400, cout: 384 }, { jusqua: 20, amount: 230, cout: 217 }] },
+      { id: "colis", label: "Colissimo", amount: 0, pour: "ALL", tranches: [{ jusqua: 250, amount: 579, cout: 579 }] },
+    ]);
+    expect(rejets).toBe(0);
+    const lettre = tarifs[0];
+    // Les tranches sont rangées par poids, quel que soit l'ordre saisi.
+    expect(lettre.tranches.map((x) => x.jusqua)).toEqual([20, 100]);
+    expect(trancheDuPoids(lettre, 5)?.amount).toBe(230); // 5 + 15 = 20 g
+    expect(trancheDuPoids(lettre, 6)?.amount).toBe(400); // 21 g
+    expect(trancheDuPoids(lettre, 86)).toBeNull(); // 101 g
+    expect(tarifsPourPanier(tarifs, ["SINGLE"], 1000, null, 5).map((x) => [x.id, x.amount])).toEqual([["lettre", 230], ["colis", 579]]);
+    expect(tarifsPourPanier(tarifs, ["SINGLE"], 1000, null, 200).map((x) => x.id)).toEqual(["colis"]);
+    // Poids inconnu : aucun mode à tranches n'est proposé, le prix ne se devine pas.
+    expect(tarifsPourPanier(tarifs, ["SINGLE"], 1000, null, null)).toEqual([]);
+    // Au-delà du seuil, gratuit, mais seulement dans la limite du poids.
+    expect(tarifsPourPanier(tarifs, ["SINGLE"], 5000, 4000, 5).map((x) => x.amount)).toEqual([0, 0]);
+  });
+  it("tarifs au poids : deux tranches au même poids sont refusées", () => {
+    expect(lireTarifs([{ id: "a", label: "A", amount: 0, pour: "ALL", tranches: [{ jusqua: 20, amount: 1, cout: null }, { jusqua: 20, amount: 2, cout: null }] }]).rejets).toBe(1);
+  });
+  it("poidsPanier : la carte prend le poids du réglage, le scellé le sien ; sans poids, inconnu", () => {
+    const carte = { type: "SINGLE" as const, weightGrams: null, title: "Jinx" };
+    const booster = { type: "SEALED" as const, weightGrams: 25, title: "Booster" };
+    expect(poidsPanier([{ article: carte, quantity: 3 }, { article: booster, quantity: 2 }], 6)).toEqual({ grammes: 68, sansPoids: [] });
+    expect(poidsPanier([{ article: carte, quantity: 1 }], null)).toEqual({ grammes: null, sansPoids: ["Jinx"] });
+    expect(poidsPanier([{ article: { ...booster, weightGrams: null }, quantity: 1 }], 6).sansPoids).toEqual(["Booster"]);
+  });
+  it("fraisStripe : 1,5 % + 0,25 €", () => {
+    expect(fraisStripe(1000)).toBe(40);
+    expect(fraisStripe(0)).toBe(0);
+  });
+  it("simulerLivraison : port facturé, envoi, commission et reste", () => {
+    const { tarifs } = lireTarifs([
+      { id: "lettre", label: "Lettre suivie", amount: 0, pour: "SINGLE", emballagePoids: 15, emballageCout: 40, tranches: [{ jusqua: 20, amount: 300, cout: 217 }] },
+    ]);
+    const [s] = simulerLivraison(tarifs, 5, 1000, null);
+    expect(s.portFacture).toBe(300);
+    expect(s.coutEnvoi).toBe(257);
+    expect(s.stripe).toBe(fraisStripe(1300));
+    // Commission due au port : 45 (sur 13 €) - 40 (sur 10 €) = 5 centimes.
+    expect(s.resteSurPort).toBe(300 - 257 - 5);
+    expect(simulerLivraison(tarifs, 50, 1000, null)[0].portFacture).toBeNull();
+    expect(simulerLivraison(tarifs, 5, 5000, 4000)[0].resteSurPort).toBe(0 - 257 - 0);
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");

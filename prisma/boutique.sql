@@ -257,3 +257,7 @@ CREATE INDEX IF NOT EXISTS "Withdrawal_orderId_idx" ON "Withdrawal"("orderId");
 
 -- Boutique fermee au public tant qu'Allan ne l'ouvre pas (5 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "shopOpen" BOOLEAN NOT NULL DEFAULT false;
+
+-- Livraison selon le poids (5 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "weightGrams" INTEGER;
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "singleWeightGrams" INTEGER;

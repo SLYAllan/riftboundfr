@@ -1,0 +1,34 @@
+{
+  "releveLe": "2026-12-05",
+  "note": "Tarifs nets au guichet, relevés à la main sur laposte.fr le 5 décembre 2026. Poids en grammes (jusqu'à), prix en centimes. France métropolitaine, Monaco, Andorre. À relever de nouveau chaque fin d'année : La Poste change ses prix au 1er janvier.",
+  "sources": {
+    "lettreSuivie": "https://www.laposte.fr/tarif-lettre-suivie",
+    "colissimo": "https://www.laposte.fr/tarif-colissimo"
+  },
+  "grilles": {
+    "lettre-suivie": {
+      "nom": "Lettre suivie",
+      "detail": "Lettre verte suivie, timbre au guichet. Jusqu'à 2 kg et 3 cm d'épaisseur.",
+      "2026": [[20, 202], [100, 360], [250, 574], [500, 791], [1000, 979], [2000, 1164]],
+      "2027": [[20, 217], [100, 384], [250, 626], [500, 848], [1000, 1063], [2000, 1276]]
+    },
+    "lettre-suivie-en-ligne": {
+      "nom": "Lettre suivie (timbre imprimé en ligne)",
+      "detail": "Lettre verte option suivi, achetée et imprimée sur laposte.fr.",
+      "2026": [[20, 199], [100, 347], [250, 568], [500, 771], [1000, 964], [2000, 1156]],
+      "2027": [[20, 213], [100, 380], [250, 622], [500, 844], [1000, 1059], [2000, 1272]]
+    },
+    "colissimo": {
+      "nom": "Colissimo",
+      "detail": "Colissimo livraison à domicile, affranchissement au guichet.",
+      "2026": [[250, 549], [500, 759], [750, 929], [1000, 959], [2000, 1119], [5000, 1739], [10000, 2529], [15000, 3199], [30000, 3959]],
+      "2027": [[250, 579], [500, 799], [750, 979], [1000, 1009], [2000, 1179], [5000, 1829], [10000, 2669], [15000, 3379], [30000, 4179]]
+    },
+    "colissimo-point-retrait": {
+      "nom": "Colissimo en point de retrait",
+      "detail": "Colissimo livré en bureau de poste, relais ou consigne. Jusqu'à 5 kg.",
+      "2026": [[250, 479], [500, 689], [750, 859], [1000, 889], [2000, 1049], [5000, 1669]],
+      "2027": [[250, 509], [500, 729], [750, 909], [1000, 939], [2000, 1109], [5000, 1759]]
+    }
+  }
+}

@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, numeroFacture, formatEuros, slugProduit,
+  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
@@ -52,7 +52,7 @@ export function versArticle(l: ShopListing): ArticlePanier {
     id: l.id, title: l.title, type: l.type, channel: l.channel, status: l.status, price: l.price,
     quantity: l.quantity, reservedQuantity: l.reservedQuantity, isPreorder: l.isPreorder,
     preorderLimit: l.preorderLimit, cardnexusUrl: l.cardnexusUrl, cardmarketUrl: l.cardmarketUrl,
-    cardmarketProductId: l.cardmarketProductId, maxPerOrder: l.maxPerOrder,
+    cardmarketProductId: l.cardmarketProductId, maxPerOrder: l.maxPerOrder, weightGrams: l.weightGrams,
   };
 }
 
@@ -67,9 +67,19 @@ export async function creerCommande(lignes: LignePanier[]): Promise<{ url: strin
 
   const { tarifs, rejets } = lireTarifs(r.shippingRates);
   if (rejets) console.error(`[boutique] ${rejets} tarif(s) de livraison mal formé(s) écarté(s).`);
+  const poids = poidsPanier(verdict.lignes, r.singleWeightGrams);
+  if (poids.sansPoids.length && tarifs.some((t) => t.tranches.length)) {
+    console.error(`[boutique] poids manquant, port incalculable : ${poids.sansPoids.join(", ")}`);
+  }
   // Stripe refuse plus de cinq options de livraison.
-  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold).slice(0, 5);
-  if (options.length === 0) throw new ErreurBoutique("Aucun mode de livraison n'est réglé pour ce panier.");
+  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold, poids.grammes).slice(0, 5);
+  if (options.length === 0) {
+    throw new ErreurBoutique(
+      poids.sansPoids.length
+        ? "Le port de ce panier ne peut pas être calculé pour le moment. Écris-nous, on s'en occupe."
+        : "Aucun mode de livraison ne convient à ce panier (trop lourd ?). Écris-nous, on trouve une solution.",
+    );
+  }
   const site = urlSite();
 
   const commande = await prisma.$transaction(async (tx) => {
