@@ -178,7 +178,8 @@ export function Panier() {
           {paiement ? "Redirection vers le paiement…" : "Payer"}
         </button>
         <div className="space-y-2 text-xs text-ink-muted">
-          <p>Paiement sécurisé par Stripe.</p>
+          {/* Stripe demande de lier sa mention à stripe.com, et seulement près du paiement (stripe.com/legal/marks). */}
+          <p>Paiement sécurisé par <a href="https://stripe.com" target="_blank" rel="noopener" className="underline">Stripe</a> : ton numéro de carte ne passe jamais par nous.</p>
           <ul className="flex flex-wrap gap-1.5" aria-label="Moyens de paiement">
             {["Carte bancaire", "Apple Pay", "Google Pay"].map((m) => (
               <li key={m} className="rounded-md border border-hairline-field px-2 py-1 text-ink-secondary">{m}</li>

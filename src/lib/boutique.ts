@@ -281,6 +281,31 @@ export function prixMin(p: Produit): number | null {
   return tous.length ? Math.min(...tous) : null;
 }
 
+// ─── Finition : normale ou foil ──────────────────────────────────────────────
+
+export type Finition = "normale" | "foil";
+export const FINITIONS: readonly Finition[] = ["normale", "foil"];
+
+/** Null pour une version à part (art alternatif, surnumérotée, signée) : elle n'entre dans aucun des deux choix. */
+export function finitionDe(e: { variant: Variante }): Finition | null {
+  return e.variant === "FOIL" ? "foil" : e.variant === "NORMAL" ? "normale" : null;
+}
+
+/** Les finitions présentes sur une fiche, avec leur prix de départ ; le choix ne paraît qu'à partir de deux. */
+export function finitionsProduit<E extends Exemplaire>(p: Produit<E>): { finition: Finition; prix: number | null }[] {
+  return FINITIONS.flatMap((finition) => {
+    const exemplaires = p.exemplaires.filter((e) => finitionDe(e) === finition);
+    return exemplaires.length ? [{ finition, prix: prixMin({ ...p, exemplaires }) }] : [];
+  });
+}
+
+/** Les exemplaires de la finition demandée ; une finition absente ou inconnue les montre tous. */
+export function exemplairesDeFinition<E extends Exemplaire>(exemplaires: E[], demandee: unknown): E[] {
+  if (!FINITIONS.includes(demandee as Finition)) return exemplaires;
+  const gardes = exemplaires.filter((e) => finitionDe(e) === demandee);
+  return gardes.length ? gardes : exemplaires;
+}
+
 /** Le stock vendable d'une tuile ; Infinity pour une précommande sans limite. */
 export function stockProduit(p: Produit): number {
   return p.exemplaires.filter(vendable).reduce((s, e) => s + e.dispo, 0);

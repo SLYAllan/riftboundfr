@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -74,6 +74,26 @@ const produits = grouperProduits([
   { cardId: "c2", type: "SINGLE", titre: "Kai'Sa, Survivor", setCode: "VEN", exemplaire: ex({ id: "c", variant: "FOIL", price: 900 }) },
   { cardId: null, type: "SEALED", titre: "Display", setCode: "VEN", exemplaire: ex({ id: "d", price: 12000, dispo: 0, action: { genre: "epuise" } }) },
 ]);
+
+describe("finition", () => {
+  const fiche = grouperProduits([
+    { cardId: "c1", type: "SINGLE", titre: "Jinx", setCode: "OGN", exemplaire: ex({ id: "n1", price: 300 }) },
+    { cardId: "c1", type: "SINGLE", titre: "Jinx", setCode: "OGN", exemplaire: ex({ id: "n2", price: 250 }) },
+    { cardId: "c1", type: "SINGLE", titre: "Jinx", setCode: "OGN", exemplaire: ex({ id: "f1", variant: "FOIL", price: 900 }) },
+    { cardId: "c1", type: "SINGLE", titre: "Jinx", setCode: "OGN", exemplaire: ex({ id: "s1", variant: "SIGNED", price: 5000 }) },
+  ])[0];
+  it("les finitions présentes et leur prix de départ ; une signée n'est ni normale ni foil", () => {
+    expect(finitionsProduit(fiche)).toEqual([{ finition: "normale", prix: 250 }, { finition: "foil", prix: 900 }]);
+    expect(finitionsProduit({ ...fiche, exemplaires: fiche.exemplaires.filter((e) => e.variant === "FOIL") })).toEqual([{ finition: "foil", prix: 900 }]);
+  });
+  it("filtre la fiche ; une finition inconnue ou absente la montre entière", () => {
+    expect(exemplairesDeFinition(fiche.exemplaires, "foil").map((e) => e.id)).toEqual(["f1"]);
+    expect(exemplairesDeFinition(fiche.exemplaires, "normale").map((e) => e.id)).toEqual(["n1", "n2"]);
+    expect(exemplairesDeFinition(fiche.exemplaires, "holo")).toHaveLength(4);
+    expect(exemplairesDeFinition(fiche.exemplaires, undefined)).toHaveLength(4);
+    expect(exemplairesDeFinition(fiche.exemplaires.slice(0, 2), "foil")).toHaveLength(2);
+  });
+});
 
 describe("vitrine", () => {
   it("une tuile par carte, les exemplaires regroupés", () => {

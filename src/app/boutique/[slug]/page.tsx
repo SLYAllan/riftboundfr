@@ -6,7 +6,10 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
-import { BLANC_IMPRESSION_COURT, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, formatEuros, prixMin, stockProduit } from "@/lib/boutique";
+import {
+  BLANC_IMPRESSION_COURT, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, stockProduit,
+  type Finition,
+} from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
@@ -14,7 +17,7 @@ import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, MentionAffiliation, RA
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 
-type Props = { params: Promise<{ slug: string }> };
+type Props = { params: Promise<{ slug: string }>; searchParams: Promise<{ finition?: string }> };
 
 async function trouver(slug: string) {
   const cle = cleDuSlug(slug);
@@ -105,8 +108,32 @@ function DetailsAction({ e }: { e: ExemplaireVitrine }) {
   return null;
 }
 
-export default async function Fiche({ params }: Props) {
+const NOM_FINITION: Record<Finition, string> = { normale: "Normale", foil: "Foil" };
+
+/** Normale ou foil, en liens : la fiche se rend côté serveur, et un lien se partage. */
+function ChoixFinition({ slug, finitions, choisie }: { slug: string; finitions: { finition: Finition; prix: number | null }[]; choisie: Finition | null }) {
+  const choix = [{ cle: null, label: "Toutes", prix: null }, ...finitions.map((f) => ({ cle: f.finition, label: NOM_FINITION[f.finition], prix: f.prix }))];
+  return (
+    <nav aria-label="Finition" className="flex flex-wrap gap-1 rounded-xl border border-hairline bg-surface p-1 text-sm">
+      {choix.map((c) => (
+        <Link
+          key={c.label}
+          href={c.cle ? `/boutique/${slug}?finition=${c.cle}` : `/boutique/${slug}`}
+          scroll={false}
+          aria-current={c.cle === choisie ? "page" : undefined}
+          className={`flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 transition-colors ${c.cle === choisie ? "bg-surface-raised font-semibold text-ink" : "text-ink-secondary hover:text-ink"}`}
+        >
+          {c.label}
+          {c.prix != null && <span className="tabular-nums text-ink-muted">dès {formatEuros(c.prix)}</span>}
+        </Link>
+      ))}
+    </nav>
+  );
+}
+
+export default async function Fiche({ params, searchParams }: Props) {
   const { slug } = await params;
+  const { finition } = await searchParams;
   const t = await trouver(slug);
   if (!t) notFound();
   const { p, vitrine } = t;
@@ -131,9 +158,15 @@ export default async function Fiche({ params }: Props) {
     ? autres.filter((x) => x.titre.toLowerCase().startsWith(`${champion.toLowerCase()},`) && !variantes.includes(x)).slice(0, 5)
     : [];
 
+  const finitions = finitionsProduit(p);
+  const choisie = finitions.length > 1 && finitions.some((f) => f.finition === finition) ? (finition as Finition) : null;
+  const affiche = { ...p, exemplaires: exemplairesDeFinition(p.exemplaires, choisie) };
   const stock = stockProduit(p);
   const photos = [...new Set(p.exemplaires.flatMap((e) => e.realPhotos))];
-  const exemplaireVendable = p.exemplaires.find((e) => e.action.genre === "panier" && e.dispo > 0);
+  // Le moins cher de la sélection : la barre du bas doit dire le même prix que le « dès » de la fiche.
+  const exemplaireVendable = affiche.exemplaires
+    .filter((e) => e.action.genre === "panier" && e.dispo > 0)
+    .sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))[0];
   const scelle = p.type === "SEALED";
   const description = p.exemplaires.find((e) => e.description)?.description ?? null;
   const prix = prixMin(p);
@@ -183,7 +216,7 @@ export default async function Fiche({ params }: Props) {
               src={resized(p.image, 480)}
               grand={resized(p.image, 900)}
               alt={texteAlt(p.titre, p.exemplaires[0])}
-              holo={p.premium || p.exemplaires.some((e) => e.variant === "FOIL")}
+              holo={p.premium || affiche.exemplaires.some((e) => e.variant === "FOIL")}
             />
           ) : (
             <div className="flex aspect-square items-center justify-center rounded-xl bg-surface-raised text-5xl font-bold text-ink-disabled" aria-hidden="true">{p.setCode}</div>
@@ -211,13 +244,15 @@ export default async function Fiche({ params }: Props) {
               {(carte?.setName || p.setCode) && <span>{carte?.setName ?? p.setCode}</span>}
               {p.numero && <span className="tabular-nums">N° {p.numero}</span>}
               {carte?.rarity && <span className="inline-flex items-center gap-1.5"><Gemme rarete={carte.rarity} /> {RARITY_LABELS_FR[carte.rarity] ?? carte.rarity}</span>}
+              {finitions.length === 1 && finitions[0].finition === "foil" && <Badge>Foil</Badge>}
               {p.isPreorder && p.releaseDate && (
                 <span className="font-semibold text-corail">Sortie prévue le {p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}</span>
               )}
             </div>
           </div>
 
-          <TableExemplaires p={p} />
+          {finitions.length > 1 && <ChoixFinition slug={p.slug} finitions={finitions} choisie={choisie} />}
+          <TableExemplaires p={affiche} />
 
           {stock <= 0 && !p.isPreorder && p.exemplaires[0] && <AlerteStock listingId={p.exemplaires[0].id} />}
 
@@ -230,6 +265,7 @@ export default async function Fiche({ params }: Props) {
               <li>{BLANC_IMPRESSION_COURT} <Link href="/boutique/etats#impression" className="text-arcane underline">Pourquoi</Link></li>
             )}
             <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
+            {r.freeShippingThreshold != null && <li>Livraison offerte dès {formatEuros(r.freeShippingThreshold)} d&apos;achat.</li>}
           </ul>
 
           {scelle && description && (

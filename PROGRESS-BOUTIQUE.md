@@ -16,16 +16,45 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 3 | Livraison : calculer tes frais, options selon le poids de la commande | **Fait** (onglet Livraison de l'admin) |
 | 4 | Service client : page de contact, infos légales dans le pied de page | **Fait** (`/service-client`, `/confidentialite`, pied de page) |
 | 5 | Service client : les cartes anglaises peuvent sortir d'impression avec du blanc sur les bords, considérées NM | **Fait** (`BLANC_IMPRESSION` : service client, guide des états, fiches des cartes anglaises) |
-| 6 | Fiche article : audit et améliorations | À faire |
-| 7 | Fiche article : choix normal ou foil | À faire, avec 6 |
-| 8 | Boutique « très pro » | À faire, avec 6 et 10. Mesuré le 5 décembre : à 1 024 px, la barre du haut déborde de 50 px avec le lien « Boutique » (le bouton Discord sort de l'écran) |
-| 9 | Pastilles de confiance Stripe (comme Shopify) | À chercher |
-| 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | À faire |
+| 6 | Fiche article : audit et améliorations | **Fait** (voir « Étude des sites » plus bas) |
+| 7 | Fiche article : choix normal ou foil | **Fait** (`?finition=normale|foil`, prix de départ de chacune) |
+| 8 | Boutique « très pro » | **Fait** pour ce palier : barre du haut réparée à 1 024 px (logo écrasé à 0 px, 50 px de débordement), livraison offerte sur la fiche, barre d'achat mobile au bon prix |
+| 9 | Pastilles de confiance Stripe (comme Shopify) | **Cherché** : voir « Étude des sites » |
+| 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | **Fait** : voir « Étude des sites » |
 | 11 | Passe `/seo` et `/seo-semaine` | À faire |
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
 | 13 | Option « deck monté » (prébuild) | À faire |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | À faire |
 | 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
+
+## Étude des sites (5 décembre 2026)
+
+Pages produit lues dans le navigateur, bandeaux de cookies refusés.
+
+- **play-in.com** (fiche « Darius - Exécuteur ») : chaque exemplaire en ligne, avec état en
+  pastille, drapeau, « FOIL », photos recto et verso, prix, quantité et stock ; « Livraison
+  offerte dès 35 € » en haut de chaque page ; une phrase dit que les cartes sont surtout
+  d'occasion. La boutique avait déjà la ligne par exemplaire et les photos réelles.
+- **parkage.com** (display Héritage en précommande) : date d'expédition prévue, réserve sur
+  le stock fournisseur, fiche technique (série, éditeur, type, poids), produits liés. Ils
+  écrivent la date « non contractuelle » : en vente à un consommateur, la date annoncée
+  engage (art. L. 216-1 du code de la consommation). La boutique prévient et propose
+  l'annulation quand la date bouge, ce qui est la bonne voie.
+- **playze.jp** : fiche sobre (série, rareté, numéro, état, stock), puis quatre encadrés :
+  livraison, retours, paiement, société. La boutique a la même chose en liste de garanties.
+- **opecards.fr** (et **lolcards.fr** pour Riftbound) : site de référence plus que
+  boutique, branché sur CardNexus comme Riftbound France ; ses fiches de scellé montrent
+  la composition et les cartes à tirer. Concurrent du site, à surveiller.
+- **Pastilles Stripe** : Stripe fournit un badge officiel (stripe.com/newsroom/brand-assets),
+  à poser seulement près du paiement, lié à stripe.com, jamais plus en vue que ta marque
+  (stripe.com/legal/marks). Le récupérer demande de télécharger leurs fichiers : pas fait.
+  Le panier dit « Paiement sécurisé par Stripe », lien vers stripe.com, ce que leurs règles
+  permettent sans badge. Les logos Visa, Mastercard, CB ne sont à poser qu'une fois les
+  moyens activés dans ton tableau de bord Stripe.
+
+Pris pour la fiche : le choix normal ou foil avec le prix de départ de chacun, la livraison
+offerte dans les garanties. Pas pris : les points de fidélité, « les clients ont aussi
+acheté », la valeur des cartes d'un scellé (règle du 22 septembre sur le prix).
 
 ## Fait
 
@@ -43,6 +72,8 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Fiche article : choix normal ou foil (liens, rendu serveur), effet holo sur la foil, livraison offerte dans les garanties, barre d'achat mobile sur l'exemplaire le moins cher | `finitionsProduit`, `exemplairesDeFinition` (`boutique.ts`), `src/app/boutique/[slug]/page.tsx` | `boutique-vitrine.test.ts` ; captures 1440, 1024 et 375 px |
+| Barre du haut à 1 024 px : logo protégé, liens resserrés, « Connexion » en logo seul jusqu'à 1 280 px | `navbar.tsx`, `user-menu.tsx` | mesuré : 0 px de débordement à 1 024 et 1 280 px, logo à 85 px |
 | Service client : formulaire (mail au vendeur, « Répondre » vise le client, rien n'est stocké), questions courantes | `/service-client`, `lireMessageContact` (`boutique.ts`), `/api/boutique/contact` | `boutique.test.ts` ; le 5 décembre en local : champ manquant refusé, robot écarté, sans SMTP un message qui donne l'adresse |
 | Confidentialité et cookies, visible boutique fermée ou non, avec « Changer mon choix » (aucun moyen de retirer son accord à Google Analytics avant) | `/confidentialite` | relue contre `analytics.tsx`, `api/auth/discord`, `api/auth/profile` |
 | Pied de page : une ligne pour le site, une pour l'aide et le légal, l'identité du vendeur dessous | `src/components/footer.tsx` | captures, admin et public |

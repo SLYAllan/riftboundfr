@@ -123,7 +123,8 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
   return (
     <header data-chrome="site" className="sticky top-0 z-50 glass border-b border-hairline">
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
-        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane">
+        {/* shrink-0 : à 1024 px, la rangée de liens écrasait le logo à 0 px de large (mesuré le 5 décembre 2026). */}
+        <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane">
           <Image src="/logorbfr.png" alt="Riftbound France" width={224} height={112} className="h-8 w-auto" priority />
         </Link>
 
@@ -180,7 +181,8 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
               href={link.href}
               aria-current={pathname.startsWith(link.href) ? "page" : undefined}
               className={cn(
-                "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
+                // px-1.5 jusqu'à xl : avec « Boutique », px-3 faisait déborder la barre de 50 px à 1024 px (mesuré le 5 décembre 2026).
+                "flex min-h-11 items-center whitespace-nowrap rounded-lg px-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane xl:px-3",
                 pathname.startsWith(link.href)
                   ? navigationActive
                   : "text-ink-secondary hover:bg-surface-raised hover:text-ink"
