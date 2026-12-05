@@ -5,6 +5,7 @@ import {
 } from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
+import { boxtalActif } from "@/lib/boxtal";
 
 /** Le panier relu en base : ce que le navigateur affiche vient d'ici, pas du localStorage. */
 export async function POST(req: NextRequest) {
@@ -20,6 +21,8 @@ export async function POST(req: NextRequest) {
     ? tarifsPourPanier(
         lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold,
         poidsPanier(verdict.lignes, r.singleWeightGrams).grammes,
+        // Avant le choix du point, les modes relais comptent dans l'estimation, si Boxtal est branché.
+        boxtalActif() ? "tous" : null,
       )
     : [];
   return NextResponse.json({
@@ -43,6 +46,8 @@ export async function POST(req: NextRequest) {
     mixte: verdict && !verdict.ok && articles.some((a) => a.isPreorder) && articles.some((a) => !a.isPreorder),
     sousTotal,
     livraisonDes: tarifs.length ? Math.min(...tarifs.map((t) => t.amount)) : null,
+    // Les réseaux où choisir un point pour ce panier : la carte du panier n'affiche qu'eux.
+    reseauxRelais: [...new Set(tarifs.flatMap((t) => (t.reseauRelais ? [t.reseauRelais] : [])))],
     seuilLivraisonOfferte: r.freeShippingThreshold,
   });
 }

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { IdentiteVendeur } from "@/components/identite-vendeur";
 import Link from "@/components/lien";
-import { delaiExpedition } from "@/lib/boutique";
+import { delaiExpedition, lireTarifs, phraseRelais } from "@/lib/boutique";
+import { boxtalActif } from "@/lib/boxtal";
 import { reglages } from "@/lib/boutique-serveur";
 import { metaTraduite } from "@/lib/i18n-server";
 import { safeQuery } from "@/lib/prisma";
@@ -108,7 +109,7 @@ export default async function Cgv() {
 
       <h2 className={h2}>7. Expédition et livraison</h2>
       <p className={p}>
-        La commande est expédiée {delai} après le paiement, par La Poste, en Lettre suivie ou en Colissimo. Le numéro de
+        La commande est expédiée {delai} après le paiement, par La Poste, en Lettre suivie ou en Colissimo{phraseRelais(r ? lireTarifs(r.shippingRates).tarifs : [], boxtalActif())}. Le numéro de
         suivi t’est envoyé par mail ; il fait foi de l’expédition. Les tarifs, les pays livrés et les délais
         d’acheminement sont sur la page <Link href="/livraison" className={lien}>Livraison</Link>.
       </p>

@@ -542,6 +542,9 @@ model Order {
   name                  String      @default("")
   shippingAddress       Json?
   shippingMethod        String      @default("")
+  // Point relais choisi dans le panier (PointRelais de boutique.ts). Effacé au paiement si
+  // l'acheteur a finalement choisi un autre mode chez Stripe.
+  relayPoint            Json?
   shippingCost          Int         @default(0)
   subtotal              Int
   total                 Int         @default(0)

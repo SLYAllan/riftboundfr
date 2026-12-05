@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { Lock, Trash2 } from "lucide-react";
 import Link from "@/components/lien";
-import { formatEuros, type LignePanier } from "@/lib/boutique";
+import { formatEuros, type LignePanier, type PointRelais } from "@/lib/boutique";
+import { ChoixPointRelais, pointEnregistre } from "./point-relais";
 import { ecouterPanier, ecrirePanier, lirePanier } from "@/lib/panier";
 import { resized } from "@/lib/utils";
 
@@ -26,6 +27,7 @@ interface Reponse {
   sousTotal: number | null;
   livraisonDes: number | null;
   seuilLivraisonOfferte: number | null;
+  reseauxRelais: string[];
 }
 
 export function Panier() {
@@ -34,6 +36,7 @@ export function Panier() {
   const [serveur, setServeur] = useState<Reponse | null>(null);
   const [erreur, setErreur] = useState<string | null>(null);
   const [paiement, setPaiement] = useState(false);
+  const [point, setPoint] = useState<PointRelais | null>(null);
 
   const relire = useCallback(async () => {
     const actuelles = lirePanier();
@@ -45,6 +48,7 @@ export function Panier() {
       if (!r.ok || !Array.isArray(data?.articles)) return setErreur(data?.error ?? `Le panier n'a pas pu être relu (${r.status}).`);
       setErreur(null);
       setServeur(data);
+      setPoint(pointEnregistre(Array.isArray(data.reseauxRelais) ? data.reseauxRelais : []));
     } catch {
       setErreur("Le serveur ne répond pas. Réessaie dans un instant.");
     }
@@ -70,7 +74,7 @@ export function Panier() {
     setPaiement(true);
     setErreur(null);
     try {
-      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier() }) });
+      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier(), pointRelais: point }) });
       const data = await r.json().catch(() => null);
       if (!r.ok || typeof data?.url !== "string") {
         setPaiement(false);
@@ -166,6 +170,7 @@ export function Panier() {
             </div>
           </div>
         )}
+        {serveur && serveur.reseauxRelais?.length > 0 && <ChoixPointRelais reseaux={serveur.reseauxRelais} point={point} onChange={setPoint} />}
         <p className="text-xs text-ink-muted">Lettre suivie pour les cartes seules, colis dès qu&apos;il y a du scellé. Tu choisis le mode à l&apos;étape suivante.</p>
         {(erreur || (serveur?.erreur && !serveur.mixte)) && <p role="alert" className="text-sm text-error">{erreur ?? serveur?.erreur}</p>}
         <button

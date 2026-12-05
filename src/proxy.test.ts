@@ -39,6 +39,17 @@ it("laisse le tableau de bord montrer l'aperçu des écrans, et seulement lui", 
   expect(entetes("/compagnon/abc/def").csp).toContain("frame-ancestors 'none'");
 });
 
+it("laisse la carte Boxtal entrer dans le panier, et seulement là", () => {
+  for (const prefixe of ["", "/en"]) {
+    const panier = entetes(`${prefixe}/boutique/panier`).csp;
+    expect(panier).toMatch(/script-src [^;]*https:\/\/maps\.boxtal\.com/);
+    expect(panier).toContain("frame-src https://maps.boxtal.com");
+  }
+  for (const ailleurs of ["/boutique", "/boutique/cartes", "/"]) {
+    expect(entetes(ailleurs).csp).not.toContain("boxtal");
+  }
+});
+
 it("laisse l'extension écrire sur /api/ext, et seulement là", () => {
   const depuis = (chemin: string) => proxy(new NextRequest(`https://riftboundfrance.fr${chemin}`, {
     method: "POST", headers: { host: "riftboundfrance.fr", origin: "chrome-extension://abcdef" },

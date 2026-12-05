@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, numeroFacture, formatEuros, slugProduit,
+  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, type PointRelais, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
@@ -66,7 +66,7 @@ export function versArticle(l: ShopListing): ArticlePanier {
 
 // ─── Panier → Stripe Checkout ──────────────────────────────────────────────────
 
-export async function creerCommande(lignes: LignePanier[]): Promise<{ url: string }> {
+export async function creerCommande(lignes: LignePanier[], point: PointRelais | null = null): Promise<{ url: string }> {
   const r = await reglages();
   const ids = [...new Set(lignes.map((l) => l.listingId))];
   const articles = await prisma.shopListing.findMany({ where: { id: { in: ids } } });
@@ -80,7 +80,11 @@ export async function creerCommande(lignes: LignePanier[]): Promise<{ url: strin
     console.error(`[boutique] poids manquant, port incalculable : ${poids.sansPoids.join(", ")}`);
   }
   // Stripe refuse plus de cinq options de livraison.
-  const options = tarifsPourPanier(tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold, poids.grammes).slice(0, 5);
+  const options = tarifsPourPanier(
+    tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold, poids.grammes, point?.reseau ?? null,
+  ).slice(0, 5);
+  // Le point n'est gardé que si un mode de son réseau est proposé : sinon il ne servirait à rien.
+  const tarifRelais = point ? options.find((t) => t.reseauRelais === point.reseau) ?? null : null;
   if (options.length === 0) {
     throw new ErreurBoutique(
       poids.sansPoids.length
@@ -105,6 +109,7 @@ export async function creerCommande(lignes: LignePanier[]): Promise<{ url: strin
         type: verdict.type,
         subtotal: verdict.sousTotal,
         total: verdict.sousTotal,
+        ...(tarifRelais && point ? { relayPoint: point as unknown as Prisma.InputJsonValue } : {}),
         items: {
           create: verdict.lignes.map(({ article, quantity }) => ({
             listingId: article.id, titleSnapshot: article.title, unitPrice: article.price!, quantity,
@@ -135,7 +140,7 @@ export async function creerCommande(lignes: LignePanier[]): Promise<{ url: strin
           },
         };
       }),
-      metadata: { orderId: commande.id },
+      metadata: { orderId: commande.id, ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}) },
       payment_intent_data: { metadata: { orderId: commande.id } },
       shipping_address_collection: {
         allowed_countries: r.allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
@@ -223,6 +228,7 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
       WHERE id = ${it.listingId}`;
   }
   const livraison = session.collected_information?.shipping_details ?? null;
+  const choisi = await tarifChoisi(session);
   await tx.order.update({
     where: { id: orderId },
     data: {
@@ -231,7 +237,9 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
       email: session.customer_details?.email ?? "",
       name: livraison?.name ?? session.customer_details?.name ?? "",
       shippingAddress: (livraison?.address ?? session.customer_details?.address ?? undefined) as Prisma.InputJsonValue | undefined,
-      shippingMethod: await nomLivraison(session),
+      shippingMethod: choisi.nom,
+      // Un point relais choisi dans le panier, puis un autre mode chez Stripe : le point ne sert plus.
+      ...(session.metadata?.tarifRelais && choisi.id !== session.metadata.tarifRelais ? { relayPoint: Prisma.DbNull } : {}),
       shippingCost: session.shipping_cost?.amount_total ?? 0,
       total: session.amount_total ?? commande.subtotal,
       stripePaymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
@@ -241,15 +249,16 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
   return orderId;
 }
 
-async function nomLivraison(session: Stripe.Checkout.Session): Promise<string> {
+/** Le mode choisi chez Stripe : son nom, et l'identifiant de notre tarif posé en métadonnée. */
+async function tarifChoisi(session: Stripe.Checkout.Session): Promise<{ nom: string; id: string | null }> {
   const rate = session.shipping_cost?.shipping_rate;
-  if (!rate) return "";
-  if (typeof rate !== "string") return rate.display_name ?? "";
+  if (!rate) return { nom: "", id: null };
   try {
-    return (await stripe().shippingRates.retrieve(rate)).display_name ?? "";
+    const r = typeof rate === "string" ? await stripe().shippingRates.retrieve(rate) : rate;
+    return { nom: r.display_name ?? "", id: r.metadata?.id ?? null };
   } catch (cause) {
-    console.error(`[boutique] nom du tarif ${rate} illisible :`, cause instanceof Error ? cause.message : cause);
-    return "";
+    console.error(`[boutique] tarif ${typeof rate === "string" ? rate : rate.id} illisible :`, cause instanceof Error ? cause.message : cause);
+    return { nom: "", id: null };
   }
 }
 
@@ -322,10 +331,12 @@ export async function commandeAvecItems(id: string) {
   return prisma.order.findUnique({ where: { id }, include: avecItems });
 }
 
-function recapitulatif(c: { items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number }) {
+function recapitulatif(c: { items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number; relayPoint?: Prisma.JsonValue }) {
+  const point = lirePointRelais(c.relayPoint);
   return [
     ...c.items.map((i) => `- ${i.quantity} x ${i.titleSnapshot} : ${formatEuros(i.unitPrice * i.quantity)}`),
     `Livraison : ${formatEuros(c.shippingCost)}`,
+    ...(point ? [`Point relais : ${lignePointRelais(point)}`] : []),
     `Total : ${formatEuros(c.total)}`,
   ].join("\n");
 }

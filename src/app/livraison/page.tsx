@@ -4,7 +4,8 @@ import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
 import { safeQuery } from "@/lib/prisma";
 import { reglages } from "@/lib/boutique-serveur";
-import { delaiExpedition, formatEuros, lireTarifs } from "@/lib/boutique";
+import { delaiExpedition, formatEuros, lireTarifs, phraseRelais } from "@/lib/boutique";
+import { boxtalActif } from "@/lib/boxtal";
 import { vendeurObligatoire } from "@/lib/vendeur";
 import { exigerBoutique } from "@/lib/boutique-acces";
 
@@ -35,7 +36,7 @@ export default async function Livraison() {
       <Breadcrumbs items={[{ name: "Livraison", href: "/livraison" }]} />
       <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Livraison</h1>
       <p className={p}>
-        Les colis partent par La Poste, en Lettre suivie ou en Colissimo. Les modes proposés pour ta commande s’affichent
+        Les colis partent par La Poste, en Lettre suivie ou en Colissimo{phraseRelais(tarifs, boxtalActif())}. Les modes proposés pour ta commande s’affichent
         au moment de payer.
       </p>
 
@@ -84,6 +85,7 @@ export default async function Livraison() {
       <ul className={ul}>
         <li>Lettre suivie : environ 3 jours ouvrables en France métropolitaine.</li>
         <li>Colissimo : environ 2 jours ouvrables (48 heures) en France métropolitaine.</li>
+        {phraseRelais(tarifs, boxtalActif()) && <li>Point relais : le délai du transporteur.</li>}
         {horsFrance && <li>Hors de France métropolitaine, c’est plus long : La Poste annonce 3 à 15 jours ouvrables pour un Colissimo à l’international, hors passage en douane.</li>}
       </ul>
       <p className={p}>

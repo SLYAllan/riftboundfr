@@ -25,7 +25,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | **Fait**, fichier local hors du dépôt public (`Documents\Claude\plan-financement-boutique.html`) |
 | 13 | Option « deck monté » (prébuild) | **Fait** : article lié à un deck du site, bouton sur la page du deck, demande sur mesure au service client |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |
-| 15 | Mondial Relay (il faut un choix du point relais au paiement) | **Étudié** (voir « Mondial Relay : ce qu'il faudrait ») ; sa grille est dans le calcul des frais. Construction quand tu le décides |
+| 15 | Mondial Relay (il faut un choix du point relais au paiement) | **Construit par Boxtal**, coupé tant que `BOXTAL_ACCESS_KEY` et `BOXTAL_SECRET_KEY` manquent ; pas essayé avec une vraie carte |
 
 ## Étude des sites (5 décembre 2026)
 
@@ -285,6 +285,7 @@ table `BulkStorageLocation` d'une autre branche, que `db push` voudrait supprime
 | `BOUTIQUE_CRON_TOKEN` | route de libération des réservations | oui |
 | `EXTENSION_ORIGIN` | `chrome-extension://<id>`, seule origine acceptée en CORS | conseillée |
 | `ANTHROPIC_API_KEY` | repli du scan par l'IA | non |
+| `BOXTAL_ACCESS_KEY`, `BOXTAL_SECRET_KEY` | carte des points relais (application « Composant carte » de ton compte Boxtal) ; absentes, aucun mode relais n'est proposé | non |
 
 Tâche planifiée Coolify, toutes les 15 minutes :
 

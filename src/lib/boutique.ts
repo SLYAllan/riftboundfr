@@ -612,6 +612,71 @@ export interface TarifLivraison {
   emballagePoids: number;
   /** Coût de cet emballage, en centimes, pour le calcul des frais. */
   emballageCout: number;
+  /**
+   * Livraison en point relais : le réseau Boxtal dont l'acheteur choisit un point dans
+   * le panier. Ce mode n'est proposé qu'avec un point choisi dans ce réseau.
+   */
+  reseauRelais: string | null;
+}
+
+/** Les réseaux de points relais de Boxtal (help.boxtal.com, « Quel réseau de points colis activer », 5 décembre 2026). */
+export const RESEAUX_RELAIS: readonly { code: string; nom: string }[] = [
+  { code: "MONR_LOCKERS_EXCLUDED_UP_TO_30_KG_NETWORK", nom: "Mondial Relay, points relais sans lockers (30 kg)" },
+  { code: "MONR_NETWORK", nom: "Mondial Relay, tout le réseau, lockers compris" },
+  { code: "POFR_UP_TO_10_KG_NETWORK", nom: "Colissimo, points de retrait (10 kg)" },
+  { code: "CHRP_SHOP_ONLY_NETWORK", nom: "Chronopost, relais hors bureaux de poste" },
+  { code: "SOGP_NETWORK", nom: "Relais Colis" },
+];
+
+/** Le point relais choisi par l'acheteur, tel qu'il part avec la commande. */
+export interface PointRelais {
+  code: string;
+  reseau: string;
+  nom: string;
+  rue: string;
+  codePostal: string;
+  ville: string;
+  pays: string;
+}
+
+
+/** Un point relais envoyé par le navigateur : relu champ par champ, refusé s'il manque l'essentiel. */
+export function lirePointRelais(d: unknown): PointRelais | null {
+  if (!d || typeof d !== "object") return null;
+  const o = d as Record<string, unknown>;
+  const p: PointRelais = {
+    // `ligne` : la règle du formulaire de contact, une seule ligne et une longueur bornée.
+    code: ligne(o.code, 40), reseau: ligne(o.reseau, 60), nom: ligne(o.nom, 120), rue: ligne(o.rue, 200),
+    codePostal: ligne(o.codePostal, 12), ville: ligne(o.ville, 80), pays: ligne(o.pays, 3).toUpperCase(),
+  };
+  if (!/^[A-Za-z0-9_-]+$/.test(p.code) || !/^[A-Z0-9_]+$/.test(p.reseau) || !p.nom || !p.codePostal || !p.ville || !/^[A-Z]{2}$/.test(p.pays)) {
+    return null;
+  }
+  return p;
+}
+
+/** Le point que rend la carte Boxtal (type ParcelPoint du paquet @boxtal/parcel-point-map), au format de la boutique. */
+export function pointDepuisBoxtal(p: unknown): PointRelais | null {
+  const o = (p ?? {}) as { code?: unknown; name?: unknown; network?: unknown; location?: { street?: unknown; zipCode?: unknown; city?: unknown; country?: unknown } };
+  return lirePointRelais({
+    code: o.code, reseau: o.network, nom: o.name,
+    rue: o.location?.street ?? "", codePostal: o.location?.zipCode, ville: o.location?.city, pays: o.location?.country,
+  });
+}
+
+/** « ou en point relais (Mondial Relay) » pour les CGV et la page Livraison, vide sans mode relais proposé. */
+export function phraseRelais(tarifs: TarifLivraison[], boxtal: boolean): string {
+  if (!boxtal) return "";
+  const noms = [...new Set(tarifs.flatMap((t) => {
+    const r = RESEAUX_RELAIS.find((x) => x.code === t.reseauRelais);
+    return r ? [r.nom.split(",")[0]] : [];
+  }))];
+  return noms.length ? `, ou en point relais (${noms.join(", ")}), choisi dans le panier` : "";
+}
+
+/** Une ligne pour le mail, l'admin et l'étiquette. */
+export function lignePointRelais(p: PointRelais): string {
+  return `${p.nom}, ${[p.rue, `${p.codePostal} ${p.ville}`].filter(Boolean).join(", ")} (point ${p.code})`;
 }
 
 const entierOuZero = (v: unknown) => Number.isInteger(v) && (v as number) >= 0;
@@ -646,11 +711,12 @@ export function lireTarifs(json: unknown): { tarifs: TarifLivraison[]; rejets: n
       (o.pour === "SINGLE" || o.pour === "SEALED" || o.pour === "ALL") &&
       tranches &&
       (o.emballagePoids == null || entierOuZero(o.emballagePoids)) &&
-      (o.emballageCout == null || entierOuZero(o.emballageCout))
+      (o.emballageCout == null || entierOuZero(o.emballageCout)) &&
+      (o.reseauRelais == null || (typeof o.reseauRelais === "string" && /^[A-Z0-9_]+$/.test(o.reseauRelais)))
     ) {
       tarifs.push({
         id: o.id, label: o.label, amount: o.amount as number, pour: o.pour, tranches,
-        emballagePoids: o.emballagePoids ?? 0, emballageCout: o.emballageCout ?? 0,
+        emballagePoids: o.emballagePoids ?? 0, emballageCout: o.emballageCout ?? 0, reseauRelais: o.reseauRelais ?? null,
       });
     } else rejets++;
   }
@@ -687,6 +753,10 @@ export function poidsPanier(
  * du scellé : une lettre suivie n'y suffit pas. Un mode à tranches prend le prix de son
  * poids, et disparaît si le colis est trop lourd ou si son poids est inconnu. Au-delà
  * du seuil de livraison offerte, chaque mode devient gratuit.
+ *
+ * Un mode en point relais demande un point choisi : `reseauChoisi` est le réseau de ce
+ * point (seuls ses modes restent), null sans point (aucun mode relais), « tous » pour
+ * l'estimation du panier, avant le choix.
  */
 export function tarifsPourPanier(
   tarifs: TarifLivraison[],
@@ -694,12 +764,14 @@ export function tarifsPourPanier(
   sousTotal = 0,
   seuilGratuit: number | null = null,
   poidsArticles: number | null = null,
+  reseauChoisi: string | null = "tous",
 ): TarifLivraison[] {
   const genre = types.includes("SEALED") ? "SEALED" : "SINGLE";
   const gratuit = seuilGratuit != null && sousTotal >= seuilGratuit;
   const proposes: TarifLivraison[] = [];
   for (const t of tarifs) {
     if (t.pour !== genre && t.pour !== "ALL") continue;
+    if (t.reseauRelais && reseauChoisi !== "tous" && t.reseauRelais !== reseauChoisi) continue;
     let amount = t.amount;
     if (t.tranches.length) {
       const tranche = poidsArticles == null ? null : trancheDuPoids(t, poidsArticles);

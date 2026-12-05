@@ -5,6 +5,7 @@ import { verifyAdmin } from "@/lib/auth";
 import Link from "@/components/lien";
 import { lireTarifs } from "@/lib/boutique";
 import { reglages } from "@/lib/boutique-serveur";
+import { boxtalActif } from "@/lib/boxtal";
 import releve from "../../../../../data/tarifs-la-poste.json";
 import { OngletsBoutique } from "../ui";
 import { FormulaireLivraison, type GrilleLaPoste } from "./livraison";
@@ -68,6 +69,7 @@ export default async function Livraison() {
         initial={{ tarifs, poidsCarte: r.singleWeightGrams, seuilOffert: r.freeShippingThreshold }}
         grilles={grilles}
         releveLe={releve.releveLe}
+        boxtal={boxtalActif()}
       />
     </div>
   );

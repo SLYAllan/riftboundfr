@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { formatEuros, lireEuros, lireTarifs, simulerLivraison, type TarifLivraison } from "@/lib/boutique";
+import { RESEAUX_RELAIS, formatEuros, lireEuros, lireTarifs, simulerLivraison, type TarifLivraison } from "@/lib/boutique";
 import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
 
 export interface GrilleLaPoste {
@@ -16,7 +16,7 @@ export interface GrilleLaPoste {
 interface TrancheSaisie { jusqua: string; cout: string; prix: string }
 interface ModeSaisi {
   id: string; label: string; pour: TarifLivraison["pour"]; prixFixe: string;
-  emballagePoids: string; emballageCout: string; tranches: TrancheSaisie[];
+  emballagePoids: string; emballageCout: string; tranches: TrancheSaisie[]; reseauRelais: string;
 }
 
 const enEuros = (c: number | null | undefined) => (c == null ? "" : (c / 100).toFixed(2).replace(".", ","));
@@ -28,6 +28,7 @@ function versSaisie(t: TarifLivraison): ModeSaisi {
     id: t.id, label: t.label, pour: t.pour, prixFixe: t.tranches.length ? "" : enEuros(t.amount),
     emballagePoids: t.emballagePoids ? String(t.emballagePoids) : "", emballageCout: t.emballageCout ? enEuros(t.emballageCout) : "",
     tranches: t.tranches.map((x) => ({ jusqua: String(x.jusqua), cout: enEuros(x.cout), prix: enEuros(x.amount) })),
+    reseauRelais: t.reseauRelais ?? "",
   };
 }
 
@@ -50,16 +51,18 @@ function lireSaisie(m: ModeSaisi): { tarif: TarifLivraison } | { erreur: string 
   }
   const amount = tranches.length ? 0 : lireEuros(m.prixFixe);
   if (amount == null) return { erreur: `${nom} : sans tranches, il faut un prix fixe.` };
-  const brut = { id: m.id.trim(), label: m.label.trim(), pour: m.pour, amount, tranches, emballagePoids: emballagePoids ?? 0, emballageCout };
+  const brut = { id: m.id.trim(), label: m.label.trim(), pour: m.pour, amount, tranches, emballagePoids: emballagePoids ?? 0, emballageCout, reseauRelais: m.reseauRelais || null };
   // La même lecture que le serveur : ce qui passe ici passera au paiement.
   const lu = lireTarifs([brut]);
   return lu.rejets ? { erreur: `${nom} : deux tranches ont le même poids.` } : { tarif: lu.tarifs[0] };
 }
 
-export function FormulaireLivraison({ initial, grilles, releveLe }: {
+export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
   initial: { tarifs: TarifLivraison[]; poidsCarte: number | null; seuilOffert: number | null };
   grilles: GrilleLaPoste[];
   releveLe: string;
+  /** Les clés Boxtal sont posées : un mode en point relais peut être proposé. */
+  boxtal: boolean;
 }) {
   const router = useRouter();
   const [modes, setModes] = useState<ModeSaisi[]>(initial.tarifs.map(versSaisie));
@@ -132,10 +135,10 @@ export function FormulaireLivraison({ initial, grilles, releveLe }: {
           Grilles La Poste relevées le {new Date(releveLe).toLocaleDateString("fr-FR")} sur laposte.fr, au guichet.
         </p>
         {modes.map((m, i) => (
-          <ModeLivraison key={i} m={m} grilles={grilles} onMaj={(p) => majMode(i, p)} onTranche={(k, p) => majTranche(i, k, p)}
+          <ModeLivraison key={i} m={m} grilles={grilles} boxtal={boxtal} onMaj={(p) => majMode(i, p)} onTranche={(k, p) => majTranche(i, k, p)}
             onRemplir={(cle, plus) => remplir(i, cle, plus)} onRetirer={() => setModes((x) => x.filter((_, j) => j !== i))} />
         ))}
-        <button className={BOUTON} onClick={() => setModes((x) => [...x, { id: "", label: "", pour: "SINGLE", prixFixe: "", emballagePoids: "", emballageCout: "", tranches: [] }])}>
+        <button className={BOUTON} onClick={() => setModes((x) => [...x, { id: "", label: "", pour: "SINGLE", prixFixe: "", emballagePoids: "", emballageCout: "", tranches: [], reseauRelais: "" }])}>
           Ajouter un mode
         </button>
       </section>
@@ -206,9 +209,10 @@ export function FormulaireLivraison({ initial, grilles, releveLe }: {
   );
 }
 
-function ModeLivraison({ m, grilles, onMaj, onTranche, onRemplir, onRetirer }: {
+function ModeLivraison({ m, grilles, boxtal, onMaj, onTranche, onRemplir, onRetirer }: {
   m: ModeSaisi;
   grilles: GrilleLaPoste[];
+  boxtal: boolean;
   onMaj: (p: Partial<ModeSaisi>) => void;
   onTranche: (k: number, p: Partial<TrancheSaisie>) => void;
   onRemplir: (cle: string, majoration: string) => void;
@@ -239,6 +243,14 @@ function ModeLivraison({ m, grilles, onMaj, onTranche, onRemplir, onRetirer }: {
         </label>
         <label className="flex w-40 flex-col gap-1 text-sm text-ink-muted">Coût de l&apos;emballage (€)
           <input className={CHAMP} inputMode="decimal" value={m.emballageCout} onChange={(e) => onMaj({ emballageCout: e.target.value })} />
+        </label>
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Point relais (Boxtal)
+          <select className={CHAMP} value={m.reseauRelais} onChange={(e) => onMaj({ reseauRelais: e.target.value })}>
+            <option value="">Non : livraison à l&apos;adresse</option>
+            {RESEAUX_RELAIS.map((r) => <option key={r.code} value={r.code}>{r.nom}</option>)}
+          </select>
+          {m.reseauRelais && !boxtal && <span className="text-xs text-ink">Clés Boxtal absentes : ce mode ne sera pas proposé.</span>}
+          {m.reseauRelais && boxtal && <span className="text-xs">L&apos;acheteur choisit son point dans le panier.</span>}
         </label>
         {m.tranches.length === 0 && (
           <label className="flex w-40 flex-col gap-1 text-sm text-ink-muted">Prix fixe (€)

@@ -3,7 +3,7 @@ export const dynamic = "force-dynamic";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { verifyAdmin } from "@/lib/auth";
-import { NOM_STATUT_COMMANDE, formatEuros } from "@/lib/boutique";
+import { NOM_STATUT_COMMANDE, formatEuros, lignePointRelais, lirePointRelais, RESEAUX_RELAIS } from "@/lib/boutique";
 import { lignesAdresse } from "@/lib/facture";
 import { OngletsBoutique } from "../../ui";
 import { ActionsCommande } from "../../actions";
@@ -41,6 +41,16 @@ export default async function Commande({ params }: { params: Promise<{ id: strin
           <p className="text-ink-secondary">{c.email}</p>
           {lignesAdresse(c.shippingAddress).map((l) => <p key={l} className="text-ink-secondary">{l}</p>)}
           <p className="mt-1 text-ink-muted">{c.shippingMethod}</p>
+          {(() => {
+            const point = lirePointRelais(c.relayPoint);
+            return point ? (
+              <div className="mt-2 rounded-lg border border-hairline p-2">
+                <p className="font-semibold text-ink">Point relais</p>
+                <p className="text-ink-secondary">{lignePointRelais(point)}</p>
+                <p className="text-ink-muted">{RESEAUX_RELAIS.find((r) => r.code === point.reseau)?.nom ?? point.reseau}</p>
+              </div>
+            ) : null;
+          })()}
         </div>
       </div>
       <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface text-sm">

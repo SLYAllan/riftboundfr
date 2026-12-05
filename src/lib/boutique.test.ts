@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -299,6 +299,37 @@ describe("divers", () => {
     expect(alertesPrecommande(passee, [], maintenant)).toEqual([]);
     expect(alertesPrecommande(passee, [recente], maintenant)).toHaveLength(1);
     expect(alertesPrecommande({ releaseDate: null }, [ancienne, recente], maintenant)).toEqual([expect.stringContaining("1 commande(s)")]);
+  });
+  it("point relais : un mode relais n'est proposé qu'avec un point de son réseau", () => {
+    const { tarifs } = lireTarifs([
+      { id: "lettre", label: "Lettre suivie", amount: 250, pour: "SINGLE" },
+      { id: "relais", label: "Point relais", amount: 410, pour: "ALL", reseauRelais: "MONR_LOCKERS_EXCLUDED_UP_TO_30_KG_NETWORK" },
+    ]);
+    const ids = (r: string | null) => tarifsPourPanier(tarifs, ["SINGLE"], 0, null, null, r).map((x) => x.id);
+    expect(ids("tous")).toEqual(["lettre", "relais"]);
+    expect(ids(null)).toEqual(["lettre"]);
+    expect(ids("MONR_LOCKERS_EXCLUDED_UP_TO_30_KG_NETWORK")).toEqual(["lettre", "relais"]);
+    expect(ids("CHRP_SHOP_ONLY_NETWORK")).toEqual(["lettre"]);
+    expect(lireTarifs([{ id: "x", label: "X", amount: 1, pour: "ALL", reseauRelais: "mondial relay" }]).rejets).toBe(1);
+  });
+  it("point relais : la carte Boxtal relue, le reste refusé", () => {
+    // La forme du type ParcelPoint de @boxtal/parcel-point-map 0.0.10.
+    const boxtal = {
+      code: "066974", name: "Tabac du Centre", network: "MONR_LOCKERS_EXCLUDED_UP_TO_30_KG_NETWORK",
+      location: { street: "4 rue de la Gare", zipCode: "95000", city: "Cergy", country: "FR", position: { latitude: 49, longitude: 2 } },
+      openingDays: [],
+    };
+    const p = pointDepuisBoxtal(boxtal);
+    expect(p).toEqual({
+      code: "066974", reseau: "MONR_LOCKERS_EXCLUDED_UP_TO_30_KG_NETWORK", nom: "Tabac du Centre", rue: "4 rue de la Gare",
+      codePostal: "95000", ville: "Cergy", pays: "FR",
+    });
+    expect(lignePointRelais(p!)).toBe("Tabac du Centre, 4 rue de la Gare, 95000 Cergy (point 066974)");
+    expect(lirePointRelais({ ...p, code: "" })).toBeNull();
+    expect(lirePointRelais({ ...p, reseau: "pas un code" })).toBeNull();
+    expect(lirePointRelais({ ...p, pays: "France" })).toBeNull();
+    expect(lirePointRelais("066974")).toBeNull();
+    expect(pointDepuisBoxtal({ code: "1" })).toBeNull();
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");
