@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -269,6 +269,28 @@ describe("divers", () => {
     expect(lireMessageContact({ ...bon, sujet: "Pub" }).ok).toBe(false);
     expect(lireMessageContact({ ...bon, message: "court" }).ok).toBe(false);
     expect(lireMessageContact(null).ok).toBe(false);
+  });
+  it("repartirStockPrecommandes : premier payé, premier servi ; une commande ne se coupe pas", () => {
+    const j = (n: number) => new Date(Date.UTC(2026, 10, n));
+    const commandes = [
+      { id: "c", unites: 1, payeeLe: j(3) },
+      { id: "a", unites: 2, payeeLe: j(1) },
+      { id: "b", unites: 2, payeeLe: j(2) },
+    ];
+    expect(repartirStockPrecommandes(commandes, 5)).toEqual({ servies: ["a", "b", "c"], enAttente: [], reste: 0 });
+    // 3 reçus : a (2) passe, b (2) ne tient plus, c (1) passe derrière elle.
+    expect(repartirStockPrecommandes(commandes, 3)).toEqual({ servies: ["a", "c"], enAttente: ["b"], reste: 0 });
+    expect(repartirStockPrecommandes(commandes, 0)).toEqual({ servies: [], enAttente: ["a", "b", "c"], reste: 0 });
+    expect(repartirStockPrecommandes(commandes, 8).reste).toBe(3);
+  });
+  it("alertesPrecommande : date passée, paiement trop ancien pour certains remboursements", () => {
+    const maintenant = new Date(Date.UTC(2026, 11, 5));
+    const passee = { releaseDate: new Date(Date.UTC(2026, 11, 1)) };
+    const ancienne = { payeeLe: new Date(Date.UTC(2026, 5, 1)) };
+    const recente = { payeeLe: new Date(Date.UTC(2026, 10, 30)) };
+    expect(alertesPrecommande(passee, [], maintenant)).toEqual([]);
+    expect(alertesPrecommande(passee, [recente], maintenant)).toHaveLength(1);
+    expect(alertesPrecommande({ releaseDate: null }, [ancienne, recente], maintenant)).toEqual([expect.stringContaining("1 commande(s)")]);
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");

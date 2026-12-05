@@ -762,6 +762,60 @@ export function simulerLivraison(
   });
 }
 
+// ─── Précommandes ──────────────────────────────────────────────────────────────
+
+/**
+ * Le stock reçu servi dans l'ordre des paiements : le premier payé est le premier
+ * servi. Une commande ne se coupe pas ; celle qui ne tient plus dans le reste attend,
+ * et une plus petite derrière elle peut encore passer.
+ */
+export function repartirStockPrecommandes(
+  commandes: { id: string; unites: number; payeeLe: Date | null }[],
+  recus: number,
+): { servies: string[]; enAttente: string[]; reste: number } {
+  const ordre = [...commandes].sort((a, b) => (a.payeeLe?.getTime() ?? Infinity) - (b.payeeLe?.getTime() ?? Infinity));
+  const servies: string[] = [];
+  const enAttente: string[] = [];
+  let reste = recus;
+  for (const c of ordre) {
+    if (c.unites <= reste) {
+      servies.push(c.id);
+      reste -= c.unites;
+    } else enAttente.push(c.id);
+  }
+  return { servies, enAttente, reste };
+}
+
+/**
+ * Plusieurs moyens de paiement de Stripe (PayPal, SEPA, iDEAL, Zip) ne se remboursent
+ * plus 180 jours après le paiement (docs.stripe.com, relevé le 5 décembre 2026). Au-delà
+ * de 150 jours, l'admin est prévenu tant qu'il reste de la marge.
+ */
+export const JOURS_ALERTE_REMBOURSEMENT = 150;
+
+/** Ce qui demande une décision sur une précommande payée : date passée, remboursement bientôt impossible. */
+export function alertesPrecommande(
+  a: { releaseDate: Date | null },
+  enAttente: { payeeLe: Date | null }[],
+  maintenant = new Date(),
+): string[] {
+  if (enAttente.length === 0) return [];
+  const alertes: string[] = [];
+  if (a.releaseDate && a.releaseDate.getTime() < maintenant.getTime()) {
+    alertes.push(
+      "La date de sortie est passée et des commandes attendent : marque le stock reçu, ou change la date (les acheteurs sont prévenus et peuvent annuler).",
+    );
+  }
+  const limite = maintenant.getTime() - JOURS_ALERTE_REMBOURSEMENT * 86_400_000;
+  const anciennes = enAttente.filter((c) => c.payeeLe && c.payeeLe.getTime() < limite).length;
+  if (anciennes) {
+    alertes.push(
+      `${anciennes} commande(s) payée(s) il y a plus de ${JOURS_ALERTE_REMBOURSEMENT} jours : payées par PayPal, SEPA ou iDEAL, elles ne se remboursent plus après 180 jours.`,
+    );
+  }
+  return alertes;
+}
+
 // ─── Service client ────────────────────────────────────────────────────────────
 
 /**

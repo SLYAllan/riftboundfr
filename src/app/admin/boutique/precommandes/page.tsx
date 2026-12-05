@@ -5,13 +5,14 @@ import { verifyAdmin } from "@/lib/auth";
 import Link from "@/components/lien";
 import { OngletsBoutique } from "../ui";
 import { ActionsPrecommande } from "../actions";
+import { alertesPrecommande } from "@/lib/boutique";
 
 export default async function Precommandes() {
   await verifyAdmin();
   const articles = await prisma.shopListing.findMany({
     where: { isPreorder: true, status: { not: "ARCHIVED" } },
     orderBy: { releaseDate: "asc" },
-    include: { orderItems: { include: { order: { select: { status: true } } } } },
+    include: { orderItems: { include: { order: { select: { status: true, paidAt: true } } } } },
   });
 
   return (
@@ -26,7 +27,9 @@ export default async function Precommandes() {
         {articles.map((a) => {
           const compte = (statut: string) =>
             a.orderItems.filter((i) => i.order.status === statut).reduce((s, i) => s + i.quantity, 0);
-          const payees = new Set(a.orderItems.filter((i) => i.order.status === "PREORDER_PAID").map((i) => i.orderId)).size;
+          const attente = a.orderItems.filter((i) => i.order.status === "PREORDER_PAID");
+          const payees = new Set(attente.map((i) => i.orderId)).size;
+          const alertes = alertesPrecommande(a, attente.map((i) => ({ payeeLe: i.order.paidAt })));
           return (
             <li key={a.id} className="space-y-3 rounded-xl border border-hairline bg-surface p-4">
               <div className="flex flex-wrap items-baseline justify-between gap-2">
@@ -38,7 +41,12 @@ export default async function Precommandes() {
                 {compte("SHIPPED")} expédié(s), {compte("REFUNDED")} remboursé(s)
                 {a.preorderLimit != null ? `. Places restantes : ${a.quantity - a.reservedQuantity} sur ${a.preorderLimit}` : ""}.
               </p>
-              <ActionsPrecommande id={a.id} payees={payees} />
+              {alertes.map((t) => (
+                <p key={t} role="alert" className="text-sm text-ink">
+                  <span className="mr-2 inline-block size-2 rounded-full bg-corail align-middle" aria-hidden="true" />{t}
+                </p>
+              ))}
+              <ActionsPrecommande id={a.id} payees={payees} unites={compte("PREORDER_PAID")} />
             </li>
           );
         })}

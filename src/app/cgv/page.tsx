@@ -99,8 +99,10 @@ export default async function Cgv() {
       <p className={p}>
         Une précommande est payée en entier à la commande. La date de sortie affichée est celle annoncée par l’éditeur. Le
         colis est expédié {delai} après la réception du stock par le vendeur. Si la date de sortie change, tu es prévenu par
-        mail et tu peux annuler depuis le lien de ce mail, avec remboursement en entier. Si le produit ne sort pas, ou si le
-        vendeur ne reçoit pas le stock qui permet de servir ta précommande, elle est annulée et remboursée en entier. Le
+        mail et tu peux annuler depuis le lien de ce mail, avec remboursement en entier. Les précommandes sont servies
+        dans l’ordre des paiements : si le vendeur reçoit moins de stock que prévu, les dernières attendent un réassort,
+        tu es prévenu par mail et tu peux annuler à tout moment depuis le lien de ce mail, avec remboursement en entier. Si
+        le produit ne sort pas, ou si aucun réassort n’arrive, ta précommande est annulée et remboursée en entier. Le
         droit de rétractation de la section 9 vaut aussi pour les précommandes.
       </p>
 

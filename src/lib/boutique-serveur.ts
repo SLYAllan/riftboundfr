@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, numeroFacture, formatEuros, slugProduit,
+  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
@@ -415,8 +415,14 @@ export async function rembourser(orderId: string, montant: number | null, remett
     // Un double clic ne rembourse pas deux fois la même somme.
     { idempotencyKey: `remb-${orderId}-${c.refundedAmount}-${somme}` },
   );
-  await prisma.$transaction(async (tx) => {
-    await tx.order.update({ where: { id: orderId }, data: { status: "REFUNDED", refundedAmount: { increment: somme } } });
+  const compte = await prisma.$transaction(async (tx) => {
+    // Deux clics en même temps : Stripe ne rembourse qu'une fois (même clé), mais sans
+    // cette condition la base comptait la somme deux fois et remettait le stock deux fois.
+    const n = await tx.order.updateMany({
+      where: { id: orderId, refundedAmount: c.refundedAmount },
+      data: { status: "REFUNDED", refundedAmount: { increment: somme } },
+    });
+    if (n.count === 0) return false;
     if (remettreEnStock) {
       for (const it of c.items) {
         await tx.$executeRaw`
@@ -425,7 +431,9 @@ export async function rembourser(orderId: string, montant: number | null, remett
           WHERE id = ${it.listingId}`;
       }
     }
+    return true;
   });
+  if (!compte) return somme;
   if (remettreEnStock) await prevenirRetour(c.items.map((i) => i.listingId));
   if (c.email) {
     await envoyerSansBloquer({
@@ -497,19 +505,57 @@ export async function retrouverCommande(numero: string, email: string): Promise<
   return c && c.email && c.email.trim().toLowerCase() === email.trim().toLowerCase() ? c.id : null;
 }
 
-export async function stockRecu(listingId: string): Promise<number> {
+/**
+ * Le stock d'une précommande est arrivé, `recus` exemplaires. Les commandes payées sont
+ * servies dans l'ordre des paiements ; celles qui n'ont pas de stock restent en attente,
+ * leur acheteur est prévenu avec un lien pour annuler. Quand toutes sont servies, le
+ * reste passe en vente normale ; sinon il est gardé pour elles et la précommande ferme.
+ */
+export async function stockRecu(listingId: string, recus: number): Promise<{ servies: number; enAttente: number; reste: number }> {
+  if (!Number.isInteger(recus) || recus < 0) throw new ErreurBoutique("Quantité reçue invalide.");
   const commandes = await commandesDePrecommande(listingId);
+  const unites = (c: (typeof commandes)[number]) => c.items.filter((i) => i.listingId === listingId).reduce((s, i) => s + i.quantity, 0);
+  const plan = repartirStockPrecommandes(commandes.map((c) => ({ id: c.id, unites: unites(c), payeeLe: c.paidAt })), recus);
+  let servies = 0;
   for (const c of commandes) {
-    const n = await prisma.order.updateMany({ where: { id: c.id, status: "PREORDER_PAID" }, data: { status: "READY_TO_SHIP" } });
-    if (n.count && c.email) {
+    if (plan.servies.includes(c.id)) {
+      const n = await prisma.order.updateMany({ where: { id: c.id, status: "PREORDER_PAID" }, data: { status: "READY_TO_SHIP" } });
+      if (!n.count) continue;
+      servies++;
+      if (c.email) {
+        await envoyerSansBloquer({
+          a: c.email,
+          sujet: "Ta précommande est arrivée",
+          texte: [`Bonjour ${c.name},`, "", "Le stock de ta précommande est arrivé. Je prépare ton colis et je t'envoie le suivi dès qu'il part.", "", recapitulatif(c), "", "UwUTCG"].join("\n"),
+        });
+      }
+    } else if (c.email) {
       await envoyerSansBloquer({
         a: c.email,
-        sujet: "Ta précommande est arrivée",
-        texte: [`Bonjour ${c.name},`, "", "Le stock de ta précommande est arrivé. Je prépare ton colis et je t'envoie le suivi dès qu'il part.", "", recapitulatif(c), "", "UwUTCG"].join("\n"),
+        sujet: "Ta précommande attend encore du stock",
+        texte: [
+          `Bonjour ${c.name},`,
+          "",
+          "Le fournisseur a livré moins d'exemplaires que prévu, et les précommandes sont servies dans l'ordre des paiements : la tienne attend un réassort.",
+          "Tu peux attendre, ou annuler et être remboursé en entier :",
+          lienAnnulation(c.id),
+          "",
+          recapitulatif(c),
+          "",
+          "UwUTCG",
+        ].join("\n"),
       });
     }
   }
-  return commandes.length;
+  const toutesServies = plan.enAttente.length === 0;
+  await prisma.shopListing.update({
+    where: { id: listingId },
+    data: toutesServies
+      ? { isPreorder: false, preorderLimit: null, quantity: plan.reste, status: plan.reste > 0 ? "AVAILABLE" : "SOLD_OUT" }
+      : { quantity: plan.reste, status: "SOLD_OUT" },
+  });
+  if (toutesServies && plan.reste > 0) await prevenirRetour([listingId]);
+  return { servies, enAttente: plan.enAttente.length, reste: plan.reste };
 }
 
 export async function annulerPrecommandes(listingId: string): Promise<{ remboursees: number; echecs: string[] }> {

@@ -66,28 +66,37 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
   );
 }
 
-export function ActionsPrecommande({ id, payees }: { id: string; payees: number }) {
+export function ActionsPrecommande({ id, payees, unites }: { id: string; payees: number; unites: number }) {
   const router = useRouter();
   const [message, setMessage] = useState<string | null>(null);
   const [occupe, setOccupe] = useState(false);
-  async function agir(action: string) {
+  async function agir(action: string, recus?: number) {
     setOccupe(true);
-    const r = await appel<{ prevenues?: number; remboursees?: number; echecs?: string[] }>(`/api/admin/boutique/precommandes/${id}`, {
+    const r = await appel<{ servies?: number; enAttente?: number; reste?: number; remboursees?: number; echecs?: string[] }>(`/api/admin/boutique/precommandes/${id}`, {
       method: "POST",
-      body: JSON.stringify({ action }),
+      body: JSON.stringify({ action, recus }),
     });
     setOccupe(false);
     if (!r.ok) return setMessage(r.erreur);
+    const d = r.data;
     setMessage(
       action === "stock-recu"
-        ? `${r.data.prevenues} commande(s) passée(s) en « prête à partir », acheteurs prévenus.`
-        : `${r.data.remboursees} commande(s) remboursée(s).${r.data.echecs?.length ? ` Échecs : ${r.data.echecs.join(" ; ")}` : ""}`,
+        ? `${d.servies} commande(s) prête(s) à partir, acheteurs prévenus.` +
+          (d.enAttente ? ` ${d.enAttente} en attente faute de stock (prévenues, avec un lien pour annuler) ; ${d.reste} exemplaire(s) gardé(s) pour elles.` : d.reste ? ` ${d.reste} exemplaire(s) passé(s) en vente normale.` : "")
+        : `${d.remboursees} commande(s) remboursée(s).${d.echecs?.length ? ` Échecs : ${d.echecs.join(" ; ")}` : ""}`,
     );
     router.refresh();
   }
+  function recevoir() {
+    const saisie = prompt(`Combien d'exemplaires as-tu reçus ? ${unites} sont commandés. Les premiers payés sont servis d'abord.`, String(unites));
+    if (saisie == null) return;
+    const n = Number(saisie.trim());
+    if (!Number.isInteger(n) || n < 0) return setMessage("Quantité illisible.");
+    agir("stock-recu", n);
+  }
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <button className={BOUTON_FORT} disabled={occupe || payees === 0} onClick={() => confirm("Le stock est arrivé : prévenir les acheteurs ?") && agir("stock-recu")}>
+      <button className={BOUTON_FORT} disabled={occupe || payees === 0} onClick={recevoir}>
         Stock reçu
       </button>
       <button className={BOUTON} disabled={occupe || payees === 0} onClick={() => confirm(`Annuler et rembourser les ${payees} précommande(s) ? C'est définitif.`) && agir("annuler-tout")}>

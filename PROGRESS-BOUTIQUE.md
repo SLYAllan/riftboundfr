@@ -24,7 +24,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 11 | Passe `/seo` et `/seo-semaine` | À faire |
 | 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
 | 13 | Option « deck monté » (prébuild) | À faire |
-| 14 | Précommandes : audit, l'étoffer, la sécuriser | À faire |
+| 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |
 | 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
 
 ## Étude des sites (5 décembre 2026)
@@ -56,6 +56,33 @@ Pris pour la fiche : le choix normal ou foil avec le prix de départ de chacun, 
 offerte dans les garanties. Pas pris : les points de fidélité, « les clients ont aussi
 acheté », la valeur des cartes d'un scellé (règle du 22 septembre sur le prix).
 
+## Audit des précommandes (5 décembre 2026)
+
+Lu de bout en bout : paiement, places, annulation par le client, nouvelle date, stock
+reçu, remboursement.
+
+- **Corrigé : double remboursement en base.** Deux clics en même temps sur « Annuler »
+  (client) ou « Rembourser » (admin) : Stripe ne remboursait qu'une fois, grâce à la clé
+  d'idempotence, mais la base comptait la somme deux fois et remettait les places en
+  stock deux fois. Le second enregistrement est maintenant refusé (`rembourser`).
+- **Ajouté : stock reçu en partie.** « Stock reçu » demande combien d'exemplaires sont
+  arrivés et sert les commandes dans l'ordre des paiements, sans couper une commande
+  (`repartirStockPrecommandes`). Celles qui n'ont pas de stock attendent, et leur acheteur
+  reçoit un mail avec un lien pour annuler. Toutes servies, le reste passe en vente
+  normale ; sinon il est gardé pour elles et la précommande ferme. Avant, « Stock reçu »
+  passait toutes les commandes en « prête à partir », même avec trois boîtes pour dix
+  acheteurs. Les CGV (section 6) le disent maintenant.
+- **Ajouté : alertes dans l'admin.** Date de sortie passée avec des commandes en attente ;
+  commande payée il y a plus de 150 jours (PayPal, SEPA, iDEAL et Zip ne se remboursent
+  plus après 180 jours chez Stripe).
+- **Vérifié, déjà bon** : places décomptées dans la même requête que la réservation (deux
+  paniers sur la dernière place, un seul passe) ; panier mêlant précommande et stock
+  refusé ; lien d'annulation signé, refusé une fois la commande partie ; nouvelle date
+  prévenue par mail avec ce lien ; précommande toujours en vente directe.
+- **Pas fait, à décider** : une limite par acheteur sur plusieurs commandes (le mail n'est
+  connu qu'après le paiement Stripe, il faudrait rembourser après coup) ; essayer le
+  remboursement en double clic contre Stripe en mode test.
+
 ## Fait
 
 | Partie | Où | Vérifié par |
@@ -72,6 +99,7 @@ acheté », la valeur des cartes d'un scellé (règle du 22 septembre sur le pri
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Précommandes : stock reçu en partie (premiers payés servis, les autres prévenus), alertes date passée et 150 jours, double remboursement refusé | `repartirStockPrecommandes`, `alertesPrecommande` (`boutique.ts`), `stockRecu`, `rembourser` (`boutique-serveur.ts`), `/admin/boutique/precommandes` | `boutique.test.ts` ; types et build. Pas essayé contre Stripe |
 | Fiche article : choix normal ou foil (liens, rendu serveur), effet holo sur la foil, livraison offerte dans les garanties, barre d'achat mobile sur l'exemplaire le moins cher | `finitionsProduit`, `exemplairesDeFinition` (`boutique.ts`), `src/app/boutique/[slug]/page.tsx` | `boutique-vitrine.test.ts` ; captures 1440, 1024 et 375 px |
 | Barre du haut à 1 024 px : logo protégé, liens resserrés, « Connexion » en logo seul jusqu'à 1 280 px | `navbar.tsx`, `user-menu.tsx` | mesuré : 0 px de débordement à 1 024 et 1 280 px, logo à 85 px |
 | Service client : formulaire (mail au vendeur, « Répondre » vise le client, rien n'est stocké), questions courantes | `/service-client`, `lireMessageContact` (`boutique.ts`), `/api/boutique/contact` | `boutique.test.ts` ; le 5 décembre en local : champ manquant refusé, robot écarté, sans SMTP un message qui donne l'adresse |
