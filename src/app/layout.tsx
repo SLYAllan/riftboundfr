@@ -2,6 +2,7 @@
 import { Rubik, Plus_Jakarta_Sans } from "next/font/google";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 import { Analytics, CookieBanner } from "@/components/analytics";
 import { CollectionProvider } from "@/components/collection/collection-provider";
 
@@ -138,6 +139,7 @@ const jsonLd = (langue: Langue) => ({
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const langue = await langueCourante();
   const chemin = await cheminCourant();
+  const boutique = await boutiqueVisiblePourMoi();
   // Les règles de lecture de globals.css (largeur des paragraphes, titres, prose)
   // visent les pages du site. L'overlay et le compagnon, gelés, sont rendus dans
   // le même <main> : sans ce repère, elles les auraient changés aussi.
@@ -189,9 +191,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <ServiceWorkerRegister />
         <FournisseurLangue langue={langue}>
           <CollectionProvider>
-            <Navbar chemin={chemin} />
+            <Navbar chemin={chemin} boutique={boutique} />
             <main id="contenu" data-gabarit={gabarit} className="flex-1">{children}</main>
-            <Footer />
+            <Footer boutique={boutique} />
           </CollectionProvider>
           <CookieBanner />
         </FournisseurLangue>

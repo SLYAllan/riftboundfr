@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { IdentiteVendeur } from "@/components/identite-vendeur";
 import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import { NOM_COMMERCIAL, vendeurObligatoire } from "@/lib/vendeur";
 
 const metadata: Metadata = {
@@ -16,7 +17,8 @@ const h2 = "mt-10 text-xl font-bold text-ink";
 const p = "mt-3 text-ink-secondary leading-relaxed";
 const lien = "text-arcane underline";
 
-export default function MentionsLegales() {
+export default async function MentionsLegales() {
+  await exigerBoutique();
   const v = vendeurObligatoire();
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">

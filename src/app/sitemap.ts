@@ -12,12 +12,14 @@ import { legendsWithDecks } from "@/lib/legend-fiche";
 import { slugify } from "@/lib/utils";
 import { avecAnglais } from "@/lib/sitemap";
 import { chargerVitrine } from "@/lib/boutique-vitrine";
+import { boutiqueOuverte } from "@/lib/boutique-acces";
 
 // Graphies telles qu'elles arrivent du scrape : ordinaux anglais, y compris quand ils
 // sont fautifs plus loin dans le classement (« 1373th »).
 const TOP8_PLACEMENTS = ["1st", "2nd", "3rd", "4th", "5th", "6th", "7th", "8th"];
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const ouverte = await boutiqueOuverte();
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 
   const staticPages: MetadataRoute.Sitemap = [
@@ -42,15 +44,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/guides/apres-ban`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/guides/decks-pas-chers`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/guides/decks-de-depart`, changeFrequency: "weekly", priority: 0.7 },
-    { url: `${baseUrl}/boutique`, changeFrequency: "daily", priority: 0.7 },
-    { url: `${baseUrl}/boutique/cartes`, changeFrequency: "daily", priority: 0.6 },
-    { url: `${baseUrl}/boutique/scelle`, changeFrequency: "daily", priority: 0.6 },
-    { url: `${baseUrl}/boutique/precommandes`, changeFrequency: "weekly", priority: 0.5 },
-    { url: `${baseUrl}/boutique/etats`, changeFrequency: "yearly", priority: 0.3 },
-    { url: `${baseUrl}/cgv`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/livraison`, changeFrequency: "yearly", priority: 0.2 },
-    { url: `${baseUrl}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
   ];
+  // Boutique fermée, ses pages répondent 404 : pas de place dans le plan du site.
+  if (ouverte) {
+    staticPages.push(
+      { url: `${baseUrl}/boutique`, changeFrequency: "daily", priority: 0.7 },
+      { url: `${baseUrl}/boutique/cartes`, changeFrequency: "daily", priority: 0.6 },
+      { url: `${baseUrl}/boutique/scelle`, changeFrequency: "daily", priority: 0.6 },
+      { url: `${baseUrl}/boutique/precommandes`, changeFrequency: "weekly", priority: 0.5 },
+      { url: `${baseUrl}/boutique/etats`, changeFrequency: "yearly", priority: 0.3 },
+      { url: `${baseUrl}/cgv`, changeFrequency: "yearly", priority: 0.2 },
+      { url: `${baseUrl}/livraison`, changeFrequency: "yearly", priority: 0.2 },
+      { url: `${baseUrl}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
+    );
+  }
 
   // Pages Légendes : une par fiche rédigée (data/fiches/*.json, toujours lisible même
   // sans DB) PLUS une par Légende qui a des decks publiés sans fiche. Priorité haute :
@@ -137,7 +144,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.5,
     }));
 
-    const vitrine = await chargerVitrine();
+    const vitrine = ouverte ? await chargerVitrine() : null;
     const boutiquePages: MetadataRoute.Sitemap = (vitrine?.produits ?? []).map((p) => ({
       url: `${baseUrl}/boutique/${p.slug}`,
       changeFrequency: "daily",

@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { rateLimit, tooMany } from "@/lib/rate-limit";
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
 /** « Me prévenir du retour » : une adresse par article, une fois. */
 export async function POST(req: NextRequest) {
+  if (!(await boutiqueVisiblePourMoi())) return NextResponse.json({ error: "La boutique n'est pas encore ouverte." }, { status: 404 });
   if (!rateLimit(req, { bucket: "boutique-alerte", limit: 10 })) return tooMany("Trop de demandes. Réessaie dans une minute.");
   const d = await req.json().catch(() => null);
   const email = typeof d?.email === "string" ? d.email.trim().toLowerCase() : "";

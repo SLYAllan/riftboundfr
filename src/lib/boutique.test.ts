@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -15,6 +15,25 @@ function article(p: Partial<ArticlePanier> = {}): ArticlePanier {
     cardnexusUrl: null, cardmarketUrl: null, cardmarketProductId: null, ...p,
   };
 }
+
+describe("boutiqueVisible", () => {
+  it("ouverte : tout le monde la voit", () => {
+    expect(boutiqueVisible(true, false, "/boutique/cartes")).toBe(true);
+  });
+  it("fermée : l'admin la voit, le public non", () => {
+    expect(boutiqueVisible(false, true, "/boutique")).toBe(true);
+    expect(boutiqueVisible(false, false, "/boutique")).toBe(false);
+    expect(boutiqueVisible(false, false, "/cgv")).toBe(false);
+    expect(boutiqueVisible(false, false)).toBe(false);
+  });
+  it("fermée : le suivi d'une commande passée reste joignable", () => {
+    expect(boutiqueVisible(false, false, "/boutique/commande")).toBe(true);
+    expect(boutiqueVisible(false, false, "/boutique/retractation")).toBe(true);
+    expect(boutiqueVisible(false, false, "/boutique/merci")).toBe(true);
+    // Un préfixe ne suffit pas : /boutique/commandes n'est pas /boutique/commande.
+    expect(boutiqueVisible(false, false, "/boutique/commandes")).toBe(false);
+  });
+});
 
 describe("actionArticle", () => {
   it("vente directe ouverte : au panier, ou épuisé", () => {

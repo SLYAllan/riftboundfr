@@ -10,17 +10,17 @@ const liens = [
   { href: "/tournois", label: "Tournois" },
   { href: "/articles", label: "Articles" },
   { href: "/deckbuilder", label: "Deckbuilder" },
-  { href: "/boutique", label: "Boutique" },
+  { href: "/boutique", label: "Boutique", boutique: true },
   { href: "/a-propos", label: "À propos" },
-  { href: "/cgv", label: "CGV" },
-  { href: "/livraison", label: "Livraison" },
-  { href: "/boutique/commande", label: "Suivre une commande" },
+  { href: "/cgv", label: "CGV", boutique: true },
+  { href: "/livraison", label: "Livraison", boutique: true },
+  { href: "/boutique/commande", label: "Suivre une commande", boutique: true },
   // Mots imposés par l'art. D. 221-5 : la rétractation en ligne reste visible partout.
-  { href: "/boutique/retractation", label: "Renoncer au contrat ici" },
-  { href: "/mentions-legales", label: "Mentions légales" },
+  { href: "/boutique/retractation", label: "Renoncer au contrat ici", boutique: true },
+  { href: "/mentions-legales", label: "Mentions légales", boutique: true },
 ];
 
-export async function Footer() {
+export async function Footer({ boutique = false }: { boutique?: boolean }) {
   const t = await tr();
 
   return (
@@ -29,7 +29,7 @@ export async function Footer() {
         {/* py-1 sur chaque lien : sans lui la cible fait 16px de haut et les
             cercles de 24px de deux liens voisins se chevauchent (WCAG 2.5.8). */}
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 py-1.5 text-xs text-ink-muted [&_a]:py-1">
-          {liens.map((lien) => (
+          {liens.filter((l) => boutique || !l.boutique).map((lien) => (
             <span key={lien.href} className="flex items-center gap-x-4">
               <Link href={lien.href} className="hover:text-ink transition-colors">{t(lien.label)}</Link>
               {/* Pas de couleur propre : text-hairline est une couleur de

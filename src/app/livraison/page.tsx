@@ -6,6 +6,7 @@ import { safeQuery } from "@/lib/prisma";
 import { reglages } from "@/lib/boutique-serveur";
 import { delaiExpedition, formatEuros, lireTarifs } from "@/lib/boutique";
 import { vendeurObligatoire } from "@/lib/vendeur";
+import { exigerBoutique } from "@/lib/boutique-acces";
 
 const metadata: Metadata = {
   title: { absolute: "Livraison - Boutique Riftbound France" },
@@ -21,6 +22,7 @@ const ul = "mt-3 list-disc space-y-2 pl-5 text-ink-secondary leading-relaxed";
 const lien = "text-arcane underline";
 
 export default async function Livraison() {
+  await exigerBoutique();
   const v = vendeurObligatoire();
   // Les tarifs affichés sont ceux que Stripe proposera : la même ligne de réglages.
   const r = await safeQuery(() => reglages(), null, "réglages boutique");

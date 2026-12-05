@@ -100,7 +100,7 @@ export function ActionsPrecommande({ id, payees }: { id: string; payees: number 
 
 export function FormulaireReglages({ initial }: {
   initial: {
-    directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; shippingRates: TarifLivraison[]; allowedCountries: string[];
+    shopOpen: boolean; directSalesEnabled: boolean; preordersEnabled: boolean; showCardmarketItems: boolean; shippingRates: TarifLivraison[]; allowedCountries: string[];
     freeShippingThreshold: number | null; realPhotosThreshold: number; shippingDelay: string | null;
   };
 }) {
@@ -123,6 +123,7 @@ export function FormulaireReglages({ initial }: {
     const res = await appel("/api/admin/boutique/reglages", {
       method: "PATCH",
       body: JSON.stringify({
+        shopOpen: r.shopOpen,
         directSalesEnabled: r.directSalesEnabled,
         preordersEnabled: r.preordersEnabled,
         showCardmarketItems: r.showCardmarketItems,
@@ -137,7 +138,7 @@ export function FormulaireReglages({ initial }: {
     if (res.ok) router.refresh();
   }
 
-  const interrupteur = (cle: "directSalesEnabled" | "preordersEnabled" | "showCardmarketItems", label: string, aide: string) => (
+  const interrupteur = (cle: "shopOpen" | "directSalesEnabled" | "preordersEnabled" | "showCardmarketItems", label: string, aide: string) => (
     <label className="flex items-start gap-3 text-sm">
       <input type="checkbox" className="mt-1" checked={r[cle]} onChange={(e) => setR((x) => ({ ...x, [cle]: e.target.checked }))} />
       <span><span className="font-semibold text-ink">{label}</span><br /><span className="text-ink-muted">{aide}</span></span>
@@ -147,6 +148,7 @@ export function FormulaireReglages({ initial }: {
   return (
     <div className="max-w-3xl space-y-6">
       <Message texte={message} />
+      {interrupteur("shopOpen", "Boutique ouverte au public", "Fermée, seul l'admin la voit (avec un bandeau) et peut tout essayer, paiement compris : le public tombe sur une page introuvable et aucun lien du site n'y mène. Après une première vente, ne la referme pas : le lien de rétractation, obligatoire 14 jours, quitterait le pied de page.")}
       {interrupteur("directSalesEnabled", "Vente directe", "Coupée, les articles en vente directe renvoient vers CardNexus quand c'est possible, sinon affichent « Bientôt de retour ».")}
       {interrupteur("preordersEnabled", "Précommandes", "Coupées, le rayon Précommandes disparaît de la boutique.")}
       {interrupteur("showCardmarketItems", "Montrer les articles Cardmarket", "Avec un bouton « Voir sur Cardmarket ».")}

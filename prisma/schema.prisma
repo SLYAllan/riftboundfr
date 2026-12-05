@@ -587,6 +587,9 @@ model OrderItem {
 // Une seule ligne, id "boutique".
 model ShopSettings {
   id                  String   @id @default("boutique")
+  // Fermée, la boutique n'existe pas pour le public (404, aucun lien vers elle) ;
+  // l'admin la voit et peut tout essayer. Pour la monter avant de l'ouvrir.
+  shopOpen            Boolean  @default(false)
   directSalesEnabled  Boolean  @default(false)
   preordersEnabled    Boolean  @default(false)
   showCardmarketItems Boolean  @default(true)

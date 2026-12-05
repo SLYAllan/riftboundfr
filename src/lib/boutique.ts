@@ -81,6 +81,18 @@ export function stockDisponible(a: ArticleStock): number {
   return Math.max(0, a.quantity - a.reservedQuantity);
 }
 
+// ─── Boutique fermée ───────────────────────────────────────────────────────────
+
+// Elles servent une commande déjà passée : un lien reçu par mail doit marcher même
+// si la boutique a été refermée depuis, et la rétractation reste joignable.
+const PAGES_TOUJOURS_OUVERTES = ["/boutique/commande", "/boutique/retractation", "/boutique/annuler", "/boutique/merci"];
+
+/** La boutique se montre-t-elle à ce visiteur, sur ce chemin (sans préfixe de langue) ? */
+export function boutiqueVisible(ouverte: boolean, admin: boolean, chemin = "/boutique"): boolean {
+  if (ouverte || admin) return true;
+  return PAGES_TOUJOURS_OUVERTES.some((p) => chemin === p || chemin.startsWith(`${p}/`));
+}
+
 // ─── Ce que montre la carte d'un article ───────────────────────────────────────
 
 export interface ReglagesVitrine {

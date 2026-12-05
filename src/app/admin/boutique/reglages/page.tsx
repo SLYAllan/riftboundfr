@@ -16,6 +16,7 @@ export default async function Reglages() {
       <OngletsBoutique actif="/admin/boutique/reglages" />
       <FormulaireReglages
         initial={{
+          shopOpen: r.shopOpen,
           directSalesEnabled: r.directSalesEnabled,
           preordersEnabled: r.preordersEnabled,
           showCardmarketItems: r.showCardmarketItems,

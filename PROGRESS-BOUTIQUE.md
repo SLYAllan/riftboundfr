@@ -7,6 +7,25 @@ GitHub le 3 décembre 2026. Rien n'est fusionné dans `main`, rien n'est en prod
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
 première mise en page), puis « drapeaux et logos Riftbound ».
 
+## Demandes du 5 décembre 2026
+
+| # | Demande | État |
+|---|---|---|
+| 1 | Retours et médiateur | Tu t'en occupes plus tard |
+| 2 | « Mode offline » : monter la boutique avant de l'ouvrir | **Fait** (boutique fermée au public, voir plus bas) |
+| 3 | Livraison : calculer tes frais, options selon le poids de la commande | À faire |
+| 4 | Service client : page de contact, infos légales dans le pied de page | À faire |
+| 5 | Service client : les cartes anglaises peuvent sortir d'impression avec du blanc sur les bords, considérées NM | À faire, avec 4 |
+| 6 | Fiche article : audit et améliorations | À faire |
+| 7 | Fiche article : choix normal ou foil | À faire, avec 6 |
+| 8 | Boutique « très pro » | À faire, avec 6 et 10 |
+| 9 | Pastilles de confiance Stripe (comme Shopify) | À chercher |
+| 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | À faire |
+| 11 | Passe `/seo` et `/seo-semaine` | À faire |
+| 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
+| 13 | Option « deck monté » (prébuild) | À faire |
+| 14 | Précommandes : audit, l'étoffer, la sécuriser | À faire |
+
 ## Fait
 
 | Partie | Où | Vérifié par |
@@ -23,6 +42,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | Scan mobile | `/scan`, `src/app/api/scan/` | OCR essayé sur 5 images officielles |
 | Extension Chrome | `extension/` | types et build verts, routes essayées avec un vrai jeton |
 | Drapeaux et gemmes de rareté | `src/app/boutique/vitrine.tsx` | captures |
+| Boutique fermée au public (réglage « Boutique ouverte au public », coupé au départ) | `boutiqueVisible` (`boutique.ts`), `src/lib/boutique-acces.ts` | `boutique.test.ts` ; le 5 décembre en local : 404 pour le public, bandeau pour l'admin, lien et plan du site rendus à l'ouverture |
 
 Porte : `npm run verify` sort en 0. `npx vitest run` : 644 tests verts (avec `--testTimeout=60000` :
 `scripts/decklists-index.test.ts` dépasse 5 s quand le disque est chargé, sans rapport avec
@@ -99,8 +119,16 @@ la boutique). Lint : 0 erreur.
 - **« Acheter ce deck en boutique »** s'ajoute sous le bouton CardNexus des pages de deck
   au lieu de le remplacer : le clic CardNexus est mesuré et rapporte aujourd'hui.
 - **`host_permissions` de l'extension** limités à cardmarket.com et riftboundfrance.fr.
-- **« Boutique » entre dans la barre de navigation** du site : visible par tous dès la
-  fusion de la branche.
+- **La boutique reste fermée au public tant que tu ne l'ouvres pas** (5 décembre, ta
+  demande de « mode offline ») : réglage `shopOpen` de `ShopSettings`, coupé par défaut.
+  Fermée, `/boutique/*`, `/cgv`, `/livraison` et `/mentions-legales` répondent comme une
+  page introuvable (code 200 et `noindex`, comme les autres pages absentes du site), le
+  paiement, le panier et les alertes refusent, et aucun lien n'y mène : barre, pied de
+  page, pages de deck, fiche carte, plan du site. L'admin voit tout, avec un bandeau, et
+  peut payer en mode test. Le suivi, la rétractation, l'annulation et la page merci
+  restent joignables : un lien reçu par mail doit marcher. Sans la colonne en base (code
+  fusionné avant le SQL), la lecture échoue et la boutique reste fermée.
+- **« Boutique » entre dans la barre de navigation** du site dès que tu l'ouvres.
 - **Palette aqua et corail** : `main` (commit `9e2751b14`, autre session) a été fusionné
   dans la branche le 3 décembre ; l'achat, les prix et les badges de la boutique sont
   passés de `gold` à `corail`, `gold` restant à la compétition. `DESIGN.md` suit.
@@ -171,8 +199,8 @@ est « Standard » reste sans prix automatique (elle apparaît dans « sans prix
 
 ### Réglages de la boutique (admin)
 
-Tout est coupé au départ : vente directe et précommandes désactivées, aucun tarif de
-livraison. Dans « Réglages et accès » : tarifs (lettre suivie pour les cartes, colis
+Tout est coupé au départ : boutique fermée au public, vente directe et précommandes
+désactivées, aucun tarif de livraison. On l'ouvre en dernier, une fois tout réglé. Dans « Réglages et accès » : tarifs (lettre suivie pour les cartes, colis
 pour le scellé), pays livrés, seuil de livraison offerte, délai d'expédition affiché. Vide, le délai vaut « sous 5 jours ouvrés ».
 
 ### Extension Chrome

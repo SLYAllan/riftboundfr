@@ -4,9 +4,11 @@ import {
   NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireLignes, lireTarifs, stockDisponible, tarifsPourPanier, verifierPanier,
 } from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
 /** Le panier relu en base : ce que le navigateur affiche vient d'ici, pas du localStorage. */
 export async function POST(req: NextRequest) {
+  if (!(await boutiqueVisiblePourMoi())) return NextResponse.json({ error: "La boutique n'est pas encore ouverte." }, { status: 404 });
   const lignes = lireLignes(await req.json().catch(() => null));
   if (!lignes) return NextResponse.json({ error: "Panier illisible" }, { status: 400 });
   const r = await reglages();

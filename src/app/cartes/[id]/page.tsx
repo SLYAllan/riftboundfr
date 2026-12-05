@@ -1,4 +1,5 @@
 export const revalidate = 3600;
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
 import { notFound } from "next/navigation";
 import { prisma, safeQuery } from "@/lib/prisma";
@@ -94,7 +95,7 @@ export default async function CardDetailPage({ params }: PageProps) {
   const releveLe = chargerPrix()?.fetchedAt ?? null;
   // La boutique se signale sans son prix : les prix de la boutique ne vivent que dans
   // la boutique. La fiche boutique redirige vers son adresse exacte si le titre diffère.
-  const enBoutique = await safeQuery(
+  const enBoutique = !(await boutiqueVisiblePourMoi()) ? null : await safeQuery(
     () => prisma.shopListing.findFirst({ where: { cardId: card.id, status: "AVAILABLE", quantity: { gt: 0 }, isPreorder: false }, select: { id: true } }),
     null,
     "carte en boutique",

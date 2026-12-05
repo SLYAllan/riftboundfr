@@ -7,6 +7,7 @@ import { reglages } from "@/lib/boutique-serveur";
 import { metaTraduite } from "@/lib/i18n-server";
 import { safeQuery } from "@/lib/prisma";
 import { aCompleter, NOM_COMMERCIAL, vendeurObligatoire } from "@/lib/vendeur";
+import { exigerBoutique } from "@/lib/boutique-acces";
 
 const metadata: Metadata = {
   title: { absolute: "Conditions générales de vente - Riftbound France" },
@@ -40,6 +41,7 @@ const GARANTIES = [
 ];
 
 export default async function Cgv() {
+  await exigerBoutique();
   const v = vendeurObligatoire();
   const r = await safeQuery(() => reglages(), null, "réglages boutique");
   const delai = delaiExpedition(r?.shippingDelay);

@@ -81,7 +81,9 @@ function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?
   );
 }
 
-export function Navbar({ chemin = "/" }: { chemin?: string }) {
+export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; boutique?: boolean }) {
+  // Boutique fermée, son lien n'existe pas pour le public (réglage de l'admin).
+  const liensPrincipaux = boutique ? mainLinks : mainLinks.filter((l) => l.href !== "/boutique");
   const pathname = sansPrefixe(usePathname());
   const t = useT();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -172,7 +174,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
             )}
           </div>
 
-          {mainLinks.map((link) => (
+          {liensPrincipaux.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -236,7 +238,7 @@ export function Navbar({ chemin = "/" }: { chemin?: string }) {
           </div>
           <div className="my-2 border-t border-hairline" />
           <div className="grid grid-cols-2 gap-1">
-            {mainLinks.map((link) => (
+            {liensPrincipaux.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

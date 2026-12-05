@@ -1,4 +1,5 @@
 export const revalidate = 300;
+import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -79,6 +80,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function DeckDetailPage({ params }: PageProps) {
   const t = await tr();
+  const boutique = await boutiqueVisiblePourMoi();
   const langue = await langueCourante();
   const { slug } = await params;
   const deck = await chargerDeck(slug);
@@ -320,9 +322,11 @@ export default async function DeckDetailPage({ params }: PageProps) {
         <aside aria-label={t("Résumé du deck")}>
           <div className="grid gap-4 lg:sticky lg:top-22">
             <EncartAchat total={prix.total} lien={lienAchat} />
-            <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
-              {t("Acheter ce deck en boutique")}
-            </Link>
+            {boutique && (
+              <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
+                {t("Acheter ce deck en boutique")}
+              </Link>
+            )}
             <DeckStatsPanel cards={decklistCards} />
           </div>
         </aside>
