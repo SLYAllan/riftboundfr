@@ -22,7 +22,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 9 | Pastilles de confiance Stripe (comme Shopify) | **Cherché** : voir « Étude des sites » |
 | 10 | Sites à étudier : play-in.com, playze.jp, parkage.com, opecards.fr | **Fait** : voir « Étude des sites » |
 | 11 | Passe `/seo` et `/seo-semaine` | **Fait** (entrée du 5 décembre dans `docs/seo/journal.md`) ; attend ton geste dans Search Console |
-| 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | À faire, fichier local hors du dépôt public |
+| 12 | Plan de financement : scellé à l'unité, sleeves, deckbox, tapis, decks | **Fait**, fichier local hors du dépôt public (`Documents\Claude\plan-financement-boutique.html`) |
 | 13 | Option « deck monté » (prébuild) | **Fait** : article lié à un deck du site, bouton sur la page du deck, demande sur mesure au service client |
 | 14 | Précommandes : audit, l'étoffer, la sécuriser | **Fait** (voir « Audit des précommandes ») |
 | 15 | Mondial Relay (il faut un choix du point relais au paiement) | Plus tard, à ta demande |
