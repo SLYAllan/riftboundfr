@@ -15,6 +15,7 @@ Où trouver quoi. Rangé le 25 août 2026.
 
 | Fichier | Ce qu'on y trouve |
 |---|---|
+| `DESIGN.MD` | **Le design « Nuit »** : couleurs, police, survol, images, achat, et la veille des boutiques (play-in, playze, parkage, opecards) qui a dessiné la boutique. L'ancienne fiche Miro y reste en commentaire. |
 | `PROJET.md` | **Le projet en entier** : ce qu'est le site, son vocabulaire, ses pages, d'où viennent les données et par quelle chaîne, l'éditorial, la sécurité, l'histoire. À lire en premier quand on arrive. |
 | `META-KNOWLEDGE.md` | Méta, tier lists, rulings, chiffres de tournoi, terminologie française officielle. Le plus gros document du dépôt. |
 | `DECKBUILDING-RULES.md` | Règles de construction, table canonique des domaines, cores et cartes techniques par Légende. |

@@ -1,3 +1,127 @@
+# Design de Riftbound France : « Nuit »
+
+À lire avant de toucher à l'allure d'une page. Les règles courtes, avec leur raison, sont
+dans `AGENTS.md`, section Interface ; ce fichier les détaille, donne les valeurs et dit
+d'où vient chaque choix. Une règle qui change change aux deux endroits, dans le même commit.
+
+Direction choisie par Allan le 5 décembre 2026 ; maquettes de toutes les pages validées le
+6. Les maquettes vivent hors dépôt, dans `Documents/Claude/essais-design-decembre/`
+(`index.html`, config `essais-design-decembre` de `.claude/launch.json`, port 3007). Une
+page passe en Nuit en partant de sa maquette, sur le oui d'Allan, page par page.
+
+## Ce que la page doit garder
+
+Une refonte ne retire rien en silence. Avant de livrer, relever la page actuelle (textes,
+filtres, boutons, liens, compteurs, états vides et d'erreur) et vérifier chaque élément qui
+manque (`git show <commit>^:fichier`). L'accueil Nuit du 5 décembre avait perdu trois
+boutons, la date de la tier list et le nombre de cartes.
+
+## Couleurs
+
+Les jetons du site font foi (`src/app/globals.css`). Les maquettes ont leurs propres noms
+(`nuit-base.css` : abysse, fosse, écume, brume), proches mais pas identiques.
+
+| Jeton | Valeur | Sert à |
+|---|---|---|
+| `--color-canvas` | `#121b1e` | Fond de page |
+| `--color-surface` | `#182427` | Panneaux, tuiles, tableaux |
+| `--color-surface-raised` | `#1f2e32` | Survol d'un panneau, champ |
+| `--color-arcane` | `#85ced1` | **La** couleur : liens, actions, onglet actif, filet de jauge |
+| `--color-corail` | `#f99f90` | Joueurs, nouveautés, achat. Rien d'autre |
+| `--color-gold` | `#f59e0b` | Niveau d'un tournoi seulement |
+| `--color-ink` | `#eff6f7` | Texte |
+| `--color-ink-secondary` | `#9eb8be` | Texte d'appoint |
+| `--color-ink-muted` | `#89a4ab` | Étiquettes, dates |
+| `--color-hairline` | `rgba(158,184,190,.1)` | Filets |
+
+- Pastille de couleur unie + texte neutre, ou texte coloré sur fond neutre. Jamais de fond
+  teinté sous un texte de la même couleur.
+- Un seul dégradé permis : le voile sombre sous un texte posé sur une illustration.
+- Une donnée absente de la base, dans une maquette, porte l'étiquette jaune « exemple ».
+
+<!-- Avant Nuit : « jamais de dégradé » sans exception, et l'or pour l'achat (choix du
+12 novembre 2026, E7). Gardé pour mémoire, remplacé le 5 décembre 2026. -->
+
+## Typographie
+
+- **Grift partout** (`src/app/fonts/grift/`, variable `--font-grift`), tableau de bord de
+  l'overlay et compagnon compris. `data-police="grift"` sur le `<body>` redirige
+  `--font-rubik` et `--font-jakarta` vers Grift : les composants n'ont pas à changer.
+- **Exceptions** : les écrans diffusés dans OBS (`/overlay/<jeton>` et ses écrans) gardent
+  Rubik, Jakarta et Arpona, ils passent à l'antenne ; les images `next/og` gardent Rubik et
+  Jakarta en TTF (`public/fonts/`), next/og ne lit pas le WOFF2.
+- Grift vient d'Envato : enregistrer le projet sur Envato avant la mise en ligne.
+- Titres en 900, chiffres en `tabular-nums`. Pas de capitales d'étiquette, pas de texte
+  en italique pour souligner un mot.
+
+## Formes et mouvement
+
+- Angles droits sur les panneaux, tuiles, tableaux et champs des maquettes Nuit. Le
+  composant `bouton.tsx` garde son arrondi tant que sa page n'est pas passée en Nuit.
+- **Survol d'une image : le voile, jamais le zoom.** Le dégradé recule à 0,55
+  (`group-hover:opacity-55`), l'image s'éclaire (`group-hover:brightness-110`), le texte
+  monte de 4 px (`motion-safe:group-hover:-translate-y-1`), 150 à 200 ms. Choisi sur une
+  page d'essai de six effets le 6 décembre 2026 : le zoom rognait l'illustration. Les
+  cartes de jeu gardent leur agrandissement de 3 % (`.game-card-hover`), la grande image
+  d'une fiche carte son inclinaison (`carte-inclinable.tsx`).
+- Un aperçu de carte au survol ne sort jamais de l'écran.
+
+## Images
+
+- **Tuile large** (rapport au-delà d'environ 1,6) : la bannière de la Légende
+  (`public/bannieres`, `banners.ts`), cadrée à `50% 22%` comme `carte-banniere.tsx`. La
+  carte recadrée coupait le visage.
+- Les images d'articles restent en couleurs. La bichromie aqua est réservée aux grandes
+  illustrations de Légende de l'accueil.
+
+## Achat
+
+- Bouton corail (`variante="achat"`).
+- **Logo CardNexus** à gauche du libellé, sur la même ligne, dans la couleur du texte :
+  `<span class="logo-cardnexus">`, un masque CSS sur `/cardnexus/mini-blanc.svg`. En image
+  blanche, il jurait sur le corail au texte sombre.
+- Tout lien CardNexus passe par `src/lib/cardnexus.ts` (lien affilié). Pas de fonction
+  bâtie sur le prix, sauf le prix des cartes manquantes d'un deck et `/guides/decks-pas-chers`.
+
+## Boutique
+
+Maquettes du 6 décembre 2026 sur les 16 articles de la base de test de la session
+Boutique. Elles partent de la visite de quatre boutiques le même jour, pages lues dans le
+navigateur, rayon et fiche de chacune.
+
+| Site | Ce qu'on y a vu | Pris |
+|---|---|---|
+| play-in.com | « Livraison offerte dès 35 € » en bandeau sur chaque page ; tuile blanche, carte posée avec une marge, nom français puis nom anglais, « À partir de » devant le prix, bouton panier carré ; fiche avec tableau (version, numéro, rareté, illustrateur), texte en onglets français et anglais, une ligne par exemplaire (état en pastille, drapeau, foil, recto et verso, prix, quantité, stock) ; « M'alerter de la disponibilité » | Bandeau, carte dans un cadre, « À partir de », ligne par exemplaire avec quantité, alerte de retour |
+| playze.jp | Filtres en colonne, groupes repliables, raretés en petites cases avec leur compte ; bouton « ajouter au panier » pleine largeur en bas de chaque tuile ; fiche à trois lignes de caractéristiques, une ligne par état avec stock et bouton, « SOLD OUT » grisé ; quatre encadrés (livraison, retours, paiement, société) | Filtres repliables et en pastilles, bouton en bas de tuile, quatre encadrés |
+| parkage.com | Rayon en cartes horizontales (image, drapeau, titre, étiquettes, prix barré, quantité, bouton) ; filtres rapides (précommandes, nouveautés, promotions) ; fiche en trois colonnes (image, caractéristiques en étiquettes, achat avec date d'expédition et livraison offerte), onglets « note de l'éditeur » et « composition », produits similaires | Filtres rapides, date d'expédition dans l'achat d'une précommande |
+| opecards.fr | Site de référence branché sur CardNexus ; tableau « informations générales » ; « autres versions » en tuiles avec onglets de langue ; courbe du prix | Rien pour l'instant. **Pas la courbe du prix** (règle du 22 septembre 2026) |
+
+Ce qu'on en a fait :
+
+- **Bandeau** livraison et garanties en haut de chaque page de la boutique.
+- **Tuile** : panneau, carte posée dans un cadre avec une marge, mêmes lignes partout
+  (titre sur deux lignes réservées, détail, langue en pastille et états, prix et
+  disponibilité), bouton pleine largeur calé en bas. « Ajouter au panier » quand il n'y a
+  qu'un exemplaire, « Voir les N exemplaires » sinon, « M'avertir du retour » épuisé.
+- **Rayon** : filtres en colonne repliable, extensions, langues, états et raretés en
+  pastilles avec leur compte ; filtres rapides au-dessus de la grille (en stock,
+  précommandes, foil et arts alternatifs) ; grille ou liste.
+- **Rareté et langue en logo** : l'icône de rareté du site (`public/icons`, Common,
+  Uncommon, Rare, Epic ; Showcase prend celle des surnumérotées en attendant la sienne) et
+  un drapeau en SVG (Windows n'affiche pas les drapeaux en émoji), dans les tuiles, les
+  filtres et le tableau des exemplaires.
+- **Fiche d'une carte** : finitions avec leur prix de départ ; exemplaires en vrai tableau
+  (état, langue, stock, prix aligné à droite, quantité, bouton) ; quatre encadrés ; lien
+  CardNexus pour une langue ou un état absents. Un essai du 6 décembre (tableau de
+  caractéristiques, scellé en trois colonnes, autres versions en tuiles) a été retiré :
+  Allan préférait la fiche d'avant.
+- **Pages de deck** : bouton « Acheter ce deck en boutique » en contour corail, compte en
+  seconde ligne (« 11/12 cartes en stock »), seulement si la boutique a au moins 80 % des
+  cartes (`COUVERTURE_MIN_DECK`, `couvertureBoutique`, worktree boutique).
+
+<!-- Ancien contenu de ce fichier, gardé sans retouche : la fiche de design de Miro
+posée comme référence le jour du commit 0f45d768d. Ce n'est pas le design du site.
+
 ## Overview
 
 Miro positions itself as the AI-powered visual workspace through a confident, slightly playful brand voice. The homepage opens with a stark white canvas anchored by a small canary-yellow Miro wordmark in the top-left, a black-pill primary CTA "Get started free" and a secondary "Book a demo" outline pill — then dramatic real-Miro-board mockup imagery (sticky notes, kanban, mind maps) carries the visual weight. Across deeper surfaces, the system breaks open: pastel feature cards (rose, teal, coral, yellow) echo the actual sticky-note color palette of the live whiteboard product, and customer story cards reuse those tints to differentiate brand vignettes.
@@ -385,3 +509,4 @@ The system runs predominantly flat with strategic depth on hero mockups.
 - Animation/transition timings not extracted; recommend 150–200ms ease
 - Form validation success state not explicitly captured beyond defaults
 - Sticky note color tints inside the actual whiteboard product are richer than what marketing surfaces capture
+-->
