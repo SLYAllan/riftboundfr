@@ -261,7 +261,9 @@ export default async function HomePage() {
               {une.cartes.length > 0 && (
                 <ul className="flex lg:ml-auto" aria-label={t("Cartes clés de la liste")}>
                   {une.cartes.map((c, i) => (
-                    <li key={c.nom} className={cn("transition-transform duration-200 hover:z-10 hover:-translate-y-3", i > 0 && "-ml-7 sm:-ml-8")}>
+                    // Sans saut au survol : la carte montée sortait de sous le curseur, la voisine
+                    // reprenait le survol, et les deux se chevauchaient en tremblant.
+                    <li key={c.nom} className={cn("relative transition-[filter] duration-200 hover:z-10 hover:brightness-110", i > 0 && "-ml-7 sm:-ml-8")}>
                       {/* Au survol, la carte s'affiche en grand avec son texte : le même aperçu que partout sur le site. */}
                       <CardRef name={c.nom} className="block rounded-[5px] focus-visible:outline-2 focus-visible:outline-arcane">
                         <Image src={resized(c.image, 100)} alt={c.nom} width={100} height={140} className="h-auto w-[64px] rounded-[5px] shadow-[0_10px_24px_rgb(0_0_0/0.45)] sm:w-[92px]" />
