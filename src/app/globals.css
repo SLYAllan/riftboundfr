@@ -516,11 +516,14 @@ main[data-gabarit="site"] .text-\[11px\] {
     clip-path: inset(calc(50% - 1.025rem) 0.35rem calc(50% - 1.025rem) calc(100% - 2.45rem) round 2rem);
     transition: clip-path 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86);
   }
-  /* Dans le calque, le libellé passe en sombre, dans toutes les variantes. Le
-     logo blanc de CardNexus (« Acheter ce deck ») y devenait invisible sur le
-     remplissage clair : on l'inverse avec le texte. */
-  .bouton-calque img {
-    filter: invert(1);
+  /* Le logo de CardNexus des boutons d'achat, dessiné dans la couleur du libellé.
+     En image blanche, il jurait sur le bouton corail au texte sombre, et il fallait
+     l'inverser à la main dans le calque clair du survol. */
+  .logo-cardnexus {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: url("/cardnexus/mini-blanc.svg") center / contain no-repeat;
   }
   .bouton-icone {
     position: absolute;

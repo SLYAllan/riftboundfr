@@ -136,9 +136,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                 page d'origine et l'onglet restait vide. */}
             {lienAchat ? (
               <BoutonLien href={lienAchat} target="_blank" rel="sponsored nofollow noopener" variante="achat">
-                {/* Logo blanc : le site n'a que le thème sombre. Dans le calque clair du
-                    survol, globals.css l'inverse avec le texte. */}
-                <Image src="/cardnexus/mini-blanc.svg" alt="CardNexus" width={101} height={100} className="h-5 w-5" />
+                <span role="img" aria-label="CardNexus" className="logo-cardnexus size-5" />
                 {t("Acheter ce deck")}
               </BoutonLien>
             ) : (
@@ -188,7 +186,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                         ne reçoit aucune liste du navigateur. */}
                     {lienAchat !== undefined && lienManquantes && (
                       <BoutonLien href={lienManquantes} target="_blank" rel="sponsored nofollow noopener" variante="contour" data-suivi="manquantes">
-                        <Image src="/cardnexus/mini-blanc.svg" alt="" width={101} height={100} className="h-4 w-4 opacity-80" />
+                        <span aria-hidden="true" className="logo-cardnexus size-4 opacity-80" />
                         Acheter ce qui me manque
                       </BoutonLien>
                     )}
