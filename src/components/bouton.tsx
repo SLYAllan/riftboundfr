@@ -3,11 +3,11 @@ import Lien from "@/components/lien";
 import { cn } from "@/lib/utils";
 
 /**
- * LE bouton principal du site : l'« Arrow Fill Button » d'obsidianui.dev, réglage
- * choisi par Allan le 23 septembre 2026. Au repos, une pastille au bout ; au
- * survol ou au focus clavier, elle s'étend à tout le bouton. Le style vit dans
- * globals.css (`.bouton`), pour qu'un bouton plein ne se réécrive plus classe par
- * classe dans chaque page.
+ * LE bouton principal du site, version « Nuit » (6 décembre 2026) : à plat, angles
+ * droits, sans pastille. Il remplace l'« Arrow Fill Button » choisi le 23 septembre
+ * 2026, dont la pastille et le calque de survol ne collaient plus aux pages Nuit. Le
+ * style vit dans globals.css (`.bouton`), pour qu'un bouton plein ne se réécrive plus
+ * classe par classe dans chaque page.
  *
  * `BoutonLien` pour aller quelque part, `Bouton` pour une action. Les bascules
  * (onglets, filtres, vues) ne passent pas par ici : ce sont des choix, pas des
@@ -18,8 +18,9 @@ const VARIANTES = {
   primaire: "",
   contour: "bouton-contour",
   neutre: "bouton-neutre",
-  // L'or pour l'achat, partout : « Acheter cette carte » était or, « Acheter ce
-  // deck » bleu. Choix d'Allan du 12 novembre 2026 (E7).
+  // Une seule couleur pour l'achat, partout : « Acheter cette carte » était or,
+  // « Acheter ce deck » bleu (choix d'Allan du 12 novembre 2026, E7). Le corail l'a
+  // remplacé avec la refonte « Nuit ».
   achat: "bouton-achat",
 } as const;
 
@@ -27,41 +28,18 @@ export type VarianteBouton = keyof typeof VARIANTES;
 
 interface Commun {
   variante?: VarianteBouton;
-  /**
-   * Ce que montre la pastille. Par défaut une flèche qui glisse au survol : elle
-   * dit « on va ailleurs ». Une action (copier, publier) passe sa propre icône.
-   */
+  /** Une icône d'action (copier, exporter), posée avant le libellé. Rien par défaut. */
   icone?: ReactNode;
   /** Mise en page seulement (largeur, marges) : le style appartient au bouton. */
   className?: string;
   children: ReactNode;
 }
 
-function Fleche() {
-  // Deux flèches superposées : l'une entre par la gauche pendant que l'autre
-  // sort par la droite.
-  return (
-    <svg className="bouton-fleche" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <g>
-        <path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" />
-      </g>
-      <g>
-        <path d="M1.5 6h8.5M6.5 2.5 10 6l-3.5 3.5" />
-      </g>
-    </svg>
-  );
-}
-
 function Contenu({ children, icone }: { children: ReactNode; icone?: ReactNode }) {
   return (
     <>
+      {icone && <span className="bouton-icone" aria-hidden="true">{icone}</span>}
       <span className="inline-flex items-center gap-2">{children}</span>
-      {/* Le calque répète le libellé dans les couleurs inversées : il est caché aux
-          lecteurs d'écran, sinon le bouton se lirait deux fois. */}
-      <span className="bouton-calque" aria-hidden="true">
-        <span className="inline-flex items-center gap-2">{children}</span>
-        <span className="bouton-icone">{icone ?? <Fleche />}</span>
-      </span>
     </>
   );
 }

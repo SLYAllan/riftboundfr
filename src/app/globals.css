@@ -460,35 +460,44 @@ main[data-gabarit="site"] .text-\[11px\] {
   }
 }
 
-/* Bouton du site : l'« Arrow Fill Button » d'obsidianui.dev, réglage B choisi
-   par Allan (mêmes coins que rounded-lg, var(--radius) : 10 px). Un calque rogné en pastille à
-   droite s'étend à tout le bouton au survol ou au focus clavier. Le composant est
-   src/components/bouton.tsx ; ces classes ne s'écrivent pas à la main. */
+/* Bouton du site, version « Nuit » (6 décembre 2026) : à plat, angles droits, sans
+   pastille ni calque, comme les maquettes validées par Allan. L'« Arrow Fill Button »
+   d'avant (réglage du 23 septembre 2026) se relit dans l'historique de ce fichier,
+   avant ce commit. Le composant est src/components/bouton.tsx ; ces classes ne
+   s'écrivent pas à la main. */
 @layer components {
   .bouton {
     --fond: var(--color-arcane);
+    --fond-survol: var(--color-arcane-light);
     --texte: var(--color-canvas);
     --bord: transparent;
-    --rond: var(--color-ink);
-    --texte-rond: var(--color-canvas);
-    position: relative;
-    isolation: isolate;
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     min-height: 2.75rem;
-    padding: 0.5rem 3.25rem 0.5rem 1.25rem;
+    padding: 0.5rem 1.25rem;
     border: 1px solid var(--bord);
-    border-radius: var(--radius);
     background: var(--fond);
     color: var(--texte);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 700;
     /* Un libellé long passe à la ligne au lieu d'être rogné : sur mobile,
        « Voir tous les decks de Kennen, Heart of the Tempest » sortait du bouton
        et on n'en lisait que la moitié. Un libellé qui tient reste sur une ligne. */
     text-wrap: balance;
-    overflow: hidden;
-    transition: scale 100ms cubic-bezier(0.16, 1, 0.3, 1);
+    transition: background-color 150ms var(--ease-out), scale 100ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Survol seulement là où la souris existe : au doigt, la teinte restait collée
+     après le toucher. */
+  @media (hover: hover) {
+    .bouton:not(:disabled):hover {
+      background: var(--fond-survol);
+    }
+  }
+  .bouton:focus-visible {
+    outline: 2px solid var(--color-arcane);
+    outline-offset: 2px;
   }
   .bouton:not(:disabled):active {
     scale: 0.97;
@@ -497,92 +506,38 @@ main[data-gabarit="site"] .text-\[11px\] {
     cursor: not-allowed;
     opacity: 0.5;
   }
-  .bouton-calque {
-    position: absolute;
-    inset: -1px;
+  .bouton-icone {
     display: flex;
-    align-items: center;
-    /* Le calque couvre aussi la bordure (inset -1px) : 1 px de plus de chaque
-       côté pour que le libellé tombe au même endroit et passe à la ligne au
-       même mot que celui du bouton. */
-    padding: 0.5rem calc(3.25rem + 1px) 0.5rem calc(1.25rem + 1px);
-    border-radius: var(--radius);
-    background: var(--rond);
-    color: var(--texte-rond);
-    pointer-events: none;
-    /* Pastille de hauteur fixe, centrée : calée sur les bords, elle s'étirait
-       en gélule dès que le libellé passait sur deux lignes. Sur un bouton d'une
-       ligne (44 px), elle est identique à l'ancienne. */
-    clip-path: inset(calc(50% - 1.025rem) 0.35rem calc(50% - 1.025rem) calc(100% - 2.45rem) round 2rem);
-    transition: clip-path 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86);
+    width: 1rem;
+    height: 1rem;
   }
-  /* Le logo de CardNexus des boutons d'achat, dessiné dans la couleur du libellé.
-     En image blanche, il jurait sur le bouton corail au texte sombre, et il fallait
-     l'inverser à la main dans le calque clair du survol. */
+  .bouton-icone svg {
+    width: 100%;
+    height: 100%;
+  }
+  /* Le logo de CardNexus des boutons d'achat, dessiné dans la couleur du libellé :
+     en image blanche, il jurait sur le bouton corail au texte sombre. */
   .logo-cardnexus {
     display: inline-block;
     flex-shrink: 0;
     background-color: currentColor;
     mask: url("/cardnexus/mini-blanc.svg") center / contain no-repeat;
   }
-  .bouton-icone {
-    position: absolute;
-    right: 0.95rem;
-    display: flex;
-    width: 0.8rem;
-    height: 0.8rem;
-  }
-  .bouton-icone svg {
-    width: 100%;
-    height: 100%;
-  }
-  .bouton-fleche g {
-    transform-origin: center;
-    transition: transform 0.45s cubic-bezier(0.785, 0.135, 0.15, 0.86);
-  }
-  .bouton-fleche g:first-child {
-    transform: translateX(-120%) scale(0);
-  }
-  /* Survol seulement là où la souris existe : au doigt, le remplissage restait
-     collé après le toucher. Le clavier, lui, le déclenche partout. */
-  @media (hover: hover) {
-    .bouton:not(:disabled):hover .bouton-calque {
-      clip-path: inset(0 round var(--radius));
-    }
-    .bouton:not(:disabled):hover .bouton-fleche g:first-child {
-      transform: none;
-    }
-    .bouton:not(:disabled):hover .bouton-fleche g:last-child {
-      transform: translateX(120%) scale(0);
-    }
-  }
-  .bouton:focus-visible .bouton-calque {
-    clip-path: inset(0 round var(--radius));
-  }
-  .bouton:focus-visible .bouton-fleche g:first-child {
-    transform: none;
-  }
-  .bouton:focus-visible .bouton-fleche g:last-child {
-    transform: translateX(120%) scale(0);
-  }
-  /* Rempli de la couleur du fond de page, le bouton plein semblait se vider au
-     survol : il se remplit de clair. */
   .bouton-contour {
     --fond: transparent;
+    --fond-survol: color-mix(in oklab, var(--color-arcane) 12%, transparent);
     --texte: var(--color-arcane);
     --bord: var(--color-arcane);
-    --rond: var(--color-arcane);
-    --texte-rond: var(--color-canvas);
   }
   .bouton-achat {
     --fond: var(--color-corail);
+    --fond-survol: var(--color-corail-light);
   }
   .bouton-neutre {
     --fond: transparent;
+    --fond-survol: var(--color-surface-raised);
     --texte: var(--color-ink);
     --bord: var(--color-hairline-strong);
-    --rond: var(--color-ink);
-    --texte-rond: var(--color-canvas);
   }
 
   /* Un menu naît de son bouton (guide « apple design », cohérence spatiale) :
@@ -600,12 +555,12 @@ main[data-gabarit="site"] .text-\[11px\] {
   }
 }
 
-/* Boutique : la tuile grandit à peine au survol, et les foils et variantes rares
-   prennent un reflet qui imite la carte réelle. C'est la seule entorse à la règle
-   « pas de dégradé » : il représente l'objet, il ne décore pas. Tout s'arrête si
+/* Boutique : au survol, l'image s'éclaire (le voile du site, jamais le zoom, choix
+   d'Allan du 6 décembre 2026), et les foils et variantes rares prennent un reflet qui
+   imite la carte réelle : il représente l'objet, il ne décore pas. Tout s'arrête si
    l'utilisateur réduit les animations. */
-.tuile-produit .tuile-visuel {
-  transition: scale 200ms var(--ease-out);
+.tuile-produit .tuile-visuel img {
+  transition: filter 200ms var(--ease-out);
 }
 .tuile-holo .tuile-visuel {
   position: relative;
@@ -624,8 +579,8 @@ main[data-gabarit="site"] .text-\[11px\] {
   transition: opacity 200ms var(--ease-out), background-position 700ms var(--ease-out);
 }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .tuile-produit:hover .tuile-visuel {
-    scale: 1.03;
+  .tuile-produit:hover .tuile-visuel img {
+    filter: brightness(1.1);
   }
   .tuile-holo:hover .tuile-visuel::after {
     opacity: 1;
