@@ -8,9 +8,13 @@ import { reglages, versArticle } from "@/lib/boutique-serveur";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 import { boxtalActif } from "@/lib/boxtal";
 import { chercherCode } from "@/lib/boutique-codes";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 /** Le panier relu en base : ce que le navigateur affiche vient d'ici, pas du localStorage. */
 export async function POST(req: NextRequest) {
+  // Relu à chaque changement de quantité, et chaque code y est vérifié chez Stripe : la
+  // limite est large pour un acheteur et coupe une boucle.
+  if (!rateLimit(req, { bucket: "boutique-panier", limit: 60 })) return tooMany("Trop de requêtes. Réessaie dans une minute.");
   if (!(await boutiqueVisiblePourMoi())) return NextResponse.json({ error: "La boutique n'est pas encore ouverte." }, { status: 404 });
   const d = await req.json().catch(() => null);
   const lignes = lireLignes(d);
