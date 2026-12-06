@@ -150,7 +150,7 @@ export function HomeTierList({
                                 width={grand ? 48 : 38}
                                 height={grand ? 48 : 38}
                                 suppressHydrationWarning
-                                className={cn("shrink-0 object-cover transition-transform group-hover:scale-105", grand ? "h-12 w-12" : "h-[38px] w-[38px]")}
+                                className={cn("shrink-0 object-cover transition-[filter] group-hover:brightness-110", grand ? "h-12 w-12" : "h-[38px] w-[38px]")}
                               />
                             ) : (
                               <span className={cn("shrink-0 bg-surface-raised", grand ? "h-12 w-12" : "h-[38px] w-[38px]")} />

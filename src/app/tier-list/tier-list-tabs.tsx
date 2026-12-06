@@ -192,8 +192,8 @@ export function TierListTabs({
                           height={80}
                           suppressHydrationWarning
                           className={cn(
-                            "h-16 w-16 rounded-lg object-cover transition-transform sm:h-20 sm:w-20",
-                            "hover:scale-105 hover:shadow-lg hover:z-10",
+                            "h-16 w-16 rounded-lg object-cover transition-[filter] sm:h-20 sm:w-20",
+                            "hover:brightness-110",
                           )}
                         />
                       ) : (

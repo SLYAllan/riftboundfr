@@ -388,13 +388,13 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
                       src={banner}
                       alt=""
                       loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 group-hover:brightness-110"
                       style={{ objectPosition: "center 20%" }}
                     />
                   ) : (
                     <div className="absolute inset-0 bg-surface-raised" />
                   )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
 
                   {l.top8 > 0 && (
                     <span className="absolute right-2 top-2 rounded bg-canvas/70 px-1.5 py-0.5 text-[10px] font-bold text-gold backdrop-blur-sm">
@@ -402,7 +402,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
                     </span>
                   )}
 
-                  <div className="absolute inset-x-0 bottom-0 p-3">
+                  <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
                     <div
                       className="text-xl font-bold leading-none text-ink drop-shadow-md"
                       style={{ fontFamily: "var(--font-rubik), sans-serif" }}

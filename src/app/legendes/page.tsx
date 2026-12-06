@@ -117,13 +117,13 @@ function LegendCard({ fiche, part }: { fiche: FicheSummary; part?: LigneParts })
           width={640}
           height={280}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[4/3] w-full object-cover object-top transition-transform duration-300 group-hover:scale-105 sm:aspect-[16/7]"
+          className="aspect-[4/3] w-full object-cover object-top transition-[filter] duration-200 group-hover:brightness-110 sm:aspect-[16/7]"
         />
       ) : (
         <div className="aspect-[4/3] w-full bg-surface-raised sm:aspect-[16/7]" />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-3">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+      <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
         {/* L'archétype va toujours SOUS le nom. En flex-wrap il passait à droite
             quand le nom était court (LeBlanc, Ahri) et dessous sinon (Diana) :
             d'une carte à l'autre, plus rien ne s'alignait. */}

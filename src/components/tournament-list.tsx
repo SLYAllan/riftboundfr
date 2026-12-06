@@ -62,9 +62,9 @@ function TournamentRow({
             alt=""
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover object-[center_20%] opacity-60 transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full object-cover object-[center_20%] opacity-60 transition-[filter] duration-200 group-hover:brightness-110"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-canvas/10" />
+          <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-canvas/10 transition-opacity duration-150 group-hover:opacity-55" />
           {winner && (
             <div className="texte-sur-art absolute bottom-2.5 right-4 text-right">
               <div className="text-[9px] font-bold uppercase tracking-[0.15em] text-gold">
@@ -135,7 +135,7 @@ function TournamentRow({
               href={`/decks/${deck.slug}`}
               title={`${deck.placement ?? deck.placementNum} - ${deck.playerName ?? "Inconnu"} (${displayLegendName(deck.legendName)})`}
               className={cn(
-                "relative h-9 w-9 shrink-0 overflow-hidden rounded-lg transition-transform hover:z-10 hover:scale-110",
+                "relative h-9 w-9 shrink-0 overflow-hidden rounded-lg transition-[filter] hover:brightness-110",
                 MEDAL_RING[deck.placementNum] ?? "ring-1 ring-hairline",
               )}
             >

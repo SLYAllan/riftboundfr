@@ -26,16 +26,16 @@ function CarteDeck({ deck }: { deck: DeckListe }) {
       <Link href={`/decks/${deck.slug}`} className="absolute inset-0 z-10" aria-label={`Voir le deck ${displayLegendName(deck.legendName)}`} />
       <div className="relative flex h-44 flex-col justify-end">
         {bannerUrl ? (
-          <Image src={bannerUrl} alt="" fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+          <Image src={bannerUrl} alt="" fill className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
         ) : <div className="absolute inset-0 bg-surface-raised" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
         <PastilleInterdite cartes={deck.interdites} className="absolute left-2 top-2 z-20 max-w-[55%]" />
         {couverture && (
           <span className={cn("absolute right-2 top-2 z-20 rounded-full px-2 py-0.5 text-[11px] font-bold shadow", complet ? "bg-emerald-500/90 text-white" : "bg-canvas/85 text-amber-300 ring-1 ring-amber-400/40")} title={complet ? "Jouable avec votre collection" : `Il vous manque ${couverture.missing} carte${couverture.missing > 1 ? "s" : ""}`}>
             {complet ? "✓ Complet" : `${couverture.owned}/${couverture.required}`}
           </span>
         )}
-        <div className="relative p-4">
+        <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
           <div className="flex items-end justify-between gap-2">
             <div className="min-w-0">
               <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{displayLegendName(deck.legendName)}</div>

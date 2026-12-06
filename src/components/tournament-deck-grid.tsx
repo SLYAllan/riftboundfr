@@ -245,7 +245,7 @@ function TopDeckCard({ deck }: { deck: DeckEntry }) {
             src={deck.bannerUrl}
             alt={deck.legendName}
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-[filter] duration-200 group-hover:brightness-110"
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 25vw"
             quality={75}
           />
@@ -254,7 +254,7 @@ function TopDeckCard({ deck }: { deck: DeckEntry }) {
         )}
 
         {/* Gradient overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/60 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
 
         {/* Placement badge - top left */}
         {deck.placement && (
@@ -278,7 +278,7 @@ function TopDeckCard({ deck }: { deck: DeckEntry }) {
         </div>
 
         {/* Content overlay at bottom */}
-        <div className="absolute bottom-0 left-0 right-0 z-10 p-3">
+        <div className="absolute bottom-0 left-0 right-0 z-10 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
           {/* En bas et pas en haut : le coin gauche porte déjà le rang. */}
           <PastilleInterdite cartes={deck.interdites} className="mb-1.5 inline-block max-w-full" />
           <div className="flex items-center gap-2 mb-1">

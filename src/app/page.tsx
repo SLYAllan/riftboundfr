@@ -428,7 +428,7 @@ export default async function HomePage() {
                 <Link key={a.slug} href={`/articles/${a.slug}`} className="group min-w-0">
                   <div className="relative aspect-[16/10] overflow-hidden bg-surface">
                     {a.coverImage ? (
-                      <Image src={a.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, 420px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
+                      <Image src={a.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, 420px" className="object-cover transition-[filter] duration-200 group-hover:brightness-110" />
                     ) : (
                       <div className="flex h-full items-center justify-center text-ink-muted"><Newspaper size={20} /></div>
                     )}
