@@ -888,6 +888,42 @@ export function alertesPrecommande(
   return alertes;
 }
 
+// ─── Codes de réduction et fidélité ────────────────────────────────────────────
+
+/** Le code tel que l'acheteur le tape : majuscules, lettres, chiffres et tirets (la règle de Stripe). */
+export function lireCodePromo(saisie: unknown): string | null {
+  const c = typeof saisie === "string" ? saisie.trim().toUpperCase() : "";
+  return /^[A-Z0-9-]{3,40}$/.test(c) ? c : null;
+}
+
+/** Un code promo Stripe, réduit à ce que la boutique en lit. */
+export interface CodeReduction {
+  id: string;
+  code: string;
+  /** Pourcentage du montant des articles, ou montant fixe en centimes : l'un ou l'autre. */
+  pourcentage: number | null;
+  montant: number | null;
+  /** Montant des articles exigé, en centimes. */
+  minimum: number | null;
+}
+
+/**
+ * Ce qu'un code retire du montant des articles (jamais de la livraison), ou pourquoi il
+ * ne s'applique pas. Un montant fixe ne descend pas sous zéro. Stripe refait ce calcul
+ * au paiement : c'est son chiffre qui fait foi.
+ */
+export function reductionCode(c: CodeReduction, sousTotal: number): { reduction: number } | { erreur: string } {
+  if (c.minimum != null && sousTotal < c.minimum) return { erreur: `Ce code demande au moins ${formatEuros(c.minimum)} d'articles.` };
+  if (c.pourcentage != null) return { reduction: Math.round((sousTotal * c.pourcentage) / 100) };
+  if (c.montant != null) return { reduction: Math.min(c.montant, sousTotal) };
+  return { erreur: "Ce code n'est pas valable." };
+}
+
+/** Le montant du code de fidélité d'une commande : un pourcentage de ses articles, arrondi au centime inférieur. */
+export function montantFidelite(sousTotal: number, pourcentage: number): number {
+  return pourcentage > 0 ? Math.floor((sousTotal * pourcentage) / 100) : 0;
+}
+
 // ─── Service client ────────────────────────────────────────────────────────────
 
 /**

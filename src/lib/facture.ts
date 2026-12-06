@@ -22,6 +22,8 @@ export interface CommandeFacture {
   shippingCost: number;
   subtotal: number;
   total: number;
+  discountAmount?: number;
+  discountCode?: string | null;
   items: { titleSnapshot: string; unitPrice: number; quantity: number }[];
 }
 
@@ -89,6 +91,12 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
     aDroite(String(it.quantity), 380);
     aDroite(formatEuros(it.unitPrice), 465);
     aDroite(formatEuros(it.unitPrice * it.quantity), 545);
+    y -= 15;
+  }
+  // Sans cette ligne, la somme des lignes ne tombait plus sur le total payé.
+  if (c.discountAmount) {
+    ecrire(`Réduction${c.discountCode ? ` (code ${c.discountCode})` : ""}`, 50);
+    aDroite(`-${formatEuros(c.discountAmount)}`, 545);
     y -= 15;
   }
   ecrire(`Livraison : ${c.shippingMethod || "non précisée"}`, 50);

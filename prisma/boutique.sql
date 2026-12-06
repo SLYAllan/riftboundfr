@@ -268,3 +268,11 @@ CREATE INDEX IF NOT EXISTS "ShopListing_deckSlug_idx" ON "ShopListing"("deckSlug
 
 -- Point relais choisi par l'acheteur (5 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "relayPoint" JSONB;
+
+-- Codes de reduction et fidelite (6 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "discountAmount" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "discountCode" TEXT;
+ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "loyaltyCode" TEXT;
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "loyaltyPercent" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "loyaltyMinOrder" INTEGER;
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "loyaltyDays" INTEGER NOT NULL DEFAULT 90;

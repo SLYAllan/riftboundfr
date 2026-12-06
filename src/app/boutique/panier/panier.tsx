@@ -28,7 +28,13 @@ interface Reponse {
   livraisonDes: number | null;
   seuilLivraisonOfferte: number | null;
   reseauxRelais: string[];
+  code: { code: string; reduction: number } | null;
+  codeErreur: string | null;
 }
+
+// Le code reste sur l'appareil d'une visite à l'autre, comme le panier.
+const CLE_CODE = "boutique-code";
+const codeEnregistre = () => (typeof localStorage === "undefined" ? "" : localStorage.getItem(CLE_CODE) ?? "");
 
 export function Panier() {
   // null tant que le localStorage n'est pas lu : le rendu serveur n'y a pas accès.
@@ -37,13 +43,14 @@ export function Panier() {
   const [erreur, setErreur] = useState<string | null>(null);
   const [paiement, setPaiement] = useState(false);
   const [point, setPoint] = useState<PointRelais | null>(null);
+  const [saisieCode, setSaisieCode] = useState("");
 
   const relire = useCallback(async () => {
     const actuelles = lirePanier();
     setLignes(actuelles);
     if (actuelles.length === 0) return setServeur(null);
     try {
-      const r = await fetch("/api/boutique/panier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: actuelles }) });
+      const r = await fetch("/api/boutique/panier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: actuelles, code: codeEnregistre() || undefined }) });
       const data = await r.json().catch(() => null);
       if (!r.ok || !Array.isArray(data?.articles)) return setErreur(data?.error ?? `Le panier n'a pas pu être relu (${r.status}).`);
       setErreur(null);
@@ -61,6 +68,17 @@ export function Panier() {
     return ecouterPanier(relire);
   }, [relire]);
 
+  function appliquerCode(e: React.FormEvent) {
+    e.preventDefault();
+    localStorage.setItem(CLE_CODE, saisieCode.trim());
+    setSaisieCode("");
+    void relire();
+  }
+  function retirerCode() {
+    localStorage.removeItem(CLE_CODE);
+    void relire();
+  }
+
   const changer = (id: string, quantite: number) =>
     ecrirePanier(lirePanier().map((l) => (l.listingId === id ? { ...l, quantity: quantite } : l)));
 
@@ -74,7 +92,7 @@ export function Panier() {
     setPaiement(true);
     setErreur(null);
     try {
-      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier(), pointRelais: point }) });
+      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier(), pointRelais: point, code: serveur?.code?.code }) });
       const data = await r.json().catch(() => null);
       if (!r.ok || typeof data?.url !== "string") {
         setPaiement(false);
@@ -99,8 +117,10 @@ export function Panier() {
   }
 
   const parId = new Map(serveur?.articles.map((a) => [a.id, a]));
-  const reste = serveur?.seuilLivraisonOfferte != null && serveur.sousTotal != null ? serveur.seuilLivraisonOfferte - serveur.sousTotal : null;
-  const total = serveur?.sousTotal != null && serveur.livraisonDes != null ? serveur.sousTotal + serveur.livraisonDes : null;
+  // La livraison offerte se juge code déduit, comme au paiement.
+  const paye = serveur?.sousTotal != null ? serveur.sousTotal - (serveur.code?.reduction ?? 0) : null;
+  const reste = serveur?.seuilLivraisonOfferte != null && paye != null ? serveur.seuilLivraisonOfferte - paye : null;
+  const total = serveur?.sousTotal != null && serveur.livraisonDes != null ? serveur.sousTotal - (serveur.code?.reduction ?? 0) + serveur.livraisonDes : null;
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -154,6 +174,15 @@ export function Panier() {
       <aside className="h-fit space-y-4 rounded-xl border border-hairline bg-surface p-5 lg:sticky lg:top-24">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-ink-secondary">Sous-total</dt><dd className="tabular-nums text-ink">{serveur?.sousTotal != null ? formatEuros(serveur.sousTotal) : "…"}</dd></div>
+          {serveur?.code && (
+            <div className="flex justify-between">
+              <dt className="text-ink-secondary">
+                Code {serveur.code.code}{" "}
+                <button type="button" onClick={retirerCode} className="text-xs text-ink-muted underline hover:text-ink">retirer</button>
+              </dt>
+              <dd className="tabular-nums text-ink">-{formatEuros(serveur.code.reduction)}</dd>
+            </div>
+          )}
           <div className="flex justify-between">
             <dt className="text-ink-secondary">Livraison estimée</dt>
             <dd className="tabular-nums text-ink">{serveur?.livraisonDes != null ? (serveur.livraisonDes === 0 ? "Offerte" : `dès ${formatEuros(serveur.livraisonDes)}`) : "…"}</dd>
@@ -166,16 +195,29 @@ export function Panier() {
           <div>
             <p className="text-sm text-ink-secondary">Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</p>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.round(((serveur!.sousTotal ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
+              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.round(((paye ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
             </div>
           </div>
+        )}
+        {!serveur?.code && (
+          <form onSubmit={appliquerCode} className="flex gap-2">
+            <input aria-label="Code de réduction" placeholder="Code de réduction" autoCapitalize="characters" value={saisieCode} onChange={(e) => setSaisieCode(e.target.value)} className="h-10 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-3 text-sm uppercase text-ink placeholder:normal-case" />
+            <button type="submit" disabled={!saisieCode.trim()} className="h-10 rounded-lg border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised disabled:opacity-50">Appliquer</button>
+          </form>
+        )}
+        {serveur?.codeErreur && (
+          <p role="alert" className="text-sm text-ink">
+            <span className="mr-2 inline-block size-2 rounded-full bg-corail align-middle" aria-hidden="true" />{serveur.codeErreur}{" "}
+            <button type="button" onClick={retirerCode} className="underline">Retirer le code</button>
+          </p>
         )}
         {serveur && serveur.reseauxRelais?.length > 0 && <ChoixPointRelais reseaux={serveur.reseauxRelais} point={point} onChange={setPoint} />}
         <p className="text-xs text-ink-muted">Lettre suivie pour les cartes seules, colis dès qu&apos;il y a du scellé. Tu choisis le mode à l&apos;étape suivante.</p>
         {(erreur || (serveur?.erreur && !serveur.mixte)) && <p role="alert" className="text-sm text-error">{erreur ?? serveur?.erreur}</p>}
         <button
           className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50"
-          disabled={paiement || !serveur || !!serveur.erreur}
+          // Un code refusé bloque le paiement : sinon l'acheteur paierait plein tarif sans s'en rendre compte.
+          disabled={paiement || !serveur || !!serveur.erreur || !!serveur.codeErreur}
           onClick={payer}
           data-suivi="boutique_paiement"
         >

@@ -28,6 +28,19 @@ export async function PATCH(req: NextRequest) {
       data[cle] = v;
     }
   }
+  // Fidélité : pourcentage de 0 (coupé) à 50, durée de 1 à 365 jours, minimum en centimes ou vide.
+  if ("loyaltyPercent" in d) {
+    if (!Number.isInteger(d.loyaltyPercent) || d.loyaltyPercent < 0 || d.loyaltyPercent > 50) return NextResponse.json({ error: "Pourcentage de fidélité : de 0 à 50." }, { status: 400 });
+    data.loyaltyPercent = d.loyaltyPercent;
+  }
+  if ("loyaltyDays" in d) {
+    if (!Number.isInteger(d.loyaltyDays) || d.loyaltyDays < 1 || d.loyaltyDays > 365) return NextResponse.json({ error: "Durée du code de fidélité : de 1 à 365 jours." }, { status: 400 });
+    data.loyaltyDays = d.loyaltyDays;
+  }
+  if ("loyaltyMinOrder" in d) {
+    if (d.loyaltyMinOrder != null && (!Number.isInteger(d.loyaltyMinOrder) || d.loyaltyMinOrder < 1)) return NextResponse.json({ error: "Minimum de fidélité invalide." }, { status: 400 });
+    data.loyaltyMinOrder = d.loyaltyMinOrder ?? null;
+  }
   if ("shippingDelay" in d) {
     data.shippingDelay = typeof d.shippingDelay === "string" && d.shippingDelay.trim() ? d.shippingDelay.trim().slice(0, 80) : null;
   }

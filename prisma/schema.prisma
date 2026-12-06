@@ -545,6 +545,11 @@ model Order {
   // Point relais choisi dans le panier (PointRelais de boutique.ts). Effacé au paiement si
   // l'acheteur a finalement choisi un autre mode chez Stripe.
   relayPoint            Json?
+  // Réduction d'un code promo Stripe, telle que Stripe l'a appliquée au paiement.
+  discountAmount        Int         @default(0)
+  discountCode          String?
+  // Code de fidélité envoyé à l'expédition : un seul par commande.
+  loyaltyCode           String?
   shippingCost          Int         @default(0)
   subtotal              Int
   total                 Int         @default(0)
@@ -613,6 +618,11 @@ model ShopSettings {
   shippingDelay         String?
   // Poids d'une carte protégée (sleeve, toploader), en grammes : celui des cartes sans poids propre.
   singleWeightGrams     Int?
+  // Fidélité : à l'expédition, un code de ce pourcentage des articles, pour une commande
+  // suivante. 0 = coupé.
+  loyaltyPercent        Int      @default(0)
+  loyaltyMinOrder       Int?
+  loyaltyDays           Int      @default(90)
 }
 
 // « Me prévenir du retour » : un mail part quand l'article repasse en stock.

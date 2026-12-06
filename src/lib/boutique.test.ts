@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, montantFidelite, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -330,6 +330,21 @@ describe("divers", () => {
     expect(lirePointRelais({ ...p, pays: "France" })).toBeNull();
     expect(lirePointRelais("066974")).toBeNull();
     expect(pointDepuisBoxtal({ code: "1" })).toBeNull();
+  });
+  it("codes : saisie relue, réduction sur les articles seuls", () => {
+    expect(lireCodePromo(" bienvenue-5 ")).toBe("BIENVENUE-5");
+    expect(lireCodePromo("ab")).toBeNull();
+    expect(lireCodePromo("code promo")).toBeNull();
+    const pourcent = { id: "p", code: "DIX", pourcentage: 10, montant: null, minimum: null };
+    expect(reductionCode(pourcent, 2345)).toEqual({ reduction: 235 });
+    const fixe = { id: "f", code: "CINQ", pourcentage: null, montant: 500, minimum: 2000 };
+    expect(reductionCode(fixe, 1999)).toEqual({ erreur: expect.stringMatching(/^Ce code demande au moins 20,00\s€ d'articles\.$/) });
+    expect(reductionCode(fixe, 2000)).toEqual({ reduction: 500 });
+    expect(reductionCode({ ...fixe, minimum: null }, 300)).toEqual({ reduction: 300 });
+  });
+  it("fidélité : un pourcentage des articles, coupé à 0 %", () => {
+    expect(montantFidelite(4999, 5)).toBe(249);
+    expect(montantFidelite(4999, 0)).toBe(0);
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");

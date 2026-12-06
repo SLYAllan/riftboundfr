@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { ErreurBoutique, creerCommande } from "@/lib/boutique-serveur";
-import { lireLignes, lirePointRelais } from "@/lib/boutique";
+import { lireCodePromo, lireLignes, lirePointRelais } from "@/lib/boutique";
+import { chercherCode } from "@/lib/boutique-codes";
 import { boxtalActif } from "@/lib/boxtal";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 
@@ -12,7 +13,10 @@ export async function POST(req: NextRequest) {
   // Sans Boxtal configuré, un point envoyé est ignoré : aucun mode relais n'est proposé.
   const point = boxtalActif() ? lirePointRelais(d?.pointRelais) : null;
   try {
-    return NextResponse.json(await creerCommande(lignes, point));
+    const saisi = d?.code ? lireCodePromo(d.code) : null;
+    const code = saisi ? await chercherCode(saisi) : null;
+    if (d?.code && !code) return NextResponse.json({ error: "Ce code n'est plus valable. Retire-le pour payer." }, { status: 409 });
+    return NextResponse.json(await creerCommande(lignes, point, code));
   } catch (cause) {
     if (cause instanceof ErreurBoutique) return NextResponse.json({ error: cause.message }, { status: 409 });
     console.error("[boutique] paiement impossible :", cause);

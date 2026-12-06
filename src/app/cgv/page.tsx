@@ -87,6 +87,12 @@ export default async function Cgv() {
         Les prix sont en euros. TVA non applicable, art. 293 B du CGI. Les frais de port s’ajoutent au prix et sont
         affichés avant le paiement. Le prix dû est celui affiché quand tu commandes.
       </p>
+      <p className={p}>
+        Un code de réduction se saisit dans le panier, un seul par commande. Il s’applique aux articles, pas à la
+        livraison, dans ses conditions : date de fin, nombre d’utilisations, montant minimum. Le code de fidélité, envoyé
+        par mail quand une commande part, vaut une fois pour une commande suivante, jusqu’à la date qu’il indique. Il ne
+        se rembourse pas en argent.
+      </p>
 
       <h2 className={h2}>5. Commande et paiement</h2>
       <p className={p}>

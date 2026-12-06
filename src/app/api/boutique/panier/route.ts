@@ -1,25 +1,41 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
-  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireLignes, lireTarifs, poidsPanier, stockDisponible, tarifsPourPanier, verifierPanier,
+  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireCodePromo, lireLignes, reductionCode, lireTarifs, poidsPanier, stockDisponible, tarifsPourPanier, verifierPanier,
 } from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 import { boxtalActif } from "@/lib/boxtal";
+import { chercherCode } from "@/lib/boutique-codes";
 
 /** Le panier relu en base : ce que le navigateur affiche vient d'ici, pas du localStorage. */
 export async function POST(req: NextRequest) {
   if (!(await boutiqueVisiblePourMoi())) return NextResponse.json({ error: "La boutique n'est pas encore ouverte." }, { status: 404 });
-  const lignes = lireLignes(await req.json().catch(() => null));
+  const d = await req.json().catch(() => null);
+  const lignes = lireLignes(d);
   if (!lignes) return NextResponse.json({ error: "Panier illisible" }, { status: 400 });
   const r = await reglages();
   const articles = await prisma.shopListing.findMany({ where: { id: { in: lignes.map((l) => l.listingId) } } });
   const verdict = lignes.length ? verifierPanier(lignes, articles.map(versArticle), r) : null;
   const sousTotal = verdict?.ok ? verdict.sousTotal : null;
+  // Le code se relit chez Stripe à chaque passage : coupé ou épuisé entre-temps, il tombe.
+  let code: { code: string; reduction: number } | null = null;
+  let codeErreur: string | null = null;
+  if (d?.code && sousTotal != null) {
+    const saisi = lireCodePromo(d.code);
+    const trouve = saisi ? await chercherCode(saisi).catch((cause) => {
+      console.error("[boutique] lecture d'un code chez Stripe :", cause instanceof Error ? cause.message : cause);
+      return null;
+    }) : null;
+    const r = trouve ? reductionCode(trouve, sousTotal) : null;
+    if (!trouve || !r) codeErreur = "Ce code n'existe pas ou n'est plus valable.";
+    else if ("erreur" in r) codeErreur = r.erreur;
+    else code = { code: trouve.code, reduction: r.reduction };
+  }
   // Les mêmes tarifs que ceux que Stripe proposera : le moins cher sert d'estimation.
   const tarifs = verdict?.ok
     ? tarifsPourPanier(
-        lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold,
+        lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal - (code?.reduction ?? 0), r.freeShippingThreshold,
         poidsPanier(verdict.lignes, r.singleWeightGrams).grammes,
         // Avant le choix du point, les modes relais comptent dans l'estimation, si Boxtal est branché.
         boxtalActif() ? "tous" : null,
@@ -45,6 +61,8 @@ export async function POST(req: NextRequest) {
     erreur: verdict && !verdict.ok ? verdict.erreur : null,
     mixte: verdict && !verdict.ok && articles.some((a) => a.isPreorder) && articles.some((a) => !a.isPreorder),
     sousTotal,
+    code,
+    codeErreur,
     livraisonDes: tarifs.length ? Math.min(...tarifs.map((t) => t.amount)) : null,
     // Les réseaux où choisir un point pour ce panier : la carte du panier n'affiche qu'eux.
     reseauxRelais: [...new Set(tarifs.flatMap((t) => (t.reseauRelais ? [t.reseauRelais] : [])))],

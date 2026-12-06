@@ -33,6 +33,7 @@ const ONGLETS = [
   { href: "/admin/boutique/commandes", label: "Commandes" },
   { href: "/admin/boutique/precommandes", label: "Précommandes" },
   { href: "/admin/boutique/livraison", label: "Livraison" },
+  { href: "/admin/boutique/codes", label: "Codes et fidélité" },
   { href: "/admin/boutique/reglages", label: "Réglages et accès" },
 ];
 

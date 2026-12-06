@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, type PointRelais, numeroFacture, formatEuros, slugProduit,
+  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, reductionCode, type PointRelais, type CodeReduction, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
@@ -66,12 +66,17 @@ export function versArticle(l: ShopListing): ArticlePanier {
 
 // ─── Panier → Stripe Checkout ──────────────────────────────────────────────────
 
-export async function creerCommande(lignes: LignePanier[], point: PointRelais | null = null): Promise<{ url: string }> {
+export async function creerCommande(lignes: LignePanier[], point: PointRelais | null = null, code: CodeReduction | null = null): Promise<{ url: string }> {
   const r = await reglages();
   const ids = [...new Set(lignes.map((l) => l.listingId))];
   const articles = await prisma.shopListing.findMany({ where: { id: { in: ids } } });
   const verdict = verifierPanier(lignes, articles.map(versArticle), r);
   if (!verdict.ok) throw new ErreurBoutique(verdict.erreur);
+
+  const reduction = code ? reductionCode(code, verdict.sousTotal) : null;
+  if (reduction && "erreur" in reduction) throw new ErreurBoutique(reduction.erreur);
+  // La livraison offerte se juge sur ce que l'acheteur paie pour ses articles, code déduit.
+  const sousTotalPaye = verdict.sousTotal - (reduction?.reduction ?? 0);
 
   const { tarifs, rejets } = lireTarifs(r.shippingRates);
   if (rejets) console.error(`[boutique] ${rejets} tarif(s) de livraison mal formé(s) écarté(s).`);
@@ -81,7 +86,7 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
   }
   // Stripe refuse plus de cinq options de livraison.
   const options = tarifsPourPanier(
-    tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal, r.freeShippingThreshold, poids.grammes, point?.reseau ?? null,
+    tarifs, verdict.lignes.map((l) => l.article.type), sousTotalPaye, r.freeShippingThreshold, poids.grammes, point?.reseau ?? null,
   ).slice(0, 5);
   // Le point n'est gardé que si un mode de son réseau est proposé : sinon il ne servirait à rien.
   const tarifRelais = point ? options.find((t) => t.reseauRelais === point.reseau) ?? null : null;
@@ -140,7 +145,8 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
           },
         };
       }),
-      metadata: { orderId: commande.id, ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}) },
+      metadata: { orderId: commande.id, ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}), ...(code ? { code: code.code } : {}) },
+      ...(code ? { discounts: [{ promotion_code: code.id }] } : {}),
       payment_intent_data: { metadata: { orderId: commande.id } },
       shipping_address_collection: {
         allowed_countries: r.allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
@@ -241,6 +247,8 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
       // Un point relais choisi dans le panier, puis un autre mode chez Stripe : le point ne sert plus.
       ...(session.metadata?.tarifRelais && choisi.id !== session.metadata.tarifRelais ? { relayPoint: Prisma.DbNull } : {}),
       shippingCost: session.shipping_cost?.amount_total ?? 0,
+      discountAmount: session.total_details?.amount_discount ?? 0,
+      discountCode: session.metadata?.code ?? null,
       total: session.amount_total ?? commande.subtotal,
       stripePaymentIntentId: typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null,
       paidAt: new Date(),
@@ -331,10 +339,14 @@ export async function commandeAvecItems(id: string) {
   return prisma.order.findUnique({ where: { id }, include: avecItems });
 }
 
-function recapitulatif(c: { items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number; relayPoint?: Prisma.JsonValue }) {
+function recapitulatif(c: {
+  items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number;
+  relayPoint?: Prisma.JsonValue; discountAmount?: number; discountCode?: string | null;
+}) {
   const point = lirePointRelais(c.relayPoint);
   return [
     ...c.items.map((i) => `- ${i.quantity} x ${i.titleSnapshot} : ${formatEuros(i.unitPrice * i.quantity)}`),
+    ...(c.discountAmount ? [`Réduction${c.discountCode ? ` (${c.discountCode})` : ""} : -${formatEuros(c.discountAmount)}`] : []),
     `Livraison : ${formatEuros(c.shippingCost)}`,
     ...(point ? [`Point relais : ${lignePointRelais(point)}`] : []),
     `Total : ${formatEuros(c.total)}`,
@@ -454,6 +466,15 @@ export async function rembourser(orderId: string, montant: number | null, remett
   });
   if (!compte) return somme;
   if (remettreEnStock) await prevenirRetour(c.items.map((i) => i.listingId));
+  // Remboursée en entier, la commande ne mérite plus son code de fidélité.
+  if (c.loyaltyCode && c.refundedAmount + somme >= c.total) {
+    try {
+      const codes = await stripe().promotionCodes.list({ code: c.loyaltyCode, active: true, limit: 1 });
+      if (codes.data[0]) await stripe().promotionCodes.update(codes.data[0].id, { active: false });
+    } catch (cause) {
+      console.error(`[boutique] code de fidélité ${c.loyaltyCode} non coupé :`, cause instanceof Error ? cause.message : cause);
+    }
+  }
   if (c.email) {
     await envoyerSansBloquer({
       a: c.email,
