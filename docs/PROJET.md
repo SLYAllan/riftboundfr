@@ -279,6 +279,7 @@ Le site est né fin mai 2026 et a grossi par vagues. Les grandes étapes :
 | 2-9 août | Rapports Google APIs et GEO. Montée en Node 24 et Next 16.3. |
 | 11 août | Refonte de la page collection, retrait de la wishlist, passe d'accessibilité, 13 commits. |
 | 12 août | Rangement du dépôt : audits fusionnés, prompts regroupés, documentation refaite. |
+| 5-6 décembre | Refonte « Nuit » : accueil, police Grift, survol « voile », compagnon ; maquettes de toutes les pages et de la boutique, hors dépôt. Règles dans `AGENTS.md`, section Interface. |
 
 Le détail de chaque audit est dans `docs/AUDITS.md`.
 

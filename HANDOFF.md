@@ -1,5 +1,27 @@
 # HANDOFF — état des lieux
 
+## 6 décembre 2026 — refonte « Nuit » : police, survol, compagnon, logo CardNexus
+
+**Fait, poussé sur `main`, pas déployé (le Deploy se lance dans Coolify) :**
+- `3289c0aa4` Grift sur tout le site, tableau de bord de l'overlay et compagnon compris ;
+  les écrans `/overlay/<jeton>` gardent leurs polices. Les fichiers Envato sont dans
+  `src/app/fonts/grift/` : enregistrer le projet sur Envato avant la mise en ligne.
+- `72e087df9` survol « voile » à la place du zoom : decks, Légendes, tournois, articles,
+  profil, tier list de l'accueil.
+- `37b519a03` compagnon en Nuit, format et points en boutons ; envois et préparation du
+  match suivant inchangés.
+- `a19325633` logo CardNexus des boutons d'achat dans la couleur du libellé.
+- `b2a0b46b8` (plus tôt le même jour) l'accueil Nuit retrouve ce qu'il avait perdu.
+
+**Pas fait :** les autres pages passent en Nuit une par une, depuis leur maquette
+(`Documents/Claude/essais-design-decembre/`, port 3007). Boutique : maquettes sur les 16
+articles de test (vitrine, rayons, fiche, panier et point relais, commande, achat d'un
+deck, aide, admin), à construire dans le worktree `feature/boutique` par sa session.
+Règles : `AGENTS.md`, section Interface.
+
+**La preuve :** `npm run verify` EXIT 0 avant les deux premiers commits ; `npx tsc
+--noEmit` et `eslint` pour les deux suivants ; captures Playwright à 1440 et 375 px.
+
 ## 28 novembre 2026 — écrans du stream : casters, decklist, metagame
 
 Demandés par Allan : trois sources OBS à part. La mise en page de la decklist et du

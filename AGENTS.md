@@ -758,8 +758,52 @@ comprendre à la première lecture.
 
 ## Interface
 
+<!-- Règle d'avant la refonte « Nuit » (5 décembre 2026), gardée pour mémoire :
 - Pastille de couleur unie + texte neutre, **ou** texte coloré sur fond neutre.
   Jamais de fond teinté sous un texte de la même couleur, jamais de dégradé.
+-->
+- **Direction « Nuit »**, choisie par Allan le 5 décembre 2026, maquettes de toutes les
+  pages validées le 6 : fond sombre et une couleur, l'aqua `#85CED1`
+  (`--color-arcane`). Le **corail** `#f99f90` (`--color-corail`) sert aux joueurs, aux
+  nouveautés et à l'achat, rien d'autre. Les maquettes sont hors dépôt, dans
+  `Documents/Claude/essais-design-decembre/` (`index.html`, servi par la config
+  `essais-design-decembre` de `.claude/launch.json`, port 3007) : une page passe en Nuit
+  en partant de sa maquette, sur le oui d'Allan.
+- Pastille de couleur unie + texte neutre, **ou** texte coloré sur fond neutre.
+  Jamais de fond teinté sous un texte de la même couleur. Un seul dégradé permis : le
+  voile sombre sous un texte posé sur une illustration, sans lequel le texte ne se lit pas.
+- **Police : Grift partout**, tableau de bord de l'overlay et compagnon compris
+  (`data-police` sur le `<body>`, posé par `layout.tsx`). Seuls les écrans diffusés dans
+  OBS (`/overlay/<jeton>` et ses écrans) gardent Rubik, Jakarta et Arpona : ils passent
+  à l'antenne. Grift vient d'Envato : le projet doit y être enregistré avant la mise en
+  ligne. Les images `next/og` gardent Rubik et Jakarta en TTF (`public/fonts/`).
+- **Survol d'une image : le voile, jamais le zoom** (choix d'Allan du 6 décembre 2026,
+  sur une page d'essai de six effets). Le dégradé recule à 0,55
+  (`group-hover:opacity-55`), l'image s'éclaire (`group-hover:brightness-110`), le texte
+  monte de 4 px (`motion-safe:group-hover:-translate-y-1`). Le zoom rognait
+  l'illustration. Les cartes de jeu gardent leur agrandissement de 3 %
+  (`.game-card-hover`).
+- **Une tuile large montre la bannière de la Légende** (`public/bannieres`, `banners.ts`,
+  cadrée à `50% 22%` comme `carte-banniere.tsx`), jamais la carte recadrée : au-delà d'un
+  rapport d'environ 1,6, la carte coupait le visage.
+- **Achat : bouton corail** (`variante="achat"`), **logo CardNexus à gauche du libellé,
+  sur la même ligne**, dessiné dans la couleur du texte (`.logo-cardnexus`, un masque
+  CSS). En image blanche, il jurait sur le corail au texte sombre.
+- Les images d'articles restent en couleurs. La bichromie aqua est réservée aux grandes
+  illustrations de Légende de l'accueil.
+- **Une refonte garde toutes les règles de l'ancienne page.** Avant de livrer, relever la
+  page actuelle (textes, filtres, boutons, liens, compteurs) et vérifier chaque élément
+  retiré (`git show <commit>^:fichier`). L'accueil Nuit du 5 décembre avait perdu les
+  boutons Trouver un deck, Voir les cartes et Débuter, la date de la tier list et le
+  nombre de cartes ; les maquettes de `/decks` et du deck, ses filtres et le compteur des
+  cartes manquantes.
+- **Boutique** (maquettes du 6 décembre, d'après l'étude des sites de
+  `PROGRESS-BOUTIQUE.md`) : toutes les tuiles ont la même légende, ligne par ligne (titre
+  sur deux lignes réservées, une ligne de détail, prix et disponibilité sur la dernière) ;
+  les exemplaires d'une carte forment un vrai tableau, prix aligné à droite contre le
+  bouton ; un bandeau livraison et garanties en haut de chaque page ; les garanties de la
+  fiche en quatre encadrés. Dans une maquette, une donnée absente de la base reste
+  étiquetée « exemple », jamais inventée.
 - **Un bouton principal passe par `src/components/bouton.tsx`** : `BoutonLien`
   pour aller quelque part, `Bouton` pour une action (avec son icône dans la
   pastille : une flèche sur « Copier » ferait croire qu'on change de page).
