@@ -768,7 +768,8 @@ comprendre à la première lecture.
   nouveautés et à l'achat, rien d'autre. Les maquettes sont hors dépôt, dans
   `Documents/Claude/essais-design-decembre/` (`index.html`, servi par la config
   `essais-design-decembre` de `.claude/launch.json`, port 3007) : une page passe en Nuit
-  en partant de sa maquette, sur le oui d'Allan.
+  en partant de sa maquette, sur le oui d'Allan. Valeurs, composants et veille des
+  boutiques : `docs/DESIGN.MD`.
 - Pastille de couleur unie + texte neutre, **ou** texte coloré sur fond neutre.
   Jamais de fond teinté sous un texte de la même couleur. Un seul dégradé permis : le
   voile sombre sous un texte posé sur une illustration, sans lequel le texte ne se lit pas.
@@ -797,8 +798,8 @@ comprendre à la première lecture.
   boutons Trouver un deck, Voir les cartes et Débuter, la date de la tier list et le
   nombre de cartes ; les maquettes de `/decks` et du deck, ses filtres et le compteur des
   cartes manquantes.
-- **Boutique** (maquettes du 6 décembre, d'après l'étude des sites de
-  `PROGRESS-BOUTIQUE.md`) : toutes les tuiles ont la même légende, ligne par ligne (titre
+- **Boutique** (maquettes du 6 décembre, d'après la visite de play-in, playze, parkage
+  et opecards, détaillée dans `docs/DESIGN.MD`) : toutes les tuiles ont la même légende, ligne par ligne (titre
   sur deux lignes réservées, une ligne de détail, prix et disponibilité sur la dernière) ;
   les exemplaires d'une carte forment un vrai tableau, prix aligné à droite contre le
   bouton ; un bandeau livraison et garanties en haut de chaque page ; les garanties de la
