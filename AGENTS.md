@@ -858,11 +858,20 @@ comprendre à la première lecture.
   bouton ; un bandeau livraison et garanties en haut de chaque page ; les garanties de la
   fiche en quatre encadrés. Dans une maquette, une donnée absente de la base reste
   étiquetée « exemple », jamais inventée.
+<!-- Règle d'avant la refonte « Nuit », gardée pour mémoire :
 - **Un bouton principal passe par `src/components/bouton.tsx`** : `BoutonLien`
   pour aller quelque part, `Bouton` pour une action (avec son icône dans la
   pastille : une flèche sur « Copier » ferait croire qu'on change de page).
   Variantes `primaire`, `contour`, `neutre`. Ne jamais réécrire un bouton plein
   classe par classe. Les bascules (onglets, filtres, vues) n'y passent pas.
+-->
+- **Un bouton principal passe par `src/components/bouton.tsx`** : `BoutonLien`
+  pour aller quelque part, `Bouton` pour une action. Depuis le 6 décembre 2026, il
+  est à plat et à angles droits, sans pastille ni calque de survol (la version Nuit
+  des maquettes, demandée par Allan) ; une action peut passer son icône, posée avant
+  le libellé. Variantes `primaire` (aqua), `contour`, `neutre`, `achat` (corail). Ne
+  jamais réécrire un bouton plein classe par classe. Les bascules (onglets, filtres,
+  vues) n'y passent pas.
 - **Les courbes d'animation sont des jetons de `globals.css`**, posés à la place
   de ceux de Tailwind. Les ombres restent celles de Tailwind : des jetons plus
   marqués pour le fond sombre ont été essayés le 23 septembre 2026, puis retirés

@@ -56,8 +56,11 @@ Les jetons du site font foi (`src/app/globals.css`). Les maquettes ont leurs pro
 
 ## Formes et mouvement
 
-- Angles droits sur les panneaux, tuiles, tableaux et champs des maquettes Nuit. Le
-  composant `bouton.tsx` garde son arrondi tant que sa page n'est pas passée en Nuit.
+- Angles droits sur les panneaux, tuiles, tableaux, champs et boutons. Le bouton du
+  site (`bouton.tsx`) est à plat depuis le 6 décembre 2026, sans pastille ni calque de
+  survol : le survol éclaircit le fond (aqua clair, corail clair).
+<!-- Avant : l'« Arrow Fill Button » (23 septembre 2026), arrondi, avec une pastille à
+flèche qui s'étendait à tout le bouton au survol. -->
 - **Survol d'une image : le voile, jamais le zoom.** Le dégradé recule à 0,55
   (`group-hover:opacity-55`), l'image s'éclaire (`group-hover:brightness-110`), le texte
   monte de 4 px (`motion-safe:group-hover:-translate-y-1`), 150 à 200 ms. Choisi sur une
