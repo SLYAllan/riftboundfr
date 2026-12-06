@@ -10,20 +10,22 @@ const metadata: Metadata = {
 };
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { BookOpen, Layers, BookText, Shield, ArrowRight, Gamepad2, Newspaper, Trophy, Library, Search, Upload } from "lucide-react";
-import { getBannerUrl, getLegendIconUrl } from "@/lib/banners";
+import { Newspaper, Search } from "lucide-react";
+import { getLegendIconUrl } from "@/lib/banners";
 import { legendFicheSlug, legendsWithDecks } from "@/lib/legend-fiche";
-import { cn, displayLegendName, formatDate, slugify } from "@/lib/utils";
+import { cn, displayLegendName, formatDate, resized, slugify } from "@/lib/utils";
 import { getTournamentInfo } from "@/lib/tournament-flags";
 import { CountryBadge } from "@/components/country-badge";
 import { HomeTierList } from "@/components/home-tier-list";
+import { CardRef } from "@/components/card-ref";
 import { etiquetteLocale, traduire } from "@/lib/i18n";
 import { langueCourante, metaTraduite } from "@/lib/i18n-server";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 import { tournoiLePlusRecent, vainqueur } from "@/lib/card-play";
 import { partsDuSet, partsDuSetEntier } from "@/lib/parts-classement";
 import { afficherPlacement } from "@/lib/deck-listing-params";
-import { TIER_TEXT_CLASS } from "@/lib/tier-colors";
+import { DOMAIN_ICONS, DOMAIN_LABELS_FR } from "@/lib/domains";
+import { cartesALaUne } from "@/lib/accueil";
 
 const getHomeData = unstable_cache(
   async () => {
@@ -44,7 +46,7 @@ const getHomeData = unstable_cache(
       }),
       prisma.card.count(),
       // Derniers tournois AJOUTÉS, pas les plus récents par date de jeu : on trie
-      // par date de seed (createdAt), pour que la carte signale ce qui vient
+      // par date de seed (createdAt), pour que la liste signale ce qui vient
       // d'arriver sur le site, même sans article de récap (les City Challenges
       // n'en ont pas). Se met à jour tout seul à chaque seed.
       prisma.deck.groupBy({
@@ -83,45 +85,26 @@ const getHomeData = unstable_cache(
         vainqueur: gagnant
           ? { slug: gagnant.slug, legendName: gagnant.legendName, playerName: gagnant.playerName, icone: getLegendIconUrl(gagnant.legendName) }
           : null,
-        ajouteLe: ajouteLe?.toISOString() ?? null,
         // Ajouté au site il y a moins de 7 jours (date de seed), pas la date du
         // tournoi : c'est ce qui vient d'arriver qu'on signale.
         recent: ajouteLe ? maintenant - ajouteLe.getTime() < 7 * 24 * 3600 * 1000 : false,
       };
     });
 
-    const legendIds = [
-      ...new Set(tierLists.flatMap((tl) => tl.entries.map((e) => e.legendId))),
-    ];
-    const legendCards = legendIds.length
-      ? await prisma.card.findMany({
-          where: { riftboundId: { in: legendIds } },
-        })
-      : [];
-    const legendEntries: [string, { imageUrl: string | null; domains: string[] }][] =
-      legendCards.map((c) => [
-        c.riftboundId,
-        { imageUrl: getLegendIconUrl(c.name) ?? c.imageUrl, domains: c.domains },
-      ]);
+    const legendIds = [...new Set(tierLists.flatMap((tl) => tl.entries.map((e) => e.legendId)))];
+    const legendCards = legendIds.length ? await prisma.card.findMany({ where: { riftboundId: { in: legendIds } } }) : [];
+    const legendEntries: [string, { imageUrl: string | null; domains: string[] }][] = legendCards.map((c) => [
+      c.riftboundId,
+      { imageUrl: getLegendIconUrl(c.name) ?? c.imageUrl, domains: c.domains },
+    ]);
 
-    // Six Légendes les plus jouées, pas six decks au hasard. Search Console (juillet
-    // 2026) : l'accueil est en position 8,6 sur « riftbound deck » et n'y convertit pas,
-    // pendant que `/decks` reste bloqué en 13,5 derrière elle. Le bloc renvoyait vers
-    // six decklists tirées au sort, sans rapport avec la recherche. Il renvoie
-    // maintenant vers les pages de Légende, qui visent « deck <légende> ».
-    // Les six Légendes du FORMAT EN COURS, comptées sur les joueurs classés.
-    //
-    // `legendsWithDecks()` classe toutes ères confondues : l'accueil ouvrait donc
-    // sur Kai'Sa, Master Yi, Draven, Irelia, Viktor et Fiora, c'est-à-dire le méta
-    // d'Origines et de Spiritforged. Kennen, qui domine Vendetta, n'y figurait
-    // même pas. La page d'accueil annonçait un méta mort.
-    //
-    // `meta-parts.json` est la même source que /meta : les joueurs classés, pas
-    // les decklists publiées. Une Légende sans page (aucun deck publié) est
-    // écartée, sinon le lien mènerait nulle part.
+    // Six Légendes les plus jouées du FORMAT EN COURS, comptées sur les joueurs
+    // classés (`meta-parts.json`, la même source que /meta). Elles renvoient vers les
+    // pages de Légende, qui visent « deck <légende> ». `legendsWithDecks()` classe
+    // toutes ères confondues : l'accueil annonçait un méta mort. Une Légende sans
+    // page (aucun deck publié) est écartée, sinon le lien mènerait nulle part.
     const parSlug = new Map(legends.map((l) => [l.slug, l]));
     const parts = partsDuSet(SET_EN_COURS);
-    // Le tier affiché à côté d'une Légende est celui de la tier list du set en cours.
     const tierListDuSet = tierLists.find((tl) => tl.setContext === SET_EN_COURS) ?? null;
     const tierParSlug = new Map((tierListDuSet?.entries ?? []).map((e) => [legendFicheSlug(e.legendName), e.tier]));
     const topLegends = parts.lignes
@@ -140,16 +123,27 @@ const getHomeData = unstable_cache(
       }),
     );
 
-    // À la une : la liste du dernier vainqueur connu. Ni prix ni bouton d'achat ici
-    // (choix d'Allan, 12 novembre 2026) : l'achat vit sur la page du deck.
-    // « Dernier » se lit sur la date du tournoi : la liste arrive triée par date d'import.
+    // À la une : la liste du dernier vainqueur connu, son illustration de Légende,
+    // ses domaines et ses cartes clés. Ni prix ni bouton d'achat ici : l'achat vit
+    // sur la page du deck. « Dernier » se lit sur la date du tournoi.
     const tournoiGagne = tournoiLePlusRecent(derniersTournois.filter((t) => t.vainqueur));
+    const deckUne = tournoiGagne?.vainqueur
+      ? await prisma.deck.findUnique({
+          where: { slug: tournoiGagne.vainqueur.slug },
+          select: { cards: { select: { section: true, quantity: true, card: { select: { name: true, imageUrl: true, energy: true, domains: true, type: true } } } } },
+        })
+      : null;
+    // La section « legend » porte souvent aussi le champion : la Légende se lit sur son type.
+    const carteLegende =
+      (deckUne?.cards.find((c) => c.section === "legend" && c.card.type === "Legend") ?? deckUne?.cards.find((c) => c.section === "legend"))?.card ?? null;
     const une = tournoiGagne?.vainqueur
       ? {
           slug: tournoiGagne.vainqueur.slug,
           legendName: tournoiGagne.vainqueur.legendName,
           playerName: tournoiGagne.vainqueur.playerName,
-          banniere: getBannerUrl(tournoiGagne.vainqueur.legendName),
+          art: carteLegende?.imageUrl ?? null,
+          domaines: carteLegende?.domains ?? [],
+          cartes: cartesALaUne(deckUne?.cards ?? [], 6, displayLegendName(tournoiGagne.vainqueur.legendName).split(",")[0]).map((c) => ({ nom: c.card.name, image: c.card.imageUrl! })),
           tournoi: tournoiGagne.nom,
           date: tournoiGagne.date,
           joueurs: tournoiGagne.joueurs,
@@ -158,8 +152,8 @@ const getHomeData = unstable_cache(
 
     return {
       tierLists, topLegends, legendEntries, latestArticles, derniersTournois, cardCount, pagesLegendes, une,
-      // Le bandeau dit tout ce que le site a compté sur le set ; le classement des
-      // Légendes, lui, part du dernier ban (`partsDuSet`).
+      // Les chiffres disent tout ce que le site a compté sur le set ; le classement
+      // des Légendes, lui, part du dernier ban (`partsDuSet`).
       chiffres: { joueurs: partsDuSetEntier(SET_EN_COURS).total, tournois: partsDuSetEntier(SET_EN_COURS).tournois, tierListLe: tierListDuSet?.updatedAt ?? null },
     };
   },
@@ -167,57 +161,18 @@ const getHomeData = unstable_cache(
   { revalidate: 60, tags: ["home"] },
 );
 
-const categoryLabels: Record<string, string> = {
-  actualite: "Actualité",
-  guide: "Guide",
-  tournoi: "Tournoi",
-  meta: "Méta",
-  "patch-notes": "Notes de patch",
-};
-
 const guides = [
-  {
-    href: "/guides/debuter",
-    icon: BookOpen,
-    title: "Guide du débutant",
-    description: "Règles, phases de tour, ressources et conditions de victoire.",
-  },
-  {
-    href: "/guides/deckbuilding",
-    icon: Layers,
-    title: "Guide de deckbuilding",
-    description: "Courbe d'énergie, ratios et synergies de domaines.",
-  },
-  {
-    href: "/guides/ban-list",
-    icon: Trophy,
-    title: "Liste des bans",
-    description: "Les cartes interdites en tournoi, et depuis quand.",
-  },
-  {
-    href: "/guides/domaines",
-    icon: Shield,
-    title: "Les 6 Domaines",
-    description: "Furie, Calme, Esprit, Corps, Chaos, Ordre : forces et légendes.",
-  },
-  {
-    href: "/guides/glossaire",
-    icon: BookText,
-    title: "Glossaire",
-    description: "Tous les mots-clés et termes du jeu en français.",
-  },
-  {
-    href: "/guides/jouer-en-ligne",
-    icon: Gamepad2,
-    title: "Jouer en ligne",
-    description: "TCG Arena et RiftAtlas : comment jouer depuis chez vous.",
-  },
+  { href: "/guides/debuter", title: "Guide du débutant", description: "Règles, phases de tour, ressources et conditions de victoire." },
+  { href: "/guides/deckbuilding", title: "Guide de deckbuilding", description: "Courbe d'énergie, ratios et synergies de domaines." },
+  { href: "/guides/ban-list", title: "Liste des bans", description: "Les cartes interdites en tournoi, et depuis quand." },
+  { href: "/guides/domaines", title: "Les 6 Domaines", description: "Furie, Calme, Esprit, Corps, Chaos, Ordre : forces et légendes." },
+  { href: "/guides/glossaire", title: "Glossaire", description: "Tous les mots-clés et termes du jeu en français." },
+  { href: "/guides/jouer-en-ligne", title: "Jouer en ligne", description: "TCG Arena et RiftAtlas : comment jouer depuis chez vous." },
 ];
 
-
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
-const PANNEAU = "flex flex-col overflow-hidden rounded-card border border-hairline bg-surface";
-const LIEN_TETE = "min-h-11 sm:min-h-6 flex items-center gap-1 text-xs text-arcane hover:text-arcane-light";
+const LARGE = { fontFamily: "var(--font-grift), sans-serif" } as const;
+const H2 = "text-[clamp(30px,3.6vw,46px)] font-extrabold leading-none tracking-tight";
+const LIEN = "min-h-11 sm:min-h-6 inline-flex items-center whitespace-nowrap font-semibold text-arcane underline underline-offset-4 hover:text-ink";
 
 export default async function HomePage() {
   let donnees: Awaited<ReturnType<typeof getHomeData>> | null = null;
@@ -231,289 +186,294 @@ export default async function HomePage() {
   const topLegends = donnees?.topLegends ?? [];
   const latestArticles = donnees?.latestArticles ?? [];
   const derniersTournois = donnees?.derniersTournois ?? [];
-  const cardCount = donnees?.cardCount ?? 0;
   const legendMap = new Map(donnees?.legendEntries ?? []);
   const une = donnees?.une ?? null;
   const chiffres = donnees?.chiffres ?? null;
+  const cardCount = donnees?.cardCount ?? 0;
 
   const langue = await langueCourante();
   const t = (texte: string) => traduire(texte, langue);
   const locale = etiquetteLocale(langue);
-  const partMax = Math.max(0.01, ...topLegends.map((l) => l.part));
+  const nomCourt = (nom: string) => displayLegendName(nom).split(",")[0];
 
   return (
-    <div>
-      {/* Haut de page : le logo, le titre, la recherche et les chiffres du set à gauche,
-          le deck du dernier vainqueur à droite. Le logo reste ici en grand, en plus de
-          celui de la barre (demande d'Allan, 12 novembre 2026). */}
-      <section className="px-4 pt-8 pb-6 sm:px-6 lg:px-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,36rem)] lg:items-center">
-          <div className="flex flex-col justify-center gap-4 lg:py-4">
-            <Link href="/" className="self-start">
-              <Image
-                src="/logorbfr.png"
-                alt="Riftbound France"
-                width={224}
-                height={112}
-                priority
-                className="h-20 w-auto drop-shadow-lg sm:h-24"
-              />
-            </Link>
-            <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={rubik}>
-              {t("Riftbound France, la référence du TCG en français")}
-            </h1>
-            {/* Sous-titre : deux liens à ancre forte qui envoient l'intention « deck »
-                vers /decks et « tier list » vers /tier-list. Sans ça, l'accueil captait
-                « riftbound deck » (pos 7) sans jamais laisser /decks (pos 13) gagner. */}
-            <p className="text-sm text-ink-secondary sm:text-base">
+    <div className="pb-4">
+      {/* Bichromie des grandes illustrations : les ombres prennent le fond du site,
+          les lumières l'aqua. Seules les Légendes et les cartes gardent leurs couleurs. */}
+      <svg width="0" height="0" className="absolute" aria-hidden="true">
+        <filter id="bichromie" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values=".3 .59 .11 0 0  .3 .59 .11 0 0  .3 .59 .11 0 0  0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.071 0.13 0.52 0.93" />
+            <feFuncG type="table" tableValues="0.106 0.25 0.81 0.98" />
+            <feFuncB type="table" tableValues="0.118 0.27 0.82 0.98" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
+
+      {une && (
+        <section className="relative flex min-h-[440px] items-end overflow-hidden border-b border-hairline lg:min-h-[500px]">
+          {une.art && (
+            // L'image déborde de son cadre : le filet doré et les icônes de domaine
+            // de la carte tombent hors champ.
+            // Sur téléphone, l'illustration reste en haut : pleine hauteur, le texte de la carte passait sous le nom.
+            <div className="absolute inset-x-0 top-0 h-[400px] overflow-hidden sm:inset-y-0 sm:left-auto sm:h-auto sm:w-[62%]" aria-hidden="true">
+              <div className="absolute -inset-x-[24%] -top-[18%] bottom-0 sm:-inset-x-[14%]">
+                <Image src={resized(une.art, 372)} alt="" fill priority sizes="(max-width: 640px) 120vw, 75vw" className="object-cover object-[50%_12%] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-1000" style={{ filter: "url(#bichromie)" }} />
+              </div>
+              <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent sm:bg-gradient-to-r sm:from-canvas sm:via-canvas/50 sm:to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-canvas to-transparent to-45%" />
+            </div>
+          )}
+          <div className="relative w-full px-4 pb-10 pt-[260px] sm:px-6 sm:pt-24 lg:px-8">
+            <p className="max-w-[44ch] text-base text-ink-secondary sm:text-lg">
+              <strong className="font-semibold text-corail">{une.playerName ?? t("Vainqueur")}</strong>
+              {t(" remporte le {tournoi} le {date}, sur {n} joueurs.")
+                .replace("{tournoi}", une.tournoi)
+                .replace("{date}", une.date ? formatDate(une.date, locale) : "")
+                .replace("{n}", une.joueurs ? une.joueurs.toLocaleString(locale) : "?")}
+            </p>
+            <p className="-ml-[0.04em] mt-3 text-[clamp(72px,12vw,176px)] font-black leading-[0.82] tracking-[-0.03em] text-arcane motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-700" style={LARGE}>
+              {nomCourt(une.legendName)}
+            </p>
+            <div className="mt-7 flex flex-wrap items-end gap-x-10 gap-y-6">
+              <dl className="flex flex-wrap gap-x-9 gap-y-4">
+                <div>
+                  <dt className="text-xs text-ink-muted">{t("Place")}</dt>
+                  <dd className="text-2xl font-bold leading-tight sm:text-[28px]" style={LARGE}>{afficherPlacement("1st", langue)}</dd>
+                </div>
+                {une.domaines.length > 0 && (
+                  <div>
+                    <dt className="text-xs text-ink-muted">{t("Domaines")}</dt>
+                    <dd className="mt-1 flex gap-2">
+                      {une.domaines.map((d) => DOMAIN_ICONS[d] && (
+                        <Image key={d} src={DOMAIN_ICONS[d]} alt={t(DOMAIN_LABELS_FR[d] ?? d)} title={t(DOMAIN_LABELS_FR[d] ?? d)} width={32} height={32} className="h-8 w-8" />
+                      ))}
+                    </dd>
+                  </div>
+                )}
+                <div>
+                  <dt className="text-xs text-ink-muted">{t("Vainqueur")}</dt>
+                  <dd className="text-2xl font-bold leading-tight text-corail sm:text-[28px]" style={LARGE}>{une.playerName ?? "?"}</dd>
+                </div>
+              </dl>
+              <BoutonLien href={`/decks/${une.slug}`}>{t("Voir la liste")}</BoutonLien>
+              {une.cartes.length > 0 && (
+                <ul className="flex lg:ml-auto" aria-label={t("Cartes clés de la liste")}>
+                  {une.cartes.map((c, i) => (
+                    <li key={c.nom} className={cn("transition-transform duration-200 hover:z-10 hover:-translate-y-3", i > 0 && "-ml-7 sm:-ml-8")}>
+                      {/* Au survol, la carte s'affiche en grand avec son texte : le même aperçu que partout sur le site. */}
+                      <CardRef name={c.nom} className="block rounded-[5px] focus-visible:outline-2 focus-visible:outline-arcane">
+                        <Image src={resized(c.image, 100)} alt={c.nom} width={100} height={140} className="h-auto w-[64px] rounded-[5px] shadow-[0_10px_24px_rgb(0_0_0/0.45)] sm:w-[92px]" />
+                      </CardRef>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Le titre et la recherche sur un bandeau : la une garde toute la place pour le vainqueur. */}
+      <section className="border-b border-hairline bg-surface">
+        <div className="flex flex-col gap-4 px-4 py-6 sm:px-6 lg:flex-row lg:items-center lg:gap-10 lg:px-8">
+          <div className="min-w-0 lg:max-w-[46ch]">
+            <h1 className="text-lg font-bold leading-snug sm:text-xl" style={LARGE}>{t("Riftbound France, la référence du TCG en français")}</h1>
+            {/* Deux liens à ancre forte vers /decks et /tier-list : sans eux, l'accueil
+                captait « riftbound deck » sans jamais laisser /decks gagner. */}
+            <p className="mt-1 text-sm text-ink-secondary">
               <Link href="/decks" className="text-arcane hover:underline">{t("Decks de tournoi")}</Link>
               {", "}
               <Link href="/tier-list" className="text-arcane hover:underline">{t("tier list du méta")}</Link>
               {t(" et base de cartes Riftbound, en français.")}
             </p>
-            {/* Une vraie recherche : elle mène aux résultats de /decks. */}
-            <form action="/decks" method="get" role="search" className="flex h-12 max-w-xl items-center gap-3 rounded-lg border border-hairline-field bg-surface px-4 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-arcane">
-              <Search size={18} className="shrink-0 text-ink-muted" aria-hidden="true" />
-              <input
-                type="search"
-                name="q"
-                placeholder={t("Chercher un deck, une Légende, un joueur")}
-                aria-label={t("Chercher un deck, une Légende, un joueur")}
-                className="h-full min-w-0 flex-1 bg-transparent text-base text-ink outline-none placeholder:text-ink-muted"
-              />
-            </form>
-            {/* Empilés sous 640 px : deux par rangée, « Trouver un deck » tenait dans
-                168 px pour 182 de libellé et touchait sa pastille. */}
-            <div className="flex w-full max-w-xl flex-col gap-2 sm:flex-row">
-              <BoutonLien href="/decks" className="sm:flex-1">{t("Trouver un deck")}</BoutonLien>
-              <BoutonLien href="/cartes" variante="contour" className="sm:flex-1">{t("Voir les cartes")}</BoutonLien>
-              <BoutonLien href="/guides/debuter" variante="neutre" className="sm:flex-1">{t("Débuter")}</BoutonLien>
-            </div>
-            {chiffres && chiffres.joueurs > 0 && (
-              <dl className="flex flex-wrap gap-x-8 gap-y-2 pt-1">
-                {[
-                  [chiffres.joueurs.toLocaleString(locale), `${t("joueurs classés en")} ${SET_EN_COURS}`],
-                  [String(chiffres.tournois), t("tournois comptés")],
-                  ...(chiffres.tierListLe ? [[formatDate(chiffres.tierListLe, locale), t("tier list à jour")]] : []),
-                ].map(([valeur, libelle]) => (
-                  <div key={libelle}>
-                    <dd className="text-xl font-bold text-ink" style={rubik}>{valeur}</dd>
-                    <dt className="text-xs text-ink-muted">{libelle}</dt>
-                  </div>
-                ))}
-              </dl>
-            )}
           </div>
-
-          {/* La carte entière mène à la liste : l'illustration la remplit, le texte est
-              posé dessus. Elle garde les proportions de la bannière (7:3) : étirée à la
-              hauteur de la colonne voisine, l'image de 700 px se rognait et bavait. */}
-          {une && (
-            <Link
-              href={`/decks/${une.slug}`}
-              className="group relative block aspect-[7/3] overflow-hidden rounded-card border border-hairline bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
-            >
-              {une.banniere && (
-                <Image src={une.banniere} alt="" width={700} height={300} priority sizes="(max-width: 1024px) 100vw, 576px"
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-              )}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-5">
-                <div className="text-xs text-white/80">{t("Le deck du dernier vainqueur")}</div>
-                <div className="text-xl font-bold text-white drop-shadow" style={rubik}>
-                  {[une.playerName, displayLegendName(une.legendName)].filter(Boolean).join(", ")}
+          {/* Une vraie recherche : elle mène aux résultats de /decks. */}
+          <form action="/decks" method="get" role="search" className="flex h-14 w-full min-w-0 items-center gap-3 border border-hairline-field bg-canvas px-4 focus-within:border-arcane lg:w-auto lg:flex-1">
+            <Search size={20} className="shrink-0 text-ink-muted" aria-hidden="true" />
+            <input
+              type="search"
+              name="q"
+              placeholder={t("Chercher un deck, une Légende, un joueur")}
+              aria-label={t("Chercher un deck, une Légende, un joueur")}
+              className="h-full min-w-0 flex-1 bg-transparent text-lg text-ink outline-none placeholder:text-ink-muted"
+            />
+          </form>
+        </div>
+        {/* Les trois entrées de l'ancien accueil et ses chiffres : la refonte du 5 décembre
+            les avait retirés, et l'accueil ne menait plus du tout vers /cartes. */}
+        <div className="flex flex-col gap-4 border-t border-hairline px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
+            <BoutonLien href="/decks" className="col-span-2 sm:col-span-1">{t("Trouver un deck")}</BoutonLien>
+            <BoutonLien href="/cartes" variante="contour">{t("Voir les cartes")}</BoutonLien>
+            <BoutonLien href="/guides/debuter" variante="neutre">{t("Débuter")}</BoutonLien>
+          </div>
+          {chiffres && chiffres.joueurs > 0 && (
+            <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-muted">
+              {[
+                [chiffres.joueurs.toLocaleString(locale), `${t("joueurs classés en")} ${SET_EN_COURS}`],
+                [String(chiffres.tournois), t("tournois comptés")],
+                ...(chiffres.tierListLe ? [[formatDate(chiffres.tierListLe, locale), t("tier list à jour")]] : []),
+              ].map(([valeur, libelle]) => (
+                <div key={libelle} className="flex items-baseline gap-1.5">
+                  <dd className="font-bold text-ink">{valeur}</dd>
+                  <dt>{libelle}</dt>
                 </div>
-                <div className="mt-1 text-sm text-white/80">
-                  {[
-                    `${afficherPlacement("1st", langue)}, ${une.tournoi}`,
-                    une.date ? formatDate(une.date, locale) : null,
-                    une.joueurs ? `${une.joueurs.toLocaleString(locale)} ${t("joueurs")}` : null,
-                  ].filter(Boolean).join(" · ")}
-                </div>
-              </div>
-            </Link>
+              ))}
+            </dl>
           )}
         </div>
       </section>
 
       {chargementEchoue && (
-        <p role="alert" className="mx-4 mb-6 rounded-lg border border-hairline bg-surface px-4 py-3 text-center text-sm text-ink-secondary sm:mx-6 lg:mx-8">
+        <p role="alert" className="mx-4 mt-6 border border-hairline bg-surface px-4 py-3 text-center text-sm text-ink-secondary sm:mx-6 lg:mx-8">
           {t("Les données n’ont pas pu se charger.")}
         </p>
       )}
 
-      {/* La tier list passe en premier et prend la place : « riftbound meta » et
-          « tier list riftbound » sont les requêtes de tête. À droite, les Légendes les
-          plus jouées puis les guides, empilés. */}
-      <section className="px-4 pb-6 sm:px-6 lg:px-8">
-        <div className="grid items-start gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            {!chargementEchoue && <HomeTierList tierLists={tierLists} legendMap={legendMap} pages={Object.fromEntries(donnees?.pagesLegendes ?? [])} />}
-          </div>
+      <div className="px-4 sm:px-6 lg:px-8">
+        {!chargementEchoue && (
+          <section className="mt-20">
+            <HomeTierList tierLists={tierLists} legendMap={legendMap} pages={Object.fromEntries(donnees?.pagesLegendes ?? [])} />
+          </section>
+        )}
 
-          <div className="grid gap-6 lg:col-span-5">
-            <div className={PANNEAU}>
-              <div className="border-b border-hairline px-4 py-3 flex items-center justify-between">
-                <h2 className="titre-bloc text-lg font-bold" style={rubik}>{t("Légendes les plus jouées")}</h2>
-                <Link href="/decks" className={LIEN_TETE}>{t("Tous les decks Riftbound")} <ArrowRight size={14} /></Link>
-              </div>
-              {/* Une ligne par Légende, avec son rang, sa part des joueurs classés et
-                  son tier : la ligne ne disait que le nombre de joueurs, sur 105 px de
-                  haut. `meta-parts.json` est la même source que /meta. */}
-              <div className="flex flex-col divide-y divide-hairline">
-                {topLegends.map((legend, i) => {
-                  const imgUrl = getLegendIconUrl(legend.legendName) ?? getBannerUrl(legend.legendName);
-                  return (
-                    <Link key={legend.slug} href={`/legendes/${legend.slug}`} className="group flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-raised">
-                      <span className="w-4 shrink-0 text-center text-sm tabular-nums text-ink-muted">{i + 1}</span>
-                      <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
-                        {imgUrl && <Image src={imgUrl} alt="" fill sizes="44px" loading="lazy" className="object-cover" />}
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex items-baseline gap-2">
-                          <span className="truncate text-sm font-bold text-ink transition-colors group-hover:text-arcane" style={rubik}>{displayLegendName(legend.legendName)}</span>
-                          {legend.tier && <span className={cn("shrink-0 text-xs font-bold", TIER_TEXT_CLASS[legend.tier])}>Tier {legend.tier}</span>}
-                        </div>
-                        <div className="mt-1.5 flex items-center gap-3">
-                          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-surface-raised">
-                            <div className="h-full rounded-full bg-arcane" style={{ width: `${(legend.part / partMax) * 100}%` }} />
-                          </div>
-                          <span className="shrink-0 text-xs tabular-nums text-ink-muted">
-                            {legend.joueurs.toLocaleString(locale)} {t("joueurs")}, {(legend.part * 100).toLocaleString(locale, { maximumFractionDigits: 1 })} %
-                          </span>
-                        </div>
-                      </div>
+        <section className="mt-24 grid gap-16 lg:grid-cols-[5fr_7fr]">
+          <div>
+            <div className="mb-7">
+              <h2 className={H2} style={LARGE}>{t("Légendes les plus jouées")}</h2>
+              <p className="mt-2.5 text-ink-secondary">{t("Part des joueurs classés depuis le dernier ban.")}</p>
+            </div>
+            <ol className="border-t border-hairline">
+              {topLegends.map((legend, i) => {
+                const icone = getLegendIconUrl(legend.legendName);
+                return (
+                  <li key={legend.slug}>
+                    <Link href={`/legendes/${legend.slug}`} className="group grid grid-cols-[24px_48px_1fr_auto] items-center gap-3.5 border-b border-hairline py-3.5">
+                      <span className="tabular-nums text-ink-muted">{i + 1}</span>
+                      {icone ? <Image src={icone} alt="" width={48} height={48} className="h-12 w-12 object-cover" /> : <span className="h-12 w-12 bg-surface-raised" />}
+                      <span className="min-w-0">
+                        <span className="block truncate font-semibold group-hover:text-arcane">{displayLegendName(legend.legendName)}</span>
+                        <span className="block text-sm text-ink-muted">
+                          {legend.tier ? `Tier ${legend.tier}, ` : ""}{legend.joueurs.toLocaleString(locale)} {t("joueurs")}
+                        </span>
+                      </span>
+                      <span className="text-[30px] font-extrabold leading-none tabular-nums sm:text-[34px]" style={LARGE}>
+                        {(legend.part * 100).toLocaleString(locale, { maximumFractionDigits: 1 })}
+                        <span className="ml-0.5 text-lg text-ink-muted">%</span>
+                      </span>
                     </Link>
-                  );
-                })}
-                {!chargementEchoue && topLegends.length === 0 && <p className="px-4 py-6 text-sm text-ink-muted">{t("Aucun deck pour le moment.")}</p>}
-              </div>
-            </div>
-
-            <div className={PANNEAU}>
-              <div className="border-b border-hairline px-4 py-3 flex items-center justify-between">
-                <h2 className="titre-bloc text-lg font-bold" style={rubik}>Guides</h2>
-                <Link href="/guides" className={LIEN_TETE}>{t("Tous")} <ArrowRight size={14} /></Link>
-              </div>
-              <div className="grid sm:grid-cols-2">
-                {guides.map((guide) => (
-                  <Link key={guide.href} href={guide.href} className="group flex min-h-14 items-center gap-3 border-b border-hairline px-4 py-2.5 transition-colors hover:bg-surface-raised sm:odd:border-r">
-                    <guide.icon className="shrink-0 text-arcane" size={20} aria-hidden="true" />
-                    <div className="min-w-0">
-                      <div className="truncate text-sm font-bold text-ink group-hover:text-arcane" style={rubik}>{t(guide.title)}</div>
-                      <div className="truncate text-xs text-ink-muted">{t(guide.description)}</div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
+                  </li>
+                );
+              })}
+              {!chargementEchoue && topLegends.length === 0 && <li className="py-6 text-sm text-ink-muted">{t("Aucun deck pour le moment.")}</li>}
+            </ol>
           </div>
-        </div>
-      </section>
 
-      {/* Tournois et articles */}
-      <section className="px-4 pb-6 sm:px-6 lg:px-8">
-        <div className="grid items-stretch gap-6 lg:grid-cols-12">
-          <div className={cn(PANNEAU, "lg:col-span-5")}>
-            <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
-              <h2 className="titre-bloc flex items-center gap-2 text-lg font-bold" style={rubik}>
-                <Trophy size={18} className="text-gold" /> {t("Tournois")}
-              </h2>
-              <Link href="/tournois" className={LIEN_TETE}>{t("Tous")} <ArrowRight size={14} /></Link>
+          <div>
+            <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <h2 className={H2} style={LARGE}>{t("Derniers tournois")}</h2>
+                <p className="mt-2.5 text-ink-secondary">{t("Le vainqueur de chaque tournoi ajouté au site.")}</p>
+              </div>
+              <Link href="/tournois" className={LIEN}>{t("Tous les tournois")}</Link>
             </div>
             {!chargementEchoue && derniersTournois.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-ink-muted">{t("Aucun tournoi pour le moment.")}</p>
+              <p className="border-t border-hairline py-6 text-sm text-ink-muted">{t("Aucun tournoi pour le moment.")}</p>
             ) : (
-              <div className="flex flex-1 flex-col divide-y divide-hairline">
+              <ul className="border-t border-hairline">
                 {derniersTournois.map((tournoi) => (
-                  <Link key={tournoi.slug} href={`/tournois/${tournoi.slug}`} className="group flex flex-1 items-center gap-3 px-4 py-2.5 transition-colors hover:bg-surface-raised">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-md bg-surface-raised">
-                      {tournoi.countryCode ? <CountryBadge code={tournoi.countryCode} /> : <Trophy size={15} className="text-gold" />}
-                    </span>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center gap-1.5">
-                        <span className="truncate text-sm font-semibold text-ink transition-colors group-hover:text-arcane" style={rubik}>{tournoi.nom}</span>
-                        {tournoi.recent && <span className="shrink-0 rounded-full bg-arcane px-1.5 py-0.5 text-[10px] font-bold text-canvas">{t("Nouveau")}</span>}
-                      </div>
-                      <div className="truncate text-xs text-ink-muted">
-                        {[tournoi.date ? formatDate(tournoi.date, locale) : null, tournoi.joueurs ? `${tournoi.joueurs.toLocaleString(locale)} ${t("joueurs")}` : null].filter(Boolean).join(", ")}
-                      </div>
-                    </div>
-                    {tournoi.vainqueur && (
-                      <div className="flex shrink-0 items-center gap-2">
-                        <div className="hidden text-right sm:block">
-                          <div className="max-w-32 truncate text-xs font-semibold text-ink-secondary">{tournoi.vainqueur.playerName ?? t("Vainqueur")}</div>
-                          <div className="text-xs text-ink-muted">{displayLegendName(tournoi.vainqueur.legendName).split(",")[0]}</div>
-                        </div>
-                        {tournoi.vainqueur.icone && (
-                          <Image src={tournoi.vainqueur.icone} alt={`${t("Vainqueur")} : ${displayLegendName(tournoi.vainqueur.legendName)}`} width={36} height={36} className="h-9 w-9 rounded-lg object-cover" />
-                        )}
-                      </div>
-                    )}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className={cn(PANNEAU, "lg:col-span-7")}>
-            <div className="flex items-center justify-between border-b border-hairline px-4 py-3">
-              <h2 className="titre-bloc flex items-center gap-2 text-lg font-bold" style={rubik}>
-                <Newspaper size={18} className="text-violet-light" /> {t("Derniers articles")}
-              </h2>
-              <Link href="/articles" className={LIEN_TETE}>{t("Tous")} <ArrowRight size={14} /></Link>
-            </div>
-            {!chargementEchoue && latestArticles.length === 0 ? (
-              <p className="px-4 py-6 text-sm text-ink-muted">{t("Aucun article pour le moment.")}</p>
-            ) : (
-              // Trois cartes à couverture : le titre tenait sur une ligne tronquée à
-              // côté d'une vignette de 64 px.
-              <div className="grid flex-1 gap-4 p-4 sm:grid-cols-3">
-                {latestArticles.map((a) => (
-                  <Link key={a.slug} href={`/articles/${a.slug}`} className="group flex min-w-0 flex-col">
-                    <div className="relative aspect-[16/9] overflow-hidden rounded-lg bg-surface-raised">
-                      {a.coverImage ? (
-                        <Image src={a.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, 260px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                      ) : (
-                        <div className="flex h-full items-center justify-center text-ink-muted"><Newspaper size={20} /></div>
+                  <li key={tournoi.slug}>
+                    <Link href={`/tournois/${tournoi.slug}`} className="group grid grid-cols-[1fr_auto] items-center gap-4 border-b border-hairline py-3.5 transition-colors hover:bg-gradient-to-r hover:from-arcane/5 hover:to-transparent">
+                      <span className="min-w-0">
+                        <span className="flex items-center gap-2.5">
+                          {tournoi.countryCode && <CountryBadge code={tournoi.countryCode} />}
+                          <span className="truncate font-semibold group-hover:text-arcane">{tournoi.nom}</span>
+                          {tournoi.recent && <span className="shrink-0 bg-corail px-1.5 text-[11px] font-bold text-canvas">{t("Nouveau")}</span>}
+                        </span>
+                        <span className="mt-0.5 block text-sm text-ink-muted">
+                          {[tournoi.date ? formatDate(tournoi.date, locale) : null, tournoi.joueurs ? `${tournoi.joueurs.toLocaleString(locale)} ${t("joueurs")}` : null].filter(Boolean).join(", ")}
+                        </span>
+                      </span>
+                      {tournoi.vainqueur && (
+                        <span className="flex items-center gap-2.5">
+                          <span className="hidden text-right sm:block">
+                            <span className="block max-w-40 truncate text-sm font-semibold text-corail">{tournoi.vainqueur.playerName ?? t("Vainqueur")}</span>
+                            <span className="block text-xs text-ink-muted">{nomCourt(tournoi.vainqueur.legendName)}</span>
+                          </span>
+                          {tournoi.vainqueur.icone && (
+                            <Image src={tournoi.vainqueur.icone} alt={`${t("Vainqueur")} : ${displayLegendName(tournoi.vainqueur.legendName)}`} width={36} height={36} className="h-9 w-9 object-cover" />
+                          )}
+                        </span>
                       )}
-                    </div>
-                    <div className="mt-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-wider text-violet-light">
-                      {t(categoryLabels[a.category] ?? a.category)}
-                      {a.publishedAt && <span className="font-normal normal-case text-ink-muted">{formatDate(a.publishedAt, locale)}</span>}
-                    </div>
-                    <div className="mt-1 line-clamp-3 text-sm font-bold leading-snug text-ink group-hover:text-arcane" style={rubik}>{t(a.title)}</div>
-                  </Link>
+                    </Link>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Collection : une bande, plus une colonne entière. */}
-      <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="flex flex-col gap-4 rounded-card border border-hairline bg-surface p-5 lg:flex-row lg:items-center lg:justify-between">
-          <div className="min-w-0">
-            <h2 className="titre-bloc flex items-center gap-2 text-lg font-bold" style={rubik}>
-              <Library size={18} className="text-arcane" /> {t("Ma collection")}
-            </h2>
-            <p className="mt-1 text-sm text-ink-secondary">
+        <section className="mt-24">
+          <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+            <h2 className={H2} style={LARGE}>{t("Derniers articles")}</h2>
+            <Link href="/articles" className={LIEN}>{t("Tous les articles")}</Link>
+          </div>
+          {!chargementEchoue && latestArticles.length === 0 ? (
+            <p className="text-sm text-ink-muted">{t("Aucun article pour le moment.")}</p>
+          ) : (
+            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+              {latestArticles.map((a) => (
+                <Link key={a.slug} href={`/articles/${a.slug}`} className="group min-w-0">
+                  <div className="relative aspect-[16/10] overflow-hidden bg-surface">
+                    {a.coverImage ? (
+                      <Image src={a.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, 420px" className="object-cover transition-[filter] duration-200 group-hover:brightness-110" />
+                    ) : (
+                      <div className="flex h-full items-center justify-center text-ink-muted"><Newspaper size={20} /></div>
+                    )}
+                  </div>
+                  {a.publishedAt && <time className="mt-3.5 block text-sm text-ink-muted">{formatDate(a.publishedAt, locale)}</time>}
+                  <h3 className="mt-1.5 text-[19px] font-bold leading-snug group-hover:text-arcane" style={LARGE}>{t(a.title)}</h3>
+                </Link>
+              ))}
+            </div>
+          )}
+          <div className="mt-16 grid border-t border-hairline sm:grid-cols-2 sm:gap-x-7 lg:grid-cols-3">
+            {guides.map((guide) => (
+              <Link key={guide.href} href={guide.href} className="group border-b border-hairline py-4">
+                <span className="block font-semibold group-hover:text-arcane">{t(guide.title)}</span>
+                <span className="block text-sm text-ink-muted">{t(guide.description)}</span>
+              </Link>
+            ))}
+          </div>
+          <Link href="/guides" className={cn(LIEN, "mt-5")}>{t("Tous les guides")}</Link>
+        </section>
+      </div>
+
+      {/* La collection sur un aplat aqua, d'un bord à l'autre. */}
+      <section className="mt-24 bg-arcane text-canvas">
+        <div className="flex flex-col gap-6 px-4 py-12 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div>
+            <h2 className={H2} style={LARGE}>{t("Ma collection")}</h2>
+            <p className="mt-2.5 max-w-[56ch] text-[17px] text-canvas/80">
               {t("Suivez votre collection Riftbound en classeurs, repérez les cartes qui vous manquent et voyez quels decks méta vous pouvez déjà jouer.")}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-3">
+          <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4">
             {cardCount > 0 && (
-              <div className="rounded-lg border border-hairline bg-canvas/60 px-3 py-2">
-                <div className="text-lg font-bold leading-tight text-arcane" style={rubik}>{cardCount.toLocaleString(locale)}</div>
-                <div className="text-[11px] uppercase tracking-wider text-ink-muted">{t("cartes à collectionner")}</div>
-              </div>
+              <p className="text-sm text-canvas/80">
+                <b className="block text-[28px] font-extrabold leading-none text-canvas" style={LARGE}>{cardCount.toLocaleString(locale)}</b>
+                {t("cartes à collectionner")}
+              </p>
             )}
-            <div className="rounded-lg border border-hairline bg-canvas/60 px-3 py-2">
-              <div className="flex items-center gap-1.5 text-sm font-semibold"><Upload size={14} className="text-arcane" /> Import CSV</div>
-              <div className="text-[11px] uppercase tracking-wider text-ink-muted">Piltover Archive</div>
-            </div>
-            <BoutonLien href="/collection">{t("Gérer ma collection")}</BoutonLien>
+            <p className="text-sm text-canvas/80">
+              <b className="block text-[17px] font-bold text-canvas">{t("Import CSV")}</b>
+              Piltover Archive
+            </p>
+            <Link href="/collection" className="inline-flex h-[52px] items-center bg-canvas px-6 font-bold text-ink transition-colors hover:bg-surface-raised">
+              {t("Gérer ma collection")}
+            </Link>
           </div>
         </div>
       </section>

@@ -1507,4 +1507,14 @@ export const EN: Record<string, string> = {
   "Fond sombre": "Dark background",
   "Fond clair": "Light background",
   "Le lien à coller dans OBS pour cet écran : une source Navigateur de 1920 × 1080.": "The link to paste in OBS for this screen: a 1920 × 1080 Browser source.",
+  // Accueil (refonte de décembre 2026)
+  " remporte le {tournoi} le {date}, sur {n} joueurs.": " wins the {tournoi} on {date}, out of {n} players.",
+  "Cartes clés de la liste": "Key cards of the list",
+  "Derniers tournois": "Latest tournaments",
+  "Le vainqueur de chaque tournoi ajouté au site.": "The winner of each tournament added to the site.",
+  "Part des joueurs classés depuis le dernier ban.": "Share of ranked players since the last ban.",
+  "Place": "Place",
+  "Set": "Set",
+  "Tous les articles": "All articles",
+  "Tous les guides": "All guides",
 };

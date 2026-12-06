@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from "next";
 import { Rubik, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
@@ -12,16 +13,36 @@ import { traduire, PREFIXE_EN, type Langue } from "@/lib/i18n";
 import { cheminCourant, langueCourante } from "@/lib/i18n-server";
 import "./globals.css";
 
+// Grift sur toutes les pages du site, tableau de bord de l'overlay et compagnon compris
+// (choix d'Allan, 5 et 6 décembre 2026). Rubik et Jakarta ne servent plus qu'aux écrans
+// diffusés dans OBS (`/overlay/<jeton>`), qui passent à l'antenne et ne changent pas :
+// sans préchargement, une page du site ne les télécharge plus.
+const grift = localFont({
+  src: [
+    { path: "./fonts/grift/Grift-Regular.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/grift/Grift-Italic.woff2", weight: "400", style: "italic" },
+    { path: "./fonts/grift/Grift-Medium.woff2", weight: "500", style: "normal" },
+    { path: "./fonts/grift/Grift-SemiBold.woff2", weight: "600", style: "normal" },
+    { path: "./fonts/grift/Grift-Bold.woff2", weight: "700", style: "normal" },
+    { path: "./fonts/grift/Grift-ExtraBold.woff2", weight: "800", style: "normal" },
+    { path: "./fonts/grift/Grift-Black.woff2", weight: "900", style: "normal" },
+  ],
+  variable: "--font-grift",
+  display: "swap",
+});
+
 const rubik = Rubik({
   subsets: ["latin"],
   weight: ["400", "700", "900"],
   variable: "--font-rubik",
+  preload: false,
 });
 
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   variable: "--font-jakarta",
+  preload: false,
 });
 
 const metadataFR: Metadata = {
@@ -151,7 +172,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     // Le site ne touche pas <html> avant l'hydratation : un écart ici vient d'une
     // extension du navigateur (thème sombre, correcteur) qui pose ses attributs. Ne
     // couvre que les attributs de cette balise, pas ses enfants.
-    <html lang={langue === "zh" ? "zh-Hant" : langue} className={`dark ${rubik.variable} ${jakarta.variable}`} suppressHydrationWarning>
+    <html lang={langue === "zh" ? "zh-Hant" : langue} className={`dark ${grift.variable} ${rubik.variable} ${jakarta.variable}`} suppressHydrationWarning>
       <head>
         <script
           type="application/ld+json"
@@ -183,7 +204,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             `content`, d'où la balise en clair ici. */}
         <meta name="impact-site-verification" {...{ value: "593585bf-09ed-4e6d-a416-3c83a58c46d6" }} />
       </head>
-      <body className="min-h-dvh flex flex-col" style={{ fontFamily: "var(--font-jakarta), sans-serif" }}>
+      <body className="min-h-dvh flex flex-col" data-police={chemin.startsWith("/overlay/") ? undefined : "grift"} style={{ fontFamily: "var(--font-jakarta), sans-serif" }}>
         <a href="#contenu" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[300] focus:rounded-lg focus:bg-arcane focus:px-4 focus:py-2 focus:text-canvas">
           {traduire("Aller au contenu", langue)}
         </a>

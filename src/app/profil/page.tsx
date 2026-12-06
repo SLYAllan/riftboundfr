@@ -48,15 +48,15 @@ async function DeckCard({ deck, showAuthor = false, actions }: { deck: DeckCardD
             src={bannerUrl}
             alt=""
             fill
-            className="object-cover transition-transform duration-300 group-hover:scale-105"
+            className="object-cover transition-[filter] duration-200 group-hover:brightness-110"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             quality={75}
           />
         ) : (
           <div className="absolute inset-0 bg-surface-raised" />
         )}
-        <div className="absolute inset-0 bg-gradient-to-r from-canvas/70 via-canvas/30 to-transparent" />
-        <div className="relative z-10 flex h-full flex-col justify-end p-3">
+        <div className="absolute inset-0 bg-gradient-to-r from-canvas/70 via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+        <div className="relative z-10 flex h-full flex-col justify-end p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
           <div className="flex items-end justify-between gap-2">
             <div className="min-w-0">
               <div

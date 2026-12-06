@@ -22,7 +22,13 @@ const cache = new Map<string, CardData | null>();
 
 const POP_W = 300;
 
-export function CardRef({ name, href, children }: { name: string; href?: string; children?: React.ReactNode }) {
+export function CardRef({ name, href, children, className }: {
+  name: string;
+  href?: string;
+  children?: React.ReactNode;
+  /** Remplace le soulignement pointillé, fait pour un nom dans du texte : une vignette de carte n'en veut pas. */
+  className?: string;
+}) {
   const t = useT();
   const [hovered, setHovered] = useState(false);
   const [card, setCard] = useState<CardData | null>(cache.get(name) ?? null);
@@ -90,7 +96,7 @@ export function CardRef({ name, href, children }: { name: string; href?: string;
 
   // Lien SSR vers la fiche carte quand href est fourni (maillage interne) ; sinon
   // simple ancrage de survol. Le mot reste identique, le hover marche dans les deux cas.
-  const cls = "border-b border-dotted border-arcane/40 text-arcane transition-colors hover:border-arcane hover:text-arcane-vivid";
+  const cls = className ?? "border-b border-dotted border-arcane/40 text-arcane transition-colors hover:border-arcane hover:text-arcane-vivid";
 
   // Toute mention de carte passe par ici : guides, fiches Légendes, articles. Marquer
   // le bannissement dans le rendu plutôt que dans chaque texte évite de relire la prose
