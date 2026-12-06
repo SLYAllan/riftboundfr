@@ -15,7 +15,7 @@ interface Props {
 
 type Recu = { texte: string; email: string; accuseEnvoye: boolean };
 
-const champ = "mt-1 h-11 w-full rounded-lg border border-hairline-field bg-surface px-3 text-ink";
+const champ = "mt-1 h-11 w-full border border-hairline-field bg-surface px-3 text-ink";
 
 export function FormulaireRetractation({ commande, cle, numero, nom, email, articles }: Props) {
   const [saisie, setSaisie] = useState({ nom, email, articles: articles.map((a) => a.id) });
@@ -54,7 +54,7 @@ export function FormulaireRetractation({ commande, cle, numero, nom, email, arti
             ? `L'accusé de réception vient de partir à ${recu.email}.`
             : `Le mail d'accusé de réception à ${recu.email} n'est pas parti. Garde une copie du texte ci-dessous : nous te l'enverrons.`}
         </p>
-        <p className="mt-4 whitespace-pre-line rounded-xl border border-hairline bg-surface p-5 text-sm text-ink">{recu.texte}</p>
+        <p className="mt-4 whitespace-pre-line border border-hairline bg-surface p-5 text-sm text-ink">{recu.texte}</p>
       </div>
     );
   }
@@ -62,7 +62,7 @@ export function FormulaireRetractation({ commande, cle, numero, nom, email, arti
   return (
     <form onSubmit={confirmer} className="mt-8 grid max-w-2xl gap-4">
       <p className="text-ink">Commande {numero}</p>
-      <fieldset className="rounded-xl border border-hairline bg-surface p-4">
+      <fieldset className="border border-hairline bg-surface p-4">
         <legend className="px-1 text-sm font-medium text-ink">Articles concernés</legend>
         {articles.map((a) => (
           <label key={a.id} className="flex min-h-11 items-center gap-3 text-sm text-ink">

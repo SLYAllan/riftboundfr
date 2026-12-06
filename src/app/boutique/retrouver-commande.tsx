@@ -3,7 +3,7 @@ import { rateLimit } from "@/lib/rate-limit";
 import { retrouverCommande } from "@/lib/boutique-serveur";
 import { Bouton } from "@/components/bouton";
 
-const champ = "mt-1 h-11 w-full rounded-lg border border-hairline-field bg-surface px-3 text-ink placeholder:text-ink-muted";
+const champ = "mt-1 h-11 w-full border border-hairline-field bg-surface px-3 text-ink placeholder:text-ink-muted";
 
 /**
  * Retrouver une commande sans compte, pour le suivi comme pour la rétractation : une

@@ -84,7 +84,7 @@ export function ChoixPointRelais({ reseaux, point, onChange }: { reseaux: string
   }
 
   return (
-    <div className="space-y-2 rounded-lg border border-hairline p-3 text-sm">
+    <div className="space-y-2 border border-hairline p-3 text-sm">
       <p className="flex items-center gap-2 font-semibold text-ink"><MapPin className="size-4" aria-hidden="true" /> Livraison en point relais</p>
       {point ? (
         <p className="text-ink-secondary">{lignePointRelais(point)}</p>
@@ -92,23 +92,23 @@ export function ChoixPointRelais({ reseaux, point, onChange }: { reseaux: string
         <p className="text-ink-muted">Choisis ton point ici pour le voir proposé au paiement.</p>
       )}
       {!ouvert ? (
-        <button type="button" onClick={() => setOuvert(true)} className="h-10 rounded-lg border border-hairline-field px-3 font-semibold text-ink hover:bg-surface-raised">
+        <button type="button" onClick={() => setOuvert(true)} className="h-10 border border-hairline-field px-3 font-semibold text-ink hover:bg-surface-raised">
           {point ? "Changer de point relais" : "Choisir mon point relais"}
         </button>
       ) : (
         <form onSubmit={chercher} className="space-y-2">
           <div className="flex gap-2">
-            <input aria-label="Code postal" inputMode="numeric" autoComplete="postal-code" placeholder="Code postal" value={codePostal} onChange={(e) => setCodePostal(e.target.value)} className="h-10 w-28 rounded-lg border border-hairline-field bg-surface px-2 text-ink" />
-            <input aria-label="Ville" autoComplete="address-level2" placeholder="Ville" value={ville} onChange={(e) => setVille(e.target.value)} className="h-10 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-2 text-ink" />
+            <input aria-label="Code postal" inputMode="numeric" autoComplete="postal-code" placeholder="Code postal" value={codePostal} onChange={(e) => setCodePostal(e.target.value)} className="h-10 w-28 border border-hairline-field bg-surface px-2 text-ink" />
+            <input aria-label="Ville" autoComplete="address-level2" placeholder="Ville" value={ville} onChange={(e) => setVille(e.target.value)} className="h-10 min-w-0 flex-1 border border-hairline-field bg-surface px-2 text-ink" />
           </div>
-          <button type="submit" disabled={chargement} className="h-10 w-full rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50">
+          <button type="submit" disabled={chargement} className="h-10 w-full bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50">
             {chargement ? "Chargement de la carte…" : "Chercher les points proches"}
           </button>
         </form>
       )}
       {erreur && <p role="alert" className="text-ink"><span className="mr-2 inline-block size-2 rounded-full bg-corail align-middle" aria-hidden="true" />{erreur}</p>}
       {/* La carte s'ouvre dans un cadre de maps.boxtal.com : il lui faut une hauteur fixe. */}
-      <div id="carte-points-relais" className={ouvert ? "h-[420px] overflow-hidden rounded-lg" : "hidden"} />
+      <div id="carte-points-relais" className={ouvert ? "h-[420px] overflow-hidden" : "hidden"} />
     </div>
   );
 }

@@ -45,40 +45,47 @@ const nomDeBase = (titre: string) => titre.replace(/\s*\([^)]*\)\s*$/, "").trim(
 
 function TableExemplaires({ p }: { p: ProduitVitrine }) {
   const scelle = p.type === "SEALED";
+  const colonnes = scelle ? 4 : 5;
   return (
-    <div className="overflow-hidden rounded-xl border border-hairline">
-      <table className="w-full text-sm">
+    <div className="overflow-x-auto bg-surface">
+      <table className="w-full text-[15px]">
         <caption className="sr-only">Exemplaires disponibles</caption>
-        <thead className="bg-surface text-left text-ink-muted">
+        <thead className="border-b border-hairline text-left text-[13px] text-ink-muted">
           <tr>
-            {!scelle && <th scope="col" className="px-3 py-2 font-medium">État</th>}
-            <th scope="col" className="px-3 py-2 font-medium">Langue</th>
-            <th scope="col" className="px-3 py-2 text-right font-medium">Prix</th>
-            <th scope="col" className="hidden px-3 py-2 font-medium sm:table-cell">Stock</th>
+            {!scelle && <th scope="col" className="px-4 py-2.5 font-medium">État</th>}
+            <th scope="col" className="px-4 py-2.5 font-medium">Langue</th>
+            <th scope="col" className="hidden px-4 py-2.5 font-medium sm:table-cell">Stock</th>
+            <th scope="col" className="px-4 py-2.5 text-right font-medium">Prix</th>
+            <th scope="col" className="hidden w-[1%] py-2.5 pr-4 sm:table-cell"><span className="sr-only">Ajouter au panier</span></th>
           </tr>
         </thead>
         {p.exemplaires.map((e) => (
-          <tbody key={e.id} className="border-t border-hairline">
+          <tbody key={e.id} className="border-b border-hairline last:border-b-0">
             <tr>
               {!scelle && (
-                <td className="px-3 pt-3">
+                <td className="px-4 py-3 align-middle">
                   {e.condition ? (
-                    <Link href={`/boutique/etats#${e.condition}`} title={NOM_ETAT[e.condition]} className="font-semibold text-ink underline decoration-dotted underline-offset-4">
-                      {e.condition}
+                    <Link href={`/boutique/etats#${e.condition}`} title={NOM_ETAT[e.condition]} className="inline-flex items-center gap-2.5 text-ink hover:text-arcane">
+                      <span className="inline-block w-9 bg-surface-raised py-0.5 text-center text-[13px] font-bold">{e.condition}</span>
+                      <span className="hidden sm:inline">{NOM_ETAT[e.condition]}</span>
                     </Link>
                   ) : "-"}
                   {e.variant !== "NORMAL" && <span className="ml-2"><Badge>{NOM_VARIANTE[e.variant]}</Badge></span>}
                 </td>
               )}
-              <td className="px-3 pt-3 text-ink">
+              <td className="px-4 py-3 align-middle text-ink">
                 <span className="inline-flex items-center gap-2"><Drapeau langue={e.language} /> {NOM_LANGUE[e.language]}</span>
                 <span className="block sm:hidden"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
               </td>
-              <td className="px-3 pt-3 text-right font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>{e.price != null ? formatEuros(e.price) : ""}</td>
-              <td className="hidden px-3 pt-3 sm:table-cell"><Stock n={e.dispo} precommande={e.isPreorder} /></td>
+              <td className="hidden px-4 py-3 align-middle sm:table-cell"><Stock n={e.dispo} precommande={e.isPreorder} /></td>
+              <td className="px-4 py-3 text-right align-middle text-base font-bold tabular-nums text-ink">{e.price != null ? formatEuros(e.price) : ""}</td>
+              <td className="hidden w-[1%] min-w-56 py-3 pr-4 align-middle sm:table-cell">
+                <BoutonExemplaire p={p} e={e} choixQuantite />
+                <DetailsAction e={e} />
+              </td>
             </tr>
-            <tr>
-              <td colSpan={scelle ? 3 : 4} className="px-3 pb-3 pt-2">
+            <tr className="sm:hidden">
+              <td colSpan={colonnes} className="px-4 pb-3">
                 <BoutonExemplaire p={p} e={e} choixQuantite />
                 <DetailsAction e={e} />
               </td>
@@ -175,17 +182,17 @@ async function ListeDeckMonte({ slug }: { slug: string }) {
 function ChoixFinition({ slug, finitions, choisie }: { slug: string; finitions: { finition: Finition; prix: number | null }[]; choisie: Finition | null }) {
   const choix = [{ cle: null, label: "Toutes", prix: null }, ...finitions.map((f) => ({ cle: f.finition, label: NOM_FINITION[f.finition], prix: f.prix }))];
   return (
-    <nav aria-label="Finition" className="flex flex-wrap gap-1 rounded-xl border border-hairline bg-surface p-1 text-sm">
+    <nav aria-label="Finition" className="flex flex-wrap gap-2 text-sm">
       {choix.map((c) => (
         <Link
           key={c.label}
           href={c.cle ? `/boutique/${slug}?finition=${c.cle}` : `/boutique/${slug}`}
           scroll={false}
           aria-current={c.cle === choisie ? "page" : undefined}
-          className={`flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-lg px-3 transition-colors ${c.cle === choisie ? "bg-surface-raised font-semibold text-ink" : "text-ink-secondary hover:text-ink"}`}
+          className={`flex min-h-12 flex-col justify-center border px-4 py-1 leading-tight transition-colors ${c.cle === choisie ? "border-arcane bg-surface font-semibold text-ink" : "border-hairline-field text-ink-secondary hover:border-arcane hover:text-ink"}`}
         >
           {c.label}
-          {c.prix != null && <span className="tabular-nums text-ink-muted">dès {formatEuros(c.prix)}</span>}
+          {c.prix != null && <span className="text-xs font-normal tabular-nums text-ink-muted">À partir de {formatEuros(c.prix)}</span>}
         </Link>
       ))}
     </nav>
@@ -288,14 +295,14 @@ export default async function Fiche({ params, searchParams }: Props) {
               holo={p.premium || affiche.exemplaires.some((e) => e.variant === "FOIL")}
             />
           ) : (
-            <div className="flex aspect-square items-center justify-center rounded-xl bg-surface-raised text-5xl font-bold text-ink-disabled" aria-hidden="true">{p.setCode}</div>
+            <div className="flex aspect-square items-center justify-center bg-surface-raised text-5xl font-bold text-ink-disabled" aria-hidden="true">{p.setCode}</div>
           )}
           {photos.length > 0 && (
             <div>
               <p className="mb-2 text-sm text-ink-secondary">Photos de l&apos;exemplaire vendu</p>
               <div className="grid grid-cols-2 gap-2">
                 {photos.map((src, i) => (
-                  <a key={src} href={src} target="_blank" rel="noopener" className="block overflow-hidden rounded-lg bg-surface-raised">
+                  <a key={src} href={src} target="_blank" rel="noopener" className="block overflow-hidden bg-surface-raised">
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={src} alt={`${p.titre}, photo ${i === 0 ? "recto" : i === 1 ? "verso" : i + 1}`} loading="lazy" className="aspect-[3/4] w-full object-cover" />
                   </a>
@@ -326,29 +333,46 @@ export default async function Fiche({ params, searchParams }: Props) {
 
           {stock <= 0 && !p.isPreorder && p.exemplaires[0] && <AlerteStock listingId={p.exemplaires[0].id} />}
 
-          <ul className="space-y-1.5 rounded-xl bg-surface p-4 text-sm text-ink-secondary">
-            {scelle ? <li>Expédié en colis protégé.</li> : <li>Envoi soigné : sleeve, toploader et enveloppe rigide.</li>}
-            <li>Expédition {delaiExpedition(r.shippingDelay)}.</li>
-            {scelle && <li>Un produit scellé ouvert ne se reprend pas au prix payé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></li>}
-            {!scelle && <li>État vérifié à la main. <Link href="/boutique/etats" className="text-arcane underline">Guide des états</Link></li>}
-            {!scelle && p.exemplaires.some((e) => e.language === "EN") && (
-              <li>{BLANC_IMPRESSION_COURT} <Link href="/boutique/etats#impression" className="text-arcane underline">Pourquoi</Link></li>
-            )}
-            <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
-            {r.freeShippingThreshold != null && <li>Livraison offerte dès {formatEuros(r.freeShippingThreshold)} d&apos;achat.</li>}
-            {p.isPreorder && offre?.actif && <li>Dès {formatEuros(offre.seuil)} de précommandes : {libelleOffre(offre)}.</li>}
-          </ul>
+          <div className="grid grid-cols-2 gap-px border border-hairline bg-hairline text-sm lg:grid-cols-4">
+            {[
+              {
+                titre: "Livraison",
+                lignes: [
+                  scelle ? "Expédié en colis protégé." : "Sleeve, toploader et enveloppe rigide.",
+                  `Expédition ${delaiExpedition(r.shippingDelay)}.`,
+                  <>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></>,
+                  r.freeShippingThreshold != null ? `Offerte dès ${formatEuros(r.freeShippingThreshold)} d'achat.` : null,
+                ],
+              },
+              scelle
+                ? { titre: "Retours", lignes: [<>Un produit scellé ouvert ne se reprend pas au prix payé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></>] }
+                : {
+                    titre: "État",
+                    lignes: [
+                      <>Vérifié à la main. <Link href="/boutique/etats" className="text-arcane underline">Guide des états</Link></>,
+                      p.exemplaires.some((e) => e.language === "EN") ? <>{BLANC_IMPRESSION_COURT} <Link href="/boutique/etats#impression" className="text-arcane underline">Pourquoi</Link></> : null,
+                    ],
+                  },
+              { titre: "Paiement", lignes: ["Carte bancaire, Apple Pay ou Google Pay, par Stripe.", p.isPreorder && offre?.actif ? `Dès ${formatEuros(offre.seuil)} de précommandes : ${libelleOffre(offre)}.` : null] },
+              { titre: "Vendeur", lignes: ["UwUTCG, expédié depuis la France."] },
+            ].map((c) => (
+              <div key={c.titre} className="bg-canvas p-4">
+                <p className="font-bold text-ink">{c.titre}</p>
+                {c.lignes.filter(Boolean).map((l, i) => <p key={i} className="mt-1 text-[13px] leading-snug text-ink-secondary">{l}</p>)}
+              </div>
+            ))}
+          </div>
 
           {complements.length > 0 && (
             <section aria-labelledby="complements" className="space-y-2">
               <h2 id="complements" className="titre-bloc text-lg font-semibold text-ink">Produits complémentaires</h2>
               <ul className="space-y-2">
                 {complements.map(({ produit, exemplaire }) => (
-                  <li key={exemplaire.id} className="flex items-center gap-3 rounded-xl border border-hairline p-3">
+                  <li key={exemplaire.id} className="flex items-center gap-3 border border-hairline p-3">
                     {produit.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
-                      <img src={resized(produit.image, 80)} alt="" className="size-16 shrink-0 rounded-lg bg-surface-raised object-contain" loading="lazy" />
-                    ) : <div className="size-16 shrink-0 rounded-lg bg-surface-raised" aria-hidden="true" />}
+                      <img src={resized(produit.image, 80)} alt="" className="size-16 shrink-0 bg-surface-raised object-contain" loading="lazy" />
+                    ) : <div className="size-16 shrink-0 bg-surface-raised" aria-hidden="true" />}
                     <div className="min-w-0 flex-1">
                       <Link href={`/boutique/${produit.slug}`} className="text-ink hover:underline">{produit.titre}</Link>
                       {exemplaire.price != null && <p className="tabular-nums text-sm text-ink-secondary">{formatEuros(exemplaire.price)}</p>}
@@ -371,7 +395,7 @@ export default async function Fiche({ params, searchParams }: Props) {
           {p.deckSlug && <ListeDeckMonte slug={p.deckSlug} />}
 
           {carte && (
-            <section aria-labelledby="rbf" className="rounded-xl border border-hairline p-4">
+            <section aria-labelledby="rbf" className="border border-hairline p-4">
               <h2 id="rbf" className="titre-bloc text-base font-semibold text-ink">Sur Riftbound France</h2>
               <ul className="mt-2 space-y-1 text-sm">
                 <li><Link href={`/cartes/${carte.riftboundId}`} className="text-arcane underline">La fiche de {carte.name}</Link> : texte, règles, decks qui la jouent</li>

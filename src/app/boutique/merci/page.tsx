@@ -35,7 +35,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
               ? "Ton paiement est en cours de confirmation. Le mail récapitulatif arrive d'ici quelques minutes."
               : `${commande.type === "PREORDER" ? "Ta précommande" : "Ta commande"} ${commande.invoiceNumber ?? ""} est confirmée. Le récapitulatif et la facture partent à ${commande.email}.`}
           </p>
-          <ul className="mt-6 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+          <ul className="mt-6 divide-y divide-hairline border border-hairline bg-surface">
             {commande.items.map((i) => (
               <li key={i.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
                 <span className="text-ink">{i.quantity} × {i.titleSnapshot}</span>
@@ -54,7 +54,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
           {commande.invoiceNumber && (
             <a
               href={`/api/boutique/facture?session_id=${encodeURIComponent(session_id!)}`}
-              className="mt-6 inline-flex h-10 items-center rounded-lg border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised"
+              className="mt-6 inline-flex h-10 items-center border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised"
             >
               Télécharger la facture {commande.invoiceNumber}
             </a>

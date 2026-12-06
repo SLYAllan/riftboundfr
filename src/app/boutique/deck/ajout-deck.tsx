@@ -20,11 +20,11 @@ export function AjoutDeck({ lignes }: { lignes: Ligne[] }) {
   }
 
   return (
-    <div className="mt-4 rounded-xl border border-hairline bg-surface">
+    <div className="mt-4 border border-hairline bg-surface">
       <ul className="divide-y divide-hairline">
         {lignes.map((l) => (
           <li key={l.listingId} className="flex items-center gap-3 p-3">
-            <div className="h-[67px] w-12 shrink-0 overflow-hidden rounded bg-surface-raised">
+            <div className="h-[67px] w-12 shrink-0 overflow-hidden bg-surface-raised">
               {l.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={l.image} alt="" className="h-full w-full object-contain" />
@@ -35,16 +35,16 @@ export function AjoutDeck({ lignes }: { lignes: Ligne[] }) {
               <p className="text-sm text-ink-muted">{l.details}, {formatEuros(l.prix)} l&apos;unité</p>
             </div>
             <div className="flex items-center gap-1">
-              <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink" aria-label={`Une de moins : ${l.nom}`} onClick={() => setQ((x) => ({ ...x, [l.listingId]: Math.max(0, x[l.listingId] - 1) }))}>−</button>
+              <button className="h-11 w-11 bg-surface-raised text-ink" aria-label={`Une de moins : ${l.nom}`} onClick={() => setQ((x) => ({ ...x, [l.listingId]: Math.max(0, x[l.listingId] - 1) }))}>−</button>
               <span className="w-7 text-center tabular-nums text-ink">{q[l.listingId]}</span>
-              <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink disabled:opacity-40" aria-label={`Une de plus : ${l.nom}`} disabled={q[l.listingId] >= l.max} onClick={() => setQ((x) => ({ ...x, [l.listingId]: Math.min(l.max, x[l.listingId] + 1) }))}>+</button>
+              <button className="h-11 w-11 bg-surface-raised text-ink disabled:opacity-40" aria-label={`Une de plus : ${l.nom}`} disabled={q[l.listingId] >= l.max} onClick={() => setQ((x) => ({ ...x, [l.listingId]: Math.min(l.max, x[l.listingId] + 1) }))}>+</button>
             </div>
           </li>
         ))}
       </ul>
       <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline p-4">
         <p className="text-ink"><span className="font-bold tabular-nums">{formatEuros(total)}</span> <span className="text-sm text-ink-muted">pour {nombre} carte{nombre > 1 ? "s" : ""}</span></p>
-        <button onClick={toutAjouter} disabled={nombre === 0} className="h-12 rounded-lg bg-arcane px-5 font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50" data-suivi="boutique_ajout_deck">
+        <button onClick={toutAjouter} disabled={nombre === 0} className="h-12 bg-arcane px-5 font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50" data-suivi="boutique_ajout_deck">
           Tout ajouter au panier
         </button>
       </div>

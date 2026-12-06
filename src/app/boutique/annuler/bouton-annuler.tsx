@@ -23,7 +23,7 @@ export function BoutonAnnuler({ commande, cle }: { commande: string; cle: string
   if (etat === "fait") return <p role="status" className="mt-6 font-semibold text-success">Précommande annulée. Le remboursement est parti.</p>;
   return (
     <div className="mt-6 space-y-2">
-      <button onClick={annuler} disabled={etat === "envoi"} className="h-11 rounded-lg bg-error px-5 font-semibold text-canvas disabled:opacity-50">
+      <button onClick={annuler} disabled={etat === "envoi"} className="h-11 bg-error px-5 font-semibold text-canvas disabled:opacity-50">
         {etat === "envoi" ? "Annulation…" : "Annuler et être remboursé"}
       </button>
       {erreur && <p role="alert" className="text-sm text-error">{erreur}</p>}

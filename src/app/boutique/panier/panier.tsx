@@ -112,9 +112,9 @@ export function Panier() {
   if (lignes === null) return <p className="mt-8 text-ink-muted">Chargement du panier…</p>;
   if (lignes.length === 0) {
     return (
-      <div className="mt-8 rounded-xl border border-dashed border-hairline-field p-8 text-center">
+      <div className="mt-8 border border-dashed border-hairline-field p-8 text-center">
         <p className="text-ink">Ton panier est vide.</p>
-        <Link href="/boutique" className="mt-4 inline-flex h-11 items-center rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">Voir la boutique</Link>
+        <Link href="/boutique" className="mt-4 inline-flex h-11 items-center bg-arcane px-4 text-sm font-semibold text-canvas">Voir la boutique</Link>
       </div>
     );
   }
@@ -129,23 +129,23 @@ export function Panier() {
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
       <div className="space-y-4">
         {serveur?.mixte && (
-          <div role="alert" className="rounded-xl border border-corail p-4 text-sm">
+          <div role="alert" className="border border-corail p-4 text-sm">
             <p className="text-ink">
               Une précommande se paie à part : elle part à sa date de sortie, le reste part tout de suite. Garde une moitié, tu commanderas l&apos;autre ensuite.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
-              <button onClick={() => garder(false)} className="h-11 rounded-lg bg-surface-raised px-4 font-semibold text-ink">Garder les articles en stock</button>
-              <button onClick={() => garder(true)} className="h-11 rounded-lg bg-surface-raised px-4 font-semibold text-ink">Garder les précommandes</button>
+              <button onClick={() => garder(false)} className="h-11 bg-surface-raised px-4 font-semibold text-ink">Garder les articles en stock</button>
+              <button onClick={() => garder(true)} className="h-11 bg-surface-raised px-4 font-semibold text-ink">Garder les précommandes</button>
             </div>
           </div>
         )}
-        <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+        <ul className="divide-y divide-hairline border border-hairline bg-surface">
           {lignes.map((l) => {
             const a = parId.get(l.listingId);
             const plafond = Math.min(a?.disponible ?? 99, a?.maxPerOrder ?? 99);
             return (
               <li key={l.listingId} className="flex gap-4 p-4">
-                <div className="h-24 w-[68px] shrink-0 overflow-hidden rounded bg-surface-raised">
+                <div className="h-24 w-[68px] shrink-0 overflow-hidden bg-surface-raised">
                   {a?.image && (
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={resized(a.image, 68)} alt="" className="h-full w-full object-contain" />
@@ -158,10 +158,10 @@ export function Panier() {
                   {a && !a.enVente && <p className="text-sm text-error">Plus en vente : retire-le pour continuer.</p>}
                   <div className="mt-auto flex items-center justify-between gap-3 pt-2">
                     <div className="flex items-center gap-1">
-                      <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink" aria-label="Retirer un exemplaire" onClick={() => changer(l.listingId, l.quantity - 1)}>−</button>
+                      <button className="h-11 w-11 bg-surface-raised text-ink" aria-label="Retirer un exemplaire" onClick={() => changer(l.listingId, l.quantity - 1)}>−</button>
                       <span className="w-8 text-center tabular-nums text-ink" aria-label="Quantité">{l.quantity}</span>
-                      <button className="h-11 w-11 rounded-lg bg-surface-raised text-ink disabled:opacity-40" aria-label="Ajouter un exemplaire" disabled={l.quantity >= plafond} onClick={() => changer(l.listingId, l.quantity + 1)}>+</button>
-                      <button className="ml-1 flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted hover:text-error" aria-label="Supprimer du panier" onClick={() => changer(l.listingId, 0)}>
+                      <button className="h-11 w-11 bg-surface-raised text-ink disabled:opacity-40" aria-label="Ajouter un exemplaire" disabled={l.quantity >= plafond} onClick={() => changer(l.listingId, l.quantity + 1)}>+</button>
+                      <button className="ml-1 flex h-11 w-11 items-center justify-center text-ink-muted hover:text-error" aria-label="Supprimer du panier" onClick={() => changer(l.listingId, 0)}>
                         <Trash2 className="h-4 w-4" />
                       </button>
                     </div>
@@ -174,7 +174,7 @@ export function Panier() {
         </ul>
       </div>
 
-      <aside className="h-fit space-y-4 rounded-xl border border-hairline bg-surface p-5 lg:sticky lg:top-24">
+      <aside className="h-fit space-y-4 border border-hairline bg-surface p-5 lg:sticky lg:top-24">
         <dl className="space-y-2 text-sm">
           <div className="flex justify-between"><dt className="text-ink-secondary">Sous-total</dt><dd className="tabular-nums text-ink">{serveur?.sousTotal != null ? formatEuros(serveur.sousTotal) : "…"}</dd></div>
           {serveur?.code && (
@@ -201,14 +201,14 @@ export function Panier() {
           </div>
         </dl>
         {serveur?.offrePrecommande && (
-          <div className="rounded-lg border border-hairline p-3 text-sm">
+          <div className="border border-hairline p-3 text-sm">
             <p className="text-ink">
               {serveur.offrePrecommande.atteinte
                 ? <>Offert : <strong>{serveur.offrePrecommande.libelle}</strong></>
                 : <>Plus que <strong className="tabular-nums">{formatEuros(serveur.offrePrecommande.reste)}</strong> de précommandes pour <strong>{serveur.offrePrecommande.libelle}</strong></>}
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.min(100, Math.round(((serveur.sousTotal ?? 0) / serveur.offrePrecommande.seuil) * 100))}%` }} />
+            <div className="mt-2 h-1 overflow-hidden bg-surface-raised">
+              <div className="h-full bg-arcane" style={{ width: `${Math.min(100, Math.round(((serveur.sousTotal ?? 0) / serveur.offrePrecommande.seuil) * 100))}%` }} />
             </div>
             {serveur.code && serveur.reduction?.source === "offre" && <p className="mt-2 text-xs text-ink-muted">L&apos;offre est plus forte que ton code : c&apos;est elle qui s&apos;applique.</p>}
           </div>
@@ -222,15 +222,15 @@ export function Panier() {
         {reste != null && reste > 0 && (
           <div>
             <p className="text-sm text-ink-secondary">Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.round(((paye ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
+            <div className="mt-2 h-1 overflow-hidden bg-surface-raised">
+              <div className="h-full bg-arcane" style={{ width: `${Math.round(((paye ?? 0) / serveur!.seuilLivraisonOfferte!) * 100)}%` }} />
             </div>
           </div>
         )}
         {!serveur?.code && (
           <form onSubmit={appliquerCode} className="flex gap-2">
-            <input aria-label="Code de réduction" placeholder="Code de réduction" autoCapitalize="characters" value={saisieCode} onChange={(e) => setSaisieCode(e.target.value)} className="h-10 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-3 text-sm uppercase text-ink placeholder:normal-case" />
-            <button type="submit" disabled={!saisieCode.trim()} className="h-10 rounded-lg border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised disabled:opacity-50">Appliquer</button>
+            <input aria-label="Code de réduction" placeholder="Code de réduction" autoCapitalize="characters" value={saisieCode} onChange={(e) => setSaisieCode(e.target.value)} className="h-10 min-w-0 flex-1 border border-hairline-field bg-surface px-3 text-sm uppercase text-ink placeholder:normal-case" />
+            <button type="submit" disabled={!saisieCode.trim()} className="h-10 border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised disabled:opacity-50">Appliquer</button>
           </form>
         )}
         {serveur?.codeErreur && (
@@ -243,7 +243,7 @@ export function Panier() {
         <p className="text-xs text-ink-muted">Lettre suivie pour les cartes seules, colis dès qu&apos;il y a du scellé. Tu choisis le mode à l&apos;étape suivante.</p>
         {(erreur || (serveur?.erreur && !serveur.mixte)) && <p role="alert" className="text-sm text-error">{erreur ?? serveur?.erreur}</p>}
         <button
-          className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50"
+          className="flex h-12 w-full items-center justify-center gap-2 bg-corail font-bold text-canvas hover:bg-corail-light disabled:opacity-50"
           // Un code refusé bloque le paiement : sinon l'acheteur paierait plein tarif sans s'en rendre compte.
           disabled={paiement || !serveur || !!serveur.erreur || !!serveur.codeErreur}
           onClick={payer}
@@ -257,7 +257,7 @@ export function Panier() {
           <p>Paiement sécurisé par <a href="https://stripe.com" target="_blank" rel="noopener" className="underline">Stripe</a> : ton numéro de carte ne passe jamais par nous.</p>
           <ul className="flex flex-wrap gap-1.5" aria-label="Moyens de paiement">
             {["Carte bancaire", "Apple Pay", "Google Pay"].map((m) => (
-              <li key={m} className="rounded-md border border-hairline-field px-2 py-1 text-ink-secondary">{m}</li>
+              <li key={m} className="border border-hairline-field px-2 py-1 text-ink-secondary">{m}</li>
             ))}
           </ul>
           <p>En payant, tu acceptes les <Link href="/cgv" className="underline">conditions générales de vente</Link>.</p>

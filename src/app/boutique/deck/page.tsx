@@ -84,7 +84,7 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
             href={`/boutique/deck?${new URLSearchParams({ ...Object.fromEntries(base), etat: e })}`}
             aria-current={e === etatMin ? "true" : undefined}
             title={NOM_ETAT[e]}
-            className={`inline-flex h-11 items-center rounded-lg px-3 md:h-9 ${e === etatMin ? "bg-arcane font-semibold text-canvas" : "bg-surface text-ink-secondary hover:text-ink"}`}
+            className={`inline-flex h-11 items-center px-3 md:h-9 ${e === etatMin ? "bg-arcane font-semibold text-canvas" : "bg-surface text-ink-secondary hover:text-ink"}`}
           >
             {e}
           </Link>
@@ -123,7 +123,7 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
               {manquantes.map((c) => <li key={c.cardId} className="break-inside-avoid py-0.5"><span className="tabular-nums text-ink">{c.quantity}</span> {c.name}</li>)}
             </ul>
             {lienReste && (
-              <a href={lienReste} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-12 items-center rounded-lg bg-corail px-5 font-semibold text-canvas hover:bg-corail-light">
+              <a href={lienReste} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-12 items-center bg-corail px-5 font-semibold text-canvas hover:bg-corail-light">
                 Acheter le reste sur CardNexus
               </a>
             )}

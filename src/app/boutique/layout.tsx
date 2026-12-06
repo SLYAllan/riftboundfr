@@ -1,6 +1,8 @@
 import { TiroirPanier } from "./boutons";
 import { boutiqueOuverte, exigerBoutique } from "@/lib/boutique-acces";
 import { isAdmin } from "@/lib/auth";
+import { reglages } from "@/lib/boutique-serveur";
+import { formatEuros } from "@/lib/boutique";
 
 // Le tiroir vit ici : chaque ajout, sur n'importe quelle page de la boutique, l'ouvre.
 export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
@@ -8,8 +10,21 @@ export default async function LayoutBoutique({ children }: { children: React.Rea
   // Boutique fermée, les pages de suivi de commande restent ouvertes à l'acheteur :
   // le bandeau, qui l'envoie aux réglages, ne s'adresse qu'à l'admin.
   const fermee = !(await boutiqueOuverte()) && (await isAdmin());
+  // Le seuil de livraison offerte en tête de chaque page, comme play-in (veille du
+  // 6 décembre 2026) : c'est la première question d'un acheteur. Sans réglage lisible,
+  // la ligne se tait plutôt que d'afficher un chiffre faux.
+  const seuil = await reglages().then((r) => r.freeShippingThreshold, () => null);
   return (
     <>
+      <div className="border-b border-hairline bg-surface px-4 py-2">
+        <ul className="mx-auto flex max-w-7xl flex-wrap justify-center gap-x-6 gap-y-1 text-[13px] text-ink-secondary">
+          {[seuil ? `Livraison offerte dès ${formatEuros(seuil)}` : null, "Expédié depuis la France", "État vérifié à la main", "Paiement sécurisé par Stripe"]
+            .filter(Boolean)
+            .map((t) => (
+              <li key={t} className="flex items-center gap-2"><span className="size-1.5 bg-arcane" aria-hidden="true" />{t}</li>
+            ))}
+        </ul>
+      </div>
       {fermee && (
         <p role="status" className="border-b border-hairline bg-surface px-4 py-2 text-center text-sm text-ink-secondary">
           <span className="mr-2 inline-block size-2 rounded-full bg-corail align-middle" aria-hidden="true" />

@@ -67,7 +67,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
       <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,24rem)]">
         <div>
           {c.trackingNumber && (
-            <div className="mb-8 rounded-xl border border-hairline bg-surface p-5">
+            <div className="mb-8 border border-hairline bg-surface p-5">
               <p className="text-sm text-ink-secondary">Numéro de suivi{c.shippingMethod ? ` (${c.shippingMethod})` : ""}</p>
               <p className="mt-1 select-all font-mono text-lg font-semibold tracking-wide text-ink">{c.trackingNumber}</p>
             </div>
@@ -94,7 +94,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
             </div>
           )}
 
-          <section aria-labelledby="contact" className="mt-10 rounded-xl border border-hairline p-5">
+          <section aria-labelledby="contact" className="mt-10 border border-hairline p-5">
             <h2 id="contact" className="titre-bloc text-base font-semibold text-ink">Une question ?</h2>
             <p className="mt-2 text-sm leading-relaxed text-ink-secondary">
               Réponds au mail de confirmation
@@ -114,7 +114,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
         <aside className="space-y-6">
           <section aria-labelledby="recap">
             <h2 id="recap" className="titre-bloc text-lg font-semibold text-ink">Récapitulatif</h2>
-            <ul className="mt-3 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+            <ul className="mt-3 divide-y divide-hairline border border-hairline bg-surface">
               {c.items.map((i) => (
                 <li key={i.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
                   <span className="text-ink">{i.quantity} × {i.titleSnapshot}</span>
@@ -133,7 +133,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
             {c.invoiceNumber && (
               <a
                 href={`/api/boutique/facture?commande=${c.id}&cle=${cle}`}
-                className="mt-3 inline-flex h-10 items-center rounded-lg border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised"
+                className="mt-3 inline-flex h-10 items-center border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised"
               >
                 Télécharger la facture {c.invoiceNumber}
               </a>

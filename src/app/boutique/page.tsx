@@ -44,8 +44,8 @@ function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
         {produits.map((p) => {
           const prix = prixMin(p);
           return (
-            <li key={p.cle} className="relative flex w-[300px] shrink-0 snap-start items-center gap-4 rounded-xl border border-hairline bg-surface p-3 hover:border-hairline-strong">
-              <div className="h-20 w-20 shrink-0 overflow-hidden rounded-lg bg-surface-raised">
+            <li key={p.cle} className="relative flex w-[300px] shrink-0 snap-start items-center gap-4 border border-hairline bg-surface p-3 hover:border-hairline-strong">
+              <div className="h-20 w-20 shrink-0 overflow-hidden bg-surface-raised">
                 {p.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={resized(p.image, 80)} alt="" className="h-full w-full object-contain" />
@@ -101,9 +101,9 @@ export default async function Boutique() {
 
       {!vitrine && <p className="mt-8 text-ink-secondary">La boutique ne répond pas pour le moment. Réessaie dans quelques minutes.</p>}
       {vitrine && produits.length === 0 && (
-        <div className="mt-10 rounded-xl border border-dashed border-hairline-field p-8 text-center">
+        <div className="mt-10 border border-dashed border-hairline-field p-8 text-center">
           <p className="text-ink">La boutique ouvre bientôt.</p>
-          <a href={lienBoutique()} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas">
+          <a href={lienBoutique()} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center bg-corail px-4 text-sm font-semibold text-canvas">
             Chercher sur CardNexus
           </a>
         </div>

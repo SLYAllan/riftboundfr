@@ -28,7 +28,7 @@ export function Badge({ children, titre, ton = "neutre" }: { children: React.Rea
   return (
     <span
       title={titre}
-      className={`inline-flex h-6 items-center rounded-md px-1.5 text-xs font-semibold ${ton === "or" ? "bg-corail text-canvas" : "bg-surface-overlay text-ink"}`}
+      className={`inline-flex h-6 items-center px-1.5 text-xs font-semibold ${ton === "or" ? "bg-corail text-canvas" : "bg-surface-overlay text-ink"}`}
     >
       {children}
     </span>
@@ -95,8 +95,11 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
   const scelle = p.type === "SEALED";
 
   return (
-    <li className={`tuile-produit ${holo ? "tuile-holo" : ""} group relative flex flex-col`}>
-      <div className={`tuile-visuel overflow-hidden rounded-xl bg-surface-raised ${scelle ? "aspect-square p-4" : "aspect-[744/1039]"}`}>
+    // Veille du 6 décembre 2026 (docs/DESIGN.MD) : la carte posée dans un cadre avec une
+    // marge (play-in, playze), les mêmes lignes sur toutes les tuiles pour que la rangée
+    // reste alignée, et une action pleine largeur en bas de chaque tuile (playze).
+    <li className={`tuile-produit ${holo ? "tuile-holo" : ""} group relative flex flex-col bg-surface p-3`}>
+      <div className={`tuile-visuel relative overflow-hidden bg-canvas aspect-[744/1039] p-2.5`}>
         {p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -114,34 +117,44 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
           <span className="absolute left-2 top-2 flex gap-1">
             {p.isPreorder && <Badge ton="or">Précommande</Badge>}
             {scelle && langues.length === 1 && (
-              <span className="inline-flex h-8 items-center gap-1.5 rounded-md bg-canvas px-2 text-sm font-bold text-ink">
+              <span className="inline-flex h-8 items-center gap-1.5 bg-canvas px-2 text-sm font-bold text-ink">
                 <Drapeau langue={langues[0]} grand /> {langues[0]}
               </span>
             )}
           </span>
         )}
       </div>
-      <div className="flex flex-1 flex-col gap-1 pt-3">
+      <div className="flex flex-1 flex-col pt-3">
         {/* La règle des titres du site (globals.css) met tout h3 à 18 px : le style en
             ligne passe devant, et un nom de carte doit tenir sur une tuile étroite. */}
-        <h3 className="titre-bloc font-semibold text-ink" style={{ fontSize: "0.9375rem", lineHeight: "1.3" }}>
+        <h3 className="titre-bloc line-clamp-2 min-h-[2.6em] font-semibold text-ink" style={{ fontSize: "0.9375rem", lineHeight: "1.3" }}>
           <Link href={`/boutique/${p.slug}`} className="after:absolute after:inset-0 focus-visible:outline-none">
             {p.titre}
           </Link>
         </h3>
-        <p className="flex items-center gap-1.5 text-xs tabular-nums text-ink-muted">
+        <p className="mt-1 flex h-5 items-center gap-1.5 text-xs tabular-nums text-ink-muted">
           {!scelle && <Gemme rarete={p.rarity} taille={14} />}
           {p.isPreorder && p.releaseDate ? `Sortie le ${p.releaseDate.toLocaleDateString("fr-FR", { timeZone: "UTC" })}` : [p.setCode, p.numero].filter(Boolean).join(" ")}
         </p>
-        <div className="flex flex-wrap items-center gap-1.5 pt-1">
+        <div className="mt-1 flex h-6 items-center gap-1.5 overflow-hidden">
           {!scelle && langues.map((l) => <Drapeau key={l} langue={l} />)}
           {variantes.map((v) => <Badge key={v}>{NOM_VARIANTE[v]}</Badge>)}
         </div>
-        <div className="mt-auto flex flex-col gap-0.5 pt-2">
-          <span className="text-base font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
-            {prix != null ? `${plusieursPrix ? "dès " : ""}${formatEuros(prix)}` : ""}
+        <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-2">
+          <span className="text-lg font-bold tabular-nums text-ink">
+            {prix != null ? <>{plusieursPrix && <span className="text-xs font-normal text-ink-muted">À partir de </span>}{formatEuros(prix)}</> : ""}
           </span>
           <Stock n={stock} precommande={p.isPreorder} />
+        </div>
+        {/* Au-dessus du lien qui couvre la tuile : le bouton reste cliquable. */}
+        <div className="relative z-10 mt-auto pt-3">
+          {p.exemplaires.length === 1 && p.exemplaires[0].action.genre === "panier" ? (
+            <BoutonExemplaire p={p} e={p.exemplaires[0]} />
+          ) : (
+            <Link href={`/boutique/${p.slug}`} className="flex h-11 items-center justify-center border border-arcane px-3 text-sm font-semibold text-arcane hover:bg-arcane/10">
+              {stock > 0 && p.exemplaires.length > 1 ? `Voir les ${p.exemplaires.length} exemplaires` : "Voir la fiche"}
+            </Link>
+          )}
         </div>
       </div>
     </li>
@@ -150,7 +163,7 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
 
 export function Grille({ produits, prioritaires = 0 }: { produits: ProduitVitrine[]; prioritaires?: number }) {
   return (
-    <ul className="grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+    <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
       {produits.map((p, i) => <Tuile key={p.cle} p={p} prioritaire={i < prioritaires} />)}
     </ul>
   );
@@ -180,13 +193,13 @@ export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVi
       );
     case "cardnexus":
       return e.lien ? (
-        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas hover:bg-corail-light">
+        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center bg-corail px-4 text-sm font-semibold text-canvas hover:bg-corail-light">
           Acheter sur CardNexus
         </a>
       ) : null;
     case "cardmarket":
       return e.lien ? (
-        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center rounded-lg border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised">
+        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised">
           Voir sur Cardmarket
         </a>
       ) : null;
@@ -200,10 +213,10 @@ export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVi
 function Liste({ produits }: { produits: ProduitVitrine[] }) {
   const lignes = produits.flatMap((p) => p.exemplaires.map((e) => ({ p, e })));
   return (
-    <ul className="divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+    <ul className="divide-y divide-hairline border border-hairline bg-surface">
       {lignes.map(({ p, e }) => (
         <li key={e.id} className="grid grid-cols-[48px_1fr] items-center gap-x-3 gap-y-2 p-3 md:grid-cols-[48px_1fr_170px_90px_120px_260px]">
-          <div className="row-span-2 h-[67px] w-12 overflow-hidden rounded bg-surface-raised md:row-span-1">
+          <div className="row-span-2 h-[67px] w-12 overflow-hidden bg-surface-raised md:row-span-1">
             {p.image && (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={resized(p.image, 48)} alt={texteAlt(p.titre, e)} loading="lazy" className="h-full w-full object-contain" />
@@ -252,9 +265,9 @@ function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Para
     const visibles = valeurs.filter((v) => comptes.has(v) || choisies.includes(v) || produits.some((pr) => facette === "set" ? pr.setCode === v : pr.exemplaires.some((e) => (facette === "langue" ? e.language : facette === "variante" ? e.variant : e.condition) === v)));
     if (visibles.length === 0) return null;
     return (
-      <fieldset>
-        <legend className="mb-2 text-sm font-semibold text-ink">{titre}</legend>
-        <ul className="space-y-0.5">
+      <fieldset className="border-b border-hairline pb-5">
+        <legend className="mb-2 text-sm font-bold text-ink">{titre}</legend>
+        <ul className="flex flex-wrap gap-1.5">
           {visibles.map((v) => {
             const n = comptes.get(v) ?? 0;
             const actif = choisies.includes(v);
@@ -263,13 +276,10 @@ function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Para
                 <Link
                   href={urlAvec(base, p, { [facette]: basculer(choisies, v) })}
                   aria-current={actif ? "true" : undefined}
-                  className={`flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm md:min-h-9 ${n === 0 && !actif ? "text-ink-disabled" : "text-ink-secondary hover:bg-surface-raised hover:text-ink"}`}
+                  className={`flex min-h-11 items-center gap-1.5 border px-2.5 text-sm md:min-h-8 ${actif ? "border-arcane bg-surface-raised text-ink" : n === 0 ? "border-hairline text-ink-disabled" : "border-hairline-field text-ink-secondary hover:border-arcane hover:text-ink"}`}
                 >
-                  <span className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${actif ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
-                    {actif && <span className="h-1.5 w-1.5 rounded-sm bg-canvas" />}
-                  </span>
-                  <span className="flex flex-1 items-center gap-2">{facette === "langue" && <Drapeau langue={v as Langue} />}{nom(v)}</span>
-                  <span className="tabular-nums text-xs text-ink-muted">{n}</span>
+                  {facette === "langue" && <Drapeau langue={v as Langue} />}{nom(v)}
+                  <span className="tabular-nums text-xs text-ink-muted">({n})</span>
                 </Link>
               </li>
             );
@@ -297,9 +307,9 @@ function PanneauFiltres({ base, p, f, produits, rayon }: { base: string; p: Para
       <Link
         href={urlAvec(base, p, { stock: f.stock ? undefined : "1" })}
         aria-current={f.stock ? "true" : undefined}
-        className="flex min-h-11 items-center gap-3 rounded-lg px-2 text-sm text-ink-secondary hover:bg-surface-raised hover:text-ink md:min-h-9"
+        className="flex min-h-11 items-center gap-3 px-2 text-sm text-ink-secondary hover:bg-surface-raised hover:text-ink md:min-h-9"
       >
-        <span className={`flex h-4 w-4 items-center justify-center rounded border ${f.stock ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
+        <span className={`flex h-4 w-4 items-center justify-center border ${f.stock ? "border-arcane bg-arcane" : "border-hairline-field"}`} aria-hidden="true">
           {f.stock && <span className="h-1.5 w-1.5 rounded-sm bg-canvas" />}
         </span>
         En stock uniquement
@@ -328,7 +338,7 @@ function ChipsActifs({ base, p, f }: { base: string; p: Params; f: Filtres }) {
   return (
     <div className="mb-4 flex flex-wrap items-center gap-2">
       {chips.map((c) => (
-        <Link key={c.href + c.label} href={c.href} className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-surface-raised px-3 text-sm text-ink hover:bg-surface-overlay" aria-label={`Retirer le filtre ${c.label}`}>
+        <Link key={c.href + c.label} href={c.href} className="inline-flex h-9 items-center gap-1.5 bg-surface-raised px-3 text-sm text-ink hover:bg-surface-overlay" aria-label={`Retirer le filtre ${c.label}`}>
           {c.label} <X className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       ))}
@@ -354,10 +364,10 @@ function BarreTri({ base, p, tri, rayon }: { base: string; p: Params; tri: Tri; 
     <form method="get" action={base} className="flex items-center gap-2">
       {Object.entries(p).filter(([k]) => k !== "tri").map(([k, v]) => typeof v === "string" && <input key={k} type="hidden" name={k} value={v} />)}
       <label htmlFor="tri" className="sr-only">Trier</label>
-      <select id="tri" name="tri" defaultValue={tri} className="h-11 min-w-0 max-w-40 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9">
+      <select id="tri" name="tri" defaultValue={tri} className="h-11 min-w-0 max-w-40 border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9">
         {tris.map((t) => <option key={t} value={t}>{NOM_TRI[t]}</option>)}
       </select>
-      <button className="h-11 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">Trier</button>
+      <button className="h-11 bg-surface-raised px-3 text-sm text-ink md:h-9">Trier</button>
     </form>
   );
 }
@@ -374,12 +384,12 @@ export function Recherche({ base, p, suggestions }: { base: string; p: Params; s
         list="suggestions-boutique"
         defaultValue={typeof p.q === "string" ? p.q : ""}
         placeholder="Nom d'une carte ou d'un produit"
-        className="h-11 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-3 text-ink"
+        className="h-11 min-w-0 flex-1 border border-hairline-field bg-surface px-3 text-ink"
       />
       <datalist id="suggestions-boutique">
         {suggestions.slice(0, 300).map((s) => <option key={s} value={s} />)}
       </datalist>
-      <button className="inline-flex h-11 items-center gap-2 rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas">
+      <button className="inline-flex h-11 items-center gap-2 bg-arcane px-4 text-sm font-semibold text-canvas">
         <Search className="h-4 w-4" aria-hidden="true" /> Chercher
       </button>
     </form>
@@ -413,13 +423,13 @@ export function MentionAffiliation() {
 
 export function NavRayons({ actif, comptes }: { actif: Rayon | null; comptes: Record<Rayon, number> }) {
   return (
-    <nav aria-label="Rayons" className="flex gap-1 overflow-x-auto rounded-xl bg-surface p-1">
+    <nav aria-label="Rayons" className="flex gap-1 overflow-x-auto border-b border-hairline">
       {RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0).map((r) => (
         <Link
           key={r.cle}
           href={r.chemin}
           aria-current={r.cle === actif ? "page" : undefined}
-          className={`flex h-11 shrink-0 items-center gap-2 rounded-lg px-4 text-sm font-semibold ${r.cle === actif ? "bg-surface-raised text-ink" : "text-ink-muted hover:text-ink"}`}
+          className={`-mb-px flex h-11 shrink-0 items-center gap-2 border-b-2 px-4 text-sm font-semibold ${r.cle === actif ? "border-arcane text-ink" : "border-transparent text-ink-muted hover:text-ink"}`}
         >
           <span className="sm:hidden">{r.court}</span><span className="hidden sm:inline">{r.label}</span>
           <span className="text-xs font-normal tabular-nums text-ink-muted">{comptes[r.cle]}</span>
@@ -485,9 +495,9 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
               <p className="hidden text-sm tabular-nums text-ink-muted md:block">{produits.length} résultat{produits.length > 1 ? "s" : ""}</p>
               <div className="flex items-center gap-2">
                 {rayon === "cartes" && (
-                  <div className="hidden gap-1 rounded-lg bg-surface p-1 sm:flex" role="group" aria-label="Affichage">
-                    <Link href={urlAvec(base, p, { vue: undefined })} aria-current={vue === "grille" ? "true" : undefined} className={`rounded-md px-2.5 py-1 text-sm ${vue === "grille" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Grille</Link>
-                    <Link href={urlAvec(base, p, { vue: "liste" })} aria-current={vue === "liste" ? "true" : undefined} className={`rounded-md px-2.5 py-1 text-sm ${vue === "liste" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Liste</Link>
+                  <div className="hidden gap-1 bg-surface p-1 sm:flex" role="group" aria-label="Affichage">
+                    <Link href={urlAvec(base, p, { vue: undefined })} aria-current={vue === "grille" ? "true" : undefined} className={`px-2.5 py-1 text-sm ${vue === "grille" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Grille</Link>
+                    <Link href={urlAvec(base, p, { vue: "liste" })} aria-current={vue === "liste" ? "true" : undefined} className={`px-2.5 py-1 text-sm ${vue === "liste" ? "bg-surface-raised text-ink" : "text-ink-muted"}`}>Liste</Link>
                   </div>
                 )}
                 <BarreTri base={base} p={p} tri={tri} rayon={rayon} />
@@ -496,12 +506,12 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
             <ChipsActifs base={base} p={p} f={f} />
 
             {produits.length === 0 ? (
-              <div className="rounded-xl border border-dashed border-hairline-field p-8 text-center">
+              <div className="border border-dashed border-hairline-field p-8 text-center">
                 <p className="text-ink">{duRayon.length === 0 ? "Ce rayon est vide pour l'instant." : "Aucun article ne correspond."}</p>
                 {f.q && duRayon.length > 0 && (
                   <p className="mt-2 text-sm text-ink-secondary">Vérifie l&apos;orthographe, ou cherche un mot plus court.</p>
                 )}
-                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas">
+                <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="mt-4 inline-flex h-11 items-center bg-corail px-4 text-sm font-semibold text-canvas">
                   Chercher sur CardNexus
                 </a>
               </div>

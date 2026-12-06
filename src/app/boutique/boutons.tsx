@@ -52,7 +52,7 @@ export function BoutonPanier({
             aria-label={`Quantité de ${titre}`}
             value={quantite}
             onChange={(e) => setQuantite(Number(e.target.value))}
-            className="h-11 rounded-lg border border-hairline-field bg-surface px-2 text-sm tabular-nums text-ink"
+            className="h-11 border border-hairline-field bg-surface px-2 text-sm tabular-nums text-ink"
           >
             {Array.from({ length: plafond }, (_, i) => i + 1).map((n) => <option key={n} value={n}>{n}</option>)}
           </select>
@@ -61,7 +61,7 @@ export function BoutonPanier({
           type="button"
           onClick={ajouter}
           data-suivi="boutique_ajout_panier"
-          className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas transition-colors hover:bg-arcane-light"
+          className="inline-flex h-11 flex-1 items-center justify-center gap-1.5 bg-corail px-4 text-sm font-bold text-canvas transition-colors hover:bg-corail-light"
         >
           <Plus className="h-4 w-4" aria-hidden="true" />
           {verbe}
@@ -85,7 +85,7 @@ function useNombreAuPanier(): number {
 export function LienPanier() {
   const n = useNombreAuPanier();
   return (
-    <Link href="/boutique/panier" className="inline-flex h-11 items-center gap-2 rounded-lg border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised">
+    <Link href="/boutique/panier" className="inline-flex h-11 items-center gap-2 border border-hairline-field px-3 text-sm font-semibold text-ink hover:bg-surface-raised">
       <ShoppingCart className="h-4 w-4" aria-hidden="true" />
       Panier
       {n > 0 && <span className="rounded-full bg-corail px-2 text-xs font-bold tabular-nums text-canvas">{n}</span>}
@@ -135,13 +135,13 @@ export function TiroirPanier() {
           <p id="tiroir-titre" className="flex items-center gap-2 font-semibold text-ink">
             <Check className="h-5 w-5 text-success" aria-hidden="true" /> Ajouté au panier
           </p>
-          <button onClick={fermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted hover:bg-surface-raised hover:text-ink">
+          <button onClick={fermer} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center text-ink-muted hover:bg-surface-raised hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
         {ajout && (
           <div className="mt-5 flex gap-4">
-            <div className="h-28 w-20 shrink-0 overflow-hidden rounded bg-surface-raised">
+            <div className="h-28 w-20 shrink-0 overflow-hidden bg-surface-raised">
               {ajout.image && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={ajout.image} alt="" className="h-full w-full object-contain" />
@@ -161,16 +161,16 @@ export function TiroirPanier() {
             <p className="text-sm text-ink-secondary">
               {reste > 0 ? <>Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</> : "La livraison est offerte."}
             </p>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
-              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.min(100, Math.round(((panier!.sousTotal ?? 0) / panier!.seuil!) * 100))}%` }} />
+            <div className="mt-2 h-1 overflow-hidden bg-surface-raised">
+              <div className="h-full bg-arcane" style={{ width: `${Math.min(100, Math.round(((panier!.sousTotal ?? 0) / panier!.seuil!) * 100))}%` }} />
             </div>
           </div>
         )}
         <div className="mt-auto grid gap-2 pt-6">
-          <Link href="/boutique/panier" className="flex h-12 items-center justify-center rounded-lg bg-arcane font-semibold text-canvas hover:bg-arcane-light">
+          <Link href="/boutique/panier" className="flex h-12 items-center justify-center bg-arcane font-semibold text-canvas hover:bg-arcane-light">
             Voir le panier
           </Link>
-          <button onClick={fermer} className="h-12 rounded-lg border border-hairline-field font-semibold text-ink hover:bg-surface-raised">
+          <button onClick={fermer} className="h-12 border border-hairline-field font-semibold text-ink hover:bg-surface-raised">
             Continuer mes achats
           </button>
         </div>
@@ -185,7 +185,7 @@ export function BarrePanierMobile() {
   if (n === 0) return null;
   return (
     <div className="fixed inset-x-0 bottom-0 z-30 border-t border-hairline bg-surface p-3 md:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-      <Link href="/boutique/panier" className="flex h-12 items-center justify-center gap-2 rounded-lg bg-arcane font-semibold text-canvas">
+      <Link href="/boutique/panier" className="flex h-12 items-center justify-center gap-2 bg-arcane font-semibold text-canvas">
         <ShoppingCart className="h-5 w-5" aria-hidden="true" />
         Voir le panier ({n})
       </Link>
@@ -201,7 +201,7 @@ export function FiltresMobile({ actifs, resultats, children }: { actifs: number;
       <button
         type="button"
         onClick={() => ref.current?.showModal()}
-        className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-hairline-field bg-surface px-4 text-sm font-semibold text-ink md:hidden"
+        className="inline-flex h-11 shrink-0 items-center gap-2 whitespace-nowrap border border-hairline-field bg-surface px-4 text-sm font-semibold text-ink md:hidden"
       >
         <SlidersHorizontal className="h-4 w-4" aria-hidden="true" />
         Filtres{actifs ? ` (${actifs})` : ""}
@@ -214,17 +214,17 @@ export function FiltresMobile({ actifs, resultats, children }: { actifs: number;
           // Un filtre est un lien : il recharge la liste, la feuille se ferme avec.
           if ((e.target as HTMLElement).closest("a")) ref.current?.close();
         }}
-        className="m-0 mt-auto max-h-[85dvh] w-full max-w-none rounded-t-2xl bg-surface p-0 text-ink backdrop:bg-black/60"
+        className="m-0 mt-auto max-h-[85dvh] w-full max-w-none bg-surface p-0 text-ink backdrop:bg-black/60"
       >
         <div className="flex items-center justify-between border-b border-hairline px-4 py-2">
           <p className="font-semibold">Filtres</p>
-          <button onClick={() => ref.current?.close()} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center rounded-lg text-ink-muted hover:text-ink">
+          <button onClick={() => ref.current?.close()} aria-label="Fermer" className="flex h-11 w-11 items-center justify-center text-ink-muted hover:text-ink">
             <X className="h-5 w-5" />
           </button>
         </div>
         <div className="max-h-[60dvh] overflow-y-auto p-4">{children}</div>
         <div className="border-t border-hairline p-4" style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom))" }}>
-          <button onClick={() => ref.current?.close()} className="h-12 w-full rounded-lg bg-arcane font-semibold text-canvas">
+          <button onClick={() => ref.current?.close()} className="h-12 w-full bg-arcane font-semibold text-canvas">
             Voir {resultats} résultat{resultats > 1 ? "s" : ""}
           </button>
         </div>
@@ -239,7 +239,7 @@ export function ZoomImage({ src, grand, alt, holo }: { src: string; grand: strin
   return (
     <>
       <button type="button" onClick={() => ref.current?.showModal()} aria-label={`Agrandir ${alt}`} className={`tuile-produit mx-auto block w-full max-w-[440px] ${holo ? "tuile-holo" : ""}`}>
-        <span className="tuile-visuel block overflow-hidden rounded-xl bg-surface-raised">
+        <span className="tuile-visuel block overflow-hidden bg-surface-raised">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt={alt} fetchPriority="high" className="aspect-[744/1039] h-auto w-full object-contain" />
         </span>
@@ -263,7 +263,7 @@ export function FiltrePrix({ min, max, plafond }: { min: string; max: string; pl
     const n = Number(v.replace(",", "."));
     return v.trim() && Number.isFinite(n) ? n : defaut;
   };
-  const champ = "h-11 w-full min-w-0 rounded-lg border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9";
+  const champ = "h-11 w-full min-w-0 border border-hairline-field bg-surface px-2 text-sm text-ink md:h-9";
   return (
     <div className="space-y-2">
       <div className="space-y-1">
@@ -282,7 +282,7 @@ export function FiltrePrix({ min, max, plafond }: { min: string; max: string; pl
         <input name="prixMin" inputMode="decimal" value={bas} onChange={(e) => setBas(e.target.value)} placeholder="min" aria-label="Prix minimum" className={champ} />
         <span className="text-ink-muted" aria-hidden="true">à</span>
         <input name="prixMax" inputMode="decimal" value={haut} onChange={(e) => setHaut(e.target.value)} placeholder="max" aria-label="Prix maximum" className={champ} />
-        <button className="h-11 shrink-0 rounded-lg bg-surface-raised px-3 text-sm text-ink md:h-9">OK</button>
+        <button className="h-11 shrink-0 bg-surface-raised px-3 text-sm text-ink md:h-9">OK</button>
       </div>
     </div>
   );
@@ -320,10 +320,10 @@ export function AlerteStock({ listingId }: { listingId: string }) {
           autoComplete="email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          className="h-11 min-w-0 flex-1 rounded-lg border border-hairline-field bg-surface px-3 text-ink"
+          className="h-11 min-w-0 flex-1 border border-hairline-field bg-surface px-3 text-ink"
           placeholder="ton@mail.fr"
         />
-        <button disabled={etat === "envoi"} className="h-11 shrink-0 rounded-lg bg-arcane px-4 text-sm font-semibold text-canvas disabled:opacity-50">
+        <button disabled={etat === "envoi"} className="h-11 shrink-0 bg-arcane px-4 text-sm font-semibold text-canvas disabled:opacity-50">
           Me prévenir du retour
         </button>
       </div>

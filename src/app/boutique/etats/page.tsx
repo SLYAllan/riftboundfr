@@ -29,11 +29,11 @@ export default function Etats() {
         intro="La boutique note l'état de chaque carte sur l'échelle de Cardmarket. Chaque exemplaire est vérifié à la main avant l'envoi."
         fil={[{ name: "Boutique", href: "/boutique" }, { name: "Guide des états", href: "/boutique/etats" }]}
       />
-      <dl className="mt-8 divide-y divide-hairline rounded-xl border border-hairline bg-surface">
+      <dl className="mt-8 divide-y divide-hairline border border-hairline bg-surface">
         {ETATS.map((e) => (
           <div key={e} id={e} className="grid scroll-mt-24 gap-1 p-5 sm:grid-cols-[180px_1fr]">
             <dt className="font-semibold text-ink">
-              <span className="mr-2 inline-flex h-7 items-center rounded-md bg-surface-overlay px-2 text-sm">{e}</span>
+              <span className="mr-2 inline-flex h-7 items-center bg-surface-overlay px-2 text-sm">{e}</span>
               {NOM_ETAT[e]}
             </dt>
             <dd className="text-ink-secondary">{DESCRIPTION[e]}</dd>
