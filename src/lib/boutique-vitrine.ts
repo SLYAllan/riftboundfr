@@ -3,8 +3,8 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { lienArticleBoutique } from "@/lib/cardnexus";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import {
-  actionArticle, grouperProduits, slugProduit, stockDisponible,
-  type Exemplaire, type Produit, type ReglagesVitrine,
+  actionArticle, couvertureDeck, grouperProduits, repartirDeck, slugProduit, stockDisponible, ETAT_DECK_DEFAUT,
+  type CarteDeck, type Exemplaire, type OffreDeck, type Produit, type ReglagesVitrine,
 } from "@/lib/boutique";
 
 /**
@@ -121,3 +121,35 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
   });
   return { reglages: r, produits };
 });
+
+/**
+ * Les exemplaires vendus ici des cartes d'un deck. Ne lit que ces cartes, pas toute
+ * la vitrine : la page d'un deck est parmi les plus vues du site.
+ */
+export async function offresDuDeck(cardIds: string[]): Promise<(OffreDeck & { image: string | null })[] | null> {
+  const r = await safeQuery(() => reglages(), null, "réglages boutique");
+  if (!r) return null;
+  const articles = await safeQuery(
+    () => prisma.shopListing.findMany({
+      where: { cardId: { in: cardIds }, type: "SINGLE", isPreorder: false, status: { in: ["AVAILABLE", "SOLD_OUT"] } },
+      include: { card: { select: { imageUrl: true } } },
+    }),
+    null,
+    "articles du deck",
+  );
+  if (!articles) return null;
+  return articles.flatMap((a) =>
+    a.cardId && a.price != null && actionArticle(versArticle(a), r)?.genre === "panier"
+      ? [{
+          id: a.id, cardId: a.cardId, condition: a.condition, language: a.language, variant: a.variant,
+          price: a.price, dispo: stockDisponible(a), maxPerOrder: a.maxPerOrder, image: a.card?.imageUrl ?? a.images[0] ?? null,
+        }]
+      : [],
+  );
+}
+
+/** Ce que la boutique couvre d'un deck, pour le bouton de sa page. Null si la base ne répond pas. */
+export async function couvertureBoutique(cartes: CarteDeck[]) {
+  const offres = await offresDuDeck(cartes.map((c) => c.cardId));
+  return offres ? couvertureDeck(repartirDeck(cartes, offres, ETAT_DECK_DEFAUT)) : null;
+}

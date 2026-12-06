@@ -4,6 +4,7 @@ import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 import { notFound } from "next/navigation";
 import { prisma, safeQuery } from "@/lib/prisma";
 import { formatEuros, slugProduit } from "@/lib/boutique";
+import { couvertureBoutique } from "@/lib/boutique-vitrine";
 import { slugify, displayLegendName } from "@/lib/utils";
 import { afficherPlacement } from "@/lib/deck-listing-params";
 import { DecklistInteractive } from "@/components/decklist-interactive";
@@ -92,6 +93,9 @@ export default async function DeckDetailPage({ params }: PageProps) {
         null,
         "deck monté du deck",
       )
+    : null;
+  const couverture = boutique
+    ? await couvertureBoutique(deck.cards.map((c) => ({ cardId: c.card.id, riftboundId: c.card.riftboundId, name: c.card.name, quantity: c.quantity })))
     : null;
 
   const [setTagRow] = await prisma.$queryRaw<Array<{ setTag: string }>>`
@@ -335,9 +339,10 @@ export default async function DeckDetailPage({ params }: PageProps) {
                 {t("Recevoir ce deck monté")} <span className="tabular-nums">{formatEuros(deckMonte.price)}</span>
               </Link>
             )}
-            {boutique && (
-              <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
-                {t("Acheter ce deck en boutique")}
+            {couverture?.suffisante && (
+              <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex min-h-11 flex-col items-center justify-center rounded-lg border border-hairline-field py-1.5 text-sm font-semibold leading-tight text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
+                {t("Acheter ce deck en boutique")}{" "}
+                <span className="text-xs font-normal text-ink-secondary tabular-nums">{couverture.chezNous}/{couverture.total} {t("cartes en stock")}</span>
               </Link>
             )}
             <DeckStatsPanel cards={decklistCards} />

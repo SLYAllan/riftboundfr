@@ -243,6 +243,13 @@ la boutique). Lint : 0 erreur.
   transaction que le paiement.
 - **« Acheter ce deck en boutique »** s'ajoute sous le bouton CardNexus des pages de deck
   au lieu de le remplacer : le clic CardNexus est mesuré et rapporte aujourd'hui.
+- **Ce bouton n'apparaît que si la boutique a au moins 80 % des cartes du deck** (6 décembre,
+  ton accord) : en dessous, l'acheteur passerait deux commandes et paierait deux ports pour
+  quelques cartes, et CardNexus seul lui revient moins cher. Le bouton annonce le compte
+  (« 11/12 cartes en stock »), en état EX ou mieux, comme la page « Acheter un deck » par
+  défaut. Seuil : `COUVERTURE_MIN_DECK` (`boutique.ts`). Le calcul ne lit que les articles
+  des cartes du deck (`offresDuDeck`, `boutique-vitrine.ts`), pas toute la vitrine : ce sont
+  les pages les plus vues du site.
 - **`host_permissions` de l'extension** limités à cardmarket.com et riftboundfrance.fr.
 - **La boutique reste fermée au public tant que tu ne l'ouvres pas** (5 décembre, ta
   demande de « mode offline ») : réglage `shopOpen` de `ShopSettings`, coupé par défaut.

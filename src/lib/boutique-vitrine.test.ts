@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -56,6 +56,14 @@ describe("repartirDeck", () => {
     );
     expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["pascher", 1], ["cher", 2]]);
     expect(r.manquantes).toEqual([{ cardId: "c2", riftboundId: "ogn-002-298", name: "B", quantity: 3 }]);
+  });
+  it("ne propose la boutique que si elle couvre assez du deck", () => {
+    const deck = [{ cardId: "c1", riftboundId: "x", name: "A", quantity: 8 }, { cardId: "c2", riftboundId: "y", name: "B", quantity: 2 }];
+    const avec = (dispo: number) => couvertureDeck(repartirDeck(deck, [offre({ dispo })], "NM"));
+    expect(COUVERTURE_MIN_DECK).toBe(0.8);
+    expect(avec(8)).toEqual({ chezNous: 8, total: 10, suffisante: true });
+    expect(avec(7)).toEqual({ chezNous: 7, total: 10, suffisante: false });
+    expect(couvertureDeck(repartirDeck([], [], "NM")).suffisante).toBe(false);
   });
   it("état minimum", () => {
     expect(etatAuMoins("MT", "NM")).toBe(true);

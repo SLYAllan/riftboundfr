@@ -589,6 +589,23 @@ export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: 
   return { enStock, manquantes };
 }
 
+/** L'état minimum que la page « Acheter un deck » retient d'office. */
+export const ETAT_DECK_DEFAUT: Etat = "EX";
+
+/**
+ * Sous cette part de cartes en stock, la page d'un deck ne propose pas la boutique :
+ * l'acheteur passerait deux commandes et paierait deux ports pour quelques cartes,
+ * quand CardNexus seul lui revient moins cher.
+ */
+export const COUVERTURE_MIN_DECK = 0.8;
+
+/** Combien de cartes du deck partent de chez nous, et si ça vaut un bouton sur sa page. */
+export function couvertureDeck({ enStock, manquantes }: ReturnType<typeof repartirDeck>) {
+  const chezNous = enStock.reduce((s, x) => s + x.quantite, 0);
+  const total = chezNous + manquantes.reduce((s, c) => s + c.quantity, 0);
+  return { chezNous, total, suffisante: total > 0 && chezNous >= total * COUVERTURE_MIN_DECK };
+}
+
 // ─── Livraison ─────────────────────────────────────────────────────────────────
 
 /** Une tranche de poids : jusqu'à `jusqua` grammes, emballage compris. */

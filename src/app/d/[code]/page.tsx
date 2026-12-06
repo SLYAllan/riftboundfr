@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
+import { couvertureBoutique } from "@/lib/boutique-vitrine";
 
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -127,7 +128,7 @@ export default async function CommunityDeckPage({ params }: PageProps) {
   // ne porte pas (il expose l'id de base pour la collection).
   const cartesChiffrables = deckCoverageItems(decoded).flatMap((i) => {
     const card = findCard(cardMap, i.cardId);
-    return card ? [{ riftboundId: card.riftboundId, name: card.name, quantity: i.quantity }] : [];
+    return card ? [{ cardId: card.id, riftboundId: card.riftboundId, name: card.name, quantity: i.quantity }] : [];
   });
 
   // Historique : chaque ligne porte le code d'AVANT la mise à jour, sous son
@@ -177,6 +178,7 @@ export default async function CommunityDeckPage({ params }: PageProps) {
   });
 
   const prix = chiffrerDeck(cartesChiffrables);
+  const couverture = boutique ? await couvertureBoutique(cartesChiffrables) : null;
   const lienAchat = lienAchatDeck(cartesChiffrables);
   const estAuteur = !!user && deck.userId === user.id;
 
@@ -326,9 +328,10 @@ export default async function CommunityDeckPage({ params }: PageProps) {
         <aside aria-label={t("Résumé du deck")}>
           <div className="grid gap-4 lg:sticky lg:top-22">
             <EncartAchat total={prix.total} lien={lienAchat} />
-            {boutique && (
-              <Link href={`/boutique/deck?share=${encodeURIComponent(code)}`} className="flex h-11 items-center justify-center rounded-lg border border-hairline-field text-sm font-semibold text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
-                {t("Acheter ce deck en boutique")}
+            {couverture?.suffisante && (
+              <Link href={`/boutique/deck?share=${encodeURIComponent(code)}`} className="flex min-h-11 flex-col items-center justify-center rounded-lg border border-hairline-field py-1.5 text-sm font-semibold leading-tight text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
+                {t("Acheter ce deck en boutique")}{" "}
+                <span className="text-xs font-normal text-ink-secondary tabular-nums">{couverture.chezNous}/{couverture.total} {t("cartes en stock")}</span>
               </Link>
             )}
             <DeckStatsPanel cards={decklistCards} />

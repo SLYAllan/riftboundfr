@@ -1393,6 +1393,7 @@ export const EN: Record<string, string> = {
   "Acheter cette carte": "Buy this card",
   "Disponible en boutique": "Available in our shop",
   "Acheter ce deck en boutique": "Buy this deck in our shop",
+  "cartes en stock": "cards in stock",
   "Voir l'article": "See the item",
   "Boutique": "Shop",
   "CGV": "Terms of sale",

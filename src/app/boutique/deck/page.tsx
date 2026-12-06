@@ -5,8 +5,8 @@ import { findCard } from "@/lib/card-printing";
 import { decodeDeck } from "@/lib/deck-codec";
 import { deckCoverageItems, deckIdentifiers, resolveDeckCards } from "@/lib/deck-cards";
 import { lienAchatDeck, lienBoutique } from "@/lib/cardnexus";
-import { ETATS, NOM_ETAT, NOM_LANGUE, repartirDeck, type CarteDeck, type Etat, type OffreDeck } from "@/lib/boutique";
-import { chargerVitrine } from "@/lib/boutique-vitrine";
+import { ETATS, ETAT_DECK_DEFAUT, NOM_ETAT, NOM_LANGUE, repartirDeck, type CarteDeck, type Etat } from "@/lib/boutique";
+import { offresDuDeck } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { EnteteBoutique, MentionAffiliation } from "../vitrine";
 import { AjoutDeck } from "./ajout-deck";
@@ -50,8 +50,8 @@ async function cartesDu(p: Params): Promise<{ titre: string; retour: string; car
 
 export default async function AcheterDeck({ searchParams }: { searchParams: Promise<Params> }) {
   const p = await searchParams;
-  const etatMin: Etat = (ETATS as readonly string[]).includes(p.etat ?? "") ? (p.etat as Etat) : "EX";
-  const [deck, vitrine] = await Promise.all([cartesDu(p), chargerVitrine()]);
+  const etatMin: Etat = (ETATS as readonly string[]).includes(p.etat ?? "") ? (p.etat as Etat) : ETAT_DECK_DEFAUT;
+  const deck = await cartesDu(p);
 
   if (!deck) {
     return (
@@ -62,16 +62,7 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
     );
   }
 
-  const offres: (OffreDeck & { image: string | null })[] = (vitrine?.produits ?? []).flatMap((pr) =>
-    pr.cardId
-      ? pr.exemplaires
-          .filter((e) => e.action.genre === "panier" && e.price != null && !e.isPreorder)
-          .map((e) => ({
-            id: e.id, cardId: pr.cardId!, condition: e.condition, language: e.language, variant: e.variant,
-            price: e.price!, dispo: e.dispo, maxPerOrder: e.maxPerOrder, image: pr.image,
-          }))
-      : [],
-  );
+  const offres = (await offresDuDeck(deck.cartes.map((c) => c.cardId))) ?? [];
   const { enStock, manquantes } = repartirDeck(deck.cartes, offres, etatMin);
   const lienReste = manquantes.length ? lienAchatDeck(manquantes) ?? lienBoutique() : null;
   const base = new URLSearchParams(p.slug ? { slug: p.slug } : { share: p.share! });
