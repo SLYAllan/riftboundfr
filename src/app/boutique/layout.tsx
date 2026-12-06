@@ -1,11 +1,13 @@
 import { TiroirPanier } from "./boutons";
 import { boutiqueOuverte, exigerBoutique } from "@/lib/boutique-acces";
+import { isAdmin } from "@/lib/auth";
 
 // Le tiroir vit ici : chaque ajout, sur n'importe quelle page de la boutique, l'ouvre.
 export default async function LayoutBoutique({ children }: { children: React.ReactNode }) {
   await exigerBoutique();
-  // Arrivé ici boutique fermée, c'est l'admin (ou une page de suivi de commande).
-  const fermee = !(await boutiqueOuverte());
+  // Boutique fermée, les pages de suivi de commande restent ouvertes à l'acheteur :
+  // le bandeau, qui l'envoie aux réglages, ne s'adresse qu'à l'admin.
+  const fermee = !(await boutiqueOuverte()) && (await isAdmin());
   return (
     <>
       {fermee && (

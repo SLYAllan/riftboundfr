@@ -29,6 +29,40 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 17 | Fidélité en paliers, offre de précommande, produits complémentaires (6 décembre) | **Fait** : paliers « X € commandés = Y € offerts » (onglet Codes et fidélité), offre de précommande avec barre, réduction ou cadeau (onglet Précommandes), produits complémentaires cochés sur chaque fiche article. Rendu final : à la refonte graphique |
 | 15 | Mondial Relay (il faut un choix du point relais au paiement) | **Construit par Boxtal**, coupé tant que `BOXTAL_ACCESS_KEY` et `BOXTAL_SECRET_KEY` manquent ; pas essayé avec une vraie carte |
 
+## En ligne, fermée (6 décembre 2026)
+
+Ta demande : la boutique en production mais invisible au public, pour créer le jeton de
+l'extension et la remplir. Fusionnée dans `main` le 6 décembre ; `shopOpen` vaut `false`
+par défaut, rien à régler pour qu'elle reste fermée.
+
+Vérifié en local sur le build de production, sans cookie puis en admin :
+- les pages de la boutique, `/cgv`, `/livraison`, `/mentions-legales`, `/service-client`
+  et leurs versions `/en` répondent « introuvable » (`noindex`) au public et s'ouvrent pour
+  l'admin, avec le bandeau « Boutique fermée » ;
+- aucun lien vers elles dans la barre, le pied de page ou le plan du site, pas de bouton
+  boutique sur les pages de deck ni de carte, `/api/boutique/panier` répond 404 ;
+- le suivi de commande, l'annulation et la rétractation restent ouverts (un lien reçu par
+  mail doit marcher), sans le bandeau : il ne s'adresse qu'à l'admin.
+
+Sans les tables, le site démarre et la boutique reste fermée : `boutiqueOuverte` retombe
+sur `false`, et `TABLES_ATTENDUES` (`migrate-schema.mjs`) ne les exige pas. L'ordre SQL
+puis Deploy ne met donc pas le site en danger, mais l'admin de la boutique a besoin des
+tables. `prisma/boutique.sql` ne fait qu'ajouter (types, tables, index, clés) : aucune
+table existante ne change, `Card` ne gagne qu'une relation, sans colonne.
+
+Pour avoir le jeton de l'extension :
+1. passer `prisma/boutique.sql` en production, en une seule transaction (tout ou rien).
+   Sur le serveur, fichier copié à côté :
+   `docker exec -i <conteneur-postgres> psql -U riftbound riftbound -v ON_ERROR_STOP=1 --single-transaction < boutique.sql` ;
+2. Deploy dans Coolify ;
+3. `/admin/boutique/reglages`, bloc des jetons : créer le jeton « extension » ;
+4. charger l'extension (`extension/README.md`), relever son identifiant dans
+   `chrome://extensions`, poser `EXTENSION_ORIGIN=chrome-extension://<id>` dans Coolify,
+   redéployer.
+
+Aucune autre variable n'est nécessaire pour ça. Stripe, le mail et les `BOUTIQUE_*`
+attendent l'ouverture ; d'ici là, les pages légales lèvent une erreur pour l'admin seul.
+
 ## Étude des sites (5 décembre 2026)
 
 Pages produit lues dans le navigateur, bandeaux de cookies refusés.
