@@ -1508,4 +1508,5 @@ export const EN: Record<string, string> = {
   "Place": "Place",
   "Set": "Set",
   "Tous les articles": "All articles",
+  "Tous les guides": "All guides",
 };

@@ -33,7 +33,7 @@ const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-
 
 const getHomeData = unstable_cache(
   async () => {
-    const [tierLists, legends, latestArticles, derniersTournoisRaw] = await Promise.all([
+    const [tierLists, legends, latestArticles, cardCount, derniersTournoisRaw] = await Promise.all([
       prisma.tierList.findMany({
         // La tier list gelée au dernier ban reste sur /tier-list ; l'accueil, qui
         // n'a pas la place de dire pourquoi, montrerait deux onglets Radiance.
@@ -48,6 +48,7 @@ const getHomeData = unstable_cache(
         take: 3,
         select: { slug: true, title: true, coverImage: true, category: true, publishedAt: true },
       }),
+      prisma.card.count(),
       // Derniers tournois AJOUTÉS, pas les plus récents par date de jeu : on trie
       // par date de seed (createdAt), pour que la liste signale ce qui vient
       // d'arriver sur le site, même sans article de récap (les City Challenges
@@ -154,10 +155,10 @@ const getHomeData = unstable_cache(
       : null;
 
     return {
-      tierLists, topLegends, legendEntries, latestArticles, derniersTournois, pagesLegendes, une,
+      tierLists, topLegends, legendEntries, latestArticles, derniersTournois, cardCount, pagesLegendes, une,
       // Les chiffres disent tout ce que le site a compté sur le set ; le classement
       // des Légendes, lui, part du dernier ban (`partsDuSet`).
-      chiffres: { joueurs: partsDuSetEntier(SET_EN_COURS).total, tournois: partsDuSetEntier(SET_EN_COURS).tournois },
+      chiffres: { joueurs: partsDuSetEntier(SET_EN_COURS).total, tournois: partsDuSetEntier(SET_EN_COURS).tournois, tierListLe: tierListDuSet?.updatedAt ?? null },
     };
   },
   ["home-data"],
@@ -192,6 +193,7 @@ export default async function HomePage() {
   const legendMap = new Map(donnees?.legendEntries ?? []);
   const une = donnees?.une ?? null;
   const chiffres = donnees?.chiffres ?? null;
+  const cardCount = donnees?.cardCount ?? 0;
 
   const langue = await langueCourante();
   const t = (texte: string) => traduire(texte, langue);
@@ -302,11 +304,28 @@ export default async function HomePage() {
               className="h-full min-w-0 flex-1 bg-transparent text-lg text-ink outline-none placeholder:text-ink-muted"
             />
           </form>
+        </div>
+        {/* Les trois entrées de l'ancien accueil et ses chiffres : la refonte du 5 décembre
+            les avait retirés, et l'accueil ne menait plus du tout vers /cartes. */}
+        <div className="flex flex-col gap-4 border-t border-hairline px-4 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
+          <div className="grid grid-cols-2 gap-2 sm:flex">
+            <BoutonLien href="/decks" className="col-span-2 sm:col-span-1">{t("Trouver un deck")}</BoutonLien>
+            <BoutonLien href="/cartes" variante="contour">{t("Voir les cartes")}</BoutonLien>
+            <BoutonLien href="/guides/debuter" variante="neutre">{t("Débuter")}</BoutonLien>
+          </div>
           {chiffres && chiffres.joueurs > 0 && (
-            <p className="flex shrink-0 gap-6 text-sm text-ink-muted">
-              <span><b className="font-bold text-ink">{chiffres.joueurs.toLocaleString(locale)}</b> {t("joueurs classés")}</span>
-              <span><b className="font-bold text-ink">{chiffres.tournois}</b> {t("tournois comptés")}</span>
-            </p>
+            <dl className="flex flex-wrap gap-x-8 gap-y-2 text-sm text-ink-muted">
+              {[
+                [chiffres.joueurs.toLocaleString(locale), `${t("joueurs classés en")} ${SET_EN_COURS}`],
+                [String(chiffres.tournois), t("tournois comptés")],
+                ...(chiffres.tierListLe ? [[formatDate(chiffres.tierListLe, locale), t("tier list à jour")]] : []),
+              ].map(([valeur, libelle]) => (
+                <div key={libelle} className="flex items-baseline gap-1.5">
+                  <dd className="font-bold text-ink">{valeur}</dd>
+                  <dt>{libelle}</dt>
+                </div>
+              ))}
+            </dl>
           )}
         </div>
       </section>
@@ -432,6 +451,7 @@ export default async function HomePage() {
               </Link>
             ))}
           </div>
+          <Link href="/guides" className={cn(LIEN, "mt-5")}>{t("Tous les guides")}</Link>
         </section>
       </div>
 
@@ -444,9 +464,21 @@ export default async function HomePage() {
               {t("Suivez votre collection Riftbound en classeurs, repérez les cartes qui vous manquent et voyez quels decks méta vous pouvez déjà jouer.")}
             </p>
           </div>
-          <Link href="/collection" className="inline-flex h-[52px] shrink-0 items-center self-start bg-canvas px-6 font-bold text-ink transition-colors hover:bg-surface-raised lg:self-auto">
-            {t("Gérer ma collection")}
-          </Link>
+          <div className="flex shrink-0 flex-wrap items-center gap-x-8 gap-y-4">
+            {cardCount > 0 && (
+              <p className="text-sm text-canvas/80">
+                <b className="block text-[28px] font-extrabold leading-none text-canvas" style={LARGE}>{cardCount.toLocaleString(locale)}</b>
+                {t("cartes à collectionner")}
+              </p>
+            )}
+            <p className="text-sm text-canvas/80">
+              <b className="block text-[17px] font-bold text-canvas">{t("Import CSV")}</b>
+              Piltover Archive
+            </p>
+            <Link href="/collection" className="inline-flex h-[52px] items-center bg-canvas px-6 font-bold text-ink transition-colors hover:bg-surface-raised">
+              {t("Gérer ma collection")}
+            </Link>
+          </div>
         </div>
       </section>
     </div>
