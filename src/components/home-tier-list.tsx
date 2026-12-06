@@ -48,7 +48,7 @@ const LETTRE: Record<string, string> = {
   C: "text-[#8fb2b6]",
   D: "text-[#6b8f94]",
 };
-const LARGE = { fontFamily: "var(--font-archivo), sans-serif", fontVariationSettings: '"wdth" 125' } as const;
+const LARGE = { fontFamily: "var(--font-grift), sans-serif" } as const;
 
 export function HomeTierList({
   tierLists,

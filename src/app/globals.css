@@ -18,6 +18,15 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* Grift partout sur le site (choix d'Allan, 5 décembre 2026). Les 200 et quelques
+   usages de --font-rubik et --font-jakarta suivent sans être réécrits. Seuls les
+   écrans diffusés dans OBS (`/overlay/<jeton>`, voir layout.tsx) gardent leurs
+   polices : ils passent à l'antenne. */
+body[data-police="grift"] {
+  --font-rubik: var(--font-grift);
+  --font-jakarta: var(--font-grift);
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);

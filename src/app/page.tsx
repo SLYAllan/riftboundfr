@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import Link from "@/components/lien";
 import { BoutonLien } from "@/components/bouton";
 import Image from "next/image";
-import { Archivo } from "next/font/google";
 
 const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -27,9 +26,6 @@ import { partsDuSet, partsDuSetEntier } from "@/lib/parts-classement";
 import { afficherPlacement } from "@/lib/deck-listing-params";
 import { DOMAIN_ICONS, DOMAIN_LABELS_FR } from "@/lib/domains";
 import { cartesALaUne } from "@/lib/accueil";
-
-// Archivo et sa largeur variable : le nom de la Légende à la une s'écrit en très large.
-const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo", display: "swap" });
 
 const getHomeData = unstable_cache(
   async () => {
@@ -174,7 +170,7 @@ const guides = [
   { href: "/guides/jouer-en-ligne", title: "Jouer en ligne", description: "TCG Arena et RiftAtlas : comment jouer depuis chez vous." },
 ];
 
-const LARGE = { fontFamily: "var(--font-archivo), sans-serif", fontVariationSettings: '"wdth" 125' } as const;
+const LARGE = { fontFamily: "var(--font-grift), sans-serif" } as const;
 const H2 = "text-[clamp(30px,3.6vw,46px)] font-extrabold leading-none tracking-tight";
 const LIEN = "min-h-11 sm:min-h-6 inline-flex items-center whitespace-nowrap font-semibold text-arcane underline underline-offset-4 hover:text-ink";
 
@@ -201,7 +197,7 @@ export default async function HomePage() {
   const nomCourt = (nom: string) => displayLegendName(nom).split(",")[0];
 
   return (
-    <div className={cn(archivo.variable, "pb-4")}>
+    <div className="pb-4">
       {/* Bichromie des grandes illustrations : les ombres prennent le fond du site,
           les lumières l'aqua. Seules les Légendes et les cartes gardent leurs couleurs. */}
       <svg width="0" height="0" className="absolute" aria-hidden="true">
@@ -237,7 +233,7 @@ export default async function HomePage() {
                 .replace("{date}", une.date ? formatDate(une.date, locale) : "")
                 .replace("{n}", une.joueurs ? une.joueurs.toLocaleString(locale) : "?")}
             </p>
-            <p className="-ml-[0.04em] mt-3 text-[clamp(72px,12vw,176px)] font-[850] leading-[0.82] tracking-[-0.03em] text-arcane motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-700" style={LARGE}>
+            <p className="-ml-[0.04em] mt-3 text-[clamp(72px,12vw,176px)] font-black leading-[0.82] tracking-[-0.03em] text-arcane motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:fade-in motion-safe:duration-700" style={LARGE}>
               {nomCourt(une.legendName)}
             </p>
             <div className="mt-7 flex flex-wrap items-end gap-x-10 gap-y-6">
@@ -363,7 +359,7 @@ export default async function HomePage() {
                           {legend.tier ? `Tier ${legend.tier}, ` : ""}{legend.joueurs.toLocaleString(locale)} {t("joueurs")}
                         </span>
                       </span>
-                      <span className="text-[30px] font-extrabold leading-none tabular-nums sm:text-[34px]" style={{ ...LARGE, fontVariationSettings: '"wdth" 118' }}>
+                      <span className="text-[30px] font-extrabold leading-none tabular-nums sm:text-[34px]" style={LARGE}>
                         {(legend.part * 100).toLocaleString(locale, { maximumFractionDigits: 1 })}
                         <span className="ml-0.5 text-lg text-ink-muted">%</span>
                       </span>
@@ -438,7 +434,7 @@ export default async function HomePage() {
                     )}
                   </div>
                   {a.publishedAt && <time className="mt-3.5 block text-sm text-ink-muted">{formatDate(a.publishedAt, locale)}</time>}
-                  <h3 className="mt-1.5 text-[19px] font-bold leading-snug group-hover:text-arcane" style={{ ...LARGE, fontVariationSettings: '"wdth" 108' }}>{t(a.title)}</h3>
+                  <h3 className="mt-1.5 text-[19px] font-bold leading-snug group-hover:text-arcane" style={LARGE}>{t(a.title)}</h3>
                 </Link>
               ))}
             </div>
