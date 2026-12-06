@@ -50,10 +50,17 @@ puis Deploy ne met donc pas le site en danger, mais l'admin de la boutique a bes
 tables. `prisma/boutique.sql` ne fait qu'ajouter (types, tables, index, clés) : aucune
 table existante ne change, `Card` ne gagne qu'une relation, sans colonne.
 
+**SQL passé en production le 6 décembre**, par le tunnel (`prisma db execute`, le fichier
+entre `BEGIN` et `COMMIT`) : 11 tables et 10 types créés, base vide de toute table de la
+boutique avant. Ensuite, `prisma migrate diff` entre la base et le schéma ne montre plus
+rien de la boutique. Il reste un ancien décalage de la production, sans lien avec elle et
+laissé tel quel : la table `WishlistItem` (absente du schéma), `CollectionItem.binderId`
+qui accepte encore le vide, et le défaut de `updatedAt` sur `Binder`, `CollectionItem` et
+`OverlayState`. Ne pas lancer `prisma db push` sur la production : il supprimerait
+`WishlistItem`.
+
 Pour avoir le jeton de l'extension :
-1. passer `prisma/boutique.sql` en production, en une seule transaction (tout ou rien).
-   Sur le serveur, fichier copié à côté :
-   `docker exec -i <conteneur-postgres> psql -U riftbound riftbound -v ON_ERROR_STOP=1 --single-transaction < boutique.sql` ;
+1. ~~passer `prisma/boutique.sql` en production~~ : fait le 6 décembre ;
 2. Deploy dans Coolify ;
 3. `/admin/boutique/reglages`, bloc des jetons : créer le jeton « extension » ;
 4. charger l'extension (`extension/README.md`), relever son identifiant dans
