@@ -23,6 +23,7 @@ export interface ExemplaireVitrine extends Exemplaire {
   images: string[];
   realPhotos: string[];
   description: string | null;
+  complementIds: string[];
 }
 
 export interface ProduitVitrine extends Produit<ExemplaireVitrine> {
@@ -89,7 +90,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
         dispo: stockDisponible(a), action, isPreorder: a.isPreorder, createdAt: a.createdAt.getTime(),
         lien: action.genre === "cardnexus" ? lienArticleBoutique(a) : action.genre === "cardmarket" ? action.url : null,
         releaseDate: a.releaseDate, preorderLimit: a.preorderLimit, maxPerOrder: a.maxPerOrder,
-        images: a.images, realPhotos: a.realPhotos, description: a.description,
+        images: a.images, realPhotos: a.realPhotos, description: a.description, complementIds: a.complementIds,
       } satisfies ExemplaireVitrine,
     });
   }

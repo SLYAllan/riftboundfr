@@ -919,9 +919,76 @@ export function reductionCode(c: CodeReduction, sousTotal: number): { reduction:
   return { erreur: "Ce code n'est pas valable." };
 }
 
-/** Le montant du code de fidélité d'une commande : un pourcentage de ses articles, arrondi au centime inférieur. */
-export function montantFidelite(sousTotal: number, pourcentage: number): number {
-  return pourcentage > 0 ? Math.floor((sousTotal * pourcentage) / 100) : 0;
+/** Un palier de fidélité : dès `seuil` centimes d'articles commandés, `offert` centimes sur la prochaine commande. */
+export interface PalierFidelite {
+  seuil: number;
+  offert: number;
+}
+
+/** Les paliers enregistrés, rangés par seuil ; null si l'un est faux (seuils en double, cadeau plus gros que l'achat). */
+export function lirePaliers(json: unknown): PalierFidelite[] | null {
+  if (!Array.isArray(json)) return json == null ? [] : null;
+  const paliers: PalierFidelite[] = [];
+  for (const x of json) {
+    const o = x as Partial<PalierFidelite>;
+    if (!Number.isInteger(o?.seuil) || !Number.isInteger(o?.offert) || (o.offert as number) < 1 || (o.offert as number) >= (o.seuil as number)) return null;
+    paliers.push({ seuil: o.seuil as number, offert: o.offert as number });
+  }
+  paliers.sort((a, b) => a.seuil - b.seuil);
+  return paliers.every((p, i) => i === 0 || p.seuil > paliers[i - 1].seuil) ? paliers : null;
+}
+
+/** Ce que rapporte une commande (le plus haut palier atteint), et le palier suivant à viser. */
+export function recompenseFidelite(sousTotal: number, paliers: PalierFidelite[]): { offert: number; prochain: PalierFidelite | null } {
+  const atteint = paliers.filter((p) => sousTotal >= p.seuil).at(-1);
+  return { offert: atteint?.offert ?? 0, prochain: paliers.find((p) => p.seuil > sousTotal) ?? null };
+}
+
+/**
+ * Stripe n'applique qu'une réduction par paiement : entre le code saisi et l'offre de
+ * précommande, la plus forte est gardée, l'autre est dite à l'acheteur.
+ */
+export function reductionRetenue(code: number, offre: number): "code" | "offre" | null {
+  if (code <= 0 && offre <= 0) return null;
+  return offre > code ? "offre" : "code";
+}
+
+// ─── Offre de précommande ──────────────────────────────────────────────────────
+
+/** Dès `seuil` centimes de précommandes dans le panier : une réduction (montant ou pourcentage) ou un cadeau. */
+export interface OffrePrecommande {
+  actif: boolean;
+  seuil: number;
+  genre: "montant" | "pourcentage" | "cadeau";
+  /** Centimes pour un montant, pourcentage entier pour un pourcentage, ignoré pour un cadeau. */
+  valeur: number;
+  /** Ce qui est offert, dit à l'acheteur : « un booster Origins », « des sleeves officielles ». */
+  cadeau: string;
+}
+
+export function lireOffrePrecommande(json: unknown): OffrePrecommande | null {
+  if (!json || typeof json !== "object") return null;
+  const o = json as Partial<OffrePrecommande>;
+  const genre = o.genre === "montant" || o.genre === "pourcentage" || o.genre === "cadeau" ? o.genre : null;
+  if (!genre || !Number.isInteger(o.seuil) || (o.seuil as number) < 1) return null;
+  const valeur = Number.isInteger(o.valeur) ? (o.valeur as number) : 0;
+  const cadeau = ligne(o.cadeau, 120);
+  if (genre === "montant" && (valeur < 1 || valeur >= (o.seuil as number))) return null;
+  if (genre === "pourcentage" && (valeur < 1 || valeur > 50)) return null;
+  if (genre === "cadeau" && !cadeau) return null;
+  return { actif: o.actif === true, seuil: o.seuil as number, genre, valeur, cadeau };
+}
+
+/** « 5 € de réduction », « 10 % de réduction » ou le cadeau : la phrase de la barre et du récapitulatif. */
+export function libelleOffre(o: OffrePrecommande): string {
+  return o.genre === "montant" ? `${formatEuros(o.valeur)} de réduction` : o.genre === "pourcentage" ? `${o.valeur} % de réduction` : o.cadeau;
+}
+
+/** Où en est un panier de précommandes : ce qu'il reste à ajouter, et ce que l'offre donne une fois atteinte. */
+export function etatOffrePrecommande(o: OffrePrecommande, sousTotal: number): { atteinte: boolean; reste: number; reduction: number; cadeau: string | null } {
+  const atteinte = sousTotal >= o.seuil;
+  const reduction = !atteinte ? 0 : o.genre === "montant" ? Math.min(o.valeur, sousTotal) : o.genre === "pourcentage" ? Math.round((sousTotal * o.valeur) / 100) : 0;
+  return { atteinte, reste: Math.max(0, o.seuil - sousTotal), reduction, cadeau: atteinte && o.genre === "cadeau" ? o.cadeau : null };
 }
 
 // ─── Service client ────────────────────────────────────────────────────────────
@@ -1312,6 +1379,8 @@ export interface ArticleSaisi {
   weightGrams: number | null;
   /** Deck monté : le slug du deck du site dont la liste est vendue. */
   deckSlug: string | null;
+  /** Articles conseillés sur la fiche, dans l'ordre choisi. */
+  complementIds: string[];
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -1352,6 +1421,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       autoPrice: d.autoPrice !== false,
       weightGrams: entierOuNull(d.weightGrams),
       deckSlug: texteOuNull(d.deckSlug),
+      complementIds: Array.isArray(d.complementIds) ? [...new Set(d.complementIds.filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(x)))] : [],
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };
     if (a.price != null && (!Number.isInteger(a.price) || a.price < 0)) return { ok: false, erreur: "Prix invalide." };
@@ -1372,6 +1442,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
     // Sans poids, le port d'un panier qui le contient ne se calcule pas : mieux vaut le savoir à la mise en vente qu'au paiement.
     if (a.type === "SEALED" && a.status === "AVAILABLE" && a.weightGrams == null) return { ok: false, erreur: "Un scellé en vente doit avoir son poids : il fixe le prix du port." };
     if (a.deckSlug && (a.type !== "SEALED" || a.isPreorder)) return { ok: false, erreur: "Un deck monté se vend comme un scellé, hors précommande." };
+    if (a.complementIds.length > 6) return { ok: false, erreur: "Six produits complémentaires au plus." };
     if (a.deckSlug && !/^[a-z0-9-]+$/.test(a.deckSlug)) return { ok: false, erreur: "Slug de deck invalide : la fin de l'adresse /decks/…" };
     if (a.isPreorder && a.channel !== "DIRECT") return { ok: false, erreur: "Une précommande se vend toujours en direct." };
     if (a.status === "AVAILABLE" && a.price == null) return { ok: false, erreur: "Un article en vente doit avoir un prix." };

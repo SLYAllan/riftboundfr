@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import type Stripe from "stripe";
 import { prisma } from "@/lib/prisma";
-import { formatEuros, montantFidelite, type CodeReduction } from "@/lib/boutique";
+import { formatEuros, lirePaliers, recompenseFidelite, type CodeReduction } from "@/lib/boutique";
 import { envoyerSansBloquer } from "@/lib/mail";
 import { reglages, stripe } from "@/lib/boutique-serveur";
 
@@ -67,15 +67,16 @@ export async function couperCode(id: string): Promise<void> {
 }
 
 /**
- * À l'expédition : un code personnel d'un pourcentage des articles, valable une fois,
- * pour une commande suivante. Un seul par commande : la commande est réservée avant de
+ * À l'expédition : un code personnel du palier atteint par la commande (articles, code
+ * déduit), valable une fois, pour une commande suivante. Un seul par commande : la commande est réservée avant de
  * créer quoi que ce soit chez Stripe, et rendue si Stripe échoue.
  */
 export async function envoyerCodeFidelite(orderId: string): Promise<void> {
   const r = await reglages();
   const c = await prisma.order.findUnique({ where: { id: orderId } });
-  if (!c?.email || r.loyaltyPercent <= 0) return;
-  const montant = montantFidelite(c.subtotal - c.discountAmount, r.loyaltyPercent);
+  const paliers = lirePaliers(r.loyaltyTiers);
+  if (!c?.email || !paliers?.length) return;
+  const montant = recompenseFidelite(c.subtotal - c.discountAmount, paliers).offert;
   if (montant < 1) return;
   const code = `MERCI-${crypto.randomBytes(4).toString("hex").toUpperCase()}`;
   const reserve = await prisma.order.updateMany({ where: { id: orderId, loyaltyCode: null }, data: { loyaltyCode: code } });

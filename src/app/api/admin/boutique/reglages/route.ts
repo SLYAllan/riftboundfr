@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { lireTarifs } from "@/lib/boutique";
+import { lireOffrePrecommande, lirePaliers, lireTarifs } from "@/lib/boutique";
+import { Prisma } from "@prisma/client";
 
 export async function PATCH(req: NextRequest) {
   if (!(await isAdmin())) return NextResponse.json({ error: "Non autorisé" }, { status: 401 });
@@ -28,10 +29,16 @@ export async function PATCH(req: NextRequest) {
       data[cle] = v;
     }
   }
-  // Fidélité : pourcentage de 0 (coupé) à 50, durée de 1 à 365 jours, minimum en centimes ou vide.
-  if ("loyaltyPercent" in d) {
-    if (!Number.isInteger(d.loyaltyPercent) || d.loyaltyPercent < 0 || d.loyaltyPercent > 50) return NextResponse.json({ error: "Pourcentage de fidélité : de 0 à 50." }, { status: 400 });
-    data.loyaltyPercent = d.loyaltyPercent;
+  // Fidélité : paliers { seuil, offert } en centimes (vide = coupé), durée de 1 à 365 jours, minimum ou vide.
+  if ("loyaltyTiers" in d) {
+    const paliers = lirePaliers(d.loyaltyTiers);
+    if (!paliers) return NextResponse.json({ error: "Paliers de fidélité : des seuils différents, et un montant offert plus petit que son seuil." }, { status: 400 });
+    data.loyaltyTiers = paliers;
+  }
+  if ("preorderOffer" in d) {
+    const offre = d.preorderOffer == null ? null : lireOffrePrecommande(d.preorderOffer);
+    if (d.preorderOffer != null && !offre) return NextResponse.json({ error: "Offre de précommande : un seuil, et une réduction plus petite que lui (ou un pourcentage de 1 à 50, ou le texte du cadeau)." }, { status: 400 });
+    data.preorderOffer = offre ?? Prisma.DbNull;
   }
   if ("loyaltyDays" in d) {
     if (!Number.isInteger(d.loyaltyDays) || d.loyaltyDays < 1 || d.loyaltyDays > 365) return NextResponse.json({ error: "Durée du code de fidélité : de 1 à 365 jours." }, { status: 400 });

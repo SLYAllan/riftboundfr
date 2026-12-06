@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import {
-  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, lireCodePromo, lireLignes, reductionCode, lireTarifs, poidsPanier, stockDisponible, tarifsPourPanier, verifierPanier,
+  NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, actionArticle, etatOffrePrecommande, libelleOffre, lireCodePromo, lireLignes, lireOffrePrecommande,
+  lirePaliers, recompenseFidelite, reductionCode, reductionRetenue, lireTarifs, poidsPanier, stockDisponible, tarifsPourPanier, verifierPanier,
 } from "@/lib/boutique";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
@@ -32,10 +33,15 @@ export async function POST(req: NextRequest) {
     else if ("erreur" in r) codeErreur = r.erreur;
     else code = { code: trouve.code, reduction: r.reduction };
   }
+  const offre = lireOffrePrecommande(r.preorderOffer);
+  const etat = offre?.actif && verdict?.ok && verdict.type === "PREORDER" ? etatOffrePrecommande(offre, verdict.sousTotal) : null;
+  const retenue = reductionRetenue(code?.reduction ?? 0, etat?.reduction ?? 0);
+  const reduction = retenue === "code" ? code!.reduction : retenue === "offre" ? etat!.reduction : 0;
+  const paliers = lirePaliers(r.loyaltyTiers) ?? [];
   // Les mêmes tarifs que ceux que Stripe proposera : le moins cher sert d'estimation.
   const tarifs = verdict?.ok
     ? tarifsPourPanier(
-        lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal - (code?.reduction ?? 0), r.freeShippingThreshold,
+        lireTarifs(r.shippingRates).tarifs, verdict.lignes.map((l) => l.article.type), verdict.sousTotal - reduction, r.freeShippingThreshold,
         poidsPanier(verdict.lignes, r.singleWeightGrams).grammes,
         // Avant le choix du point, les modes relais comptent dans l'estimation, si Boxtal est branché.
         boxtalActif() ? "tous" : null,
@@ -63,6 +69,10 @@ export async function POST(req: NextRequest) {
     sousTotal,
     code,
     codeErreur,
+    // La réduction appliquée au paiement : le code, ou l'offre de précommande si elle est plus forte.
+    reduction: retenue ? { source: retenue, montant: reduction } : null,
+    offrePrecommande: offre && etat ? { seuil: offre.seuil, libelle: libelleOffre(offre), ...etat } : null,
+    fidelite: paliers.length && sousTotal != null ? recompenseFidelite(sousTotal - reduction, paliers) : null,
     livraisonDes: tarifs.length ? Math.min(...tarifs.map((t) => t.amount)) : null,
     // Les réseaux où choisir un point pour ce panier : la carte du panier n'affiche qu'eux.
     reseauxRelais: [...new Set(tarifs.flatMap((t) => (t.reseauRelais ? [t.reseauRelais] : [])))],

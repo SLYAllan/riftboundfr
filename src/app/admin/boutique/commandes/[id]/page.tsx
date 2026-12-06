@@ -35,6 +35,7 @@ export default async function Commande({ params }: { params: Promise<{ id: strin
           {c.shippedAt && <p className="text-ink-secondary">Expédiée le {c.shippedAt.toLocaleString("fr-FR")}{c.trackingNumber ? `, suivi ${c.trackingNumber}` : ""}</p>}
           {c.discountAmount > 0 && <p className="text-ink-secondary">Réduction{c.discountCode ? ` (${c.discountCode})` : ""} : -{formatEuros(c.discountAmount)}</p>}
           {c.loyaltyCode && <p className="text-ink-muted">Code de fidélité envoyé : {c.loyaltyCode}</p>}
+          {c.gift && <p className="font-semibold text-ink">À glisser dans le colis : {c.gift}</p>}
           {c.refundedAmount > 0 && <p className="text-ink-secondary">Remboursé : {formatEuros(c.refundedAmount)}</p>}
           {c.stripePaymentIntentId && <p className="text-ink-muted">Stripe : {c.stripePaymentIntentId}</p>}
         </div>

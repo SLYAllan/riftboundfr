@@ -35,6 +35,7 @@ interface Initial {
   maxPerOrder: number | null;
   weightGrams: number | null;
   deckSlug: string | null;
+  complementIds: string[];
   description: string | null;
   autoPrice: boolean;
   carte: Carte | null;
@@ -42,7 +43,7 @@ interface Initial {
 
 const NOM_STATUT: Record<string, string> = { DRAFT: "Brouillon", AVAILABLE: "En vente", SOLD_OUT: "Épuisé", ARCHIVED: "Archivé" };
 
-export function FormulaireArticle({ initial }: { initial: Initial | null }) {
+export function FormulaireArticle({ initial, candidats }: { initial: Initial | null; candidats: { id: string; title: string; price: number | null; status: string }[] }) {
   const router = useRouter();
   const [f, setF] = useState(() => ({
     type: initial?.type ?? "SINGLE",
@@ -69,6 +70,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
     maxPerOrder: initial?.maxPerOrder?.toString() ?? "",
     weightGrams: initial?.weightGrams?.toString() ?? "",
     deckSlug: initial?.deckSlug ?? "",
+    complementIds: initial?.complementIds ?? [],
     description: initial?.description ?? "",
     autoPrice: initial?.autoPrice ?? true,
   }));
@@ -126,6 +128,7 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
       realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description, autoPrice: f.autoPrice,
       weightGrams: f.weightGrams,
       deckSlug: f.type === "SEALED" ? f.deckSlug : null,
+      complementIds: f.complementIds,
     };
     setOccupe(true);
     const r = initial
@@ -305,6 +308,11 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
         "Deck monté : fin de l'adresse du deck sur le site (/decks/…), sinon vide. La fiche montrera sa liste.",
         <input className={CHAMP} value={f.deckSlug} onChange={maj("deckSlug")} placeholder="viktor-herald-of-the-arcane-top-8-rq-singapour" />,
       )}
+      <ProduitsComplementaires
+        candidats={candidats}
+        choisis={f.complementIds}
+        onChange={(complementIds) => setF((x) => ({ ...x, complementIds }))}
+      />
       {champ("Description publique (contenu d'un scellé, taux de tirage…)", <textarea className={`${CHAMP} h-24 py-1`} value={f.description} onChange={maj("description")} />)}
       {champ("Notes (privées)", <textarea className={`${CHAMP} h-20 py-1`} value={f.notes} onChange={maj("notes")} />)}
 
@@ -313,5 +321,34 @@ export function FormulaireArticle({ initial }: { initial: Initial | null }) {
         {initial && <button className={BOUTON} onClick={supprimer}>Supprimer</button>}
       </div>
     </div>
+  );
+}
+
+/** Six articles au plus, conseillés sur la fiche dans l'ordre où ils sont cochés. Vide : le bloc ne paraît pas. */
+function ProduitsComplementaires({ candidats, choisis, onChange }: {
+  candidats: { id: string; title: string; price: number | null; status: string }[];
+  choisis: string[];
+  onChange: (ids: string[]) => void;
+}) {
+  const [filtre, setFiltre] = useState("");
+  const visibles = candidats.filter((c) => choisis.includes(c.id) || c.title.toLowerCase().includes(filtre.trim().toLowerCase())).slice(0, 40);
+  const basculer = (id: string) => onChange(choisis.includes(id) ? choisis.filter((x) => x !== id) : choisis.length >= 6 ? choisis : [...choisis, id]);
+  return (
+    <fieldset className="space-y-2 rounded-xl border border-hairline p-3">
+      <legend className="px-1 text-sm font-semibold text-ink">Produits complémentaires ({choisis.length}/6)</legend>
+      <p className="text-xs text-ink-muted">Conseillés sur la fiche, avec un bouton « Ajouter ». Aucun coché : le bloc ne paraît pas.</p>
+      <input className={CHAMP} placeholder="Chercher un scellé ou un accessoire" value={filtre} onChange={(e) => setFiltre(e.target.value)} />
+      <ul className="max-h-56 space-y-1 overflow-y-auto text-sm">
+        {visibles.map((c) => (
+          <li key={c.id}>
+            <label className="flex items-center gap-2">
+              <input type="checkbox" checked={choisis.includes(c.id)} onChange={() => basculer(c.id)} disabled={!choisis.includes(c.id) && choisis.length >= 6} />
+              <span className="text-ink">{c.title}</span>
+              <span className="text-ink-muted">{c.price != null ? `${(c.price / 100).toFixed(2).replace(".", ",")} €` : "sans prix"}{c.status !== "AVAILABLE" ? " · pas en vente" : ""}</span>
+            </label>
+          </li>
+        ))}
+      </ul>
+    </fieldset>
   );
 }

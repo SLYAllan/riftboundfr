@@ -3,7 +3,7 @@ import Stripe from "stripe";
 import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
-  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, reductionCode, type PointRelais, type CodeReduction, numeroFacture, formatEuros, slugProduit,
+  verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, reductionCode, lireOffrePrecommande, etatOffrePrecommande, reductionRetenue, type PointRelais, type CodeReduction, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
@@ -55,6 +55,19 @@ export async function erreurDeckMonte(slug: string | null): Promise<string | nul
   return deck.published ? null : "Ce deck n'est pas publié sur le site.";
 }
 
+/**
+ * Le coupon de l'offre de précommande, un par montant : son identifiant le désigne, il est
+ * créé la première fois et repris ensuite, au lieu d'un nouveau coupon à chaque paiement.
+ */
+async function couponOffre(montant: number): Promise<string> {
+  const id = `offre-precommande-${montant}`;
+  try {
+    return (await stripe().coupons.retrieve(id)).id;
+  } catch {
+    return (await stripe().coupons.create({ id, amount_off: montant, currency: "eur", duration: "once", name: `Offre précommande (${formatEuros(montant)})` })).id;
+  }
+}
+
 export function versArticle(l: ShopListing): ArticlePanier {
   return {
     id: l.id, title: l.title, type: l.type, channel: l.channel, status: l.status, price: l.price,
@@ -75,8 +88,11 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
 
   const reduction = code ? reductionCode(code, verdict.sousTotal) : null;
   if (reduction && "erreur" in reduction) throw new ErreurBoutique(reduction.erreur);
-  // La livraison offerte se juge sur ce que l'acheteur paie pour ses articles, code déduit.
-  const sousTotalPaye = verdict.sousTotal - (reduction?.reduction ?? 0);
+  const offre = lireOffrePrecommande(r.preorderOffer);
+  const etatOffre = offre?.actif && verdict.type === "PREORDER" ? etatOffrePrecommande(offre, verdict.sousTotal) : null;
+  const retenue = reductionRetenue(reduction?.reduction ?? 0, etatOffre?.reduction ?? 0);
+  // La livraison offerte se juge sur ce que l'acheteur paie pour ses articles, réduction déduite.
+  const sousTotalPaye = verdict.sousTotal - (retenue === "code" ? reduction!.reduction : retenue === "offre" ? etatOffre!.reduction : 0);
 
   const { tarifs, rejets } = lireTarifs(r.shippingRates);
   if (rejets) console.error(`[boutique] ${rejets} tarif(s) de livraison mal formé(s) écarté(s).`);
@@ -115,6 +131,7 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
         subtotal: verdict.sousTotal,
         total: verdict.sousTotal,
         ...(tarifRelais && point ? { relayPoint: point as unknown as Prisma.InputJsonValue } : {}),
+        ...(etatOffre?.cadeau ? { gift: etatOffre.cadeau } : {}),
         items: {
           create: verdict.lignes.map(({ article, quantity }) => ({
             listingId: article.id, titleSnapshot: article.title, unitPrice: article.price!, quantity,
@@ -130,7 +147,7 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
     session = await stripe().checkout.sessions.create({
       mode: "payment",
       locale: "fr",
-      line_items: verdict.lignes.map(({ article, quantity }) => {
+      line_items: [...verdict.lignes.map(({ article, quantity }) => {
         const sortie = sorties.get(article.id);
         return {
           quantity,
@@ -145,8 +162,15 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
           },
         };
       }),
-      metadata: { orderId: commande.id, ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}), ...(code ? { code: code.code } : {}) },
-      ...(code ? { discounts: [{ promotion_code: code.id }] } : {}),
+      // Le cadeau de l'offre de précommande : une ligne à 0 €, pour qu'il figure sur le reçu Stripe.
+      ...(etatOffre?.cadeau ? [{ quantity: 1, price_data: { currency: "eur", unit_amount: 0, product_data: { name: `Offert : ${etatOffre.cadeau}` } } }] : [])],
+      metadata: {
+        orderId: commande.id,
+        ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}),
+        ...(retenue === "code" && code ? { code: code.code } : retenue === "offre" ? { code: "OFFRE-PRECOMMANDE" } : {}),
+      },
+      ...(retenue === "code" && code ? { discounts: [{ promotion_code: code.id }] } : {}),
+      ...(retenue === "offre" ? { discounts: [{ coupon: await couponOffre(etatOffre!.reduction) }] } : {}),
       payment_intent_data: { metadata: { orderId: commande.id } },
       shipping_address_collection: {
         allowed_countries: r.allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
@@ -341,12 +365,13 @@ export async function commandeAvecItems(id: string) {
 
 function recapitulatif(c: {
   items: { titleSnapshot: string; quantity: number; unitPrice: number }[]; shippingCost: number; total: number;
-  relayPoint?: Prisma.JsonValue; discountAmount?: number; discountCode?: string | null;
+  relayPoint?: Prisma.JsonValue; discountAmount?: number; discountCode?: string | null; gift?: string | null;
 }) {
   const point = lirePointRelais(c.relayPoint);
   return [
     ...c.items.map((i) => `- ${i.quantity} x ${i.titleSnapshot} : ${formatEuros(i.unitPrice * i.quantity)}`),
     ...(c.discountAmount ? [`Réduction${c.discountCode ? ` (${c.discountCode})` : ""} : -${formatEuros(c.discountAmount)}`] : []),
+    ...(c.gift ? [`Offert : ${c.gift}`] : []),
     `Livraison : ${formatEuros(c.shippingCost)}`,
     ...(point ? [`Point relais : ${lignePointRelais(point)}`] : []),
     `Total : ${formatEuros(c.total)}`,

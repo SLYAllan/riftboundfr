@@ -7,7 +7,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
 import {
-  BLANC_IMPRESSION_COURT, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, stockProduit,
+  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, stockProduit,
   type Finition,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
@@ -232,6 +232,13 @@ export default async function Fiche({ params, searchParams }: Props) {
   const description = p.exemplaires.find((e) => e.description)?.description ?? null;
   const prix = prixMin(p);
   const limite = p.exemplaires.find((e) => e.maxPerOrder != null)?.maxPerOrder ?? null;
+  const offre = lireOffrePrecommande(r.preorderOffer);
+  // Les produits conseillés par Allan sur cette fiche, dans son ordre, s'ils sont en vente.
+  const complements = [...new Set(p.exemplaires.flatMap((e) => e.complementIds))].flatMap((id) => {
+    const produit = vitrine.produits.find((x) => x.exemplaires.some((e) => e.id === id));
+    const exemplaire = produit?.exemplaires.find((e) => e.id === id && e.action.genre === "panier" && e.dispo > 0);
+    return produit && exemplaire ? [{ produit, exemplaire }] : [];
+  });
 
   const faq = scelle
     ? [
@@ -329,7 +336,29 @@ export default async function Fiche({ params, searchParams }: Props) {
             )}
             <li>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></li>
             {r.freeShippingThreshold != null && <li>Livraison offerte dès {formatEuros(r.freeShippingThreshold)} d&apos;achat.</li>}
+            {p.isPreorder && offre?.actif && <li>Dès {formatEuros(offre.seuil)} de précommandes : {libelleOffre(offre)}.</li>}
           </ul>
+
+          {complements.length > 0 && (
+            <section aria-labelledby="complements" className="space-y-2">
+              <h2 id="complements" className="titre-bloc text-lg font-semibold text-ink">Produits complémentaires</h2>
+              <ul className="space-y-2">
+                {complements.map(({ produit, exemplaire }) => (
+                  <li key={exemplaire.id} className="flex items-center gap-3 rounded-xl border border-hairline p-3">
+                    {produit.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={resized(produit.image, 80)} alt="" className="size-16 shrink-0 rounded-lg bg-surface-raised object-contain" loading="lazy" />
+                    ) : <div className="size-16 shrink-0 rounded-lg bg-surface-raised" aria-hidden="true" />}
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/boutique/${produit.slug}`} className="text-ink hover:underline">{produit.titre}</Link>
+                      {exemplaire.price != null && <p className="tabular-nums text-sm text-ink-secondary">{formatEuros(exemplaire.price)}</p>}
+                    </div>
+                    <div className="w-36 shrink-0"><BoutonExemplaire p={produit} e={exemplaire} /></div>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {scelle && description && (
             <section aria-labelledby="contenu">

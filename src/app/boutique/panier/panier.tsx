@@ -30,6 +30,9 @@ interface Reponse {
   reseauxRelais: string[];
   code: { code: string; reduction: number } | null;
   codeErreur: string | null;
+  reduction: { source: "code" | "offre"; montant: number } | null;
+  offrePrecommande: { seuil: number; libelle: string; atteinte: boolean; reste: number; reduction: number; cadeau: string | null } | null;
+  fidelite: { offert: number; prochain: { seuil: number; offert: number } | null } | null;
 }
 
 // Le code reste sur l'appareil d'une visite à l'autre, comme le panier.
@@ -118,9 +121,9 @@ export function Panier() {
 
   const parId = new Map(serveur?.articles.map((a) => [a.id, a]));
   // La livraison offerte se juge code déduit, comme au paiement.
-  const paye = serveur?.sousTotal != null ? serveur.sousTotal - (serveur.code?.reduction ?? 0) : null;
+  const paye = serveur?.sousTotal != null ? serveur.sousTotal - (serveur.reduction?.montant ?? 0) : null;
   const reste = serveur?.seuilLivraisonOfferte != null && paye != null ? serveur.seuilLivraisonOfferte - paye : null;
-  const total = serveur?.sousTotal != null && serveur.livraisonDes != null ? serveur.sousTotal - (serveur.code?.reduction ?? 0) + serveur.livraisonDes : null;
+  const total = serveur?.sousTotal != null && serveur.livraisonDes != null ? serveur.sousTotal - (serveur.reduction?.montant ?? 0) + serveur.livraisonDes : null;
 
   return (
     <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px]">
@@ -180,7 +183,13 @@ export function Panier() {
                 Code {serveur.code.code}{" "}
                 <button type="button" onClick={retirerCode} className="text-xs text-ink-muted underline hover:text-ink">retirer</button>
               </dt>
-              <dd className="tabular-nums text-ink">-{formatEuros(serveur.code.reduction)}</dd>
+              <dd className="tabular-nums text-ink">{serveur.reduction?.source === "code" ? `-${formatEuros(serveur.code.reduction)}` : "non cumulé"}</dd>
+            </div>
+          )}
+          {serveur?.reduction?.source === "offre" && (
+            <div className="flex justify-between">
+              <dt className="text-ink-secondary">Offre précommande</dt>
+              <dd className="tabular-nums text-ink">-{formatEuros(serveur.reduction.montant)}</dd>
             </div>
           )}
           <div className="flex justify-between">
@@ -191,6 +200,25 @@ export function Panier() {
             <dt className="text-ink">Total estimé</dt><dd className="tabular-nums text-ink">{total != null ? formatEuros(total) : "…"}</dd>
           </div>
         </dl>
+        {serveur?.offrePrecommande && (
+          <div className="rounded-lg border border-hairline p-3 text-sm">
+            <p className="text-ink">
+              {serveur.offrePrecommande.atteinte
+                ? <>Offert : <strong>{serveur.offrePrecommande.libelle}</strong></>
+                : <>Plus que <strong className="tabular-nums">{formatEuros(serveur.offrePrecommande.reste)}</strong> de précommandes pour <strong>{serveur.offrePrecommande.libelle}</strong></>}
+            </p>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-surface-raised">
+              <div className="h-full rounded-full bg-corail" style={{ width: `${Math.min(100, Math.round(((serveur.sousTotal ?? 0) / serveur.offrePrecommande.seuil) * 100))}%` }} />
+            </div>
+            {serveur.code && serveur.reduction?.source === "offre" && <p className="mt-2 text-xs text-ink-muted">L&apos;offre est plus forte que ton code : c&apos;est elle qui s&apos;applique.</p>}
+          </div>
+        )}
+        {serveur?.fidelite && (serveur.fidelite.offert > 0 || serveur.fidelite.prochain) && (
+          <p className="text-sm text-ink-secondary">
+            {serveur.fidelite.offert > 0 && <>Cette commande te rapporte <strong className="tabular-nums text-ink">{formatEuros(serveur.fidelite.offert)}</strong> sur la prochaine. </>}
+            {serveur.fidelite.prochain && <>Dès {formatEuros(serveur.fidelite.prochain.seuil)} d&apos;articles : {formatEuros(serveur.fidelite.prochain.offert)} offerts.</>}
+          </p>
+        )}
         {reste != null && reste > 0 && (
           <div>
             <p className="text-sm text-ink-secondary">Plus que <strong className="tabular-nums text-ink">{formatEuros(reste)}</strong> pour la livraison offerte.</p>

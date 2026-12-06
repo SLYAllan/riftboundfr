@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, montantFidelite, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -342,9 +342,34 @@ describe("divers", () => {
     expect(reductionCode(fixe, 2000)).toEqual({ reduction: 500 });
     expect(reductionCode({ ...fixe, minimum: null }, 300)).toEqual({ reduction: 300 });
   });
-  it("fidélité : un pourcentage des articles, coupé à 0 %", () => {
-    expect(montantFidelite(4999, 5)).toBe(249);
-    expect(montantFidelite(4999, 0)).toBe(0);
+  it("fidélité : le plus haut palier atteint, et le suivant à viser", () => {
+    const paliers = lirePaliers([{ seuil: 10000, offert: 1200 }, { seuil: 5000, offert: 500 }])!;
+    expect(paliers.map((p) => p.seuil)).toEqual([5000, 10000]);
+    expect(recompenseFidelite(4999, paliers)).toEqual({ offert: 0, prochain: { seuil: 5000, offert: 500 } });
+    expect(recompenseFidelite(7500, paliers)).toEqual({ offert: 500, prochain: { seuil: 10000, offert: 1200 } });
+    expect(recompenseFidelite(12000, paliers)).toEqual({ offert: 1200, prochain: null });
+    expect(lirePaliers(null)).toEqual([]);
+    expect(lirePaliers([{ seuil: 5000, offert: 5000 }])).toBeNull();
+    expect(lirePaliers([{ seuil: 5000, offert: 500 }, { seuil: 5000, offert: 800 }])).toBeNull();
+  });
+  it("une seule réduction : la plus forte des deux", () => {
+    expect(reductionRetenue(0, 0)).toBeNull();
+    expect(reductionRetenue(300, 500)).toBe("offre");
+    expect(reductionRetenue(500, 500)).toBe("code");
+    expect(reductionRetenue(200, 0)).toBe("code");
+  });
+  it("offre de précommande : ce qu'il reste, puis la réduction ou le cadeau", () => {
+    const montant = lireOffrePrecommande({ actif: true, seuil: 10000, genre: "montant", valeur: 500 })!;
+    expect(etatOffrePrecommande(montant, 7000)).toEqual({ atteinte: false, reste: 3000, reduction: 0, cadeau: null });
+    expect(etatOffrePrecommande(montant, 12000)).toEqual({ atteinte: true, reste: 0, reduction: 500, cadeau: null });
+    const cadeau = lireOffrePrecommande({ actif: true, seuil: 10000, genre: "cadeau", cadeau: " un booster Origins " })!;
+    expect(etatOffrePrecommande(cadeau, 10000)).toEqual({ atteinte: true, reste: 0, reduction: 0, cadeau: "un booster Origins" });
+    expect(libelleOffre(cadeau)).toBe("un booster Origins");
+    const pourcent = lireOffrePrecommande({ actif: false, seuil: 5000, genre: "pourcentage", valeur: 10 })!;
+    expect(pourcent.actif).toBe(false);
+    expect(etatOffrePrecommande(pourcent, 8000).reduction).toBe(800);
+    expect(lireOffrePrecommande({ actif: true, seuil: 5000, genre: "montant", valeur: 6000 })).toBeNull();
+    expect(lireOffrePrecommande({ actif: true, seuil: 5000, genre: "cadeau", cadeau: "" })).toBeNull();
   });
   it("numeroFacture", () => {
     expect(numeroFacture(42)).toBe("F000042");

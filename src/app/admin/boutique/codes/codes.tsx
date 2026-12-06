@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { formatEuros, lireEuros } from "@/lib/boutique";
+import { formatEuros, lireEuros, type PalierFidelite } from "@/lib/boutique";
 import type { CodeAdmin } from "@/lib/boutique-codes";
 import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
 
@@ -12,25 +12,28 @@ function Message({ texte }: { texte: string | null }) {
 
 const valeurCode = (c: CodeAdmin) => (c.pourcentage != null ? `${c.pourcentage} %` : c.montant != null ? formatEuros(c.montant) : "?");
 
-export function FormulaireFidelite({ initial }: { initial: { pourcentage: number; minimum: number | null; jours: number } }) {
+const enEuros = (c: number) => (c / 100).toFixed(2).replace(".", ",");
+
+export function FormulaireFidelite({ initial }: { initial: { paliers: PalierFidelite[]; minimum: number | null; jours: number } }) {
   const router = useRouter();
-  const [pourcentage, setPourcentage] = useState(String(initial.pourcentage));
-  const [minimum, setMinimum] = useState(initial.minimum == null ? "" : (initial.minimum / 100).toFixed(2).replace(".", ","));
+  const [paliers, setPaliers] = useState(initial.paliers.map((p) => ({ seuil: enEuros(p.seuil), offert: enEuros(p.offert) })));
+  const [minimum, setMinimum] = useState(initial.minimum == null ? "" : enEuros(initial.minimum));
   const [jours, setJours] = useState(String(initial.jours));
   const [message, setMessage] = useState<string | null>(null);
+  const majPalier = (i: number, cle: "seuil" | "offert", v: string) => setPaliers((x) => x.map((p, j) => (j === i ? { ...p, [cle]: v } : p)));
 
   async function enregistrer() {
-    const p = Number(pourcentage);
+    const lus = paliers.map((p) => ({ seuil: lireEuros(p.seuil), offert: lireEuros(p.offert) }));
+    if (lus.some((p) => p.seuil == null || p.offert == null)) return setMessage("Un palier est illisible (montants en euros).");
     const j = Number(jours);
     const m = minimum.trim() ? lireEuros(minimum) : null;
-    if (!Number.isInteger(p) || p < 0 || p > 50) return setMessage("Pourcentage : de 0 (coupé) à 50.");
     if (!Number.isInteger(j) || j < 1 || j > 365) return setMessage("Durée : de 1 à 365 jours.");
     if (minimum.trim() && m == null) return setMessage("Montant minimum illisible.");
     const r = await appel("/api/admin/boutique/reglages", {
       method: "PATCH",
-      body: JSON.stringify({ loyaltyPercent: p, loyaltyMinOrder: m, loyaltyDays: j }),
+      body: JSON.stringify({ loyaltyTiers: lus, loyaltyMinOrder: m, loyaltyDays: j }),
     });
-    setMessage(r.ok ? "Fidélité enregistrée." : r.erreur);
+    setMessage(r.ok ? (lus.length ? "Fidélité enregistrée." : "Fidélité coupée : aucun palier.") : r.erreur);
     if (r.ok) router.refresh();
   }
 
@@ -38,17 +41,27 @@ export function FormulaireFidelite({ initial }: { initial: { pourcentage: number
     <section className="max-w-3xl space-y-3">
       <h2 className="text-xl font-bold text-ink">Fidélité</h2>
       <p className="text-sm text-ink-muted">
-        Quand tu marques une commande expédiée, l&apos;acheteur reçoit par mail un code personnel : ce pourcentage de ses
-        articles (code déduit), valable une fois, pour une commande suivante. À 0 %, rien ne part.
+        Quand tu marques une commande expédiée, l&apos;acheteur reçoit par mail un code du palier atteint par ses articles
+        (code de réduction déduit), valable une fois, pour une commande suivante. Le panier lui montre ce que sa commande
+        rapporte. Aucun palier : rien ne part.
       </p>
-      <div className="grid gap-4 sm:grid-cols-3">
-        <label className="flex flex-col gap-1 text-sm text-ink-muted">Pourcentage des articles
-          <input className={CHAMP} inputMode="numeric" value={pourcentage} onChange={(e) => setPourcentage(e.target.value)} />
-        </label>
-        <label className="flex flex-col gap-1 text-sm text-ink-muted">Utilisable dès (€ d&apos;articles, vide = toujours)
+      {paliers.map((p, i) => (
+        <div key={i} className="flex flex-wrap items-end gap-2">
+          <label className="flex flex-col gap-1 text-sm text-ink-muted">Commande dès (€)
+            <input className={`${CHAMP} w-32`} inputMode="decimal" value={p.seuil} onChange={(e) => majPalier(i, "seuil", e.target.value)} />
+          </label>
+          <label className="flex flex-col gap-1 text-sm text-ink-muted">Offert sur la suivante (€)
+            <input className={`${CHAMP} w-32`} inputMode="decimal" value={p.offert} onChange={(e) => majPalier(i, "offert", e.target.value)} />
+          </label>
+          <button className={BOUTON} aria-label="Retirer ce palier" onClick={() => setPaliers((x) => x.filter((_, j) => j !== i))}>×</button>
+        </div>
+      ))}
+      <button className={BOUTON} onClick={() => setPaliers((x) => [...x, { seuil: "", offert: "" }])}>Ajouter un palier</button>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Code utilisable dès (€ d&apos;articles, vide = toujours)
           <input className={CHAMP} inputMode="decimal" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
         </label>
-        <label className="flex flex-col gap-1 text-sm text-ink-muted">Valable (jours)
+        <label className="flex flex-col gap-1 text-sm text-ink-muted">Code valable (jours)
           <input className={CHAMP} inputMode="numeric" value={jours} onChange={(e) => setJours(e.target.value)} />
         </label>
       </div>

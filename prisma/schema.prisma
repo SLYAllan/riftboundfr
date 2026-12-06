@@ -479,6 +479,8 @@ model ShopListing {
   // ShopSettings.realPhotosThreshold.
   realPhotos          String[]
   maxPerOrder         Int?
+  // Articles conseillés sur la fiche (« Produits complémentaires »), dans l'ordre choisi.
+  complementIds       String[]          @default([])
   // Grammes, protection comprise. Vide pour une carte : ShopSettings.singleWeightGrams.
   weightGrams         Int?
   // Deck monté : le slug d'un deck du site (/decks/<slug>). La liste affichée vient de ce
@@ -550,6 +552,8 @@ model Order {
   discountCode          String?
   // Code de fidélité envoyé à l'expédition : un seul par commande.
   loyaltyCode           String?
+  // Cadeau de l'offre de précommande à glisser dans le colis.
+  gift                  String?
   shippingCost          Int         @default(0)
   subtotal              Int
   total                 Int         @default(0)
@@ -618,9 +622,11 @@ model ShopSettings {
   shippingDelay         String?
   // Poids d'une carte protégée (sleeve, toploader), en grammes : celui des cartes sans poids propre.
   singleWeightGrams     Int?
-  // Fidélité : à l'expédition, un code de ce pourcentage des articles, pour une commande
-  // suivante. 0 = coupé.
-  loyaltyPercent        Int      @default(0)
+  // Fidélité : [{ seuil, offert }] en centimes. Dès `seuil` d'articles commandés, un code de
+  // `offert` part à l'expédition, pour une commande suivante. Vide = coupé.
+  loyaltyTiers          Json     @default("[]")
+  // Offre des précommandes (OffrePrecommande de boutique.ts) : seuil, réduction ou cadeau.
+  preorderOffer         Json?
   loyaltyMinOrder       Int?
   loyaltyDays           Int      @default(90)
 }

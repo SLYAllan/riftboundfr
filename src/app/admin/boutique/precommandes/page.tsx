@@ -5,10 +5,13 @@ import { verifyAdmin } from "@/lib/auth";
 import Link from "@/components/lien";
 import { OngletsBoutique } from "../ui";
 import { ActionsPrecommande } from "../actions";
-import { alertesPrecommande } from "@/lib/boutique";
+import { alertesPrecommande, lireOffrePrecommande } from "@/lib/boutique";
+import { reglages } from "@/lib/boutique-serveur";
+import { FormulaireOffrePrecommande } from "./offre";
 
 export default async function Precommandes() {
   await verifyAdmin();
+  const r = await reglages();
   const articles = await prisma.shopListing.findMany({
     where: { isPreorder: true, status: { not: "ARCHIVED" } },
     orderBy: { releaseDate: "asc" },
@@ -19,6 +22,7 @@ export default async function Precommandes() {
     <div className="space-y-6">
       <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Précommandes</h1>
       <OngletsBoutique actif="/admin/boutique/precommandes" />
+      <FormulaireOffrePrecommande initial={lireOffrePrecommande(r.preorderOffer)} />
       <p className="text-sm text-ink-muted">
         Pour changer une date de sortie, modifie l&apos;article : les acheteurs reçoivent un mail avec un lien pour annuler.
       </p>
