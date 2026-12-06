@@ -13,10 +13,19 @@ type Etat = (typeof ETATS)[number];
 
 const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
 const texte = (racine: Element, selecteur: string) => racine.querySelector(selecteur)?.textContent?.trim() ?? "";
-const titre = (el: Element | null) => el?.getAttribute("title") || el?.getAttribute("data-original-title") || el?.getAttribute("aria-label") || "";
+// Bootstrap 5 retire `title` à l'ouverture de l'infobulle et le range dans
+// `data-bs-original-title` : sans lui, une ligne déjà survolée perdait sa langue.
+const titre = (el: Element | null) =>
+  el?.getAttribute("title") || el?.getAttribute("data-bs-original-title") || el?.getAttribute("data-original-title") || el?.getAttribute("aria-label") || "";
 
+/** Les infobulles de la ligne, pour dire ce qui a été vu quand la langue reste illisible. */
+const infobulles = (ligne: Element) => [...ligne.querySelectorAll(STOCK.langue)].map(titre).filter(Boolean);
+
+// La première infobulle qui nomme une langue : l'icône d'extension en porte une aussi,
+// et l'ordre des deux dans la ligne n'a jamais été vu sur une vraie page.
 function langueDe(ligne: Element): LigneStock["langue"] | null {
-  return LANGUES[sansAccent(titre(ligne.querySelector(STOCK.langue)))] ?? null;
+  for (const t of infobulles(ligne)) if (LANGUES[sansAccent(t)]) return LANGUES[sansAccent(t)];
+  return null;
 }
 
 function etatDe(texteEtat: string): Etat | null {
@@ -75,7 +84,8 @@ function lireStock(): { lignes: LigneStock[]; refus: string[] } {
     const quantite = Number(texte(ligne, STOCK.quantite).replace(/\D/g, ""));
     const raison = !nom ? "nom" : !langue ? "langue" : !etat ? "état" : prix == null ? "prix" : !Number.isInteger(quantite) ? "quantité" : null;
     if (raison) {
-      refus.push(`${nom || "ligne sans nom"} : ${raison} illisible`);
+      const vu = raison === "langue" ? ` (vu : ${infobulles(ligne).slice(0, 4).map((t) => `« ${t} »`).join(", ") || "aucune infobulle"})` : "";
+      refus.push(`${nom || "ligne sans nom"} : ${raison} illisible${vu}`);
       continue;
     }
     lignes.push({

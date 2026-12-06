@@ -38,13 +38,14 @@ export const STOCK = {
   extension: ".expansion-symbol",
   // TODO vérifier : le numéro de collection, s'il est affiché dans la ligne.
   numero: ".col-number, .collector-number",
-  // TODO vérifier : l'icône de langue ; sa langue est dans title ou data-original-title.
-  langue: ".product-attributes .icon[title], .product-attributes span[data-original-title]",
+  // TODO vérifier : l'icône de langue. Tout élément de la ligne qui porte une infobulle :
+  // content.ts garde la première qui nomme une langue.
+  langue: "[title], [data-bs-original-title], [data-original-title], [aria-label]",
   // TODO vérifier : la pastille d'état (MT, NM, EX, GD, LP, PL, PO).
   etat: ".article-condition, .badge",
   // TODO vérifier : les icônes foil et signée.
-  foil: "[title*='Foil' i], [data-original-title*='Foil' i]",
-  signe: "[title*='Sign' i], [data-original-title*='Sign' i]",
+  foil: "[title*='Foil' i], [data-bs-original-title*='Foil' i], [data-original-title*='Foil' i], [aria-label*='Foil' i]",
+  signe: "[title*='Sign' i], [data-bs-original-title*='Sign' i], [data-original-title*='Sign' i], [aria-label*='Sign' i]",
   // TODO vérifier : le prix de l'article (« 1,50 € »).
   prix: ".price-container .color-primary, .price",
   // TODO vérifier : la quantité en stock.
