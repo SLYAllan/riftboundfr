@@ -964,53 +964,57 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
         className="mb-3"
       />
 
-      {/* Ouverture : la bannière à droite, fondue dans le fond vers la gauche, et le
-          nom en grand par-dessus. Le dégradé est le voile permis sous un texte posé
-          sur une illustration. Le h1 garde « Decks » devant le nom : c'est le titre
-          que Google lit. */}
-      <header className="relative isolate flex min-h-[26rem] flex-col justify-end overflow-clip border border-hairline bg-surface">
+      {/* Ouverture de la maquette Nuit : le nom court en très grand, le titre et les
+          domaines dessous, les chiffres en ligne, l'illustration à droite en bichromie
+          aqua. Le dégradé est le voile permis sous un texte posé sur une illustration.
+          Le h1 garde « Decks » devant le nom, lu par Google, caché à l'écran. */}
+      <header className="relative isolate -mx-4 flex min-h-[30rem] flex-col justify-end overflow-clip border-b border-hairline sm:-mx-6">
         {bannerUrl && (
           <>
             <Image
               src={bannerUrl}
               alt={`Bannière ${name}`}
-              width={700}
-              height={300}
+              width={900}
+              height={420}
               priority
-              sizes="(max-width: 1024px) 100vw, 740px"
-              className="absolute inset-y-0 right-0 -z-10 h-full w-full object-cover object-[50%_22%] lg:w-3/5"
+              sizes="(max-width: 1024px) 100vw, 860px"
+              className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3"
             />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/70 to-transparent lg:via-canvas/40" />
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas/90 via-transparent to-transparent" />
+            {/* La bichromie : l'image grise teintée d'aqua, comme les grandes
+                illustrations de l'accueil. */}
+            <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
           </>
         )}
-        <div className="flex flex-col items-start gap-4 p-5 pt-40 sm:p-8 sm:pt-32">
+        <div className="flex flex-col items-start gap-4 px-4 pb-8 pt-40 sm:px-6 sm:pt-28">
           {BlocTier}
           <h1 className="min-w-0 max-w-full">
-            <span className="block text-xl font-semibold text-ink-secondary sm:text-2xl">Decks</span>
-            <span className="block break-words text-[clamp(56px,11vw,150px)] font-black leading-[0.88] tracking-tight text-arcane">{name}</span>
+            <span className="sr-only">Decks </span>
+            <span className="block text-[clamp(64px,13vw,170px)] font-black leading-[0.85] tracking-tight text-arcane">{name.split(",")[0]}</span>
           </h1>
-          {fiche.archetype && <p className="max-w-2xl text-base text-ink sm:text-lg">{fiche.archetype}</p>}
+          {name.includes(",") && <p className="text-2xl font-bold text-ink">{name.split(",").slice(1).join(",").trim()}</p>}
+          {fiche.archetype && <p className="max-w-2xl text-base text-ink-secondary">{fiche.archetype}</p>}
           {Badges}
+          {tuiles.length > 0 && (
+            <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
+              {tuiles.slice(0, 4).map((c) => (
+                <div key={c.libelle} className="flex flex-col-reverse">
+                  <dd className="text-3xl font-black tabular-nums text-ink">{c.valeur}</dd>
+                  <dt className="text-xs text-ink-muted">{c.libelle}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <BoutonLien href={`/decks?legend=${encodeURIComponent(legendName)}`}>
+              {cr?.listesPubliees != null ? `${t("Voir les")} ${cr.listesPubliees.toLocaleString(locale)} ${t("listes")}` : t("Voir les listes")}
+            </BoutonLien>
+            {BoutonSuivreLegende}
+          </div>
           <DatesFiche analyse={dateAnalyse} dernierDeck={dernierDeck} className="mt-0 text-ink-muted" />
-          <div>{BoutonSuivreLegende}</div>
         </div>
       </header>
-
-      {/* Les chiffres sortent du bandeau : ils y tenaient en une pastille de 12 px.
-          Les joueurs CLASSÉS, pas les listes publiées : à Barcelone, 106 listes pour
-          2 127 joueurs, et ce sont ceux qui performent qui publient. */}
-      {tuiles.length > 0 && (
-        <dl className="mt-4 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-3 lg:grid-cols-5">
-          {tuiles.map((c) => (
-            <div key={c.libelle} className="bg-canvas px-5 py-4">
-              <dd className="text-3xl font-black tabular-nums text-ink">{c.valeur}</dd>
-              <dt className="text-sm text-ink-muted">{c.libelle}</dt>
-              {c.ecart && <div className={cn("mt-0.5 text-xs font-semibold", c.ecart.bon ? "text-arcane" : "text-corail")}>{c.ecart.texte}</div>}
-            </div>
-          ))}
-        </dl>
-      )}
 
       <nav aria-label={t("Sur cette page")} className="mt-4 flex flex-wrap gap-2">
         {sommaire.map(([ancre, libelle]) => (
