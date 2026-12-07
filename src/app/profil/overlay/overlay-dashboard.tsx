@@ -545,7 +545,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
           À retirer avec l'ancienne version. */}
       {avantBascule && (
         <section className="rounded-xl border border-arcane/30 bg-arcane/5 p-4">
-          <h2 className="font-semibold text-ink">{t("Nouvelle version de l’overlay le 1er décembre")}</h2>
+          <h2 className="text-xl font-semibold text-ink">{t("Nouvelle version de l’overlay le 1er décembre")}</h2>
           <p className="mt-1 max-w-3xl text-pretty text-sm text-ink-secondary">{t("Votre lien OBS ne change pas : le 1er décembre, il affichera la nouvelle version tout seul. D’ici là, collez ce lien d’aperçu dans une seconde source OBS pour préparer votre scène.")}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
@@ -644,7 +644,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
         <div className="space-y-4 border-t border-hairline p-4">
       <ChoixLangue t={t} />
       <section className="rounded-xl border border-arcane/30 bg-arcane/5 p-4">
-        <h2 className="font-semibold text-ink">{t("Première fois ? Trois étapes.")}</h2>
+        <h2 className="text-xl font-semibold text-ink">{t("Première fois ? Trois étapes.")}</h2>
         <ol className="mt-2 space-y-1.5 text-sm text-ink-secondary">
           <li><strong className="text-ink">1.</strong> {t("Copiez le lien ci-dessous.")}</li>
           <li>

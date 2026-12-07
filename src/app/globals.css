@@ -317,24 +317,26 @@ main[data-gabarit="site"] .text-center > p {
   margin-inline: auto;
 }
 
-/* Une échelle de titres : les titres de section faisaient 14, 16, 18, 20 ou 24 px,
-   en 600 ou en 700, bleus (la couleur des liens) dans les guides et les fiches,
-   dorés en sous-titre. Section 24 px gras, sous-titre 18 px demi-gras, tous blancs.
-   Choix d'Allan du 12 novembre 2026 (E5, réglage 3). Hors @layer : la règle passe
-   devant les `text-sm`, `text-arcane` posés titre par titre. `titre-bloc` marque le
-   titre d'une colonne ou d'une carte (accueil, liste des tournois) : à 24 px, il se
-   coupait sur deux lignes ou dépassait le titre de section au-dessus de lui. */
-main[data-gabarit="site"] h2:not(.sr-only):not(.titre-bloc) {
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 700;
-  color: var(--color-ink);
-}
-main[data-gabarit="site"] h3 {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  font-weight: 600;
-  color: var(--color-ink);
+/* Échelle des titres des maquettes Nuit (nuit-base.css, validées le 6 décembre 2026) :
+   section de 30 à 46 px en 800, sous-titre 19 px en 700. Dans le calque de base, pour
+   qu'une taille posée sur un titre garde la main. L'ancienne règle du 12 novembre
+   (E5), hors calque, ramenait tous les h2 à 24 px, tailles écrites comprises : aucune
+   page ne pouvait avoir les titres de sa maquette. `titre-bloc` marque le titre d'une
+   colonne ou d'une carte, qui garde sa taille. */
+@layer base {
+  main[data-gabarit="site"] h2:not(.sr-only):not(.titre-bloc) {
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  main[data-gabarit="site"] h3 {
+    font-size: 19px;
+    line-height: 1.22;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
 }
 
 /* Le texte courant était petit : 40 des 72 paragraphes longs à 14 px, et 804

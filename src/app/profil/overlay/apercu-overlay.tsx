@@ -52,7 +52,7 @@ export function ApercuOverlay({ urlOverlay, classes }: { urlOverlay: string; cla
   return (
     <section aria-label={t("Aperçu en direct")} className="rounded-xl border border-hairline bg-surface p-3">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="font-semibold">{t("Aperçu en direct")}</h2>
+        <h2 className="text-xl font-semibold">{t("Aperçu en direct")}</h2>
         <button onClick={() => setRejeu((n) => n + 1)} className={classes.vide} title={t("Recharge l’écran et rejoue son animation d’entrée")}>
           <RotateCw size={15} aria-hidden />
           {t("Rejouer")}
