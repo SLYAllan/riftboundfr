@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -54,7 +54,7 @@ describe("lireNumeroSeul", () => {
 });
 
 describe("repartirDeck", () => {
-  const offre = (p: object) => ({ id: "o", cardId: "c1", condition: "NM" as const, language: "FR" as const, variant: "NORMAL" as const, price: 100, dispo: 1, maxPerOrder: null, ...p });
+  const offre = (p: object) => ({ id: "o", cardId: "c1", name: "A", condition: "NM" as const, language: "FR" as const, variant: "NORMAL" as const, price: 100, dispo: 1, maxPerOrder: null, ...p });
   it("additionne les lignes, prend le moins cher, laisse le reste à CardNexus", () => {
     const r = repartirDeck(
       [
@@ -68,6 +68,30 @@ describe("repartirDeck", () => {
     expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["pascher", 1], ["cher", 2]]);
     expect(r.manquantes).toEqual([{ cardId: "c2", riftboundId: "ogn-002-298", name: "B", quantity: 3 }]);
   });
+  // Chaque extension imprime ses runes : celles en stock servent tous les decks de leur couleur.
+  it("une rune couvre la même couleur, quelle que soit son extension", () => {
+    const r = repartirDeck(
+      [
+        { cardId: "rad-fury", riftboundId: "rad-r01", name: "Fury Rune", quantity: 6 },
+        { cardId: "ogn-fury", riftboundId: "ogn-007-298", name: "Fury Rune", quantity: 1 },
+        { cardId: "rad-calm", riftboundId: "rad-r02", name: "Calm Rune", quantity: 5 },
+      ],
+      [
+        offre({ id: "fury-alt", cardId: "ogn-fury-alt", name: "Fury Rune (Alternate Art)", price: 210, dispo: 3 }),
+        offre({ id: "fury", cardId: "ogn-fury", name: "Fury Rune", price: 5, dispo: 999 }),
+      ],
+      "NM",
+    );
+    expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["fury", 7]]);
+    expect(r.manquantes.map((c) => [c.name, c.quantity])).toEqual([["Calm Rune", 5]]);
+  });
+  it("une carte qui n'est pas une rune reste liée à son impression", () => {
+    const r = repartirDeck([{ cardId: "c1", riftboundId: "ogn-001-298", name: "Jinx", quantity: 1 }], [offre({ cardId: "c9", name: "Jinx", dispo: 5 })], "NM");
+    expect(r.enStock).toEqual([]);
+  });
+  it.each([["Fury Rune", "Fury"], ["Order Rune (Alternate Art)", "Order"], ["Calm Rune", "Calm"], ["Rune Prison", null], ["Runeterran Strength", null], ["Fury", null]])("couleurRune(%s) = %s", (nom, couleur) => {
+    expect(couleurRune(nom)).toBe(couleur);
+  });
   it("ne propose la boutique que si elle couvre assez du deck", () => {
     const deck = [{ cardId: "c1", riftboundId: "x", name: "A", quantity: 8 }, { cardId: "c2", riftboundId: "y", name: "B", quantity: 2 }];
     const avec = (dispo: number) => couvertureDeck(repartirDeck(deck, [offre({ dispo })], "NM"));
@@ -75,6 +99,17 @@ describe("repartirDeck", () => {
     expect(avec(8)).toEqual({ chezNous: 8, total: 10, suffisante: true });
     expect(avec(7)).toEqual({ chezNous: 7, total: 10, suffisante: false });
     expect(couvertureDeck(repartirDeck([], [], "NM")).suffisante).toBe(false);
+  });
+  // 999 runes toujours en stock feraient passer la boutique avec les trois quarts des autres cartes.
+  it("le seuil ne compte pas les runes, le décompte affiché si", () => {
+    const deck = [
+      { cardId: "c1", riftboundId: "x", name: "A", quantity: 8 },
+      { cardId: "c2", riftboundId: "y", name: "B", quantity: 2 },
+      { cardId: "r1", riftboundId: "rad-r01", name: "Fury Rune", quantity: 12 },
+    ];
+    const runes = offre({ id: "runes", cardId: "r2", name: "Fury Rune", dispo: 999, price: 5 });
+    expect(couvertureDeck(repartirDeck(deck, [offre({ dispo: 7 }), runes], "NM"))).toEqual({ chezNous: 19, total: 22, suffisante: false });
+    expect(couvertureDeck(repartirDeck(deck, [offre({ dispo: 8 }), runes], "NM"))).toEqual({ chezNous: 20, total: 22, suffisante: true });
   });
   it("état minimum", () => {
     expect(etatAuMoins("MT", "NM")).toBe(true);

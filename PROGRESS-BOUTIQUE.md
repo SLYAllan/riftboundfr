@@ -13,6 +13,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 |---|---|---|
 | 18 | Réglages de la boutique « pas opti » | **Fait** : panneaux (Ouverture, Vente, Fiches et expédition, Bannière, Accès), interrupteurs avec une aide d'une ligne, barre d'enregistrement collée en bas qui signale les changements pas enregistrés, nom des pays sous leurs codes. Mêmes champs, même API |
 | 19 | Un template pour les produits (« les images juste ») | **Fait** : `public/img/boutique/gabarits/gabarit-produit.psd`, 1488 × 2078 (le format des tuiles), proposé au téléchargement dans la fiche d'un scellé. Aucun texte dans l'image |
+| 21 | 999 runes par couleur, runes universelles dans les decks | **Fait** : voir « Runes universelles » plus bas. Articles créés en prod par le tunnel |
 | 20 | Les bannières de la vitrine | **Fait** : bannière réglable dans les Réglages (visuel fourni ou envoyé, titre, texte, lien interne, aperçu), en tête de `/boutique`. Trois visuels fournis (cartes à l'unité, précommandes, decks montés) et `gabarit-banniere.psd`. **Demande une colonne en prod** (plus bas) |
 
 Visuels et gabarits : `python -X utf8 scripts/gen-visuels-boutique.py`. Les textes de départ
@@ -20,7 +21,8 @@ des trois bannières (`VISUELS_BANNIERE`, `boutique.ts`) sont des propositions :
 La bannière « Decks montés » mène à `/boutique/scelle`, où vivent les decks montés ;
 `/boutique/deck` sans deck répond « introuvable ».
 
-**Avant le Deploy de ce lot**, passer en prod par le tunnel, avec ton accord :
+**Passé en prod par le tunnel le 7 décembre**, après un Deploy qui l'avait devancé (tu as
+vu un 500 entre les deux) :
 
 ```sql
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;
@@ -314,8 +316,13 @@ la boutique). Lint : 0 erreur.
   quelques cartes, et CardNexus seul lui revient moins cher. Le bouton annonce le compte
   (« 11/12 cartes en stock »), en état EX ou mieux, comme la page « Acheter un deck » par
   défaut. Seuil : `COUVERTURE_MIN_DECK` (`boutique.ts`). Le calcul ne lit que les articles
-  des cartes du deck (`offresDuDeck`, `boutique-vitrine.ts`), pas toute la vitrine : ce sont
-  les pages les plus vues du site.
+  des cartes du deck et les runes (`offresDuDeck`, `boutique-vitrine.ts`), pas toute la
+  vitrine : ce sont les pages les plus vues du site.
+- **Runes universelles, hors du seuil** (7 décembre, ton choix) : une rune se range à sa
+  couleur, quelle que soit son extension (`couleurRune`, `repartirDeck`). Six articles à 999
+  exemplaires, un par couleur, que `scripts/boutique-runes.mts` crée ou remet à 999 (prix
+  automatique, 0,05 €). Toujours en stock, elles ne comptent pas dans les 80 % : sinon le
+  bouton passerait avec les trois quarts des autres cartes. Elles partent avec le deck acheté.
 - **`host_permissions` de l'extension** limités à cardmarket.com et riftboundfrance.fr.
 - **La boutique reste fermée au public tant que tu ne l'ouvres pas** (5 décembre, ta
   demande de « mode offline ») : réglage `shopOpen` de `ShopSettings`, coupé par défaut.

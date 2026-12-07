@@ -131,8 +131,9 @@ export async function offresDuDeck(cardIds: string[]): Promise<(OffreDeck & { im
   if (!r) return null;
   const articles = await safeQuery(
     () => prisma.shopListing.findMany({
-      where: { cardId: { in: cardIds }, type: "SINGLE", isPreorder: false, status: { in: ["AVAILABLE", "SOLD_OUT"] } },
-      include: { card: { select: { imageUrl: true } } },
+      // Les runes de toutes les extensions : `repartirDeck` les range à leur couleur.
+      where: { OR: [{ cardId: { in: cardIds } }, { card: { type: "Rune" } }], type: "SINGLE", isPreorder: false, status: { in: ["AVAILABLE", "SOLD_OUT"] } },
+      include: { card: { select: { imageUrl: true, name: true } } },
     }),
     null,
     "articles du deck",
@@ -141,7 +142,7 @@ export async function offresDuDeck(cardIds: string[]): Promise<(OffreDeck & { im
   return articles.flatMap((a) =>
     a.cardId && a.price != null && actionArticle(versArticle(a), r)?.genre === "panier"
       ? [{
-          id: a.id, cardId: a.cardId, condition: a.condition, language: a.language, variant: a.variant,
+          id: a.id, cardId: a.cardId, name: a.card?.name ?? a.title, condition: a.condition, language: a.language, variant: a.variant,
           price: a.price, dispo: stockDisponible(a), maxPerOrder: a.maxPerOrder, image: a.card?.imageUrl ?? a.images[0] ?? null,
         }]
       : [],

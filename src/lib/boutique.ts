@@ -572,6 +572,8 @@ export interface CarteDeck {
 export interface OffreDeck {
   id: string;
   cardId: string;
+  /** Nom de la carte en base : il dit si c'est une rune, et de quelle couleur. */
+  name: string;
   condition: Etat | null;
   language: Langue;
   variant: Variante;
@@ -580,22 +582,37 @@ export interface OffreDeck {
   maxPerOrder: number | null;
 }
 
+const COULEURS_RUNE = /^(Fury|Calm|Mind|Body|Chaos|Order) Rune(?: \(|$)/;
+
+/** « Fury Rune », « Fury Rune (Alternate Art) » : Fury. Null pour tout ce qui n'est pas une rune. */
+export function couleurRune(nom: string): string | null {
+  return COULEURS_RUNE.exec(nom)?.[1] ?? null;
+}
+
+// Chaque extension imprime ses six runes : une rune se range à sa couleur, une autre carte
+// à son impression exacte.
+const cleDeck = (c: { cardId: string; name: string }) => {
+  const couleur = couleurRune(c.name);
+  return couleur ? `rune:${couleur}` : c.cardId;
+};
+
 /**
  * Ce que la boutique couvre d'un deck, le moins cher d'abord, et ce qui reste à
- * acheter ailleurs. Les lignes d'une même carte sont additionnées avant tout.
+ * acheter ailleurs. Les lignes d'une même carte sont additionnées avant tout ; les runes
+ * d'une même couleur aussi, de quelque extension qu'elles soient.
  */
 export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: Etat) {
   const besoin = new Map<string, CarteDeck>();
   for (const c of cartes) {
-    const deja = besoin.get(c.cardId);
-    besoin.set(c.cardId, deja ? { ...deja, quantity: deja.quantity + c.quantity } : { ...c });
+    const deja = besoin.get(cleDeck(c));
+    besoin.set(cleDeck(c), deja ? { ...deja, quantity: deja.quantity + c.quantity } : { ...c });
   }
   const enStock: { carte: CarteDeck; offre: OffreDeck; quantite: number }[] = [];
   const manquantes: CarteDeck[] = [];
   for (const c of besoin.values()) {
     let reste = c.quantity;
     const possibles = offres
-      .filter((o) => o.cardId === c.cardId && o.dispo > 0 && etatAuMoins(o.condition, etatMin))
+      .filter((o) => cleDeck(o) === cleDeck(c) && o.dispo > 0 && etatAuMoins(o.condition, etatMin))
       .sort((a, b) => a.price - b.price);
     for (const o of possibles) {
       if (reste === 0) break;
@@ -617,11 +634,22 @@ export const ETAT_DECK_DEFAUT: Etat = "EX";
  */
 export const COUVERTURE_MIN_DECK = 0.8;
 
-/** Combien de cartes du deck partent de chez nous, et si ça vaut un bouton sur sa page. */
+/**
+ * Combien de cartes du deck partent de chez nous, et si ça vaut un bouton sur sa page. Le
+ * seuil se juge hors runes : toujours en stock, elles feraient passer la boutique avec les
+ * trois quarts des autres cartes, et l'acheteur paierait deux ports.
+ */
 export function couvertureDeck({ enStock, manquantes }: ReturnType<typeof repartirDeck>) {
-  const chezNous = enStock.reduce((s, x) => s + x.quantite, 0);
-  const total = chezNous + manquantes.reduce((s, c) => s + c.quantity, 0);
-  return { chezNous, total, suffisante: total > 0 && chezNous >= total * COUVERTURE_MIN_DECK };
+  const horsRunes = (c: CarteDeck) => couleurRune(c.name) == null;
+  const somme = (lignes: { n: number; carte: CarteDeck }[], filtre: (c: CarteDeck) => boolean = () => true) =>
+    lignes.reduce((s, l) => s + (filtre(l.carte) ? l.n : 0), 0);
+  const servies = enStock.map((x) => ({ n: x.quantite, carte: x.carte }));
+  const reste = manquantes.map((c) => ({ n: c.quantity, carte: c }));
+  const chezNous = somme(servies);
+  const total = chezNous + somme(reste);
+  const nous = somme(servies, horsRunes);
+  const tout = nous + somme(reste, horsRunes);
+  return { chezNous, total, suffisante: tout > 0 && nous >= tout * COUVERTURE_MIN_DECK };
 }
 
 // ─── Livraison ─────────────────────────────────────────────────────────────────
