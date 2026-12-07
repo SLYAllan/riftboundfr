@@ -306,6 +306,19 @@ export function exemplairesDeFinition<E extends Exemplaire>(exemplaires: E[], de
   return gardes.length ? gardes : exemplaires;
 }
 
+export type RayonBoutique = "cartes" | "scelle" | "accessoires" | "precommandes";
+
+/**
+ * Le rayon d'un article. Un accessoire reste du scellé partout ailleurs (poids obligatoire,
+ * livraison des paniers avec scellé, paiement) : seule sa place en vitrine change. Les
+ * rayons Accessoires et Précommandes ne paraissent que s'ils ont un article.
+ */
+export function rayonArticle(p: { isPreorder: boolean; type: TypeArticle; accessoire: boolean }): RayonBoutique {
+  if (p.isPreorder) return "precommandes";
+  if (p.type === "SINGLE") return "cartes";
+  return p.accessoire ? "accessoires" : "scelle";
+}
+
 /**
  * Plus aucun exemplaire, en vente ou non. À ne pas confondre avec un stock vendable nul : vente
  * directe coupée, un display à 6 exemplaires s'affichait « Épuisé » avec un mail de retour
@@ -1466,6 +1479,8 @@ export interface ArticleSaisi {
   deckSlug: string | null;
   /** Articles conseillés sur la fiche, dans l'ordre choisi. */
   complementIds: string[];
+  /** Un scellé rangé au rayon Accessoires (sleeves, deckbox, tapis) ; toujours faux pour une carte. */
+  accessory: boolean;
 }
 
 const texteOuNull = (v: unknown) => (typeof v === "string" && v.trim() ? v.trim() : null);
@@ -1506,6 +1521,7 @@ export function validerArticle(d: Record<string, unknown>): { ok: true; article:
       autoPrice: d.autoPrice !== false,
       weightGrams: entierOuNull(d.weightGrams),
       deckSlug: texteOuNull(d.deckSlug),
+      accessory: d.type === "SEALED" && d.accessory === true,
       complementIds: Array.isArray(d.complementIds) ? [...new Set(d.complementIds.filter((x): x is string => typeof x === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(x)))] : [],
     };
     if (!a.title) return { ok: false, erreur: "Le titre est obligatoire." };

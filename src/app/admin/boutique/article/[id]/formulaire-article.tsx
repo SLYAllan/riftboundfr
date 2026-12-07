@@ -35,6 +35,7 @@ interface Initial {
   maxPerOrder: number | null;
   weightGrams: number | null;
   deckSlug: string | null;
+  accessory: boolean;
   complementIds: string[];
   description: string | null;
   autoPrice: boolean;
@@ -70,6 +71,7 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
     maxPerOrder: initial?.maxPerOrder?.toString() ?? "",
     weightGrams: initial?.weightGrams?.toString() ?? "",
     deckSlug: initial?.deckSlug ?? "",
+    accessory: initial?.accessory ?? false,
     complementIds: initial?.complementIds ?? [],
     description: initial?.description ?? "",
     autoPrice: initial?.autoPrice ?? true,
@@ -128,6 +130,7 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
       realPhotos: f.realPhotos, maxPerOrder: f.maxPerOrder, description: f.description, autoPrice: f.autoPrice,
       weightGrams: f.weightGrams,
       deckSlug: f.type === "SEALED" ? f.deckSlug : null,
+      accessory: f.type === "SEALED" && f.accessory,
       complementIds: f.complementIds,
     };
     setOccupe(true);
@@ -235,6 +238,12 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
         )}
         {champ(f.isPreorder && f.preorderLimit ? "Places restantes" : "Quantité", <input className={CHAMP} type="number" min={0} value={f.quantity} onChange={maj("quantity")} />)}
         {f.type === "SEALED" && champ("EAN (code-barres)", <input className={CHAMP} value={f.ean} onChange={maj("ean")} />)}
+        {f.type === "SEALED" && (
+          <label className="flex items-center gap-2 self-end pb-2 text-sm text-ink">
+            <input type="checkbox" checked={f.accessory} onChange={(e) => setF((x) => ({ ...x, accessory: e.target.checked }))} />
+            Accessoire (sleeves, deckbox, tapis) : rangé au rayon Accessoires
+          </label>
+        )}
       </fieldset>
 
       <fieldset className="space-y-3 rounded-xl border border-hairline p-4">

@@ -3,8 +3,8 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { lienArticleBoutique } from "@/lib/cardnexus";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import {
-  actionArticle, couvertureDeck, grouperProduits, repartirDeck, slugProduit, stockDisponible, ETAT_DECK_DEFAUT,
-  type CarteDeck, type Exemplaire, type OffreDeck, type Produit, type ReglagesVitrine,
+  actionArticle, couvertureDeck, grouperProduits, rayonArticle, repartirDeck, slugProduit, stockDisponible, ETAT_DECK_DEFAUT,
+  type CarteDeck, type Exemplaire, type OffreDeck, type Produit, type RayonBoutique, type ReglagesVitrine,
 } from "@/lib/boutique";
 
 /**
@@ -39,12 +39,13 @@ export interface ProduitVitrine extends Produit<ExemplaireVitrine> {
   premium: boolean;
   /** Deck monté : le deck du site dont la liste est vendue. */
   deckSlug: string | null;
+  accessoire: boolean;
 }
 
-export type Rayon = "cartes" | "scelle" | "precommandes";
+export type Rayon = RayonBoutique;
 
 export function rayonDe(p: ProduitVitrine): Rayon {
-  return p.isPreorder ? "precommandes" : p.type === "SEALED" ? "scelle" : "cartes";
+  return rayonArticle(p);
 }
 
 export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrine & Awaited<ReturnType<typeof reglages>>; produits: ProduitVitrine[] } | null> => {
@@ -85,6 +86,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
       titre: a.title,
       setCode: a.setCode,
       deckSlug: a.deckSlug,
+      accessoire: a.accessory,
       exemplaire: {
         id: a.id, title: a.title, language: a.language, condition: a.condition, variant: a.variant, price: a.price,
         dispo: stockDisponible(a), action, isPreorder: a.isPreorder, createdAt: a.createdAt.getTime(),
@@ -96,6 +98,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
   }
 
   const decks = new Map(entrees.map((e) => [e.exemplaire.id, e.deckSlug]));
+  const accessoires = new Map(entrees.map((e) => [e.exemplaire.id, e.accessoire]));
   const produits: ProduitVitrine[] = grouperProduits(entrees).map((p) => {
     const carte = p.type === "SINGLE" && p.cle !== p.exemplaires[0].id ? cartes.get(p.cle) ?? null : null;
     const premier = p.exemplaires[0];
@@ -117,6 +120,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
         !!(carte?.alternateArt || carte?.overnumbered || carte?.signature) ||
         p.exemplaires.some((e) => e.variant === "ALT_ART" || e.variant === "OVERNUMBERED" || e.variant === "SIGNED"),
       deckSlug,
+      accessoire: accessoires.get(premier.id) ?? false,
     };
   });
   return { reglages: r, produits };

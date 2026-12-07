@@ -481,6 +481,8 @@ model ShopListing {
   maxPerOrder         Int?
   // Articles conseillés sur la fiche (« Produits complémentaires »), dans l'ordre choisi.
   complementIds       String[]          @default([])
+  // Un scellé rangé au rayon Accessoires (sleeves, deckbox, tapis) : rayonArticle, boutique.ts.
+  accessory           Boolean           @default(false)
   // Grammes, protection comprise. Vide pour une carte : ShopSettings.singleWeightGrams.
   weightGrams         Int?
   // Deck monté : le slug d'un deck du site (/decks/<slug>). La liste affichée vient de ce

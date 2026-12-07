@@ -9,7 +9,7 @@ import { resized } from "@/lib/utils";
 import Image from "next/image";
 import { BanniereVitrine } from "./banniere";
 import { BarrePanierMobile } from "./boutons";
-import { EnteteBoutique, Grille, RAYONS, Recherche, Stock, jsonLdProduits } from "./vitrine";
+import { EnteteBoutique, Grille, comptesRayons, rayonsAffiches, Recherche, Stock, jsonLdProduits } from "./vitrine";
 
 const metadata: Metadata = {
   title: { absolute: "Boutique Riftbound : cartes à l'unité, scellé, précommandes - Riftbound France" },
@@ -35,19 +35,22 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
 
 // Les rayons en tuiles (choix d'Allan du 7 décembre 2026, page d'essai) : les vieilles
 // bannières de Légendes, en 700 px, étaient floues. Cartes : l'éventail du set en cours ;
-// scellé et précommandes : la photo du produit le plus récent, faite avec le gabarit
+// scellé, accessoires et précommandes : la photo du produit le plus récent, faite avec le gabarit
 // produit, sur le même fond. Visuels : scripts/gen-visuels-boutique.py.
 const SOUS_TITRES: Record<Rayon, string> = {
   cartes: "Toutes les cartes, par état et par langue",
   scelle: "Boosters et displays",
+  accessoires: "Sleeves, deckbox et tapis",
   precommandes: "Les prochaines sorties",
 };
 
+// Grille selon le nombre de tuiles : quatre tiennent sur une ligne en grand écran seulement.
+const COLONNES: Record<number, string> = { 2: "sm:grid-cols-2", 3: "sm:grid-cols-3", 4: "sm:grid-cols-2 lg:grid-cols-4" };
+
 function TuilesRayons({ comptes, photos }: { comptes: Record<Rayon, number>; photos: Record<Rayon, string | null> }) {
-  // Les précommandes n'ont leur tuile que s'il y en a, comme leur onglet avant.
-  const rayons = RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0);
+  const rayons = rayonsAffiches(comptes);
   return (
-    <nav aria-label="Rayons" className={`grid grid-cols-1 gap-1.5 ${rayons.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+    <nav aria-label="Rayons" className={`grid grid-cols-1 gap-1.5 ${COLONNES[rayons.length] ?? "sm:grid-cols-2"}`}>
       {rayons.map((r) => {
         const photo = photos[r.cle];
         return (
@@ -66,7 +69,8 @@ function TuilesRayons({ comptes, photos }: { comptes: Record<Rayon, number>; pho
                 className="absolute left-[60%] top-0 h-full w-auto max-w-none -translate-x-1/2 transition-[filter] duration-200 group-hover:brightness-110 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]"
               />
             )}
-            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+            {/* Plus léger que les autres voiles du site (demande d'Allan) : le texte garde son ombre portée. */}
+            <div className="absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/20 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
             <div className="absolute inset-x-0 bottom-0 p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
               <p className="texte-sur-art text-2xl font-black text-ink">{r.label}</p>
               <p className="texte-sur-art text-sm text-ink-secondary">
@@ -125,7 +129,7 @@ export default async function Boutique() {
   const produits = vitrine?.produits ?? [];
   const banniere = lireBanniere(vitrine?.reglages.banner);
   const par = (r: Rayon) => produits.filter((p) => rayonDe(p) === r);
-  const comptes = { cartes: par("cartes").length, scelle: par("scelle").length, precommandes: par("precommandes").length };
+  const comptes = comptesRayons(produits);
   const enVente = (p: ProduitVitrine) => stockProduit(p) > 0;
   const precos = [...par("precommandes")].sort(
     (a, b) => (a.releaseDate?.getTime() ?? Infinity) - (b.releaseDate?.getTime() ?? Infinity),
@@ -136,6 +140,7 @@ export default async function Boutique() {
   const nouveautes = trierProduits(produits.filter((p) => !p.isPreorder && enVente(p) && !rune(p)), "nouveautes").slice(0, 10);
   const vus = new Set(nouveautes.map((p) => p.cle));
   const scelle = trierProduits(par("scelle").filter(enVente), "nouveautes").slice(0, 5);
+  const accessoires = trierProduits(par("accessoires").filter(enVente), "nouveautes").slice(0, 5);
   const pepites = trierProduits(par("cartes").filter((p) => p.premium && enVente(p)), "prix-desc").slice(0, 5);
   const cartes = trierProduits(par("cartes").filter((p) => enVente(p) && !vus.has(p.cle) && !rune(p)), "ventes", { ventes: (p) => p.ventes }).slice(0, 10);
 
@@ -155,6 +160,7 @@ export default async function Boutique() {
           photos={{
             cartes: null,
             scelle: trierProduits(par("scelle"), "nouveautes").find((p) => p.image)?.image ?? null,
+            accessoires: trierProduits(par("accessoires"), "nouveautes").find((p) => p.image)?.image ?? null,
             precommandes: precos.find((p) => p.image)?.image ?? null,
           }}
         />
@@ -173,6 +179,7 @@ export default async function Boutique() {
       <BandeauPrecommandes produits={precos} />
       <Section titre="Nouveautés" produits={nouveautes} />
       <Section titre="Scellé" lien="/boutique/scelle" produits={scelle} />
+      <Section titre="Accessoires" lien="/boutique/accessoires" produits={accessoires} />
       <Section titre="Cartes à l'unité" lien="/boutique/cartes" produits={cartes} />
       <Section titre="Pépites" lien="/boutique/cartes?variante=ALT_ART,OVERNUMBERED,SIGNED" produits={pepites} />
 

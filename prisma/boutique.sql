@@ -284,3 +284,6 @@ ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "complementIds" TEXT[] DEFAUL
 
 -- Banniere de la vitrine (7 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;
+
+-- Rayon Accessoires (7 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "accessory" BOOLEAN NOT NULL DEFAULT false;

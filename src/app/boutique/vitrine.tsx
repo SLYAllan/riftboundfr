@@ -19,8 +19,19 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 export const RAYONS: { cle: Rayon; label: string; court: string; chemin: string }[] = [
   { cle: "cartes", label: "Cartes à l'unité", court: "Cartes", chemin: "/boutique/cartes" },
   { cle: "scelle", label: "Scellé", court: "Scellé", chemin: "/boutique/scelle" },
+  { cle: "accessoires", label: "Accessoires", court: "Accessoires", chemin: "/boutique/accessoires" },
   { cle: "precommandes", label: "Précommandes", court: "Précommandes", chemin: "/boutique/precommandes" },
 ];
+
+/** Accessoires et Précommandes ne paraissent (onglet, tuile) que s'ils ont un article. */
+export const rayonsAffiches = (comptes: Record<Rayon, number>) =>
+  RAYONS.filter((r) => (r.cle !== "accessoires" && r.cle !== "precommandes") || comptes[r.cle] > 0);
+
+export const comptesRayons = (produits: ProduitVitrine[]) => {
+  const comptes: Record<Rayon, number> = { cartes: 0, scelle: 0, accessoires: 0, precommandes: 0 };
+  for (const pr of produits) comptes[rayonDe(pr)]++;
+  return comptes;
+};
 
 // ─── Petits morceaux ───────────────────────────────────────────────────────────
 
@@ -416,7 +427,7 @@ export function EnteteBoutique({ titre, intro, fil }: { titre: string; intro?: s
 export function NavRayons({ actif, comptes }: { actif: Rayon | null; comptes: Record<Rayon, number> }) {
   return (
     <nav aria-label="Rayons" className="flex gap-1 overflow-x-auto border-b border-hairline">
-      {RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0).map((r) => (
+      {rayonsAffiches(comptes).map((r) => (
         <Link
           key={r.cle}
           href={r.chemin}
@@ -445,8 +456,7 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
   const base = RAYONS.find((r) => r.cle === rayon)!.chemin;
   const vitrine = await chargerVitrine();
   const tous = vitrine?.produits ?? [];
-  const comptes = { cartes: 0, scelle: 0, precommandes: 0 } as Record<Rayon, number>;
-  for (const pr of tous) comptes[rayonDe(pr)]++;
+  const comptes = comptesRayons(tous);
   const duRayon = tous.filter((pr) => rayonDe(pr) === rayon);
   const f = lireFiltres(p);
   const tri: Tri = (TRIS as readonly string[]).includes(p.tri as string) ? (p.tri as Tri) : rayon === "precommandes" ? "nouveautes" : "nouveautes";

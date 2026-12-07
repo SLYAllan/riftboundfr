@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, enRupture, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -236,4 +236,33 @@ describe("enRupture", () => {
   it("en stock mais pas en vente : pas en rupture", () => expect(enRupture(p([6]))).toBe(false));
   it("plus aucun exemplaire : en rupture", () => expect(enRupture(p([0, 0]))).toBe(true));
   it("une précommande sans limite n'est jamais en rupture", () => expect(enRupture(p([Infinity]))).toBe(false));
+});
+
+// Un accessoire reste du scellé (poids, livraison, paiement) : seule sa place en vitrine change.
+describe("rayonArticle", () => {
+  it("range chaque article dans son rayon", () => {
+    expect(rayonArticle({ isPreorder: false, type: "SINGLE", accessoire: false })).toBe("cartes");
+    expect(rayonArticle({ isPreorder: false, type: "SEALED", accessoire: false })).toBe("scelle");
+    expect(rayonArticle({ isPreorder: false, type: "SEALED", accessoire: true })).toBe("accessoires");
+  });
+  it("une précommande va aux précommandes, accessoire ou non", () => {
+    expect(rayonArticle({ isPreorder: true, type: "SEALED", accessoire: true })).toBe("precommandes");
+  });
+  it("une carte n'est jamais un accessoire", () => {
+    expect(rayonArticle({ isPreorder: false, type: "SINGLE", accessoire: true })).toBe("cartes");
+  });
+});
+
+describe("validerArticle et les accessoires", () => {
+  const base = { type: "SEALED", title: "Sleeves officielles", quantity: 3, status: "DRAFT" };
+  it("garde la case accessoire d'un scellé", () => {
+    const v = validerArticle({ ...base, accessory: true });
+    expect(v.ok && v.article.accessory).toBe(true);
+  });
+  it("l'ignore sur une carte, et la met à faux par défaut", () => {
+    const carte = validerArticle({ ...base, type: "SINGLE", accessory: true });
+    expect(carte.ok && carte.article.accessory).toBe(false);
+    const sans = validerArticle(base);
+    expect(sans.ok && sans.article.accessory).toBe(false);
+  });
 });
