@@ -45,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${baseUrl}/guides/decks-pas-chers`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/guides/decks-de-depart`, changeFrequency: "weekly", priority: 0.7 },
     { url: `${baseUrl}/confidentialite`, changeFrequency: "yearly", priority: 0.2 },
+    { url: `${baseUrl}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
   ];
   // Boutique fermée, ses pages répondent 404 : pas de place dans le plan du site.
   if (ouverte) {
@@ -56,7 +57,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: `${baseUrl}/boutique/etats`, changeFrequency: "yearly", priority: 0.3 },
       { url: `${baseUrl}/cgv`, changeFrequency: "yearly", priority: 0.2 },
       { url: `${baseUrl}/livraison`, changeFrequency: "yearly", priority: 0.2 },
-      { url: `${baseUrl}/mentions-legales`, changeFrequency: "yearly", priority: 0.2 },
       { url: `${baseUrl}/service-client`, changeFrequency: "yearly", priority: 0.3 },
     );
   }

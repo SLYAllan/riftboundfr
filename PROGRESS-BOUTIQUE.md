@@ -17,6 +17,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 26 | Voile des tuiles des rayons moins marqué | **Fait** |
 | 27 | Le point et la virgule dans les poids de livraison | **Fait** (`lireGrammes`), message qui dit quel champ |
 | 28 | Les prix pro de La Poste | **Fait** : grille « Lettre suivie, tarif pro » (2026, 2027), proposée d'office. **À vérifier par toi** : le canal d'achat qui donne ce prix (compte pro, achat en ligne), que la page ne précise pas ; acheté au guichet, l'envoi coûte 0,23 € de plus jusqu'à 20 g. Colissimo, domicile et point de retrait : mêmes prix au tarif pro, relevé le 7 décembre sur laposte.fr/professionnel/tarifs-postaux-colis |
+| 31 | Mentions légales visibles même boutique fermée | **Fait** : le site touche des commissions d'affiliation, il les doit à tous. Le paragraphe « Boutique » n'apparaît qu'à l'ouverture |
 | 30 | Le point relais sur la facture | **Fait** : sous la ligne de livraison, coupé s'il est long (`facture.ts`). Vérifié sur une facture d'essai lue par pypdf et rendue en image |
 | 29 | Refaire le tutoriel Boxtal | **Fait** : « Points relais avec Boxtal : le brancher, pas à pas », plus bas |
 | 24 | Tuiles des rayons sans vieilles Légendes | **Fait** (piste A de la page d'essai `essais-design-decembre/page-rayons.html`) : éventail de surnumérotées du set en cours pour les cartes ; photo du scellé et de la précommande les plus récents, fondue sur le fond Nuit |
@@ -270,10 +271,9 @@ la boutique). Lint : 0 erreur.
    - vérifier l'identifiant unique REP des emballages (art. L. 541-10-13 du code de
      l'environnement), à afficher dans les CGV une fois obtenu ;
    - faire relire les trois pages par un juriste, et `/confidentialite`.
-   - **Les mentions légales du site** : la page `/mentions-legales` se cache avec la
-     boutique, parce qu'elle lit les variables `BOUTIQUE_*`. Or le site en doit déjà, boutique
-     ou pas (affiliation Impact, donc activité professionnelle). Décision à prendre : la
-     rendre visible tout le temps une fois les variables posées dans Coolify.
+   - **Les mentions légales du site** : visibles tout le temps depuis le 7 décembre (ton
+     accord, variables `BOUTIQUE_*` posées dans Coolify), lien dans le pied de page et plan
+     du site. Seul leur paragraphe « Boutique » attend l'ouverture.
    La **rétractation en ligne** (`/boutique/retractation`, obligatoire depuis le 19 juin
    2026) est construite le 3 décembre, essayée sans navigateur et sans SMTP
    (`scripts/boutique-essai-retractation.mts`). Restent à voir à l'écran la page et un
