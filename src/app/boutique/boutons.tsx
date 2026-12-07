@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Check, Plus, ShoppingCart, SlidersHorizontal, X } from "lucide-react";
 import Link from "@/components/lien";
 import { formatEuros } from "@/lib/boutique";
@@ -121,6 +122,10 @@ export function TiroirPanier() {
   }, []);
 
   const fermer = () => ref.current?.close();
+  // Le tiroir vit dans le layout, qui reste monté d'une page de la boutique à l'autre :
+  // « Voir le panier » changeait de page et laissait le volet ouvert par-dessus.
+  const chemin = usePathname();
+  useEffect(() => ref.current?.close(), [chemin]);
   const reste = panier?.seuil != null && panier.sousTotal != null ? panier.seuil - panier.sousTotal : null;
 
   return (
