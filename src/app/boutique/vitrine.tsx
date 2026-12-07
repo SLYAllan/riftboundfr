@@ -5,7 +5,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { lienBoutique } from "@/lib/cardnexus";
 import {
   ETATS, LANGUES, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, TRIS, VARIANTES, compterFacette, filtrerProduits, formatEuros,
-  lireFiltres, prixMin, stockProduit, trierProduits, type Facette, type Filtres, type Langue, type Tri,
+  lireFiltres, prixMin, stockProduit, texteStock, trierProduits, type Facette, type Filtres, type Langue, type Tri, type TypeArticle,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
@@ -67,12 +67,10 @@ export function Gemme({ rarete, taille = 16 }: { rarete: string | null; taille?:
   );
 }
 
-export function Stock({ n, precommande = false }: { n: number; precommande?: boolean }) {
-  if (!Number.isFinite(n)) return null;
-  if (n <= 0) return <span className="text-sm text-ink-muted">Épuisé</span>;
-  if (n === 1) return <span className="text-sm font-semibold text-corail">{precommande ? "Dernière place" : "Dernier exemplaire"}</span>;
-  if (n <= 3) return <span className="text-sm font-semibold text-corail">Plus que {n}</span>;
-  return <span className="text-sm tabular-nums text-ink-muted">{n} {precommande ? "places" : "en stock"}</span>;
+export function Stock({ n, type, precommande = false }: { n: number; type: TypeArticle; precommande?: boolean }) {
+  const s = texteStock(n, { type, precommande });
+  if (!s) return null;
+  return <span className={`text-sm ${s.urgent ? "font-semibold text-corail" : "tabular-nums text-ink-muted"}`}>{s.texte}</span>;
 }
 
 export function texteAlt(titre: string, e?: Pick<ExemplaireVitrine, "variant" | "language">): string {
@@ -144,7 +142,7 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
           <span className="text-lg font-bold tabular-nums text-ink">
             {prix != null ? <>{plusieursPrix && <span className="text-xs font-normal text-ink-muted">À partir de </span>}{formatEuros(prix)}</> : ""}
           </span>
-          <Stock n={stock} precommande={p.isPreorder} />
+          <Stock n={stock} type={p.type} precommande={p.isPreorder} />
         </div>
         {/* Au-dessus du lien qui couvre la tuile : le bouton reste cliquable. */}
         <div className="relative z-10 mt-auto pt-3">
@@ -233,7 +231,7 @@ function Liste({ produits }: { produits: ProduitVitrine[] }) {
           </div>
           <div className="col-span-2 flex items-center justify-between gap-3 md:contents">
             <span className="font-bold tabular-nums text-ink md:text-right">{e.price != null ? formatEuros(e.price) : ""}</span>
-            <span className="whitespace-nowrap"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
+            <span className="whitespace-nowrap"><Stock n={e.dispo} type={p.type} precommande={e.isPreorder} /></span>
             <div className="w-56 md:w-auto"><BoutonExemplaire p={p} e={e} choixQuantite /></div>
           </div>
         </li>

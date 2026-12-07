@@ -624,6 +624,19 @@ export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: 
   return { enStock, manquantes };
 }
 
+/**
+ * Ce qu'affiche le stock d'un article. L'urgence (« Plus que 2 ») ne vaut que pour le scellé
+ * et les accessoires : une carte à l'unité a souvent un ou deux exemplaires, la pastille y
+ * était partout (demande d'Allan, 7 décembre 2026). Null : une précommande sans limite.
+ */
+export function texteStock(n: number, { type, precommande = false }: { type: TypeArticle; precommande?: boolean }): { texte: string; urgent: boolean } | null {
+  if (!Number.isFinite(n)) return null;
+  if (n <= 0) return { texte: "Épuisé", urgent: false };
+  if (type !== "SINGLE" && n === 1) return { texte: precommande ? "Dernière place" : "Dernier exemplaire", urgent: true };
+  if (type !== "SINGLE" && n <= 3) return { texte: `Plus que ${n}`, urgent: true };
+  return { texte: `${n} ${precommande ? "places" : "en stock"}`, urgent: false };
+}
+
 /** L'état minimum que la page « Acheter un deck » retient d'office. */
 export const ETAT_DECK_DEFAUT: Etat = "EX";
 

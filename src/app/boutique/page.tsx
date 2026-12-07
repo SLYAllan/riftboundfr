@@ -3,7 +3,7 @@ import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
 import { jsonLdHtml } from "@/lib/json-ld";
 import { lienBoutique } from "@/lib/cardnexus";
-import { formatEuros, lireBanniere, prixMin, stockProduit, trierProduits } from "@/lib/boutique";
+import { couleurRune, formatEuros, lireBanniere, prixMin, stockProduit, trierProduits } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import Image from "next/image";
@@ -97,7 +97,7 @@ function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
                 <Link href={`/boutique/${p.slug}`} className="block truncate font-semibold text-ink after:absolute after:inset-0">{p.titre}</Link>
                 <p className="flex items-baseline gap-2 text-sm">
                   {prix != null && <span className="tabular-nums text-ink-secondary">{formatEuros(prix)}</span>}
-                  <Stock n={stockProduit(p)} precommande />
+                  <Stock n={stockProduit(p)} type={p.type} precommande />
                 </p>
               </div>
             </li>
@@ -118,11 +118,14 @@ export default async function Boutique() {
   const precos = [...par("precommandes")].sort(
     (a, b) => (a.releaseDate?.getTime() ?? Infinity) - (b.releaseDate?.getTime() ?? Infinity),
   );
-  const nouveautes = trierProduits(produits.filter((p) => !p.isPreorder && enVente(p)), "nouveautes").slice(0, 10);
+  // Les runes, toujours en stock et vendues par douzaines avec les decks, prendraient la tête
+  // des deux sections : elles restent dans le rayon Cartes et la recherche.
+  const rune = (p: ProduitVitrine) => p.type === "SINGLE" && couleurRune(p.titre) != null;
+  const nouveautes = trierProduits(produits.filter((p) => !p.isPreorder && enVente(p) && !rune(p)), "nouveautes").slice(0, 10);
   const vus = new Set(nouveautes.map((p) => p.cle));
   const scelle = trierProduits(par("scelle").filter(enVente), "nouveautes").slice(0, 5);
   const pepites = trierProduits(par("cartes").filter((p) => p.premium && enVente(p)), "prix-desc").slice(0, 5);
-  const cartes = trierProduits(par("cartes").filter((p) => enVente(p) && !vus.has(p.cle)), "ventes", { ventes: (p) => p.ventes }).slice(0, 10);
+  const cartes = trierProduits(par("cartes").filter((p) => enVente(p) && !vus.has(p.cle) && !rune(p)), "ventes", { ventes: (p) => p.ventes }).slice(0, 10);
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 md:pb-16">

@@ -75,9 +75,9 @@ function TableExemplaires({ p }: { p: ProduitVitrine }) {
               )}
               <td className="px-4 py-3 align-middle text-ink">
                 <span className="inline-flex items-center gap-2"><Drapeau langue={e.language} /> {NOM_LANGUE[e.language]}</span>
-                <span className="block sm:hidden"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
+                <span className="block sm:hidden"><Stock n={e.dispo} type={p.type} precommande={e.isPreorder} /></span>
               </td>
-              <td className="hidden px-4 py-3 align-middle sm:table-cell"><Stock n={e.dispo} precommande={e.isPreorder} /></td>
+              <td className="hidden px-4 py-3 align-middle sm:table-cell"><Stock n={e.dispo} type={p.type} precommande={e.isPreorder} /></td>
               <td className="px-4 py-3 text-right align-middle text-base font-bold tabular-nums text-ink">{e.price != null ? formatEuros(e.price) : ""}</td>
               <td className="hidden w-[1%] min-w-56 py-3 pr-4 align-middle sm:table-cell">
                 <BoutonExemplaire p={p} e={e} choixQuantite />

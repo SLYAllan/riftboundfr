@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -207,5 +207,24 @@ describe("vitrine", () => {
     };
     const r = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
     expect(verifierPanier([{ listingId: "a", quantity: 2 }], [a], r)).toEqual({ ok: false, erreur: "« Jinx » est limité à 1 par commande." });
+  });
+});
+
+// Une carte à l'unité a souvent un ou deux exemplaires : « Plus que 2 » s'affichait partout.
+describe("texteStock", () => {
+  it("le scellé garde l'urgence", () => {
+    expect(texteStock(1, { type: "SEALED" })).toEqual({ texte: "Dernier exemplaire", urgent: true });
+    expect(texteStock(3, { type: "SEALED" })).toEqual({ texte: "Plus que 3", urgent: true });
+    expect(texteStock(1, { type: "SEALED", precommande: true })).toEqual({ texte: "Dernière place", urgent: true });
+    expect(texteStock(4, { type: "SEALED" })).toEqual({ texte: "4 en stock", urgent: false });
+  });
+  it("une carte à l'unité montre son stock sans urgence", () => {
+    expect(texteStock(1, { type: "SINGLE" })).toEqual({ texte: "1 en stock", urgent: false });
+    expect(texteStock(3, { type: "SINGLE" })).toEqual({ texte: "3 en stock", urgent: false });
+  });
+  it("épuisé pour tous, rien pour une précommande sans limite", () => {
+    expect(texteStock(0, { type: "SINGLE" })).toEqual({ texte: "Épuisé", urgent: false });
+    expect(texteStock(Infinity, { type: "SEALED", precommande: true })).toBeNull();
+    expect(texteStock(5, { type: "SEALED", precommande: true })).toEqual({ texte: "5 places", urgent: false });
   });
 });
