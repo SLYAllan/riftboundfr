@@ -259,7 +259,12 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
       </fieldset>
 
       <div className="space-y-2">
-        <p className="text-sm text-ink-muted">Photos</p>
+        <p className="text-sm text-ink-muted">
+          Photos
+          {f.type === "SEALED" && (
+            <> · même fond pour tout le scellé : pars du <a href="/img/boutique/gabarits/gabarit-produit.psd" download className="text-arcane underline">gabarit Photoshop</a> (1488 × 2078, le format des tuiles)</>
+          )}
+        </p>
         <div className="flex flex-wrap gap-2">
           {f.images.map((src) => (
             <div key={src} className="relative">
