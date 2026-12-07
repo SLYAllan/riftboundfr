@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { lireOffrePrecommande, lirePaliers, lireTarifs } from "@/lib/boutique";
+import { LIMITES_BANNIERE, lireBanniere, lireOffrePrecommande, lirePaliers, lireTarifs } from "@/lib/boutique";
 import { Prisma } from "@prisma/client";
 
 export async function PATCH(req: NextRequest) {
@@ -39,6 +39,13 @@ export async function PATCH(req: NextRequest) {
     const offre = d.preorderOffer == null ? null : lireOffrePrecommande(d.preorderOffer);
     if (d.preorderOffer != null && !offre) return NextResponse.json({ error: "Offre de précommande : un seuil, et une réduction plus petite que lui (ou un pourcentage de 1 à 50, ou le texte du cadeau)." }, { status: 400 });
     data.preorderOffer = offre ?? Prisma.DbNull;
+  }
+  if ("banner" in d) {
+    const banniere = d.banner == null ? null : lireBanniere(d.banner);
+    if (d.banner != null && !banniere) {
+      return NextResponse.json({ error: `Bannière : une image choisie ou envoyée ici, un titre de ${LIMITES_BANNIERE.titre} caractères au plus, un texte de ${LIMITES_BANNIERE.texte}, et un lien du site qui commence par « / ».` }, { status: 400 });
+    }
+    data.banner = banniere ?? Prisma.DbNull;
   }
   if ("loyaltyDays" in d) {
     if (!Number.isInteger(d.loyaltyDays) || d.loyaltyDays < 1 || d.loyaltyDays > 365) return NextResponse.json({ error: "Durée du code de fidélité : de 1 à 365 jours." }, { status: 400 });

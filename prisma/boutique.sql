@@ -281,3 +281,6 @@ ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "loyaltyDays" INTEGER NOT NU
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "preorderOffer" JSONB;
 ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "gift" TEXT;
 ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "complementIds" TEXT[] DEFAULT ARRAY[]::TEXT[];
+
+-- Banniere de la vitrine (7 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;

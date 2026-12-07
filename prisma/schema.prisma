@@ -629,6 +629,9 @@ model ShopSettings {
   preorderOffer         Json?
   loyaltyMinOrder       Int?
   loyaltyDays           Int      @default(90)
+  // Bannière en tête de /boutique : forme `Banniere` de boutique.ts, lue par lireBanniere.
+  // Vide ou mal formée : rien ne s'affiche.
+  banner                Json?
 }
 
 // « Me prévenir du retour » : un mail part quand l'article repasse en stock.
