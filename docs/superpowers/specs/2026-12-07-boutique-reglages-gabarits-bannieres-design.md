@@ -78,7 +78,8 @@ panneaux comme la maquette Nuit (`page-admin-boutique.html`, onglet Réglages) :
 
 - **Base de prod** : `ALTER TABLE "ShopSettings" ADD COLUMN "banner" JSONB;`, ajouté à
   `prisma/boutique.sql`, à passer **avant** le Deploy, par le tunnel, avec l'accord
-  d'Allan. Sans la colonne, la lecture des réglages échoue et la boutique reste fermée.
+  d'Allan. Sans la colonne, les pages de la boutique et son admin tombent en erreur
+  (`reglages()` lit tout) ; le reste du site tient (`boutiqueOuverte` ne lit que `shopOpen`).
   Jamais de `prisma db push` sur la prod (`WishlistItem`).
 - La version `/en` montre le titre de la bannière en français : `i18n-en.ts` est indexé
   par le texte du code, pas par ce qu'on saisit dans l'admin.

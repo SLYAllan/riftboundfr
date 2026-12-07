@@ -7,6 +7,30 @@ GitHub le 3 décembre 2026. Rien n'est fusionné dans `main`, rien n'est en prod
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
 première mise en page), puis « drapeaux et logos Riftbound ».
 
+## Demandes du 7 décembre 2026
+
+| # | Demande | État |
+|---|---|---|
+| 18 | Réglages de la boutique « pas opti » | **Fait** : panneaux (Ouverture, Vente, Fiches et expédition, Bannière, Accès), interrupteurs avec une aide d'une ligne, barre d'enregistrement collée en bas qui signale les changements pas enregistrés, nom des pays sous leurs codes. Mêmes champs, même API |
+| 19 | Un template pour les produits (« les images juste ») | **Fait** : `public/img/boutique/gabarits/gabarit-produit.psd`, 1488 × 2078 (le format des tuiles), proposé au téléchargement dans la fiche d'un scellé. Aucun texte dans l'image |
+| 20 | Les bannières de la vitrine | **Fait** : bannière réglable dans les Réglages (visuel fourni ou envoyé, titre, texte, lien interne, aperçu), en tête de `/boutique`. Trois visuels fournis (cartes à l'unité, précommandes, decks montés) et `gabarit-banniere.psd`. **Demande une colonne en prod** (plus bas) |
+
+Visuels et gabarits : `python -X utf8 scripts/gen-visuels-boutique.py`. Les textes de départ
+des trois bannières (`VISUELS_BANNIERE`, `boutique.ts`) sont des propositions : à relire.
+La bannière « Decks montés » mène à `/boutique/scelle`, où vivent les decks montés ;
+`/boutique/deck` sans deck répond « introuvable ».
+
+**Avant le Deploy de ce lot**, passer en prod par le tunnel, avec ton accord :
+
+```sql
+ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;
+```
+
+Sans elle, les pages de la boutique et son admin tombent en erreur : elles lisent tous les
+réglages (`reglages()`). Le reste du site tient, la boutique étant fermée : son ouverture se
+lit seule (`boutiqueOuverte`, colonne `shopOpen`). Elle est à la fin de `prisma/boutique.sql`.
+Sous `/en`, le titre de la bannière reste en français.
+
 ## Demandes du 5 décembre 2026
 
 | # | Demande | État |

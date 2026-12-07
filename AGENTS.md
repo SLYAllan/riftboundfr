@@ -64,6 +64,12 @@ besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
   calquée sur le stream officiel. Ses règles sont dans `src/lib/overlay-decklist.ts`,
   ses cartes passent par `resolveDeckCards`. Tout autre visuel de deck reste
   `/api/decklist-image`.
+- **Visuels de la boutique** (gabarits Photoshop des photos produit et des bannières, bannières
+  fournies dans l'admin) → `python -X utf8 scripts/gen-visuels-boutique.py`, jamais retouchés
+  à la main. Aucun texte dans ces images : la tuile écrit langue, extension et précommande, et
+  le titre d'une bannière est du HTML (`src/app/boutique/banniere.tsx`). Un visuel fourni de
+  plus s'ajoute au script ET à `VISUELS_BANNIERE` (`boutique.ts`), qui valide aussi l'adresse
+  d'une image de bannière (`lireBanniere`).
 - **Visuels de tier list** → `scripts/gen-tierlist-image.mts`, voir
   `content/tweets/README.md`.
 - **Décors de l'overlay** (`public/stream/decor*.webp`, `gabarit*.psd`) →
