@@ -10,9 +10,9 @@
   "archetype": "Sorts en chaîne, pioche conditionnelle",
   "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
   "gameplan": {
-    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 89 % des listes, fait défausser une carte au joueur de votre choix.",
-    "midGame": "Wages of Pain, dans toutes les listes, et Deadly Flourish, dans 89 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
-    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 83 % des listes, inflige 6 dégâts à deux unités.",
+    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 83 % des listes, fait défausser une carte au joueur de votre choix.",
+    "midGame": "Wages of Pain, dans 96 % des listes, et Deadly Flourish, dans 87 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
+    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 78 % des listes, inflige 6 dégâts à deux unités.",
     "winCondition": "Répondre deux fois par tour pour piocher, et ne rien laisser en face."
   },
   "keyCards": [
@@ -103,11 +103,11 @@
     }
   ],
   "strengths": [
-    "Neuf cartes dans au moins 89 % des listes : la liste est fixée",
+    "Huit cartes dans au moins 96 % des listes : la liste est fixée",
     "Beaucoup de sorts à une énergie : la Légende pioche presque chaque tour"
   ],
   "weaknesses": [
-    "Depuis le ban, 18 joueurs classés sur 7 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-septième, à la City Challenge de Hangzhou"
+    "Depuis le ban, 23 joueurs classés sur 8 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-septième, à la City Challenge de Hangzhou"
   ],
   "competitiveResults": {
     "joueursClasses": 23,

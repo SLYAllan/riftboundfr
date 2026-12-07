@@ -38,8 +38,9 @@ const noms = (await prisma.card.findMany({ where: { alternateArt: false }, selec
 await prisma.$disconnect();
 
 const echapper = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-// « City Challenge » n'est pas la carte Challenge.
-const cite = (texte: string, nom: string) => new RegExp(`(?<!City )${echapper(nom)}`).test(texte);
+// « City Challenge » n'est pas la carte Challenge, ni « Kadregrin the Infernal » la
+// carte Inferna : la fiche de Volibear sortait « à relire » sans raison.
+const cite = (texte: string, nom: string) => new RegExp(`(?<!City )${echapper(nom)}(?![A-Za-z])`).test(texte);
 const nombre = (s: string) => parseInt(s.replace(/[\s  ]/g, ""), 10);
 
 const aRelire: string[] = [];
