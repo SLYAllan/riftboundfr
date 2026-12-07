@@ -8,7 +8,8 @@ import { getBannerUrl } from "@/lib/banners";
 import { getBinders, getCollectionMap } from "@/lib/collection-server";
 import Link from "@/components/lien";
 import Image from "next/image";
-import { Hammer, Eye, Heart, Clock, Shield, Library, ArrowRight, Radio, BarChart3, UserCog, BellRing } from "lucide-react";
+import { Hammer, Eye, Heart, Clock, Shield, ArrowRight } from "lucide-react";
+import { BoutonLien } from "@/components/bouton";
 import { ProfileActions, SupprimerCompte } from "./profile-actions";
 import { BoutonSuivre } from "@/components/bouton-suivre";
 import { estAbonne } from "@/lib/abonnements";
@@ -247,59 +248,47 @@ export default async function ProfilPage({
 
       {/* Raccourcis. Les trois destinations du compte, dont l'overlay : il n'était
           atteignable que par la barre de navigation alors que c'est une page fille
-          du profil. Une rangée de destinations sert plus qu'une rangée de nombres. */}
-      <div className="mt-8 grid gap-3 sm:grid-cols-3">
-        <Link href="/collection" className="card-hover rounded-card border border-hairline bg-surface p-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-arcane">
-              <Library size={22} className="text-white" aria-hidden="true" />
-            </div>
-            <div className="min-w-0">
-              <div className="font-bold">{t("Ma collection")}</div>
-              <p className="truncate text-xs text-ink-muted">
-                {ownedDistinct}/{totalCards} {t("cartes")} &middot; {binders.length} {binders.length > 1 ? t("classeurs") : t("classeur")}
-              </p>
-            </div>
-            <span className="ml-auto text-xl font-bold text-arcane">{completion}%</span>
+          du profil. Tuiles nues comme la maquette Nuit : les pastilles violette et
+          corail sortaient de la charte. */}
+      <div className="mt-8 grid gap-1.5 sm:grid-cols-3">
+        <Link href="/collection" className="group bg-surface p-5 transition-colors hover:bg-surface-raised">
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-lg font-bold group-hover:text-arcane">{t("Ma collection")}</span>
+            <span className="text-2xl font-black tabular-nums text-arcane">{completion}&nbsp;%</span>
           </div>
+          <p className="mt-0.5 truncate text-sm text-ink-muted">
+            {ownedDistinct}/{totalCards} {t("cartes")} &middot; {binders.length} {binders.length > 1 ? t("classeurs") : t("classeur")}
+          </p>
           {/* La valeur est écrite juste au-dessus : la barre ne porte rien de plus. */}
-          <div className="mt-3 h-1.5 overflow-hidden rounded bg-surface-raised" aria-hidden="true">
-            <div className="h-full rounded bg-arcane" style={{ width: `${completion}%` }} />
+          <div className="mt-3 h-1.5 bg-canvas" aria-hidden="true">
+            <div className="h-full bg-arcane" style={{ width: `${completion}%` }} />
           </div>
         </Link>
-
-        <Link href="/profil/overlay" className="card-hover flex items-center gap-3 rounded-card border border-hairline bg-surface p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-violet">
-            <Radio size={22} className="text-white" aria-hidden="true" />
-          </div>
+        <Link href="/profil/overlay" className="group flex items-center gap-3 bg-surface p-5 transition-colors hover:bg-surface-raised">
           <div className="min-w-0">
-            <div className="font-bold">{t("Overlay de stream")}</div>
-            <p className="truncate text-xs text-ink-muted">{t("Scores, décor et lien compagnon")}</p>
+            <div className="text-lg font-bold group-hover:text-arcane">{t("Overlay de stream")}</div>
+            <p className="mt-0.5 truncate text-sm text-ink-muted">{t("Scores, décor et lien compagnon")}</p>
           </div>
           <ArrowRight size={16} className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
         </Link>
-
-        <Link href="/deckbuilder" className="card-hover flex items-center gap-3 rounded-card border border-hairline bg-surface p-4">
-          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-corail">
-            <Hammer size={22} className="text-canvas" aria-hidden="true" />
-          </div>
+        <Link href="/deckbuilder" className="group flex items-center gap-3 bg-surface p-5 transition-colors hover:bg-surface-raised">
           <div className="min-w-0">
-            <div className="font-bold">{t("Créer un deck")}</div>
-            <p className="truncate text-xs text-ink-muted">{decks.length} {decks.length > 1 ? t("decks créés") : t("deck créé")}</p>
+            <div className="text-lg font-bold group-hover:text-arcane">{t("Créer un deck")}</div>
+            <p className="mt-0.5 truncate text-sm text-ink-muted">{decks.length} {decks.length > 1 ? t("decks créés") : t("deck créé")}</p>
           </div>
           <ArrowRight size={16} className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
         </Link>
       </div>
 
+      {/* Deux colonnes comme la maquette : ses decks et ses favoris à gauche, les
+          chiffres, les alertes et le compte à droite. */}
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="min-w-0">
       {/* Mes decks. Remonté au-dessus des compteurs : c'est ce qu'on vient faire ici. */}
-      <section id="mes-decks" className="mt-10 scroll-mt-24">
+      <section id="mes-decks" className="scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-2xl font-extrabold">
-            {t("Mes decks")}
-          </h2>
-          <Link href="/deckbuilder" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink ring-1 ring-inset ring-hairline-strong transition-opacity hover:bg-hairline-strong">
-            <Hammer size={14} aria-hidden="true" /> {t("Créer un deck")}
-          </Link>
+          <h2 className="text-3xl font-black">{t("Mes decks")}</h2>
+          <BoutonLien href="/deckbuilder">{t("Créer un deck")}</BoutonLien>
         </div>
 
         {decks.length > 0 && (
@@ -328,19 +317,19 @@ export default async function ProfilPage({
         {decks.length === 0 ? (
           <div className="mt-8 text-center">
             <p className="text-ink-muted">{t("Vous n’avez pas encore créé de deck.")}</p>
-            <Link href="/deckbuilder" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-light hover:underline">
+            <Link href="/deckbuilder" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-arcane hover:underline">
               <Hammer size={14} aria-hidden="true" /> {t("Créer votre premier deck")}
             </Link>
           </div>
         ) : decksAffiches.length === 0 ? (
-          <div className="mt-6 rounded-card border border-hairline bg-surface p-6 text-center">
+          <div className="mt-6 border border-hairline bg-surface p-6 text-center">
             <p className="text-ink-muted">{t("Aucun deck pour ce filtre.")}</p>
-            <Link href="/profil#mes-decks" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-light hover:underline">
+            <Link href="/profil#mes-decks" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-arcane hover:underline">
               {t("Voir tous mes decks")}
             </Link>
           </div>
         ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {decksAffiches.map((deck) => (
               <DeckCard
                 key={deck.id}
@@ -362,24 +351,21 @@ export default async function ProfilPage({
       </section>
 
       {/* Favoris : contenu des autres, donc après le sien. */}
-      <section id="favoris" className="mt-10 scroll-mt-24">
-        <div className="flex items-center gap-2">
-          <Heart size={18} className="text-red-400" aria-hidden="true" />
-          <h2 className="text-2xl font-extrabold">
-            {t("Favoris")}
-          </h2>
-          <span className="text-sm text-ink-muted">({favoriteDecks.length})</span>
+      <section id="favoris" className="mt-12 scroll-mt-24">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-3xl font-black">{t("Favoris")}</h2>
+          <span className="text-sm tabular-nums text-ink-muted">({favoriteDecks.length})</span>
         </div>
 
         {favoriteDecks.length === 0 ? (
-          <div className="mt-6 rounded-card border border-hairline bg-surface p-6 text-center">
+          <div className="mt-6 border border-hairline bg-surface p-6 text-center">
             <p className="text-ink-muted">{t("Vous n’avez pas encore de deck en favori.")}</p>
-            <Link href="/decks" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-violet-light hover:underline">
+            <Link href="/decks" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm text-arcane hover:underline">
               <Heart size={14} aria-hidden="true" /> {t("Découvrir les decks de la communauté")}
             </Link>
           </div>
         ) : (
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2">
             {favoriteDecks.map((deck) => (
               <DeckCard key={deck.likeId} deck={deck} showAuthor />
             ))}
@@ -387,27 +373,22 @@ export default async function ProfilPage({
         )}
       </section>
 
+      </div>
+      <aside className="space-y-12">
       {/* Statistiques : des chiffres qu'on regarde, jamais des actions. Ils
           occupaient le premier écran, ils passent en bas. */}
-      <section id="statistiques" className="mt-10 scroll-mt-24">
-        <div className="flex items-center gap-2">
-          <BarChart3 size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-2xl font-extrabold">
-            {t("Statistiques")}
-          </h2>
-        </div>
-        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <section id="statistiques" className="scroll-mt-24">
+        <h2 className="text-2xl font-black">{t("Statistiques")}</h2>
+        <div className="mt-4 grid grid-cols-2 gap-px border border-hairline bg-hairline">
           {[
-            { valeur: decks.length, libelle: t("Decks créés"), couleur: "text-arcane" },
-            { valeur: publicDecks.length, libelle: t("Decks publics"), couleur: "text-corail" },
-            { valeur: totalViews, libelle: t("Vues totales"), couleur: "text-violet-light" },
-            { valeur: totalLikes, libelle: t("J’aime reçus"), couleur: "text-red-400" },
+            { valeur: decks.length, libelle: t("Decks créés") },
+            { valeur: publicDecks.length, libelle: t("Decks publics") },
+            { valeur: totalViews, libelle: t("Vues totales") },
+            { valeur: totalLikes, libelle: t("J’aime reçus") },
           ].map((stat) => (
-            <div key={stat.libelle} className="rounded-card border border-hairline bg-surface p-4 text-center">
-              <div className={`text-2xl font-bold ${stat.couleur}`}>
-                {stat.valeur}
-              </div>
-              <div className="mt-1 text-xs text-ink-muted">{stat.libelle}</div>
+            <div key={stat.libelle} className="bg-canvas px-4 py-3">
+              <div className="text-3xl font-black tabular-nums text-ink">{stat.valeur.toLocaleString("fr-FR")}</div>
+              <div className="mt-0.5 text-xs text-ink-muted">{stat.libelle}</div>
             </div>
           ))}
         </div>
@@ -421,17 +402,12 @@ export default async function ProfilPage({
           sur sa page. Poser tous les abonnements ici aurait demandé une liste
           déroulante de 51 Légendes, alors que le geste naturel est de cliquer
           quand on est déjà sur la fiche. */}
-      <section id="alertes" className="mt-10 scroll-mt-24">
-        <div className="flex items-center gap-2">
-          <BellRing size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-2xl font-extrabold">
-            {t("Alertes")}
-          </h2>
-        </div>
+      <section id="alertes" className="scroll-mt-24">
+        <h2 className="text-2xl font-black">{t("Alertes")}</h2>
         <p className="mt-2 text-sm text-ink-muted">
           {t("Ce que vous voulez voir arriver dans la cloche. Les Légendes et les decks se suivent depuis leur page.")}
         </p>
-        <div className="mt-4 flex flex-wrap gap-2 rounded-card border border-hairline bg-surface p-4">
+        <div className="mt-4 flex flex-wrap gap-2">
           <BoutonSuivre
             genre="tournois-fr"
             connecte
@@ -450,18 +426,15 @@ export default async function ProfilPage({
       </section>
 
       {/* Compte : la déconnexion n'existait que dans le menu de la barre. */}
-      <section id="compte" className="mt-10 scroll-mt-24">
-        <div className="flex items-center gap-2">
-          <UserCog size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-2xl font-extrabold">
-            {t("Compte")}
-          </h2>
-        </div>
-        <div className="mt-4 rounded-card border border-hairline bg-surface p-4">
+      <section id="compte" className="scroll-mt-24">
+        <h2 className="text-2xl font-black">{t("Compte")}</h2>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
           <BoutonDeconnexion />
           <SupprimerCompte />
         </div>
       </section>
+      </aside>
+      </div>
     </div>
   );
 }
