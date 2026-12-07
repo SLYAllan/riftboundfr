@@ -195,8 +195,8 @@ function basculer<T>(ensemble: Set<T>, v: T): Set<T> {
 
 function LigneFiltre({ titre, children }: { titre: string; children: React.ReactNode }) {
   return (
-    <div className="flex flex-wrap items-center gap-1.5">
-      <span className="w-full text-xs text-ink-muted sm:w-[76px] sm:shrink-0 sm:text-sm">{titre}</span>
+    <div className="flex flex-wrap items-center gap-1">
+      <span className="w-full text-xs text-ink-muted sm:w-[64px] sm:shrink-0 sm:text-[13px]">{titre}</span>
       {children}
     </div>
   );
@@ -208,7 +208,7 @@ function BoutonFiltre({ actif, onClick, children }: { actif: boolean; onClick: (
       onClick={onClick}
       aria-pressed={actif}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-9",
+        "inline-flex min-h-11 items-center gap-1.5 border px-2.5 text-sm transition-colors sm:min-h-[30px] sm:text-[13px]",
         actif ? "border-arcane bg-surface-raised text-ink" : "border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink",
       )}
     >
@@ -373,10 +373,47 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
   const selectClass = "min-h-11 sm:min-h-8 sm:h-8 rounded-lg border border-hairline-strong bg-surface px-2.5 text-xs text-ink focus:border-arcane cursor-pointer";
   const showSliderToggle = activeTab === "main" || activeTab === "rune";
 
+  // Tri sur téléphone (au bureau il est dans la ligne de recherche), mécaniques,
+  // curseurs, remise à zéro et compteur : le bout de la dernière ligne de filtres.
+  const outils = (
+    <>
+      <select aria-label={t("Trier les cartes")} className={cn(selectClass, "sm:hidden")} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}>
+        {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+      </select>
+      <span className="sm:ml-2"><KeywordFilter options={keywords} value={activeKeyword} onChange={setSelectedKeyword} /></span>
+      {showSliderToggle && (
+        <button
+          onClick={() => setShowSliders(!showSliders)}
+          aria-label={t("Filtres")}
+          aria-expanded={showSliders}
+          className={cn("min-h-11 min-w-11 sm:min-h-[30px] sm:min-w-[30px] p-1.5 border transition-colors", showSliders ? "border-arcane text-arcane" : "border-hairline text-ink-muted hover:text-ink")}
+        >
+          <SlidersHorizontal size={14} />
+        </button>
+      )}
+      {hasFilters && (
+        <button onClick={resetFilters} className="flex min-h-11 items-center gap-1 text-xs text-ink-muted hover:text-ink sm:min-h-0">
+          <RotateCcw size={12} /> {t("Réinit.")}
+        </button>
+      )}
+      <span className="ml-auto text-xs text-ink-muted">
+        <span className="font-semibold text-arcane">{filtered.length}</span> carte{filtered.length !== 1 ? "s" : ""}
+      </span>
+    </>
+  );
+
   return (
     <div className="flex flex-col h-full">
-      <div className="shrink-0 space-y-2.5 p-3 border-b border-hairline">
-        <SearchBar value={searchQuery} onChange={setSearchQuery} parsed={parsed} />
+      {/* Bloc resserré comme la maquette : le tri dans la ligne de recherche, les
+          mécaniques et le compteur au bout de la ligne du coût. Il prenait 300 px de
+          haut et repoussait les cartes sous le pli (mesuré le 7 décembre 2026). */}
+      <div className="shrink-0 space-y-2 border-b border-hairline px-3 py-2.5">
+        <div className="flex items-start gap-2">
+          <div className="min-w-0 flex-1"><SearchBar value={searchQuery} onChange={setSearchQuery} parsed={parsed} /></div>
+          <select aria-label={t("Trier les cartes")} className={cn(selectClass, "hidden sm:block")} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}>
+            {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+          </select>
+        </div>
 
         <button
           type="button"
@@ -391,7 +428,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
           <ChevronDown size={14} className={cn("transition-transform", filtresOuverts && "rotate-180")} />
         </button>
 
-        <div className={cn("flex-col gap-2", filtresOuverts ? "flex" : "hidden sm:flex")}>
+        <div className={cn("flex-col gap-1", filtresOuverts ? "flex" : "hidden sm:flex")}>
           {activeTab === "main" && (
             <LigneFiltre titre={t("Type")}>
               {TYPES_FILTRE.map((ty) => (
@@ -415,12 +452,12 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
                   // Le logo du domaine, comme la maquette : grisé au repos, en couleur
                   // une fois choisi. Les domaines de la Légende gardent un filet corail.
                   className={cn(
-                    "flex size-11 sm:size-9 items-center justify-center border transition-colors",
+                    "flex size-11 sm:size-[30px] items-center justify-center border transition-colors",
                     active ? "border-arcane bg-surface-raised" : isLegendDomain ? "border-corail/40" : "border-hairline hover:border-hairline-strong",
                   )}
                 >
                   {DOMAIN_ICONS[d] ? (
-                    <img src={DOMAIN_ICONS[d]} alt="" className={cn("size-5 transition", active ? "" : "opacity-50 grayscale-[60%]")} />
+                    <img src={DOMAIN_ICONS[d]} alt="" className={cn("size-[18px] transition", active ? "" : "opacity-50 grayscale-[60%]")} />
                   ) : (
                     <span className="size-2.5 rounded-full" style={{ backgroundColor: DOMAIN_COLORS[d] ?? "#6b7280" }} />
                   )}
@@ -437,7 +474,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
               ))}
             </LigneFiltre>
           )}
-          {(activeTab === "main" || activeTab === "rune") && (
+          {(activeTab === "main" || activeTab === "rune") ? (
             <LigneFiltre titre={t("Coût")}>
               {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
                 <button
@@ -446,39 +483,18 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
                   aria-pressed={couts.has(n)}
                   aria-label={`${t("Coût")} ${n === 8 ? "8 et plus" : n}`}
                   className={cn(
-                    "flex size-11 sm:size-9 items-center justify-center rounded-full border text-sm font-bold tabular-nums transition-colors",
+                    "flex size-11 sm:size-[30px] items-center justify-center rounded-full border text-[13px] font-bold tabular-nums transition-colors",
                     couts.has(n) ? "border-arcane bg-arcane text-canvas" : "border-hairline text-ink-secondary hover:border-arcane hover:text-ink",
                   )}
                 >
                   {n === 8 ? "8+" : n}
                 </button>
               ))}
+              {outils}
             </LigneFiltre>
+          ) : (
+            <div className="flex flex-wrap items-center gap-1 sm:pl-[68px]">{outils}</div>
           )}
-          <div className="flex flex-wrap items-center gap-2 sm:pl-[84px]">
-            <select aria-label={t("Trier les cartes")} className={selectClass} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}>
-              {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-            </select>
-
-            <KeywordFilter options={keywords} value={activeKeyword} onChange={setSelectedKeyword} />
-
-            {showSliderToggle && (
-              <button
-                onClick={() => setShowSliders(!showSliders)}
-                aria-label={t("Filtres")}
-                aria-expanded={showSliders}
-                className={cn("min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 p-1.5 border transition-colors", showSliders ? "border-arcane text-arcane" : "border-hairline text-ink-muted hover:text-ink")}
-              >
-                <SlidersHorizontal size={14} />
-              </button>
-            )}
-
-            {hasFilters && (
-              <button onClick={resetFilters} className="flex min-h-11 items-center gap-1 text-xs text-ink-muted hover:text-ink sm:min-h-0">
-                <RotateCcw size={12} /> {t("Réinit.")}
-              </button>
-            )}
-          </div>
         </div>
 
         {showSliders && showSliderToggle && (
@@ -489,9 +505,6 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
           </div>
         )}
 
-        <div className="text-xs text-ink-muted">
-          <span className="text-arcane font-semibold">{filtered.length}</span> carte{filtered.length !== 1 ? "s" : ""}
-        </div>
       </div>
 
       {onglets}

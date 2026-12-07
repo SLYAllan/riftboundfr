@@ -6,7 +6,6 @@ import Link from "@/components/lien";
 import { LayoutGrid, List, ChevronDown } from "lucide-react";
 import { BoutonLien } from "@/components/bouton";
 import { useCollection } from "@/components/collection/collection-provider";
-import { CardImage } from "@/components/card-image";
 import { CardHover } from "@/components/collection/card-hover";
 import type { DeckCoverage } from "@/lib/collection";
 import type { DeckChiffre } from "@/lib/cardnexus";
@@ -236,15 +235,17 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
             )}
 
             {open && manquantes.length > 0 && mode === "grid" && (
-              <div className="mt-3 flex flex-wrap gap-x-5 gap-y-3">
+              // Une case par carte, le nombre de copies en pastille. La pile de copies
+              // décalées d'avant rognait chaque carte en lamelles, et les champs de
+              // bataille (en paysage) flottaient dans une case verticale.
+              <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-8">
                 {manquantes.map((e, i) => {
-                  const W = 84, H = 117, OFFSET = 16;
-                  const shown = Math.min(e.missing, 5);
                   const p = prixParNom.get(e.name);
+                  const paysage = e.type === "Battlefield";
                   return (
                     <CardHover
                       key={`${e.cardId}-${i}`}
-                      className="group"
+                      className={paysage ? "group col-span-2" : "group"}
                       src={e.imageUrl ?? null}
                       alt={e.name}
                       width={190}
@@ -260,29 +261,20 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                         </span>
                       }
                     >
-                      <div style={{ width: W + (shown - 1) * OFFSET }}>
-                        <div className="relative" style={{ height: H }}>
-                          {Array.from({ length: shown }).map((_, i) => (
-                            <div
-                              key={i}
-                              className="absolute top-0 overflow-hidden rounded-game-card transition duration-200 group-hover:ring-2 group-hover:ring-arcane/70"
-                              style={{ left: i * OFFSET, width: W, zIndex: i }}
-                            >
-                              <CardImage src={e.imageUrl ?? null} alt={e.name} size="sm" />
-                            </div>
-                          ))}
-                          {e.missing > 1 && (
-                            <span
-                              className="absolute -top-1.5 flex h-6 min-w-6 items-center justify-center bg-corail px-1.5 text-xs font-bold text-canvas"
-                              style={{ left: (shown - 1) * OFFSET + W - 18, zIndex: shown + 1 }}
-                            >
-                              {e.missing}×
-                            </span>
+                      <div className="relative">
+                        <div className={`overflow-hidden rounded-game-card bg-surface-raised transition duration-200 group-hover:ring-2 group-hover:ring-arcane/70 ${paysage ? "aspect-[7/5]" : "aspect-[5/7]"}`}>
+                          {e.imageUrl && (
+                            // eslint-disable-next-line @next/next/no-img-element
+                            <img src={e.imageUrl} alt={e.name} loading="lazy" className="h-full w-full object-cover" />
                           )}
                         </div>
-                        {/* Le prix sous la pile : ce qu'il en coûte de compléter CETTE
-                            carte. Le nom reste dans l'aperçu au survol, l'écrire ici
-                            aussi doublerait la même information. */}
+                        {e.missing > 1 && (
+                          <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center border-2 border-canvas bg-corail px-1 text-xs font-bold text-canvas">
+                            {e.missing}×
+                          </span>
+                        )}
+                        {/* Le prix sous la carte : ce qu'il en coûte de compléter CETTE
+                            carte. Le nom reste dans l'aperçu au survol. */}
                         <div className="mt-1.5 truncate text-center text-xs tabular-nums text-ink-muted">
                           {p ? euros.format(p.unitaire * e.missing) : "—"}
                         </div>

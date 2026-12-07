@@ -505,7 +505,9 @@ export function DecklistInteractive({
                     {sectionLabels[section]} <span className="text-sm font-medium text-ink-muted">{total}</span>
                   </h3>
                   {/* En demi-largeur, moitié moins de colonnes : les cartes gardent la taille de celles du deck principal. */}
-                  <div className={cn("mt-2 grid grid-cols-4 gap-2", enPaire ? "sm:grid-cols-3 md:grid-cols-4" : "sm:grid-cols-6 md:grid-cols-8")}>
+                  {/* Les champs de bataille sont en paysage : ils ont leurs propres colonnes, sinon
+                      ils flottaient au milieu d'une case verticale. */}
+                  <div className={cn("mt-2 grid gap-2", section === "battlefield" ? "grid-cols-2 sm:grid-cols-3 md:grid-cols-4" : enPaire ? "grid-cols-4 sm:grid-cols-3 md:grid-cols-4" : "grid-cols-4 sm:grid-cols-6 md:grid-cols-8")}>
                     {sectionCards.map((c) => {
                       const isBf = c.type === "Battlefield";
                       return (
@@ -521,7 +523,7 @@ export function DecklistInteractive({
                         }}
                       >
                         {isBf && c.artUrl ? (
-                          <img src={c.artUrl.includes("cmsassets.rgpub.io") ? `${c.artUrl}${c.artUrl.includes("?") ? "&" : "?"}w=400&q=75&auto=format` : c.artUrl} alt={c.name} loading="lazy" className="w-full aspect-[5/7] rounded-game-card object-contain bg-surface-raised" />
+                          <img src={c.artUrl.includes("cmsassets.rgpub.io") ? `${c.artUrl}${c.artUrl.includes("?") ? "&" : "?"}w=400&q=75&auto=format` : c.artUrl} alt={c.name} loading="lazy" className="w-full aspect-[7/5] rounded-game-card object-cover bg-surface-raised" />
                         ) : (
                           <CardImage src={c.artUrl} alt={c.name} size="sm" />
                         )}

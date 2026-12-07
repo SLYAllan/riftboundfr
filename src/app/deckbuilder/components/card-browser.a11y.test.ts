@@ -38,7 +38,7 @@ describe("accessibilité du navigateur de cartes", () => {
   it("rend la carte et les filtres utilisables au clavier et au toucher", () => {
     expect(source).toMatch(/<button\s+type="button"\s+onClick=\{onAddMain\}/);
     // Les filtres en logo (domaines, coûts) gardent une cible de 44 px au doigt.
-    expect(source).toContain("size-11 sm:size-9");
+    expect(source).toContain("size-11 sm:size-[30px]");
     expect(source).toContain("min-h-11 min-w-11");
   });
 });

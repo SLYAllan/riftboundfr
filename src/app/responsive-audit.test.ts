@@ -13,7 +13,7 @@ describe("correctifs de l’audit responsive", () => {
 
   it("laisse les domaines du deckbuilder revenir à la ligne", () => {
     expect(lire("./deckbuilder/components/card-browser.tsx")).toContain(
-      'className="flex flex-wrap items-center gap-1.5"',
+      'className="flex flex-wrap items-center gap-1"',
     );
   });
 
