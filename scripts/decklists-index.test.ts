@@ -11,5 +11,7 @@ describe("decklists-index", () => {
 
     expect(new Set(fichiers).size).toBe(fichiers.length);
     expect(fichiers.filter((fichier) => !existsSync(join("data/decklists", fichier)))).toEqual([]);
-  });
+    // Des milliers d'appels au disque : 3 s seul, plus de 5 s (la limite par défaut)
+    // quand la suite complète tourne en parallèle, mesuré le 7 décembre 2026.
+  }, 30_000);
 });
