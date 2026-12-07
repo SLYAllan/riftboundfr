@@ -22,49 +22,56 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
   chiffres: [string, string][];
   children?: ReactNode;
 }) {
-  // L'illustration de la Légende en fond d'en-tête, et quatre chiffres lisibles d'un
-  // coup d'œil : ils n'existaient que dans la vue « statistiques » de la liste.
+  // Ouverture de la maquette Nuit, la même que la fiche Légende : le nom court de la
+  // Légende en très grand, l'illustration à droite en bichromie aqua, les chiffres en
+  // ligne. Le titre complet du deck reste dans le h1 pour Google et les lecteurs
+  // d'écran ; le dégradé est le voile permis sous un texte posé sur une illustration.
   const banniere = getBannerUrl(legendName);
+  const nomCourt = legendName.split(",")[0].trim();
   return (
-    <header className="relative mt-4 overflow-clip border-b border-hairline pb-6">
+    <header className="relative isolate -mx-4 mt-4 overflow-clip border-b border-hairline px-4 pb-7 pt-16 sm:-mx-6 sm:px-6 sm:pt-20">
       {banniere && (
-        <Image
-          src={banniere}
-          alt=""
-          width={700}
-          height={300}
-          priority
-          sizes="(max-width: 1024px) 100vw, 820px"
-          className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 sm:w-3/5 [mask-image:linear-gradient(to_left,black_25%,transparent)]"
-        />
+        <>
+          <Image
+            src={banniere}
+            alt=""
+            width={900}
+            height={420}
+            priority
+            sizes="(max-width: 1024px) 100vw, 860px"
+            className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3"
+          />
+          <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
+        </>
       )}
-      <div className="relative flex flex-col gap-5 py-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <h1 className="mt-2 text-5xl font-black leading-[0.95] tracking-tight text-arcane sm:text-6xl lg:text-7xl">{titre}</h1>
-          {/* Texte courant et pas flex : en flex, un morceau trop long partait seul à
-              la ligne avec son point devant, isolé. */}
-          <p className="mt-4 text-base leading-7 text-ink-secondary">
-            {ligne.map(({ cle, contenu }, i) => (
-              <span key={cle}>
-                {i > 0 && <span aria-hidden="true" className="mx-2">&middot;</span>}
-                {contenu}
-              </span>
-            ))}
-          </p>
-          {children}
-        </div>
-        {/* Pas de bouton d'achat dans l'en-tête (Allan, 18 novembre) : il
-            répétait celui de la colonne, juste à côté sur ordinateur, et la barre
-            du bas sur téléphone. */}
-      </div>
-      <dl className="relative flex flex-wrap gap-x-8 gap-y-3">
+      <h1 className="text-[clamp(56px,10vw,128px)] font-black leading-[0.9] tracking-[-0.03em] text-arcane">
+        {nomCourt}
+        <span className="sr-only"> : {titre}</span>
+      </h1>
+      {/* Texte courant et pas flex : en flex, un morceau trop long partait seul à
+          la ligne avec son point devant, isolé. */}
+      <p className="mt-4 max-w-3xl text-base leading-7 text-ink-secondary">
+        {ligne.map(({ cle, contenu }, i) => (
+          <span key={cle}>
+            {i > 0 && <span aria-hidden="true" className="mx-2">&middot;</span>}
+            {contenu}
+          </span>
+        ))}
+      </p>
+      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
         {chiffres.map(([valeur, libelle]) => (
-          <div key={libelle} className="flex flex-col-reverse">
-            <dd className="text-2xl font-extrabold tabular-nums text-ink">{valeur}</dd>
-            <dt className="text-sm text-ink-muted">{libelle}</dt>
+          <div key={libelle} className="flex items-baseline gap-1.5">
+            <dd className="text-lg font-extrabold tabular-nums text-ink">{valeur}</dd>
+            <dt className="text-sm text-ink-secondary">{libelle}</dt>
           </div>
         ))}
       </dl>
+      {children}
+      {/* Pas de bouton d'achat dans l'en-tête (Allan, 18 novembre) : il répétait
+          celui de la colonne, juste à côté sur ordinateur, et la barre du bas sur
+          téléphone. */}
     </header>
   );
 }

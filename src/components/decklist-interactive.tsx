@@ -405,7 +405,7 @@ export function DecklistInteractive({
   const coteACote = pageDeck && Boolean(grouped.legend?.length && grouped.champion?.length);
 
   return (
-    <div className="rounded-card border border-hairline bg-surface-raised/50">
+    <div className={cn(!pageDeck && "rounded-card border border-hairline bg-surface-raised/50")}>
       {!compact && (
         <div className="border-b border-hairline p-4">
           <div className="flex items-center justify-between">
@@ -463,7 +463,7 @@ export function DecklistInteractive({
       )}
 
       {compact && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-4 py-2">
+        <div className={cn("flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-2", !pageDeck && "px-4")}>
           {/* Sans l'en-tête complet, les sections h3 suivaient directement le h1
               de la page deck (axe, heading-order). Titre pour les lecteurs d'écran
               seulement : la page porte déjà le nom du deck. */}
@@ -484,7 +484,8 @@ export function DecklistInteractive({
         </div>
       )}
 
-      <div className="p-4">
+      {/* Page deck : sans cadre, comme la maquette Nuit, la liste se pose sur le fond. */}
+      <div className={pageDeck ? "pt-5" : "p-4"}>
         {view === "stats" ? (
           <DeckSummary cards={cards} />
         ) : view === "grid" ? (
