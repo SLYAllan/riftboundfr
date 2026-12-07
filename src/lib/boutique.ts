@@ -306,6 +306,15 @@ export function exemplairesDeFinition<E extends Exemplaire>(exemplaires: E[], de
   return gardes.length ? gardes : exemplaires;
 }
 
+/**
+ * Plus aucun exemplaire, en vente ou non. À ne pas confondre avec un stock vendable nul : vente
+ * directe coupée, un display à 6 exemplaires s'affichait « Épuisé » avec un mail de retour
+ * qui ne partirait jamais, puisqu'il part quand l'article repasse en stock.
+ */
+export function enRupture(p: Produit): boolean {
+  return !p.exemplaires.some((e) => e.dispo > 0);
+}
+
 /** Le stock vendable d'une tuile ; Infinity pour une précommande sans limite. */
 export function stockProduit(p: Produit): number {
   return p.exemplaires.filter(vendable).reduce((s, e) => s + e.dispo, 0);

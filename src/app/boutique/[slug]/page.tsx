@@ -7,7 +7,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
 import {
-  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, stockProduit,
+  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, enRupture,
   type Finition,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
@@ -229,7 +229,6 @@ export default async function Fiche({ params, searchParams }: Props) {
   const finitions = finitionsProduit(p);
   const choisie = finitions.length > 1 && finitions.some((f) => f.finition === finition) ? (finition as Finition) : null;
   const affiche = { ...p, exemplaires: exemplairesDeFinition(p.exemplaires, choisie) };
-  const stock = stockProduit(p);
   const photos = [...new Set(p.exemplaires.flatMap((e) => e.realPhotos))];
   // Le moins cher de la sélection : la barre du bas doit dire le même prix que le « dès » de la fiche.
   const exemplaireVendable = affiche.exemplaires
@@ -331,7 +330,7 @@ export default async function Fiche({ params, searchParams }: Props) {
           {finitions.length > 1 && <ChoixFinition slug={p.slug} finitions={finitions} choisie={choisie} />}
           <TableExemplaires p={affiche} />
 
-          {stock <= 0 && !p.isPreorder && p.exemplaires[0] && <AlerteStock listingId={p.exemplaires[0].id} />}
+          {enRupture(p) && !p.isPreorder && p.exemplaires[0] && <AlerteStock listingId={p.exemplaires[0].id} />}
 
           <div className="grid grid-cols-2 gap-px border border-hairline bg-hairline text-sm lg:grid-cols-4">
             {[

@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, enRupture, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -227,4 +227,13 @@ describe("texteStock", () => {
     expect(texteStock(Infinity, { type: "SEALED", precommande: true })).toBeNull();
     expect(texteStock(5, { type: "SEALED", precommande: true })).toEqual({ texte: "5 places", urgent: false });
   });
+});
+
+// Vente directe coupée : l'article reste en stock mais n'est pas en vente. La fiche disait
+// « Épuisé » et proposait un mail de retour qui ne partirait jamais (relevé le 7 décembre).
+describe("enRupture", () => {
+  const p = (dispos: number[]) => ({ cle: "x", type: "SEALED" as const, titre: "Display", setCode: null, exemplaires: dispos.map((dispo, i) => ({ id: `e${i}`, dispo, action: { genre: "bientot" as const } })) }) as unknown as Parameters<typeof enRupture>[0];
+  it("en stock mais pas en vente : pas en rupture", () => expect(enRupture(p([6]))).toBe(false));
+  it("plus aucun exemplaire : en rupture", () => expect(enRupture(p([0, 0]))).toBe(true));
+  it("une précommande sans limite n'est jamais en rupture", () => expect(enRupture(p([Infinity]))).toBe(false));
 });

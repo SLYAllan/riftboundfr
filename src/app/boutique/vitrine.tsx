@@ -5,7 +5,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { lienBoutique } from "@/lib/cardnexus";
 import {
   ETATS, LANGUES, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, TRIS, VARIANTES, compterFacette, filtrerProduits, formatEuros,
-  lireFiltres, prixMin, stockProduit, texteStock, trierProduits, type Facette, type Filtres, type Langue, type Tri, type TypeArticle,
+  enRupture, lireFiltres, prixMin, stockProduit, texteStock, trierProduits, type Facette, type Filtres, type Langue, type Tri, type TypeArticle,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
@@ -142,7 +142,8 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
           <span className="text-lg font-bold tabular-nums text-ink">
             {prix != null ? <>{plusieursPrix && <span className="text-xs font-normal text-ink-muted">À partir de </span>}{formatEuros(prix)}</> : ""}
           </span>
-          <Stock n={stock} type={p.type} precommande={p.isPreorder} />
+          {/* En stock mais pas en vente (vente directe coupée) : ni « Épuisé », ni un stock qu'on ne peut pas acheter. */}
+          {stock <= 0 && !enRupture(p) ? <span className="text-sm text-ink-muted">Bientôt de retour</span> : <Stock n={stock} type={p.type} precommande={p.isPreorder} />}
         </div>
         {/* Au-dessus du lien qui couvre la tuile : le bouton reste cliquable. */}
         <div className="relative z-10 mt-auto pt-3">
