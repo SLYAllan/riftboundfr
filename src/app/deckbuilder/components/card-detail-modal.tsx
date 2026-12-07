@@ -18,7 +18,7 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
     <div className="fixed inset-0 z-[60] flex items-center justify-center bg-canvas/80 backdrop-blur-sm p-4" onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="card-modal-title" tabIndex={-1} className="w-full max-w-2xl max-h-[85dvh] overflow-y-auto rounded-card border border-hairline bg-surface" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
-          <h3 id="card-modal-title" className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.name}</h3>
+          <h3 id="card-modal-title" className="text-xl font-bold">{card.name}</h3>
           <button onClick={onClose} aria-label={t("Fermer")} className="text-ink-muted hover:text-ink"><X size={20} /></button>
         </div>
 
@@ -34,11 +34,11 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
           <div className="flex-1 space-y-4">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-semibold text-ink-secondary">{card.supertype ? `${card.supertype} ` : ""}{card.type}</span>
-              <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold text-violet-light">{card.rarity}</span>
+              <span className="bg-surface-raised px-2 py-0.5 text-xs font-bold text-arcane">{card.rarity}</span>
               {card.domains.map((d) => (
                 <span
                   key={d}
-                  className="inline-flex items-center gap-1 rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold"
+                  className="inline-flex items-center gap-1 bg-surface-raised px-2 py-0.5 text-xs font-bold"
                   style={{ color: DOMAIN_COLORS[d] ?? "#6b7280" }}
                 >
                   {DOMAIN_LABELS_FR[d] ?? d}
@@ -49,7 +49,7 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
             {card.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5">
                 {card.tags.map((tag) => (
-                  <span key={tag} className="rounded-full border border-hairline bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-ink-secondary">{tag}</span>
+                  <span key={tag} className="border border-hairline bg-surface-raised px-2.5 py-0.5 text-xs font-medium text-ink-secondary">{tag}</span>
                 ))}
               </div>
             )}
@@ -58,20 +58,20 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
               <div className="grid grid-cols-3 gap-3">
                 {card.energy != null && (
                   <div className="rounded-lg bg-surface-raised p-3 text-center">
-                    <div className="text-xs uppercase tracking-wider text-ink-muted font-semibold">{t("Énergie")}</div>
-                    <div className="text-3xl font-bold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.energy}</div>
+                    <div className="text-xs text-ink-muted font-semibold">{t("Énergie")}</div>
+                    <div className="text-3xl font-bold text-arcane">{card.energy}</div>
                   </div>
                 )}
                 {card.power != null && (
                   <div className="rounded-lg bg-surface-raised p-3 text-center">
-                    <div className="text-xs uppercase tracking-wider text-ink-muted font-semibold">Pouvoir</div>
-                    <div className="text-3xl font-bold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.power}</div>
+                    <div className="text-xs text-ink-muted font-semibold">Pouvoir</div>
+                    <div className="text-3xl font-bold text-corail">{card.power}</div>
                   </div>
                 )}
                 {card.might != null && (
                   <div className="rounded-lg bg-surface-raised p-3 text-center">
-                    <div className="text-xs uppercase tracking-wider text-ink-muted font-semibold">Puissance</div>
-                    <div className="text-3xl font-bold text-violet-light" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.might}</div>
+                    <div className="text-xs text-ink-muted font-semibold">Puissance</div>
+                    <div className="text-3xl font-bold text-arcane">{card.might}</div>
                   </div>
                 )}
               </div>
@@ -79,13 +79,13 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
 
             {card.textPlain && (
               <div>
-                <div className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-1.5">Description</div>
+                <div className="text-xs font-bold text-ink-muted mb-1.5">Description</div>
                 <p className="text-sm leading-relaxed text-ink-secondary">{card.textPlain}</p>
               </div>
             )}
 
             <div className="rounded-lg border border-hairline bg-surface-raised p-4 space-y-1.5">
-              <div className="text-xs font-bold uppercase tracking-wider text-ink-muted mb-2">Information</div>
+              <div className="text-xs font-bold text-ink-muted mb-2">Information</div>
               <div className="text-sm text-ink-secondary">Set : <span className="text-ink font-medium">{card.setName}</span></div>
               <div className="text-sm text-ink-secondary">ID : <span className="text-ink font-mono">{card.id}</span></div>
               {card.signature && <div className="text-sm text-corail font-semibold">Carte Signature</div>}

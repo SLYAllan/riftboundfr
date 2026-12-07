@@ -108,7 +108,7 @@ export function ImportModal({ onImport, onClose }: ImportModalProps) {
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
           <div className="flex items-center gap-2">
             <Upload size={18} className="text-arcane" />
-            <h3 id="import-modal-title" className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h3 id="import-modal-title" className="text-lg font-bold">
               {t("Importer un deck")}
             </h3>
           </div>

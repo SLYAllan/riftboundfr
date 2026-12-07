@@ -15,7 +15,7 @@ interface SearchBarProps {
 // Texte coloré sur fond neutre : un fond teinté sous un texte de la même couleur
 // est la seule combinaison que la charte du site écarte (AGENTS.md, « Interface »).
 const TOKEN_COLORS: Record<string, string> = {
-  type: "bg-surface-raised text-violet-light border-violet/30",
+  type: "bg-surface-raised text-arcane border-arcane/30",
   domain: "bg-surface-raised text-emerald-400 border-emerald-500/30",
   set: "bg-surface-raised text-amber-400 border-amber-500/30",
   energy: "bg-surface-raised text-arcane border-arcane/30",
@@ -130,7 +130,7 @@ export function SearchBar({ value, onChange, parsed }: SearchBarProps) {
       {showSuggestions && suggestionField && FIELD_SUGGESTIONS[suggestionField as keyof typeof FIELD_SUGGESTIONS] && (
         <div className="absolute top-full left-0 right-0 mt-1 z-30 rounded-lg border border-hairline bg-surface shadow-xl">
           <div className="p-1.5">
-            <div className="text-[10px] font-bold uppercase tracking-wider text-ink-muted px-2 py-1">
+            <div className="text-[10px] font-bold text-ink-muted px-2 py-1">
               {FIELD_LABELS[suggestionField] ?? suggestionField}
             </div>
             <div className="flex flex-wrap gap-1 px-2 py-1">

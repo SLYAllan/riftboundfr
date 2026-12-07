@@ -83,7 +83,7 @@ function StatBar({ label, valueA, valueB, color }: { label: string; valueA: numb
           <div className="h-full rounded-r" style={{ width: `${(valueB / max) * 100}%`, backgroundColor: color, opacity: 0.4 }} />
         </div>
       </div>
-      <span className="w-10 font-mono text-violet-light">{valueB}</span>
+      <span className="w-10 font-mono text-corail">{valueB}</span>
       <span className="w-20 text-ink-muted truncate">{label}</span>
     </div>
   );
@@ -222,7 +222,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
             placeholder={t("Collez le code du second deck")}
             className="w-full rounded-lg bg-surface border border-hairline px-3 py-2 text-sm text-ink placeholder:text-ink-muted"
           />
-          {deckB && <div className="mt-1 text-xs text-violet-light">{displayLegendName(deckB.legend)}</div>}
+          {deckB && <div className="mt-1 text-xs text-corail">{displayLegendName(deckB.legend)}</div>}
           {invalidB && <p role="alert" className="mt-1 text-xs text-error-light">{t("Code du deck B invalide")}</p>}
           {manquantesB.length > 0 && <p role="alert" className="mt-1 text-xs text-warning">{t("Cartes absentes de la base")} : {manquantesB.join(", ")}</p>}
         </div>
@@ -236,16 +236,16 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
         <>
           {/* Summary badges */}
           <div className="flex flex-wrap gap-3">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
+            <span className="inline-flex items-center gap-1.5 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400">
               <Equal size={12} /> {stats.shared} {t("communes")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-arcane/10 px-3 py-1 text-xs font-semibold text-arcane">
+            <span className="inline-flex items-center gap-1.5 bg-arcane/10 px-3 py-1 text-xs font-semibold text-arcane">
               <Plus size={12} /> {stats.onlyA} {t("uniques A")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-violet/10 px-3 py-1 text-xs font-semibold text-violet-light">
+            <span className="inline-flex items-center gap-1.5 bg-corail/10 px-3 py-1 text-xs font-semibold text-corail">
               <Plus size={12} /> {stats.onlyB} {t("uniques B")}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
+            <span className="inline-flex items-center gap-1.5 bg-amber-500/10 px-3 py-1 text-xs font-semibold text-amber-400">
               <ArrowLeftRight size={12} /> {stats.changed} {t("quantités diff.")}
             </span>
           </div>
@@ -274,7 +274,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
             </div>
             <div className="flex justify-between mt-2 text-[10px] text-ink-muted">
               <span className="text-arcane font-semibold">Deck A</span>
-              <span className="text-violet-light font-semibold">Deck B</span>
+              <span className="text-corail font-semibold">Deck B</span>
             </div>
           </div>
 
@@ -284,7 +284,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
               <DeckStats cards={deckA.cards} label={`A - ${displayLegendName(deckA.legend)}`} color="text-arcane" />
             </div>
             <div className="rounded-card border border-hairline bg-surface p-4">
-              <DeckStats cards={deckB.cards} label={`B - ${displayLegendName(deckB.legend)}`} color="text-violet-light" />
+              <DeckStats cards={deckB.cards} label={`B - ${displayLegendName(deckB.legend)}`} color="text-corail" />
             </div>
           </div>
 
@@ -311,7 +311,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
                             className={cn(
                               "flex items-center gap-3 px-4 py-1.5 text-sm",
                               isOnlyA && "bg-arcane/5",
-                              isOnlyB && "bg-violet/5",
+                              isOnlyB && "bg-corail/5",
                               isDiff && "bg-amber-500/5",
                             )}
                           >
@@ -334,7 +334,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
                               ) : (
                                 <Plus size={10} className="text-emerald-400" />
                               )}
-                              <span className={cn("w-6 text-center rounded py-0.5", d.qtyB > 0 ? "bg-violet/10 text-violet-light font-bold" : "text-ink-muted")}>
+                              <span className={cn("w-6 text-center rounded py-0.5", d.qtyB > 0 ? "bg-corail/10 text-corail font-bold" : "text-ink-muted")}>
                                 {d.qtyB || "-"}
                               </span>
                             </div>
@@ -353,7 +353,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
             <div className="grid grid-cols-2 gap-4">
               {[deckA, deckB].map((deck, idx) => (
                 <div key={idx} className="rounded-card border border-hairline bg-surface overflow-hidden">
-                  <div className={cn("px-4 py-2 text-sm font-bold border-b border-hairline", idx === 0 ? "text-arcane" : "text-violet-light")}>
+                  <div className={cn("px-4 py-2 text-sm font-bold border-b border-hairline", idx === 0 ? "text-arcane" : "text-corail")}>
                     {displayLegendName(deck.legend)}
                   </div>
                   <div className="p-3 space-y-4">
@@ -363,7 +363,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
                       const otherCards = (idx === 0 ? deckB : deckA).cards;
                       return (
                         <div key={section}>
-                          <h4 className="text-[10px] font-bold uppercase tracking-wider text-ink-muted mb-2">
+                          <h4 className="text-xs font-bold text-ink-muted mb-2">
                             {t(SECTION_LABELS[section] ?? "Légende")}
                           </h4>
                           <div className="grid grid-cols-4 sm:grid-cols-6 gap-1.5">

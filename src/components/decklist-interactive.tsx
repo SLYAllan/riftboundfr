@@ -500,8 +500,8 @@ export function DecklistInteractive({
                       decklist de la page. Sur une page Légende qui en déplie trois, ça
                       faisait 18 h2 « Deck Principal » quasi identiques, qui noyaient les
                       deux seuls titres porteurs de sens. */}
-                  <h3 className="text-sm font-semibold text-ink-secondary" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                    {sectionLabels[section]} <span className="text-ink-muted font-normal">({total})</span>
+                  <h3 className="flex items-baseline gap-2 text-xl font-extrabold text-ink">
+                    {sectionLabels[section]} <span className="text-sm font-medium text-ink-muted">{total}</span>
                   </h3>
                   {/* En demi-largeur, moitié moins de colonnes : les cartes gardent la taille de celles du deck principal. */}
                   <div className={cn("mt-2 grid grid-cols-4 gap-2", enPaire ? "sm:grid-cols-3 md:grid-cols-4" : "sm:grid-cols-6 md:grid-cols-8")}>
@@ -525,8 +525,8 @@ export function DecklistInteractive({
                           <CardImage src={c.artUrl} alt={c.name} size="sm" />
                         )}
                         {c.quantity > 1 && (
-                          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-arcane text-xs font-bold text-canvas">
-                            {c.quantity}
+                          <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center border-2 border-canvas bg-arcane px-1 text-xs font-extrabold text-canvas">
+                            ×{c.quantity}
                           </span>
                         )}
                         <div className="mt-1 truncate text-xs text-ink-secondary group-hover:text-arcane">
@@ -553,7 +553,7 @@ export function DecklistInteractive({
               if (!sectionCards?.length) return null;
               return (
                 <div key={section}>
-                  <h3 className="text-sm font-semibold text-ink-secondary mb-2" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                  <h3 className="mb-2 text-lg font-extrabold text-ink">
                     {sectionLabels[section]}
                   </h3>
                   <div className="overflow-x-auto">

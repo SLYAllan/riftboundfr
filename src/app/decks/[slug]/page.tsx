@@ -211,7 +211,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
   // Une seule ligne sous le titre, séparée par des points : la Légende, le joueur, la
   // place et le tournoi tenaient sur deux lignes, puis revenaient dans la description.
   const pastilleSet = (
-    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+    <span className={`px-2 py-0.5 text-xs font-bold ${
       setTag === "Unleashed" ? "bg-arcane text-canvas"
         : setTag === "Spiritforged" ? "bg-emerald-500 text-canvas"
         : setTag === "Origins" ? "bg-amber-500 text-canvas"
@@ -237,7 +237,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
       </span>
     ) },
   ];
-  if (deck.playerName || deck.authorName) morceaux.push({ cle: "joueur", contenu: <span>{t("par")}{" "}<strong className="text-ink-secondary">{deck.playerName || deck.authorName}</strong></span> });
+  if (deck.playerName || deck.authorName) morceaux.push({ cle: "joueur", contenu: <span>{t("par")}{" "}<strong className="text-corail">{deck.playerName || deck.authorName}</strong></span> });
   if (deck.placement) morceaux.push({ cle: "place", contenu: <span>{afficherPlacement(deck.placement, langue)}{deck.record && <span className="ml-1 text-arcane">({deck.record})</span>}</span> });
   if (deck.tournamentContext) morceaux.push({ cle: "tournoi", contenu: (
     <Link href={`/tournois/${slugify(deck.tournamentContext)}`} className="py-1 transition-colors hover:text-arcane">
@@ -247,7 +247,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
   // Le niveau d'un tournoi (P, S, A) n'est pas un tier de Légende : pastille cerclée
   // sans couleur, pour ne pas reprendre l'or, le bleu ou le violet des tiers.
   if (deck.tournamentTier) morceaux.push({ cle: "tier", contenu: (
-    <span className="rounded-full px-2 py-0.5 text-[10px] font-bold text-ink ring-1 ring-hairline-field ring-inset">
+    <span className="px-2 py-0.5 text-[11px] font-bold text-ink ring-1 ring-hairline-field ring-inset">
       {deck.tournamentTier} Tier
     </span>
   ) });
@@ -288,7 +288,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
           <Link
             href={`/decks/compare?a=${encodeURIComponent(deckbuilderCode)}`}
             rel="nofollow"
-            className="inline-flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-surface-raised hover:text-ink"
+            className="inline-flex min-h-11 items-center border border-hairline px-4 text-sm font-semibold text-ink transition-colors hover:border-arcane"
           >
             {t("Comparer ce deck")}
           </Link>
@@ -335,14 +335,14 @@ export default async function DeckDetailPage({ params }: PageProps) {
           <div className="grid gap-4 lg:sticky lg:top-22">
             <EncartAchat total={prix.total} lien={lienAchat} />
             {deckMonte && deckMonte.price != null && (
-              <Link href={`/boutique/${slugProduit(deckMonte.title, deckMonte.id)}`} className="flex h-11 items-center justify-center gap-2 rounded-lg bg-corail text-sm font-semibold text-canvas hover:bg-corail-light" data-suivi="deck_vers_deck_monte">
+              <Link href={`/boutique/${slugProduit(deckMonte.title, deckMonte.id)}`} className="flex h-11 items-center justify-center gap-2 bg-corail text-sm font-bold text-canvas transition-colors hover:bg-corail-light" data-suivi="deck_vers_deck_monte">
                 {t("Recevoir ce deck monté")} <span className="tabular-nums">{formatEuros(deckMonte.price)}</span>
               </Link>
             )}
             {couverture?.suffisante && (
-              <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex min-h-11 flex-col items-center justify-center rounded-lg border border-hairline-field py-1.5 text-sm font-semibold leading-tight text-ink hover:bg-surface-raised" data-suivi="deck_vers_boutique">
+              <Link href={`/boutique/deck?slug=${encodeURIComponent(slug)}`} className="flex min-h-11 flex-col items-center justify-center border border-corail py-2 text-[15px] font-bold leading-tight text-corail transition-colors hover:bg-corail/10" data-suivi="deck_vers_boutique">
                 {t("Acheter ce deck en boutique")}{" "}
-                <span className="text-xs font-normal text-ink-secondary tabular-nums">{couverture.chezNous}/{couverture.total} {t("cartes en stock")}</span>
+                <span className="text-xs font-medium text-ink-secondary tabular-nums">{couverture.chezNous}/{couverture.total} {t("cartes en stock")}</span>
               </Link>
             )}
             <DeckStatsPanel cards={decklistCards} />
@@ -352,7 +352,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
 
       {deck.guide && (
         <div className="mt-12">
-          <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Guide du deck")}</h2>
+          <h2 className="text-3xl font-extrabold tracking-tight">{t("Guide du deck")}</h2>
           <div className="mt-4"><MarkdownRenderer content={deck.guide} /></div>
         </div>
       )}
@@ -360,7 +360,7 @@ export default async function DeckDetailPage({ params }: PageProps) {
       {relatedDecks.length > 0 && (
         <div className="mt-12">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h2 className="text-3xl font-extrabold tracking-tight">
               Autres decks {displayLegendName(deck.legendName)}
             </h2>
             <Link href="/decks" className="inline-flex min-h-6 items-center text-sm text-arcane hover:text-arcane-light">{t("Tous les decks")}</Link>
@@ -372,9 +372,9 @@ export default async function DeckDetailPage({ params }: PageProps) {
                 href={`/decks/${rd.slug}`}
                 // min-w-0 : sans lui, une cellule de grille garde la largeur de son
                 // texte le plus long, truncate ne s'applique pas et la page déborde.
-                className="min-w-0 rounded-card border border-hairline bg-surface px-4 py-3 transition-colors hover:bg-surface-raised/50"
+                className="min-w-0 border border-hairline bg-surface px-4 py-3 transition-colors hover:border-arcane"
               >
-                <div className="truncate text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{rd.title}</div>
+                <div className="truncate text-base font-bold">{rd.title}</div>
                 <div className="mt-1 truncate text-xs text-ink-muted">
                   {[rd.playerName, rd.placement && afficherPlacement(rd.placement, langue), rd.tournamentContext].filter(Boolean).join(" · ")}
                 </div>

@@ -30,7 +30,7 @@ export function RuneSuggestionPanel({ mainDeck, legendDomains, currentRunes, onA
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center gap-1.5">
           <Sparkles size={12} className="text-corail" />
-          <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">{t("Runes suggérées")}</span>
+          <span className="text-[10px] font-bold text-ink-muted">{t("Runes suggérées")}</span>
         </div>
         {!isSameAsCurrent && (
           <button

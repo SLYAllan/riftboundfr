@@ -216,7 +216,7 @@ export default async function CommunityDeckPage({ params }: PageProps) {
         {deck.tags.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
             {deck.tags.map((tag) => (
-              <span key={tag} className="rounded-full bg-violet-dark px-2.5 py-0.5 text-xs font-semibold text-white">
+              <span key={tag} className="bg-surface-raised px-2 py-0.5 text-xs font-semibold text-ink">
                 {tag}
               </span>
             ))}
@@ -236,7 +236,7 @@ export default async function CommunityDeckPage({ params }: PageProps) {
           <Link
             href={`/decks/compare?a=${encodeURIComponent(deckbuilderCode)}`}
             rel="nofollow"
-            className="inline-flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-4 text-sm font-semibold text-ink-secondary transition-colors hover:bg-surface-raised hover:text-ink"
+            className="inline-flex min-h-11 items-center border border-hairline px-4 text-sm font-semibold text-ink transition-colors hover:border-arcane"
           >
             {t("Comparer ce deck")}
           </Link>

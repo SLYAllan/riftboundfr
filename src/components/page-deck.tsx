@@ -12,7 +12,6 @@ import { etiquetteLocale } from "@/lib/i18n";
 // seconde est restée sur l'ancien titre nu.
 
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
-const RUBIK = { fontFamily: "var(--font-rubik), sans-serif" };
 
 export type MorceauLigne = { cle: string; contenu: ReactNode };
 
@@ -27,7 +26,7 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
   // coup d'œil : ils n'existaient que dans la vue « statistiques » de la liste.
   const banniere = getBannerUrl(legendName);
   return (
-    <header className="relative mt-6 overflow-clip rounded-card border border-hairline bg-surface">
+    <header className="relative mt-4 overflow-clip border-b border-hairline pb-6">
       {banniere && (
         <Image
           src={banniere}
@@ -36,15 +35,15 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
           height={300}
           priority
           sizes="(max-width: 1024px) 100vw, 820px"
-          className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 sm:w-2/3 [mask-image:linear-gradient(to_left,black_25%,transparent)]"
+          className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 sm:w-3/5 [mask-image:linear-gradient(to_left,black_25%,transparent)]"
         />
       )}
-      <div className="relative flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
+      <div className="relative flex flex-col gap-5 py-4 lg:flex-row lg:items-end lg:justify-between">
         <div className="min-w-0">
-          <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={RUBIK}>{titre}</h1>
+          <h1 className="mt-2 text-5xl font-black leading-[0.95] tracking-tight text-arcane sm:text-6xl lg:text-7xl">{titre}</h1>
           {/* Texte courant et pas flex : en flex, un morceau trop long partait seul à
               la ligne avec son point devant, isolé. */}
-          <p className="mt-2 text-sm leading-7 text-ink-muted">
+          <p className="mt-4 text-base leading-7 text-ink-secondary">
             {ligne.map(({ cle, contenu }, i) => (
               <span key={cle}>
                 {i > 0 && <span aria-hidden="true" className="mx-2">&middot;</span>}
@@ -58,11 +57,11 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
             répétait celui de la colonne, juste à côté sur ordinateur, et la barre
             du bas sur téléphone. */}
       </div>
-      <dl className="relative grid grid-cols-2 border-t border-hairline sm:grid-cols-4">
+      <dl className="relative flex flex-wrap gap-x-8 gap-y-3">
         {chiffres.map(([valeur, libelle]) => (
-          <div key={libelle} className="border-hairline px-5 py-3 sm:border-r sm:last:border-r-0">
-            <dd className="text-xl font-bold tabular-nums text-ink" style={RUBIK}>{valeur}</dd>
-            <dt className="text-xs text-ink-muted">{libelle}</dt>
+          <div key={libelle} className="flex flex-col-reverse">
+            <dd className="text-2xl font-extrabold tabular-nums text-ink">{valeur}</dd>
+            <dt className="text-sm text-ink-muted">{libelle}</dt>
           </div>
         ))}
       </dl>
@@ -101,10 +100,10 @@ export async function EncartAchat({ total, lien }: { total: number; lien: string
   if (!lien || total <= 0) return null;
   const t = await tr();
   return (
-    <div className="hidden rounded-card border border-hairline bg-surface p-4 lg:block">
-      <div className="text-xs text-ink-muted">{t("À partir de")}</div>
-      <div className="text-xl font-bold leading-tight text-arcane" style={RUBIK}>{euros.format(total)}</div>
-      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat" className="mt-3 w-full">{t("Acheter ce deck")}</BoutonLien>
+    <div className="hidden border border-hairline bg-surface p-5 lg:block">
+      <div className="text-sm text-ink-muted">{t("À partir de")}</div>
+      <div className="mt-1 text-4xl font-black leading-none tabular-nums text-corail">{euros.format(total)}</div>
+      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat" className="mt-4 w-full"><span aria-hidden="true" className="logo-cardnexus size-5" />{t("Acheter ce deck")}</BoutonLien>
     </div>
   );
 }
@@ -117,9 +116,9 @@ export async function BarreAchat({ total, lien }: { total: number; lien: string 
     <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-hairline bg-surface-glass px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       <div>
         <div className="text-xs text-ink-muted">{t("À partir de")}</div>
-        <div className="text-lg font-bold leading-tight text-arcane" style={RUBIK}>{euros.format(total)}</div>
+        <div className="text-lg font-black leading-tight tabular-nums text-corail">{euros.format(total)}</div>
       </div>
-      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat">{t("Acheter ce deck")}</BoutonLien>
+      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat"><span aria-hidden="true" className="logo-cardnexus size-5" />{t("Acheter ce deck")}</BoutonLien>
     </div>
   );
 }

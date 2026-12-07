@@ -25,7 +25,7 @@ export function DeckStats({ mainDeck }: DeckStatsProps) {
         <div className="flex items-center gap-1.5">
           <ChevronDown size={13} className={cn("text-ink-muted transition-transform", !open && "-rotate-90")} />
           <BarChart3 size={13} className="text-ink-muted" />
-          <p className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Statistiques</p>
+          <p className="text-xs font-semibold text-ink-muted">Statistiques</p>
         </div>
       </button>
       {open && (
@@ -42,7 +42,7 @@ export function DeckStats({ mainDeck }: DeckStatsProps) {
                   key={key}
                   onClick={() => setDist(key)}
                   className={cn(
-                    "min-h-11 rounded-md px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider transition-colors sm:min-h-6",
+                    "min-h-11 rounded-md px-2.5 py-1 text-[10px] font-semibold transition-colors sm:min-h-6",
                     dist === key
                       ? "bg-surface-raised text-arcane"
                       : "text-ink-muted hover:text-ink-secondary",

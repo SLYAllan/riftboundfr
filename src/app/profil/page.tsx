@@ -59,10 +59,7 @@ async function DeckCard({ deck, showAuthor = false, actions }: { deck: DeckCardD
         <div className="relative z-10 flex h-full flex-col justify-end p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
           <div className="flex items-end justify-between gap-2">
             <div className="min-w-0">
-              <div
-                className="text-lg font-bold leading-tight text-ink drop-shadow-md"
-                style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-              >
+              <div className="text-xl font-black leading-tight text-ink drop-shadow-md">
                 {deck.title}
               </div>
               <div className="texte-sur-art mt-0.5 flex flex-wrap items-center gap-2 text-xs">
@@ -196,7 +193,7 @@ export default async function ProfilPage({
     lienFiltreProfil({ visibilite, legende: legendeFiltre }, maj);
 
   const pastille = (actif: boolean) =>
-    `inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 py-2 text-sm font-medium transition-colors ${
+    `inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-sm font-semibold transition-colors ${
       actif ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-secondary hover:text-ink"
     }`;
 
@@ -218,10 +215,7 @@ export default async function ProfilPage({
           />
         </div>
         <div className="flex-1">
-          <h1
-            className="text-3xl font-bold"
-            style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-          >
+          <h1 className="text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl">
             {user.username}
           </h1>
           <div className="mt-1 flex flex-wrap items-center gap-3 text-sm text-ink-muted">
@@ -261,12 +255,12 @@ export default async function ProfilPage({
               <Library size={22} className="text-white" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <div className="font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Ma collection")}</div>
+              <div className="font-bold">{t("Ma collection")}</div>
               <p className="truncate text-xs text-ink-muted">
                 {ownedDistinct}/{totalCards} {t("cartes")} &middot; {binders.length} {binders.length > 1 ? t("classeurs") : t("classeur")}
               </p>
             </div>
-            <span className="ml-auto text-xl font-bold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{completion}%</span>
+            <span className="ml-auto text-xl font-bold text-arcane">{completion}%</span>
           </div>
           {/* La valeur est écrite juste au-dessus : la barre ne porte rien de plus. */}
           <div className="mt-3 h-1.5 overflow-hidden rounded bg-surface-raised" aria-hidden="true">
@@ -279,7 +273,7 @@ export default async function ProfilPage({
             <Radio size={22} className="text-white" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Overlay de stream")}</div>
+            <div className="font-bold">{t("Overlay de stream")}</div>
             <p className="truncate text-xs text-ink-muted">{t("Scores, décor et lien compagnon")}</p>
           </div>
           <ArrowRight size={16} className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
@@ -290,7 +284,7 @@ export default async function ProfilPage({
             <Hammer size={22} className="text-canvas" aria-hidden="true" />
           </div>
           <div className="min-w-0">
-            <div className="font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Créer un deck")}</div>
+            <div className="font-bold">{t("Créer un deck")}</div>
             <p className="truncate text-xs text-ink-muted">{decks.length} {decks.length > 1 ? t("decks créés") : t("deck créé")}</p>
           </div>
           <ArrowRight size={16} className="ml-auto shrink-0 text-ink-muted" aria-hidden="true" />
@@ -300,7 +294,7 @@ export default async function ProfilPage({
       {/* Mes decks. Remonté au-dessus des compteurs : c'est ce qu'on vient faire ici. */}
       <section id="mes-decks" className="mt-10 scroll-mt-24">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 className="text-2xl font-extrabold">
             {t("Mes decks")}
           </h2>
           <Link href="/deckbuilder" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-surface-raised px-3 py-2 text-sm font-medium text-ink ring-1 ring-inset ring-hairline-strong transition-opacity hover:bg-hairline-strong">
@@ -371,7 +365,7 @@ export default async function ProfilPage({
       <section id="favoris" className="mt-10 scroll-mt-24">
         <div className="flex items-center gap-2">
           <Heart size={18} className="text-red-400" aria-hidden="true" />
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 className="text-2xl font-extrabold">
             {t("Favoris")}
           </h2>
           <span className="text-sm text-ink-muted">({favoriteDecks.length})</span>
@@ -398,7 +392,7 @@ export default async function ProfilPage({
       <section id="statistiques" className="mt-10 scroll-mt-24">
         <div className="flex items-center gap-2">
           <BarChart3 size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 className="text-2xl font-extrabold">
             {t("Statistiques")}
           </h2>
         </div>
@@ -410,7 +404,7 @@ export default async function ProfilPage({
             { valeur: totalLikes, libelle: t("J’aime reçus"), couleur: "text-red-400" },
           ].map((stat) => (
             <div key={stat.libelle} className="rounded-card border border-hairline bg-surface p-4 text-center">
-              <div className={`text-2xl font-bold ${stat.couleur}`} style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <div className={`text-2xl font-bold ${stat.couleur}`}>
                 {stat.valeur}
               </div>
               <div className="mt-1 text-xs text-ink-muted">{stat.libelle}</div>
@@ -430,7 +424,7 @@ export default async function ProfilPage({
       <section id="alertes" className="mt-10 scroll-mt-24">
         <div className="flex items-center gap-2">
           <BellRing size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 className="text-2xl font-extrabold">
             {t("Alertes")}
           </h2>
         </div>
@@ -459,7 +453,7 @@ export default async function ProfilPage({
       <section id="compte" className="mt-10 scroll-mt-24">
         <div className="flex items-center gap-2">
           <UserCog size={18} className="text-ink-muted" aria-hidden="true" />
-          <h2 className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 className="text-2xl font-extrabold">
             {t("Compte")}
           </h2>
         </div>

@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 
 import { Layers, Library, PackageSearch } from "lucide-react";
 import { BoutonLien } from "@/components/bouton";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import { prisma } from "@/lib/prisma";
 import { getUserFromSession } from "@/lib/session";
 import { getBinders, getCollectionItems } from "@/lib/collection-server";
@@ -38,7 +39,8 @@ export default async function CollectionPage() {
   if (!user) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8">
-        <h1 className="font-display text-2xl font-bold">Ma collection</h1>
+        <Breadcrumbs items={[{ name: "Ma collection", href: "/collection" }]} />
+        <h1 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">Ma collection</h1>
         <div className="mt-6 rounded-card border border-hairline bg-surface p-6 sm:p-8">
           <p className="text-ink-secondary">{t("Connectez-vous avec Discord pour gérer votre collection en classeurs et suivre votre progression.")}</p>
           {/* Ce qu'on y gagne, avant le bouton : la page ne montrait qu'une phrase et un
@@ -51,7 +53,7 @@ export default async function CollectionPage() {
             ].map(([Icone, texte]) => {
               const I = Icone as typeof Library;
               return (
-                <li key={texte as string} className="flex items-start gap-3 rounded-lg border border-hairline bg-canvas/60 p-4">
+                <li key={texte as string} className="flex items-start gap-3 border border-hairline bg-canvas/60 p-4">
                   <I size={20} className="mt-0.5 shrink-0 text-arcane" aria-hidden="true" />
                   <span className="text-sm text-ink">{texte as string}</span>
                 </li>

@@ -694,7 +694,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
       {/* Header */}
       <div className="shrink-0 border-b border-hairline">
         <div className="flex items-center gap-2 px-4 py-3 flex-wrap">
-          <h1 className="text-sm sm:text-lg font-bold shrink-0" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h1 className="text-sm font-black shrink-0 sm:text-xl">
             Deckbuilder<span className="hidden sm:inline"> Riftbound</span>
           </h1>
           <input
@@ -703,10 +703,10 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
             onChange={(e) => setDeckTitle(e.target.value)}
             aria-label={t("Nom du deck")}
             className="h-9 min-w-0 flex-1 sm:h-8 sm:w-48 sm:flex-none rounded-lg border border-hairline-strong bg-surface px-3 text-base sm:text-sm font-semibold focus:border-arcane"
-            style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+           
           />
           <div className="hidden sm:flex items-center gap-1">
-            <button onClick={() => setShowExport(true)} disabled={isEmpty} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-violet-light hover:bg-violet/10 transition-colors disabled:opacity-30">
+            <button onClick={() => setShowExport(true)} disabled={isEmpty} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-arcane hover:bg-arcane/10 transition-colors disabled:opacity-30">
               <Share2 size={13} /> Exporter
             </button>
             <button onClick={() => setShowImport(true)} className="flex items-center gap-1 rounded-lg px-2 py-1.5 text-xs text-ink-secondary hover:text-ink hover:bg-surface-raised transition-colors">
@@ -747,7 +747,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
                     ? "text-success/70 hover:text-success"
                     : "text-ink-muted hover:text-ink",
               )}
-              style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+             
             >
               {tab.done && tab.key !== activeTab && "✓ "}
               <span className="sm:hidden">{tab.short}</span>
@@ -762,7 +762,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
 
       {/* Mobile action bar */}
       <div className="shrink-0 flex sm:hidden items-center gap-1 border-b border-hairline px-3 py-1.5 overflow-x-auto">
-        <button onClick={() => setShowExport(true)} disabled={isEmpty} className="min-h-11 shrink-0 rounded px-2 text-[10px] text-violet-light disabled:opacity-30">Exporter</button>
+        <button onClick={() => setShowExport(true)} disabled={isEmpty} className="min-h-11 shrink-0 rounded px-2 text-[10px] text-arcane disabled:opacity-30">Exporter</button>
         <button onClick={() => setShowImport(true)} className="min-h-11 shrink-0 rounded px-2 text-[10px] text-ink-secondary">Importer</button>
         <button onClick={clearDeck} disabled={isEmpty} className="min-h-11 shrink-0 rounded px-2 text-[10px] text-ink-muted disabled:opacity-30">Vider</button>
       </div>
@@ -846,7 +846,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
         onClick={() => setShowDeckSheet(true)}
         className="shrink-0 sm:hidden flex items-center justify-between gap-2 border-t border-hairline bg-surface px-4 py-3 text-left"
       >
-        <span className="text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Mon deck</span>
+        <span className="text-sm font-semibold">Mon deck</span>
         <span className="flex items-center gap-1.5 text-xs tabular-nums">
           <span className={mainTotal >= 40 ? "text-success" : "text-ink-secondary"}>{mainTotal}/40</span>
           <span className="text-ink-muted">&middot;</span>
@@ -862,7 +862,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
       {showDeckSheet && (
         <ModalShell onClose={() => setShowDeckSheet(false)} labelledBy="mobile-deck-title" className="w-full max-w-md h-[85dvh] flex flex-col">
           <div className="flex shrink-0 items-center justify-between border-b border-hairline p-3">
-            <h2 id="mobile-deck-title" className="text-base font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Mon deck</h2>
+            <h2 id="mobile-deck-title" className="text-base font-semibold">Mon deck</h2>
             <button onClick={() => setShowDeckSheet(false)} aria-label="Fermer" className="p-2 text-ink-muted hover:text-ink"><X size={18} /></button>
           </div>
           <div className="flex-1 overflow-hidden">
@@ -889,7 +889,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
       {showSavedList && (
         <ModalShell onClose={() => setShowSavedList(false)} labelledBy="saved-decks-title" className="w-full max-w-md max-h-[70vh]">
             <div className="flex items-center justify-between border-b border-hairline p-4">
-              <h2 id="saved-decks-title" className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Decks sauvegardés")}</h2>
+              <h2 id="saved-decks-title" className="text-lg font-semibold">{t("Decks sauvegardés")}</h2>
               <button onClick={() => setShowSavedList(false)} aria-label="Fermer" className="text-ink-muted hover:text-ink"><X size={18} /></button>
             </div>
             <div className="overflow-y-auto p-4 space-y-2">

@@ -95,7 +95,7 @@ function DeckCardTile({
         </div>
       )}
 
-      <span className="absolute -top-1.5 -right-1.5 z-10 flex h-6 w-6 items-center justify-center rounded-full bg-arcane text-[11px] font-bold text-canvas shadow-md">
+      <span className="absolute -top-1.5 -right-1.5 z-10 flex h-6 min-w-6 items-center justify-center bg-arcane px-1 text-[11px] font-bold text-canvas shadow-md">
         {entry.quantity}
       </span>
 
@@ -182,7 +182,7 @@ function CollapsibleSection({
       >
         <div className="flex items-center gap-1.5">
           <ChevronDown size={13} className={cn("text-ink-muted transition-transform", !open && "-rotate-90")} />
-          <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{label}</span>
+          <span className="text-xs font-semibold text-ink-muted">{label}</span>
         </div>
         <span className={cn(
           "text-xs font-bold tabular-nums",
@@ -259,7 +259,7 @@ export function DeckPanelV2({
       {/* Header with counters */}
       <div className="px-3 pt-3 pb-2 border-b border-hairline">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Deck</h2>
+          <h2 className="text-base font-bold">Deck</h2>
           <div className="flex items-center gap-2 text-[10px] font-medium tabular-nums">
             <span className={cn(mainTotal >= 40 ? "text-success" : "text-ink-muted")}>{mainTotal}/40</span>
             <span className="text-ink-muted">&middot;</span>
@@ -271,7 +271,7 @@ export function DeckPanelV2({
         {legendDomains.length > 0 && (
           <div className="mt-1 flex gap-1">
             {legendDomains.map((d) => (
-              <span key={d} className="rounded-full bg-surface-raised px-1.5 py-0.5 text-[10px] font-semibold"
+              <span key={d} className="bg-surface-raised px-1.5 py-0.5 text-[10px] font-semibold"
                 style={{ color: DOMAIN_COLORS[d] }}>
                 {DOMAIN_LABELS_FR[d] ?? d}
               </span>
