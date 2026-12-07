@@ -5,20 +5,19 @@ import Link from "@/components/lien";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { Hammer, Users, Trophy, Star, Eye, Heart, Search, SlidersHorizontal, ChevronDown, Info } from "lucide-react";
-import { cn, formatDate, displayLegendName } from "@/lib/utils";
+import { cn, tournoiEtDate, formatDate, displayLegendName } from "@/lib/utils";
 import { DeckLegendFilter } from "@/components/deck-legend-filter";
 import { DeckFiltreSelect } from "@/components/deck-filtre-select";
 import { DeckTournamentFilter } from "@/components/deck-tournament-filter";
 import { DeckLikeButton } from "@/components/deck-like-button";
 import { getBannerUrl } from "@/lib/banners";
 import { legendHref } from "@/lib/legend-fiche";
-import { getTournamentCountryCode, getTournamentInfo, getTournamentTier } from "@/lib/tournament-flags";
+import { getTournamentCountryCode, getTournamentInfo } from "@/lib/tournament-flags";
 import { getUserFromSession } from "@/lib/session";
 import { getOwnedByName } from "@/lib/collection-server";
 import { computeDeckCoverage, type DeckCardLike } from "@/lib/collection";
 import { decodeDeck } from "@/lib/deck-codec";
 import { deckCoverageItems } from "@/lib/deck-cards";
-import { CountryBadge } from "@/components/country-badge";
 import { PastilleInterdite } from "@/components/pastille-interdite";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
@@ -309,7 +308,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                       return (
                         <span
                           className={cn(
-                            "absolute right-3 top-3 z-20 px-2 py-0.5 text-xs font-bold",
+                            "absolute bottom-4 right-3 z-20 px-2 py-0.5 text-xs font-bold",
                             ok ? "bg-emerald-500 text-canvas" : "bg-canvas/85 text-ink ring-1 ring-hairline",
                           )}
                           title={ok ? t("Jouable avec votre collection") : `${t("Il vous manque")} ${cov.missing} ${t(cov.missing > 1 ? "cartes" : "carte")}`}
@@ -611,7 +610,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                     return (
                       <span
                         className={cn(
-                          "absolute right-3 top-3 z-20 px-2 py-0.5 text-xs font-bold",
+                          "absolute bottom-4 right-3 z-20 px-2 py-0.5 text-xs font-bold",
                           ok ? "bg-emerald-500 text-canvas" : "bg-canvas/85 text-ink ring-1 ring-hairline",
                         )}
                         title={ok ? t("Jouable avec votre collection") : `${t("Il vous manque")} ${cov.missing} ${t(cov.missing > 1 ? "cartes" : "carte")}`}
@@ -621,85 +620,29 @@ export default async function DecksPage({ searchParams }: PageProps) {
                     );
                   })()}
                   <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-                    <div className="flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        {/* Le titre de la carte EST le nom de la Légende : il mène à sa
-                            page, le reste de la carte au deck. Il passe donc au-dessus de
-                            la nappe cliquable (z-10). C'est une soeur de cette nappe, pas
-                            un enfant : deux <a> imbriqués ne sont pas du HTML valide. */}
-                        <Link
-                          href={legendHref(deck.legendName)}
-                          className="relative z-20 line-clamp-2 block text-2xl font-black leading-[1.05] text-ink drop-shadow-md hover:text-arcane-light"
-                        >
-                          {displayLegendName(deck.legendName)}
-                        </Link>
-                        {/* Halo sombre porté par le TEXTE, pas par un voile sur
-                            l'image : les dégradés des bannières ont été allégés
-                            exprès. Sans lui, « RQ Utrecht 2026 » en or disparaît
-                            sur les arts dorés (Sett, Azir). */}
-                        <div
-                          className="texte-sur-art mt-1 space-y-0.5 text-xs"
-                        >
-                          <div className="flex items-center gap-2">
-                            {/* Le tier du TOURNOI d'où vient le deck, calculé par
-                                `getTournamentTier` (S = Regional, A = le reste).
-                                Pas `deck.tournamentTier` : cette colonne dit la
-                                qualité du résultat du deck (S = top 3), n'est
-                                remplie que sur 193 decks, et afficher les deux
-                                donnerait deux pastilles « Tier » contradictoires. */}
-                            {deck.tournamentContext && (() => {
-                              const tier = getTournamentTier(deck.tournamentContext);
-                              return (
-                              <span
-                                // Classe littérale et pas `var(--color-tier-*)` en style
-                                // inline : avec `@theme inline`, Tailwind n'émet pas ces
-                                // variables, le fond du badge était donc transparent.
-                                // Les tokens sont réglés pour servir de texte sur fond
-                                // sombre, donc en remplissage le libellé passe en encre.
-                                className={cn(
-                                  "inline-flex shrink-0 items-center px-1.5 py-0.5 text-[11px] font-black leading-none text-canvas ring-1 ring-black/20",
-                                  TIER_BG[tier] ?? "bg-ink-muted",
-                                )}
-                                // Pas de halo ici : la pastille a un fond plein.
-                                // Hérité du conteneur, il bavait autour du texte
-                                // sombre posé sur l'or.
-                                style={{ textShadow: "none" }}
-                                title={`Tournoi tier ${tier}`}
-                              >
-                                Tier {tier}
-                              </span>
-                              );
-                            })()}
-                            {deck.tournamentContext && (() => {
-                              const cc = getTournamentCountryCode(deck.tournamentContext);
-                              return (
-                                // Blanc et pas or : l'or sur une armure dorée
-                                // (Azir, Sett) ne se lit pas. Le sens « tournoi »
-                                // reste porté par le drapeau et la pastille Best of.
-                                <span className="flex min-w-0 items-center gap-1 text-white/90">
-                                  {cc && <CountryBadge code={cc} />}
-                                  <span className="truncate">{deck.tournamentContext}</span>
-                                </span>
-                              );
-                            })()}
-                          </div>
-                          {(deck.playerName || deck.authorName) && (
-                            <div className="flex items-center gap-2">
-                              <span className="truncate font-semibold text-corail">{t("par")} {deck.playerName || deck.authorName}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="relative z-20 flex shrink-0 items-center gap-1">
-                        <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
-                        <span className="text-[11px] font-semibold text-white/70">{deck.setTag}</span>
-                        {deck.featured && (
-                          <span className="bg-arcane px-2 py-0.5 text-[11px] font-bold text-canvas">
-                            Best of
-                          </span>
-                        )}
-                      </div>
+                    {/* Maquette Nuit : le nom court de la Légende, le joueur en corail, le
+                        tournoi et sa date. Le nom entier reste dans l'infobulle. */}
+                    <div className="min-w-0 pr-24">
+                      {<Link
+                        href={legendHref(deck.legendName)}
+                        title={displayLegendName(deck.legendName)}
+                        // Le titre mène à la page de la Légende, au-dessus de la nappe
+                        // cliquable du deck (z-10) : deux <a> imbriqués ne sont pas du HTML valide.
+                        className="relative z-20 block truncate text-3xl font-black leading-tight text-ink drop-shadow-md hover:text-arcane-light"
+                      >
+                        {displayLegendName(deck.legendName).split(",")[0]}
+                      </Link>}
+                      {(deck.playerName || deck.authorName) && (
+                        <div className="texte-sur-art truncate text-[15px] font-semibold text-corail">{deck.playerName || deck.authorName}</div>
+                      )}
+                      {deck.tournamentContext && (
+                        <div className="texte-sur-art mt-0.5 truncate text-xs text-white/90">{tournoiEtDate(deck.tournamentContext)}</div>
+                      )}
                     </div>
+                  </div>
+                  <div className="absolute right-3 top-3 z-20 flex items-center gap-1">
+                    <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
+                    {deck.featured && <span className="bg-arcane px-2 py-0.5 text-[11px] font-bold text-canvas">Best of</span>}
                   </div>
                 </div>
               </article>
