@@ -250,7 +250,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(eventJsonLd) }} />
       {/* Back nav + fil d'Ariane */}
       <Breadcrumbs
@@ -261,7 +261,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
       />
 
       {/* Hero : l'art de la légende du vainqueur en fond, fondu dans la carte */}
-      <div className="relative mt-6 overflow-hidden rounded-card border border-hairline bg-surface/50 p-6 sm:p-8">
+      <div className="relative mt-6 overflow-hidden border border-hairline bg-surface/50 p-6 sm:p-10">
         {winner?.bannerUrl && (
           <div
             className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 max-w-[560px] sm:block"
@@ -277,10 +277,10 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
             />
             <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-canvas/10" />
             <div className="absolute bottom-4 right-6 text-right">
-              <div className="text-[10px] font-bold uppercase tracking-[0.15em] text-gold drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
+              <div className="text-xs text-ink-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                 Vainqueur
               </div>
-              <div className="text-base font-bold leading-tight text-ink drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <div className="text-xl font-extrabold leading-tight text-corail drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
                 {winner.playerName ?? "Inconnu"}
               </div>
               <div className="text-xs leading-tight text-ink-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
@@ -295,13 +295,12 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
           <div className="flex flex-wrap items-center gap-3">
             {cc && <CountryBadge code={cc} className="h-7 w-10" />}
             <h1
-              className="text-3xl font-bold sm:text-4xl lg:text-5xl text-ink"
-              style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+              className="text-[clamp(44px,7vw,104px)] font-black leading-[0.9] tracking-[-0.03em] text-arcane"
             >
               {name}
             </h1>
             {info?.set && (
-              <span className="rounded-full bg-surface-raised px-3 py-1 text-xs font-semibold text-ink-secondary ring-1 ring-hairline">
+              <span className="rounded-full bg-surface-raised px-3 py-1 text-xs font-semibold text-ink-secondary">
                 {info.set}
               </span>
             )}
@@ -340,7 +339,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
                 <Link
                   key={a.slug}
                   href={`/articles/${a.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-arcane px-4 py-1.5 text-xs font-semibold text-canvas hover:opacity-90 transition-opacity"
+                  className="inline-flex items-center gap-1.5 bg-arcane px-4 py-2 text-sm font-bold text-canvas hover:bg-arcane-light transition-colors duration-150"
                 >
                   <BookOpen size={12} />
                   {a.title}
@@ -357,10 +356,9 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
         <section className="mt-10">
           <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
             <h2
-              className="flex items-center gap-2 text-2xl font-bold text-ink"
-              style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+              className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-none tracking-[-0.02em] text-ink"
             >
-              <Swords size={16} className="text-arcane" />{t("Méta du tournoi")}</h2>
+              {t("Méta du tournoi")}</h2>
             <span className="text-sm text-ink-muted">
               {legendStats.length} légendes &middot; {totalDecks.toLocaleString("fr-FR")} decklists
             </span>
@@ -376,7 +374,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
                 // du HTML valide, et le nom serait de toute façon mangé par la nappe.
                 <div
                   key={l.name}
-                  className="group relative h-28 overflow-hidden rounded-card border border-hairline transition duration-200 hover:border-hairline-strong hover:shadow-lg hover:shadow-black/20"
+                  className="group relative h-28 overflow-hidden outline outline-1 outline-hairline transition-[outline-color] duration-150 hover:outline-2 hover:outline-arcane"
                 >
                   <Link
                     href={`/tournois/${slug}?legend=${encodeURIComponent(l.name)}`}
@@ -397,15 +395,14 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
                   <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
 
                   {l.top8 > 0 && (
-                    <span className="absolute right-2 top-2 rounded bg-canvas/70 px-1.5 py-0.5 text-[10px] font-bold text-gold backdrop-blur-sm">
+                    <span className="absolute right-2 top-2 bg-canvas/70 px-1.5 py-0.5 text-[11px] font-bold text-gold backdrop-blur-sm">
                       {l.top8}&nbsp;en Top&nbsp;8
                     </span>
                   )}
 
                   <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
                     <div
-                      className="text-xl font-bold leading-none text-ink drop-shadow-md"
-                      style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+                      className="text-2xl font-black leading-none text-ink drop-shadow-md"
                     >
                       {fmtShare(l.count)}&nbsp;%
                     </div>
@@ -447,13 +444,13 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
       {(voisins.precedent || voisins.suivant) && (
         <nav aria-label={t("Tournois voisins")} className="mt-12 grid gap-3 border-t border-hairline pt-6 sm:grid-cols-2">
           {voisins.precedent ? (
-            <Link href={`/tournois/${voisins.precedent.slug}`} className="rounded-card border border-hairline bg-surface/50 p-4 transition-colors hover:border-hairline-accent">
+            <Link href={`/tournois/${voisins.precedent.slug}`} className="bg-surface p-4 transition-colors duration-150 hover:outline hover:outline-1 hover:outline-arcane">
               <span className="flex items-center gap-1 text-xs text-ink-muted"><ArrowLeft size={13} />{t("Tournoi précédent")}</span>
               <span className="mt-1 block font-semibold text-ink">{voisins.precedent.name}</span>
             </Link>
           ) : <span />}
           {voisins.suivant && (
-            <Link href={`/tournois/${voisins.suivant.slug}`} className="rounded-card border border-hairline bg-surface/50 p-4 text-right transition-colors hover:border-hairline-accent">
+            <Link href={`/tournois/${voisins.suivant.slug}`} className="bg-surface p-4 text-right transition-colors duration-150 hover:outline hover:outline-1 hover:outline-arcane">
               <span className="flex items-center justify-end gap-1 text-xs text-ink-muted">{t("Tournoi suivant")}<ArrowRight size={13} /></span>
               <span className="mt-1 block font-semibold text-ink">{voisins.suivant.name}</span>
             </Link>

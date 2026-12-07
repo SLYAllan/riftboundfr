@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "@/components/lien";
 import { ExternalLink } from "lucide-react";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EntetePage, BasculeGuides, GuideCorps, H2_NUIT } from "@/components/entete-page";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 
 const metadata: Metadata = {
@@ -61,28 +61,31 @@ const platforms = [
   },
 ];
 
+const idPlateforme = (nom: string) => nom.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+const SECTIONS = [...platforms.map((p) => ({ id: idPlateforme(p.name), titre: p.name })), { id: "choisir", titre: "Quelle plateforme choisir ?" }];
+
 export default async function JouerEnLignePage() {
   const t = await tr();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Jouer en ligne", href: "/guides/jouer-en-ligne" }]} className="mb-6" />
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Jouer en ligne")}</h1>
-      <p className="mt-2 text-lg text-ink-secondary">{t("Vous pouvez jouer gratuitement à Riftbound en ligne, même sans cartes physiques. Voici deux plateformes et la marche à suivre.")}</p>
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <EntetePage fil={[{ name: "Guides", href: "/guides" }, { name: "Jouer en ligne", href: "/guides/jouer-en-ligne" }]} titre={t("Jouer en ligne")} chapo={<>{t("Vous pouvez jouer gratuitement à Riftbound en ligne, même sans cartes physiques. Voici deux plateformes et la marche à suivre.")}</>} />
+      <BasculeGuides courant="/guides/jouer-en-ligne" t={t} />
 
-      <div className="mt-4 rounded-lg border border-corail/20 bg-corail/5 px-4 py-3 text-sm text-ink-secondary">
-        <strong className="text-corail">{t("Prérequis :")}</strong> un deck Riftbound prêt à jouer.{" "}
+      <div className="mt-8 border-l-[3px] border-arcane bg-surface px-4 py-3 text-sm text-ink-secondary">
+        <strong className="text-ink">{t("Prérequis :")}</strong> un deck Riftbound prêt à jouer.{" "}
         <Link href="/deckbuilder" className="inline-flex min-h-6 items-center text-arcane hover:underline">{t("Créez-en un avec le Deckbuilder")}</Link>{" "}
         ou{" "}
         <Link href="/decks" className="inline-flex min-h-6 items-center text-arcane hover:underline">{t("copiez un deck existant")}</Link>.
       </div>
 
-      <div className="mt-10 space-y-14">
+      <GuideCorps courant="/guides/jouer-en-ligne" sections={SECTIONS} t={t}>
+      <div className="space-y-12">
         {platforms.map((platform) => (
-          <section key={t(platform.name)}>
+          <section key={t(platform.name)} id={idPlateforme(platform.name)} className="scroll-mt-5">
             <div className="flex items-center gap-3">
               <h2
-                className="text-2xl font-semibold"
-                style={{ fontFamily: "var(--font-rubik), sans-serif", color: platform.color }}
+                className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-none tracking-[-0.02em]"
+                style={{ color: platform.color }}
               >
                 {t(platform.name)}
               </h2>
@@ -90,7 +93,7 @@ export default async function JouerEnLignePage() {
                 href={platform.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-ink-muted hover:text-arcane transition-colors border border-hairline"
+                className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-ink-muted hover:text-arcane transition-colors border border-hairline"
               >
                 Visiter <ExternalLink size={12} />
               </a>
@@ -121,7 +124,7 @@ export default async function JouerEnLignePage() {
             <ul className="mt-3 space-y-2">
               {platform.tips.map((tip, i) => (
                 <li key={i} className="flex gap-2 text-sm text-ink-secondary">
-                  <span className="text-corail">•</span>
+                  <span className="text-arcane">•</span>
                   {tip}
                 </li>
               ))}
@@ -130,10 +133,10 @@ export default async function JouerEnLignePage() {
         ))}
       </div>
 
-      <section className="mt-14 rounded-card border border-hairline bg-surface p-6">
-        <h2 className="text-xl font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelle plateforme choisir pour jouer à Riftbound en ligne ?")}</h2>
+      <section id="choisir" className="mt-14 scroll-mt-5 bg-surface p-6">
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em]">{t("Quelle plateforme choisir pour jouer à Riftbound en ligne ?")}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
-          <div className="rounded-lg border border-arcane/20 bg-arcane/5 p-4">
+          <div className="border-l-[3px] border-arcane bg-surface-raised p-4">
             <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
               TCG Arena
             </h3>
@@ -144,7 +147,7 @@ export default async function JouerEnLignePage() {
               <li>{t("− Moins de formats supportés")}</li>
             </ul>
           </div>
-          <div className="rounded-lg border border-violet/20 bg-violet/5 p-4">
+          <div className="border-l-[3px] border-violet bg-surface-raised p-4">
             <h3 className="font-semibold text-violet-light" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
               RiftAtlas
             </h3>
@@ -165,6 +168,7 @@ export default async function JouerEnLignePage() {
           className="inline-flex min-h-6 items-center text-sm text-ink-muted hover:text-arcane transition-colors"
         >{t("← Retour aux guides")}</Link>
       </div>
+      </GuideCorps>
     </div>
   );
 }

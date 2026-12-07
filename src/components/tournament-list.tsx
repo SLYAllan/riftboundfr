@@ -67,10 +67,10 @@ function TournamentRow({
           <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-canvas/10 transition-opacity duration-150 group-hover:opacity-55" />
           {winner && (
             <div className="texte-sur-art absolute bottom-2.5 right-4 text-right">
-              <div className="text-[9px] font-bold uppercase tracking-[0.15em] text-gold">
+              <div className="text-xs text-ink-muted">
                 Vainqueur
               </div>
-              <div className="text-sm font-bold leading-tight text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <div className="text-base font-extrabold leading-tight text-corail">
                 {winner.playerName ?? "Inconnu"}
               </div>
               <div className="text-[11px] leading-tight text-ink">
@@ -180,7 +180,7 @@ function TierHeader({ tier, label, count }: { tier: "S" | "A"; label: string; co
         {tier}
       </span>
       <h2
-        className="titre-bloc text-sm font-bold uppercase tracking-wider text-ink-secondary"
+        className="titre-bloc text-base font-bold text-ink-secondary"
         style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         {label}
@@ -222,7 +222,7 @@ export function TournamentList({
         : null;
       return (
         <Fragment key={tournoi.slug}>
-          {titre && <p className="pt-2 text-xs font-semibold uppercase tracking-wider text-ink-muted first:pt-0">{titre}</p>}
+          {titre && <p className="pt-2 text-sm font-semibold text-ink-muted first:pt-0">{titre}</p>}
           <TournamentRow tournament={tournoi} featured={featured} />
         </Fragment>
       );
@@ -272,7 +272,7 @@ export function TournamentList({
             placeholder={t("Rechercher un tournoi…")}
 
             aria-label={t("Rechercher un tournoi")}
-            className="w-full rounded-lg border border-hairline bg-transparent py-2 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-hairline-accent"
+            className="w-full border border-hairline bg-transparent py-2.5 pl-9 pr-3 text-sm text-ink placeholder:text-ink-muted focus:border-hairline-accent"
           />
         </div>
       </div>
@@ -287,7 +287,7 @@ export function TournamentList({
             return (
               <section key={groupe.set} aria-labelledby={`set-${groupe.set.toLowerCase()}`}>
                 <div className="mb-6 flex items-end gap-3 border-b border-hairline pb-3">
-                  <h2 id={`set-${groupe.set.toLowerCase()}`} className="font-display text-2xl font-bold text-ink">
+                  <h2 id={`set-${groupe.set.toLowerCase()}`} className="font-display text-[clamp(26px,2.6vw,34px)] font-black leading-none tracking-[-0.02em] text-ink">
                     {groupe.set}
                   </h2>
                   <span className="pb-0.5 text-sm text-ink-muted">{groupe.tournois.length} {t("tournois")}</span>

@@ -143,7 +143,7 @@ export default async function CardDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(cardJsonLd) }} />
       <Breadcrumbs
         items={[
@@ -160,16 +160,16 @@ export default async function CardDetailPage({ params }: PageProps) {
             12 novembre 2026 (E11, réglage 1). */}
         <div className="max-lg:-order-1 max-lg:my-5"><div className="lg:sticky lg:top-22"><CarteInclinable><CardImage src={card.imageUrl} alt={card.name} size="xl" priority hoverZoom={false} /></CarteInclinable></div></div>
         <div className="max-lg:contents">
-          <h1 className="text-3xl font-bold leading-tight max-lg:-order-3 sm:text-4xl" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.name}</h1>
+          <h1 className="text-[clamp(40px,5.5vw,72px)] font-black leading-[0.95] tracking-[-0.02em] max-lg:-order-3">{card.name}</h1>
           <div className="mt-3 flex flex-wrap items-center gap-3 max-lg:-order-2">
             <RarityBadge rarity={card.rarity} />
             <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-semibold text-violet-light">{card.setName}</span>
-            {isBanned(card.name) && <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold text-red-400 ring-1 ring-red-500/30">Banni</span>}
-            {errata && <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold text-amber-400 ring-1 ring-amber-500/30">Errata</span>}
+            {isBanned(card.name) && <span className="rounded-full bg-corail px-2.5 py-0.5 text-xs font-bold text-canvas">Banni</span>}
+            {errata && <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold text-ink">Errata</span>}
             <span className="text-sm text-ink-secondary">{card.riftboundId}</span>
           </div>
           {prixCarte && (
-            <div className="mt-4 flex flex-wrap items-center gap-3 rounded-card border border-hairline bg-surface p-3">
+            <div className="mt-4 flex flex-wrap items-center gap-3 border border-hairline bg-surface p-3">
               <div>
                 <div className="text-2xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
                   {prixCarte.eur.toFixed(2).replace(".", ",")} &euro;
@@ -195,7 +195,7 @@ export default async function CardDetailPage({ params }: PageProps) {
           {enBoutique && (
             <Link
               href={`/boutique/${slugProduit(card.name, card.id)}`}
-              className="mt-3 flex items-center justify-between gap-3 rounded-card border border-hairline bg-surface p-3 text-sm hover:border-hairline-strong"
+              className="mt-3 flex items-center justify-between gap-3 border border-hairline bg-surface p-3 text-sm hover:border-hairline-strong"
             >
               <span className="text-ink">{t("Disponible en boutique")}</span>
               <span className="font-semibold text-arcane">{t("Voir l'article")}</span>
@@ -205,22 +205,22 @@ export default async function CardDetailPage({ params }: PageProps) {
           <div className="mt-6 space-y-4">
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Type</div>
+                <div className="text-[13px] font-semibold text-ink-muted">Type</div>
                 <div className="mt-1 flex items-center gap-1.5 text-sm">
                   {TYPE_ICONS[card.type] && <img src={TYPE_ICONS[card.type]} alt="" className="h-4 w-4" />}
                   {langue === "fr" ? (TYPE_FR[card.type] ?? card.type) : card.type}
                 </div>
               </div>
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Rareté")}</div>
+                <div className="text-[13px] font-semibold text-ink-muted">{t("Rareté")}</div>
                 <div className="mt-1 text-sm">{langue === "fr" ? (RARITY_LABELS_FR[card.rarity] ?? card.rarity) : card.rarity}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Supertype</div>
+                <div className="text-[13px] font-semibold text-ink-muted">Supertype</div>
                 <div className="mt-1 text-sm">{card.supertype || "-"}</div>
               </div>
               <div>
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Domaines</div>
+                <div className="text-[13px] font-semibold text-ink-muted">Domaines</div>
                 <div className="mt-1 flex flex-wrap gap-1">
                   {card.domains.length > 0 ? card.domains.map((domain) => (
                     <span
@@ -238,19 +238,19 @@ export default async function CardDetailPage({ params }: PageProps) {
             {(card.energy !== null || card.power !== null || card.might !== null) && (
               <div className="grid grid-cols-3 gap-4">
                 {card.energy !== null && (
-                  <div className="rounded-lg bg-surface-raised p-3 text-center">
+                  <div className="bg-surface-raised p-3 text-center">
                     <div className="text-xs text-ink-muted">{t("Énergie")}</div>
                     <div className="text-2xl font-bold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.energy}</div>
                   </div>
                 )}
                 {card.might !== null && (
-                  <div className="rounded-lg bg-surface-raised p-3 text-center">
+                  <div className="bg-surface-raised p-3 text-center">
                     <div className="text-xs text-ink-muted">Puissance</div>
                     <div className="text-2xl font-bold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.might}</div>
                   </div>
                 )}
                 {card.power !== null && (
-                  <div className="rounded-lg bg-surface-raised p-3 text-center">
+                  <div className="bg-surface-raised p-3 text-center">
                     <div className="text-xs text-ink-muted">Power</div>
                     <div className="text-2xl font-bold text-violet-light" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.power}</div>
                   </div>
@@ -258,15 +258,15 @@ export default async function CardDetailPage({ params }: PageProps) {
               </div>
             )}
             {card.textPlain && (
-              <div className="rounded-lg border border-hairline bg-surface p-4">
-                <div className="text-xs font-semibold uppercase tracking-wider text-ink-muted">Texte</div>
+              <div className="border-l-[3px] border-arcane bg-surface p-4">
+                <div className="text-[13px] font-semibold text-ink-muted">Texte</div>
                 <p className="mt-2 text-sm leading-relaxed text-ink-secondary"><CardTextRenderer text={card.textPlain} /></p>
               </div>
             )}
             {errata && (
-              <div className="rounded-lg border border-hairline bg-surface p-4">
+              <div className="border border-hairline bg-surface p-4">
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t(`Errata du ${errata.date}`)}</span>
+                  <span className="text-[13px] font-semibold text-ink-muted">{t(`Errata du ${errata.date}`)}</span>
                 </div>
                 <div className="mt-2"><ErrataDiff before={errata.before} after={errata.after} /></div>
                 <p className="mt-2 text-sm text-ink-secondary">{errata.change}</p>
@@ -274,7 +274,7 @@ export default async function CardDetailPage({ params }: PageProps) {
               </div>
             )}
             {card.flavorText && (
-              <p className="border-l-2 border-violet/30 pl-4 text-sm italic text-ink-muted">{card.flavorText}</p>
+              <p className="border-l-2 border-violet/30 pl-4 text-sm text-ink-muted">{card.flavorText}</p>
             )}
             {card.tags.length > 0 && (
               <div className="flex flex-wrap gap-2">
@@ -286,7 +286,7 @@ export default async function CardDetailPage({ params }: PageProps) {
             {card.artist && <div className="text-sm text-ink-muted">Artiste : <span className="text-ink-secondary">{card.artist}</span></div>}
           </div>
           <div className="mt-8">
-            <h2 className="text-xl font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h2 className="text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">
               {t("En tournoi")}
             </h2>
 
@@ -323,13 +323,13 @@ export default async function CardDetailPage({ params }: PageProps) {
 
                 {jeu.legendes.length > 0 && (
                   <div className="mt-5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Légendes qui l’emploient")}</h3>
+                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Légendes qui l’emploient")}</h3>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {jeu.legendes.map((l) => (
                         <Link
                           key={l.nom}
                           href={`/decks?legend=${encodeURIComponent(l.nom)}&set=all`}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-sm transition-colors hover:border-hairline-accent"
+                          className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-2.5 py-1.5 text-sm transition-colors hover:border-hairline-accent"
                         >
                           <span className="text-arcane">{displayLegendName(l.nom)}</span>
                           <span className="tabular-nums text-xs text-ink-muted">{l.decks}</span>
@@ -341,10 +341,10 @@ export default async function CardDetailPage({ params }: PageProps) {
 
                 {jeu.evenements.length > 0 && (
                   <div className="mt-5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Événements")}</h3>
+                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Événements")}</h3>
                     <div className="mt-2 flex flex-wrap gap-2">
                       {jeu.evenements.map((e) => (
-                        <span key={e.nom} className="inline-flex items-center gap-1.5 rounded-lg border border-hairline bg-surface px-2.5 py-1.5 text-sm">
+                        <span key={e.nom} className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-2.5 py-1.5 text-sm">
                           <span className="text-ink-secondary">{nomEvenement(e.nom)}</span>
                           {e.date && <span className="text-xs text-ink-muted">{formatDate(new Date(e.date))}</span>}
                           <span className="tabular-nums text-xs text-ink-muted">{e.decks}</span>
@@ -359,11 +359,11 @@ export default async function CardDetailPage({ params }: PageProps) {
                     servirait à rien, on ne l'affiche donc qu'à partir de deux. */}
                 {jeu.impressions.length > 1 && (
                   <div className="mt-5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Par impression")}</h3>
+                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Par impression")}</h3>
                     <div className="mt-2 overflow-x-auto">
                       <table className="w-full text-sm">
                         <thead>
-                          <tr className="text-left text-xs uppercase tracking-wider text-ink-muted">
+                          <tr className="text-left text-[13px] text-ink-muted">
                             <th className="pb-1 font-semibold">{t("Impression")}</th>
                             <th className="pb-1 font-semibold">Set</th>
                             <th className="pb-1 text-right font-semibold">{t("Listes")}</th>
@@ -393,10 +393,10 @@ export default async function CardDetailPage({ params }: PageProps) {
 
                 {jeu.meilleurs.length > 0 && (
                   <div className="mt-5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Les mieux classées")}</h3>
+                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Les mieux classées")}</h3>
                     <div className="mt-2 space-y-2">
                       {jeu.meilleurs.map((d) => (
-                        <Link key={d.slug} href={`/decks/${d.slug}`} className="block rounded-lg border border-hairline bg-surface p-3 transition-colors hover:border-hairline-accent">
+                        <Link key={d.slug} href={`/decks/${d.slug}`} className="block border border-hairline bg-surface p-3 transition-colors hover:border-hairline-accent">
                           <div className="flex flex-wrap items-center gap-2">
                             <span className="font-medium">{d.title}</span>
                             {d.placement && (
@@ -438,7 +438,7 @@ export default async function CardDetailPage({ params }: PageProps) {
 /** Un chiffre et sa légende. Trois fois le même bloc, une seule écriture. */
 function Chiffre({ valeur, libelle }: { valeur: string; libelle: string }) {
   return (
-    <div className="rounded-lg border border-hairline bg-surface p-3">
+    <div className="border border-hairline bg-surface p-3">
       <div className="text-2xl font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
         {valeur}
       </div>

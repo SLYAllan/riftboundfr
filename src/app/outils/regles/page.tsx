@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { Fragment } from "react";
 import Link from "@/components/lien";
 import { prisma, safeQuery } from "@/lib/prisma";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EntetePage } from "@/components/entete-page";
 import { GLOSSARY_TERMS } from "@/lib/glossary";
 import { ERRATA } from "@/lib/errata";
 import { BAN_ENTRIES } from "@/lib/bans";
@@ -48,7 +48,7 @@ const SUGGESTIONS: Record<LangueRegles, string[]> = {
 
 // Une carte de résultat et un bloc de règle partagent la même géométrie : rayon
 // extérieur 12, rembourrage 16, donc rayon intérieur 8 pour rester concentrique.
-const CARD = "rounded-card border border-hairline bg-surface p-4 shadow-[0_1px_2px_rgba(0,0,0,0.28)]";
+const CARD = "border border-hairline bg-surface p-4";
 
 export default async function ReglesPage({
   searchParams,
@@ -116,22 +116,14 @@ export default async function ReglesPage({
   const chapters = hasQuery ? [] : await loadRuleChapters(langue);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs
-        // « Outils » est un menu déroulant, pas une page : le fil d'Ariane pointait
-        // vers /outils, qui répond 404. Le lien partait aussi dans le JSON-LD.
-        items={[{ name: "Règles", href: "/outils/regles" }]}
-        className="mb-6"
-      />
-
-      <header className="max-w-3xl">
-        <h1 className="text-balance text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-          {t("Les règles de Riftbound, en français")}
-        </h1>
-        <p className="mt-3 text-pretty text-ink-secondary">
-          {t("Le texte officiel en entier, tel que Riot le publie, plus les erratas, les cartes interdites et les mots-clés. Cherchez un terme pendant une partie, ou déroulez le règlement en entier.")}
-        </p>
-        <p className="mt-2 text-sm text-ink-muted">
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      {/* « Outils » est un menu déroulant, pas une page : le fil d'Ariane pointait
+          vers /outils, qui répond 404. Le lien partait aussi dans le JSON-LD. */}
+      <EntetePage
+        fil={[{ name: "Règles", href: "/outils/regles" }]}
+        titre={<span className="text-balance">{t("Les règles de Riftbound, en français")}</span>}
+        chapo={t("Le texte officiel en entier, tel que Riot le publie, plus les erratas, les cartes interdites et les mots-clés. Cherchez un terme pendant une partie, ou déroulez le règlement en entier.")}
+        maj={<>
           {t("Règles de base, mise à jour du")} {t(CORE_RULES_UPDATED)}.{" "}
           <a
             href={pdfDesRegles(langue)}
@@ -141,17 +133,17 @@ export default async function ReglesPage({
           >
             {t("Document original")}
           </a>
-        </p>
-      </header>
+        </>}
+      />
 
-      <form action="/outils/regles" method="get" className="mt-7 max-w-2xl">
+      <form action="/outils/regles" method="get" className="mt-9 max-w-2xl">
         <input
           type="search"
           name="q"
           defaultValue={query}
           placeholder={t("Réserve, Amplifié, mulligan, Aspirant's Climb...")}
           aria-label={t("Chercher dans les règles")}
-          className="h-12 w-full rounded-xl border border-hairline-strong bg-surface px-4 text-base text-ink shadow-[0_1px_2px_rgba(0,0,0,0.28)] outline-none transition-colors duration-150 placeholder:text-ink-muted/60 focus:border-arcane"
+          className="h-[52px] w-full border border-hairline bg-surface px-4 text-base text-ink outline-none transition-colors duration-150 placeholder:text-ink-muted/60 focus:border-arcane"
         />
       </form>
 
@@ -160,7 +152,7 @@ export default async function ReglesPage({
           <Link
             key={s}
             href={`/outils/regles?q=${encodeURIComponent(s)}`}
-            className="inline-flex h-10 items-center rounded-full border border-hairline bg-surface px-3.5 text-xs font-semibold text-ink-secondary transition-[color,border-color,background-color,scale] duration-150 hover:border-hairline-accent hover:text-ink active:scale-[0.96]"
+            className="inline-flex h-10 items-center bg-surface px-3.5 text-sm font-medium text-ink-secondary transition-[color,border-color,background-color,scale] duration-150 hover:border-hairline-accent hover:text-ink active:scale-[0.96]"
           >
             {s}
           </Link>
@@ -168,7 +160,7 @@ export default async function ReglesPage({
         {hasQuery && (
           <Link
             href="/outils/regles"
-            className="inline-flex h-10 items-center rounded-full px-3.5 text-xs font-semibold text-ink-muted transition-[color,scale] duration-150 hover:text-ink active:scale-[0.96]"
+            className="inline-flex h-10 items-center px-3.5 text-sm font-semibold text-ink-muted transition-[color,scale] duration-150 hover:text-ink active:scale-[0.96]"
           >
             Tout afficher
           </Link>
@@ -221,13 +213,13 @@ export default async function ReglesPage({
                   <p className="mt-2 text-pretty text-sm text-ink-secondary">{e.change}</p>
                   <div className="mt-3 grid gap-2 sm:grid-cols-2">
                     <div className="rounded-lg border border-hairline bg-surface-raised p-3">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">Avant</div>
+                      <div className="text-xs font-semibold text-ink-muted">Avant</div>
                       <div className="mt-1 text-sm text-ink-secondary line-through decoration-ink-muted/40">
                         <CardTextRenderer text={e.before} />
                       </div>
                     </div>
                     <div className="rounded-lg border border-hairline bg-surface-raised p-3">
-                      <div className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">{t("Après")}</div>
+                      <div className="text-xs font-semibold text-ink-muted">{t("Après")}</div>
                       <div className="mt-1 text-sm text-ink">
                         <CardTextRenderer text={e.after} />
                       </div>
@@ -298,13 +290,13 @@ export default async function ReglesPage({
             aria-label={t("Sommaire des règles")}
             className="mb-8 shrink-0 lg:sticky lg:top-20 lg:mb-0 lg:max-h-[calc(100dvh-6rem)] lg:w-64 lg:overflow-y-auto lg:pr-2 thin-scrollbar"
           >
-            <p className="text-[11px] font-bold uppercase tracking-wider text-ink-muted">{t("Sommaire")}</p>
+            <p className="text-sm font-semibold text-ink-muted">{t("Sommaire")}</p>
             <ul className="mt-2 space-y-px">
               {chapters.map((c) => (
                 <li key={c.anchor}>
                   <a
                     href={`#${c.anchor}`}
-                    className="flex items-baseline justify-between gap-3 rounded-md px-2 py-1.5 text-sm text-ink-secondary transition-colors duration-150 hover:bg-surface hover:text-ink"
+                    className="flex items-baseline justify-between gap-3 border-l-2 border-hairline py-1.5 pl-3 pr-2 text-sm text-ink-secondary transition-colors duration-150 hover:border-arcane hover:text-ink"
                   >
                     <span className="text-pretty">{c.title}</span>
                     <span className="shrink-0 text-[11px] tabular-nums text-ink-muted">{c.rules.length}</span>
@@ -324,10 +316,10 @@ export default async function ReglesPage({
                 dans la page ; le sommaire ouvre le chapitre visé (`OuvrirChapitre`). */}
             <OuvrirChapitre />
             {chapters.map((c, i) => (
-              <details key={c.anchor} id={c.anchor} name="chapitre-regles" open={i === 0} className="group mt-3 scroll-mt-24 rounded-card border border-hairline bg-surface">
+              <details key={c.anchor} id={c.anchor} name="chapitre-regles" open={i === 0} className="group mt-3 scroll-mt-24 border-t border-hairline">
                 <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-4 py-2.5">
                   <h2
-                    className="titre-bloc text-balance text-lg font-semibold text-arcane"
+                    className="titre-bloc text-balance text-lg font-bold text-ink"
                     style={{ fontFamily: "var(--font-rubik), sans-serif" }}
                   >
                     {c.title}

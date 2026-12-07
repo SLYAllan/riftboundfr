@@ -1,3 +1,4 @@
+import { EntetePage } from "@/components/entete-page";
 import { unstable_cache } from "next/cache";
 // force-dynamic: the page queries the DB, but with `revalidate` it was
 // statically generated at Docker build (no DB) and frozen empty in prod.
@@ -10,7 +11,6 @@ import { DERNIER_BAN } from "@/lib/apres-ban";
 import { getTournamentCountryCode, getTournamentInfo, getTournamentTier, isTournamentHidden } from "@/lib/tournament-flags";
 import { getLegendIconUrl } from "@/lib/banners";
 import { TournamentList } from "@/components/tournament-list";
-import { Trophy, Swords, Users, Globe } from "lucide-react";
 import type { Metadata } from "next";
 import { metaTraduite, tr, langueCourante } from "@/lib/i18n-server";
 import { etiquetteLocale } from "@/lib/i18n";
@@ -192,77 +192,31 @@ export default async function TournoisPage({ searchParams }: { searchParams: Pro
   const countries = new Set(tournaments.map((t) => t.countryCode).filter(Boolean));
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      {/* Hero */}
-      <div className="relative mb-10 overflow-hidden rounded-2xl border border-hairline bg-surface p-6 sm:p-8 lg:p-10">
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage:
-              "radial-gradient(circle at 20% 50%, var(--color-arcane) 0%, transparent 50%), radial-gradient(circle at 80% 50%, var(--color-gold) 0%, transparent 50%)",
-          }}
-        />
-        <div className="relative">
-          <div className="mb-3 flex items-center gap-3">
-            <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-gold sm:size-11 sm:rounded-xl">
-              <Trophy className="text-white" size={22} />
-            </div>
-            <h1
-              className="text-balance text-2xl font-bold sm:text-4xl lg:text-5xl"
-              style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-            >
-              {/* Un seul texte dans le titre : avec deux libellés (un par largeur), le h1
-                  contenait « Tournois RiftboundTournois Riftbound - Résultats et calendrier ».
-                  La fin reste lue par les lecteurs d'écran sur téléphone, où elle ne tient pas. */}
-              {t("Tournois Riftbound")}
-              <span className="max-sm:sr-only">{t(" - Résultats et calendrier")}</span>
-            </h1>
-          </div>
-          <p className="mt-1 max-w-2xl text-sm sm:text-base text-ink-secondary">
-            {t("Résultats, decklists et analyses de tous les tournois compétitifs Riftbound.")}
-          </p>
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <EntetePage
+        fil={[{ name: "Tournois", href: "/tournois" }]}
+        titre={<>
+          {/* Un seul texte dans le titre : avec deux libellés (un par largeur), le h1
+              contenait « Tournois RiftboundTournois Riftbound - Résultats et calendrier ». */}
+          {t("Tournois Riftbound")}
+          <span className="sr-only">{t(" - Résultats et calendrier")}</span>
+        </>}
+        chapo={t("Résultats, decklists et analyses de tous les tournois compétitifs Riftbound.")}
+      />
 
-          {/* Stats */}
-          <div className="mt-6 flex flex-wrap gap-4 sm:gap-6">
-            <div className="flex items-center gap-2.5 rounded-lg border border-hairline bg-canvas/60 px-4 py-2.5">
-              <Trophy size={16} className="text-gold shrink-0" />
-              <div>
-                <div className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {tournaments.length}
-                </div>
-                <div className="text-[11px] text-ink-muted uppercase tracking-wider">{t("Tournois")}</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-lg border border-hairline bg-canvas/60 px-4 py-2.5">
-              <Swords size={16} className="text-arcane shrink-0" />
-              <div>
-                <div className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {totalDecks.toLocaleString(locale)}
-                </div>
-                <div className="text-[11px] text-ink-muted uppercase tracking-wider">{t("Decklists")}</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-lg border border-hairline bg-canvas/60 px-4 py-2.5">
-              <Users size={16} className="text-violet-light shrink-0" />
-              <div>
-                <div className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {totalPlayers.toLocaleString(locale)}
-                </div>
-                <div className="text-[11px] text-ink-muted uppercase tracking-wider">{t("Joueurs")}</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2.5 rounded-lg border border-hairline bg-canvas/60 px-4 py-2.5">
-              <Globe size={16} className="text-success shrink-0" />
-              <div>
-                <div className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {countries.size}
-                </div>
-                <div className="text-[11px] text-ink-muted uppercase tracking-wider">{t("Pays")}</div>
-              </div>
-            </div>
+      <dl className="mb-10 mt-7 grid grid-cols-2 gap-px border border-hairline bg-hairline lg:grid-cols-4">
+        {[
+          [tournaments.length, t("Tournois")],
+          [totalDecks.toLocaleString(locale), t("Decklists")],
+          [totalPlayers.toLocaleString(locale), t("Joueurs")],
+          [countries.size, t("Pays")],
+        ].map(([valeur, libelle]) => (
+          <div key={libelle} className="bg-canvas px-5 py-4">
+            <dd className="text-[32px] font-black leading-none tabular-nums">{valeur}</dd>
+            <dt className="mt-1 text-[13.5px] text-ink-muted">{libelle}</dt>
           </div>
-        </div>
-      </div>
+        ))}
+      </dl>
 
       {tournaments.length === 0 ? (
         <p className="mt-12 text-center text-ink-muted">{t("Aucun tournoi pour le moment.")}</p>

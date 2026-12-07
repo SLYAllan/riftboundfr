@@ -106,7 +106,7 @@ function CardTooltip({ item, card }: { item: GlossaryTerm; card?: CardInfo }) {
           className="hidden md:block fixed z-50 pointer-events-none"
           style={{ top: tooltip?.top ?? 0, left: tooltip?.left ?? 0, opacity: tooltip ? 1 : 0 }}
         >
-          <div className="rounded-card border border-hairline bg-surface p-2 shadow-xl">
+          <div className="bg-surface p-2 shadow-xl">
             <Image
               src={card.imageUrl}
               alt={card.name}
@@ -139,7 +139,7 @@ function TermCard({
   return (
     <div
       id={slug}
-      className="group rounded-lg border border-hairline bg-surface p-4 scroll-mt-32 transition-colors duration-150 hover:border-hairline-strong hover:bg-surface-raised"
+      className="group bg-surface p-4 scroll-mt-32 transition-colors duration-150 hover:border-hairline-strong hover:bg-surface-raised"
     >
       {/* Un `<dl>` par fiche : sous le `<dl>` de la page, les `<dt>` étaient pris
           dans des `<section>` et des `<div>`, et un lecteur d'écran ne liait plus
@@ -298,10 +298,10 @@ export function GlossaireClient({ terms, cardByKeyword }: GlossaireClientProps) 
   }, []);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Glossaire", href: "/guides/glossaire" }]} className="mb-6" />
       {/* Header */}
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+      <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">
         Glossaire Riftbound
       </h1>
       <p className="mt-2 text-ink-secondary">{t("Tous les mots-clés officiels et termes du TCG Riftbound expliqués en français.")}<span className="ml-2 text-xs text-ink-muted">

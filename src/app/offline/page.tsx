@@ -18,7 +18,7 @@ export default function OfflinePage() {
           strokeWidth="1.5"
           strokeLinecap="round"
           strokeLinejoin="round"
-          className="mx-auto text-ink-muted"
+          className="mx-auto text-arcane"
           aria-hidden="true"
         >
           <line x1="1" y1="1" x2="23" y2="23" />
@@ -32,8 +32,7 @@ export default function OfflinePage() {
       </div>
 
       <h1
-        className="mb-4 text-3xl font-bold"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+        className="mb-4 text-[clamp(34px,4vw,48px)] font-black"
       >
         {t("Vous êtes hors ligne")}
       </h1>

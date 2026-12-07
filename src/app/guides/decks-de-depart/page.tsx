@@ -127,12 +127,12 @@ export default async function DecksDeDepartPage() {
   const { decks: calcules, introuvables } = await donnees();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Decks de départ", href: "/guides/decks-de-depart" }]} />
 
       <div className="mt-4 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Decks préconstruits")}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={rubik}>{t("Decks préconstruits Riftbound : listes et cartes à ajouter").replace(" :", " :")}</h1>
+        <p className="text-sm font-bold text-arcane">{t("Decks préconstruits")}</p>
+        <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">{t("Decks préconstruits Riftbound : listes et cartes à ajouter").replace(" :", " :")}</h1>
         <p className="mt-3 text-ink-secondary">
           {`Huit decks prêts à jouer, vendus par paire (Showdown Decks) ou à l'unité (Champion Decks). Pour chacun : son contenu carte par carte, et ce qu'il faut acheter pour jouer une liste de la même Légende qui a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS}.`}
         </p>
@@ -173,7 +173,7 @@ export default async function DecksDeDepartPage() {
           const banniere = getBannerUrl(deck.legende.name);
           return (
             <section key={deck.legende.riftboundId} id={ancre(deck)} className="scroll-mt-20">
-              <header className="relative flex min-h-40 flex-col justify-end overflow-clip rounded-card border border-hairline bg-surface sm:min-h-48">
+              <header className="relative flex min-h-40 flex-col justify-end overflow-clip bg-surface sm:min-h-48">
                 {banniere && (
                   <Image src={banniere} alt="" fill sizes="(max-width: 1024px) 100vw, 1232px" className="object-cover object-[50%_22%]" />
                 )}
@@ -228,7 +228,7 @@ export default async function DecksDeDepartPage() {
                   </h3>
                   {montee ? (
                     <>
-                      <dl className="grid grid-cols-2 overflow-hidden rounded-card border border-hairline bg-surface">
+                      <dl className="grid grid-cols-2 overflow-hidden bg-surface">
                         <div className="border-r border-hairline px-4 py-3">
                           <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{montee.nombre}</dd>
                           <dt className="text-xs text-ink-muted">{t("cartes à ajouter, réserve comprise")}</dt>
@@ -238,7 +238,7 @@ export default async function DecksDeDepartPage() {
                           <dt className="text-xs text-ink-muted">{t("chez CardNexus")}</dt>
                         </div>
                       </dl>
-                      <div className="rounded-card border border-hairline bg-surface">
+                      <div className="bg-surface">
                         <LigneDeck
                           slug={montee.slug}
                           placement={montee.placement}
@@ -259,7 +259,7 @@ export default async function DecksDeDepartPage() {
                           {t("Acheter les cartes qui manquent")}
                         </a>
                       )}
-                      <details className="group rounded-card border border-hairline bg-surface">
+                      <details className="group bg-surface">
                         <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-semibold text-ink-secondary hover:text-ink">
                           {t("Le détail des cartes à acheter")}
                         </summary>
@@ -276,7 +276,7 @@ export default async function DecksDeDepartPage() {
                       </details>
                     </>
                   ) : (
-                    <p className="rounded-card border border-hairline bg-surface p-4 text-sm text-ink-secondary">
+                    <p className="bg-surface p-4 text-sm text-ink-secondary">
                       {`Aucune liste de cette Légende n'a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS} sans carte interdite, avec un prix pour chaque carte. Ses résultats sont sur sa `}
                       <Link href={legendHref(deck.legende.name)} className="text-arcane hover:underline">{t("fiche")}</Link>.
                     </p>
@@ -292,7 +292,7 @@ export default async function DecksDeDepartPage() {
         <p className="mt-10 text-sm text-ink-muted">{`Cartes absentes de la base, donc absentes des listes : ${introuvables.join(", ")}.`}</p>
       )}
 
-      <div className="mt-16 rounded-card border border-hairline bg-surface p-5">
+      <div className="mt-16 bg-surface p-5">
         <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Les règles de base sont dans le guide pour")}{" "}

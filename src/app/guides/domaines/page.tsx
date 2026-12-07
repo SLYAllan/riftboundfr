@@ -3,7 +3,7 @@ import Link from "@/components/lien";
 import { BoutonLien } from "@/components/bouton";
 import { DOMAIN_ICONS, DOMAIN_COLORS } from "@/lib/domains";
 import { CardRef } from "@/components/card-ref";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EntetePage, BasculeGuides, GuideCorps, H2_NUIT } from "@/components/entete-page";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 
 const metadata: Metadata = {
@@ -123,24 +123,26 @@ const domains = [
   },
 ];
 
+const SECTIONS = [...domains.map((d) => ({ id: d.name.toLowerCase(), titre: d.fr })), { id: "cartes", titre: "Quelques cartes emblématiques" }];
+
 export default async function DomainesGuidePage() {
   const t = await tr();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Les 6 domaines", href: "/guides/domaines" }]} className="mb-6" />
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Les 6 Domaines de Riftbound")}</h1>
-      <p className="mt-2 text-lg text-ink-secondary">{t("Chaque Légende Riftbound appartient à 2 domaines (couleurs) qui définissent quelles cartes vous pouvez jouer. Comprendre les domaines vous aide à choisir votre Légende et à construire votre deck.")}</p>
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <EntetePage fil={[{ name: "Guides", href: "/guides" }, { name: "Les 6 domaines", href: "/guides/domaines" }]} titre={t("Les 6 Domaines de Riftbound")} chapo={<>{t("Chaque Légende Riftbound appartient à 2 domaines (couleurs) qui définissent quelles cartes vous pouvez jouer. Comprendre les domaines vous aide à choisir votre Légende et à construire votre deck.")}</>} />
+      <BasculeGuides courant="/guides/domaines" t={t} />
 
       <div className="mt-4 space-y-2">
-        <div className="rounded-lg border border-hairline bg-surface-raised px-4 py-3 text-sm text-ink-secondary">
+        <div className="bg-surface-raised px-4 py-3 text-sm text-ink-secondary">
           <strong className="text-arcane">{t("Pour débuter :")}</strong>{" "}{t("Furie ou Corps pour une approche directe - posez des unités et attaquez. Évitez Chaos tant que vous n’êtes pas à l’aise avec les bases.")}</div>
-        <div className="rounded-lg border border-hairline bg-surface px-4 py-3 text-sm text-ink-secondary">
-          <strong className="text-corail">Astuce :</strong>{" "}{t("survolez les noms de cartes soulignés pour voir leur image.")}</div>
+        <div className="bg-surface px-4 py-3 text-sm text-ink-secondary">
+          <strong className="text-arcane">Astuce :</strong>{" "}{t("survolez les noms de cartes soulignés pour voir leur image.")}</div>
       </div>
 
-      <div className="mt-10 space-y-12">
+      <GuideCorps courant="/guides/domaines" sections={SECTIONS} t={t}>
+      <div className="space-y-12">
         {domains.map((d) => (
-          <section key={t(d.name)} id={d.name.toLowerCase()}>
+          <section key={t(d.name)} id={d.name.toLowerCase()} className="scroll-mt-5">
             <div className="flex items-center gap-4">
               <div
                 className="flex h-12 w-12 items-center justify-center rounded-full"
@@ -162,7 +164,7 @@ export default async function DomainesGuidePage() {
             <p className="mt-3 text-ink-secondary">{d.philosophy}</p>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-lg border border-hairline bg-surface p-4">
+              <div className="bg-surface p-4">
                 <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider">Forces</h3>
                 <ul className="mt-2 space-y-1">
                   {d.strengths.map((s) => (
@@ -172,7 +174,7 @@ export default async function DomainesGuidePage() {
                   ))}
                 </ul>
               </div>
-              <div className="rounded-lg border border-hairline bg-surface p-4">
+              <div className="bg-surface p-4">
                 <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider">Faiblesses</h3>
                 <ul className="mt-2 space-y-1">
                   {d.weaknesses.map((w) => (
@@ -202,7 +204,7 @@ export default async function DomainesGuidePage() {
               </div>
             )}
 
-            <div className="mt-4 rounded-lg border border-hairline bg-surface-raised p-4">
+            <div className="mt-4 bg-surface-raised p-4">
               <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment jouer ce domaine ?")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t(d.playstyle)}</p>
             </div>
@@ -211,7 +213,7 @@ export default async function DomainesGuidePage() {
               <h3 className="text-sm font-semibold text-ink-muted uppercase tracking-wider">{t("Légendes populaires")}</h3>
               <div className="mt-2 space-y-1">
                 {d.legends.map((l) => (
-                  <div key={t(l.name)} className="flex items-center gap-3 rounded-lg bg-surface p-2 text-sm">
+                  <div key={t(l.name)} className="flex items-center gap-3 bg-surface p-2 text-sm">
                     <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(l.name)}</span>
                     <span
                       className="rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
@@ -232,19 +234,19 @@ export default async function DomainesGuidePage() {
         ))}
       </div>
 
-      <section className="mt-12 rounded-card border border-hairline bg-surface p-6">
-        <h2 className="text-xl font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelques cartes emblématiques")}</h2>
+      <section id="cartes" className="mt-12 scroll-mt-5 bg-surface p-6">
+        <h2 className="text-2xl font-extrabold tracking-[-0.02em]">{t("Quelques cartes emblématiques")}</h2>
         <p className="mt-2 text-sm text-ink-secondary">{t("Pour mieux comprendre l’identité de chaque domaine, voici des cartes qui les représentent bien :")}</p>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
-          <div className="rounded-lg border border-hairline bg-surface-raised p-3 text-sm">
+          <div className="bg-surface-raised p-3 text-sm">
             <CardRef name="Adaptatron">Adaptatron</CardRef>
             <span className="text-ink-secondary">{" "}{t("- Détruit les équipements adverses. Indispensable si l’adversaire joue des objets.")}</span>
           </div>
-          <div className="rounded-lg border border-hairline bg-surface-raised p-3 text-sm">
+          <div className="bg-surface-raised p-3 text-sm">
             <CardRef name="Back Off">Back Off</CardRef>
             <span className="text-ink-secondary">{" "}{t("- Sort qui étourdit une unité. Utilisable dans beaucoup de combinaisons de domaines.")}</span>
           </div>
-          <div className="rounded-lg border border-hairline bg-surface-raised p-3 text-sm">
+          <div className="bg-surface-raised p-3 text-sm">
             <CardRef name="Mindsplitter">Mindsplitter</CardRef>
             <span className="text-ink-secondary">{" "}{t("- Force l’adversaire à se défausser. L’identité de Chaos en une carte.")}</span>
           </div>
@@ -253,11 +255,12 @@ export default async function DomainesGuidePage() {
 
       <div className="mt-8 flex flex-wrap gap-3">
         <BoutonLien href="/guides/deckbuilding">{t("Guide de deckbuilding")}</BoutonLien>
-        <Link href="/tier-list" className="inline-flex items-center gap-2 rounded-lg bg-corail px-4 py-2 text-sm font-semibold text-canvas hover:opacity-90">{t("Tier list")}</Link>
-        <Link href="/tier-list" className="inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-inset ring-hairline-strong hover:bg-hairline-strong">
+        <Link href="/tier-list" className="inline-flex items-center gap-2 border border-hairline px-4 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("Tier list")}</Link>
+        <Link href="/tier-list" className="inline-flex items-center gap-2 bg-surface-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-inset ring-hairline-strong hover:bg-hairline-strong">
           Tier List actuelle
         </Link>
       </div>
+      </GuideCorps>
     </div>
   );
 }
