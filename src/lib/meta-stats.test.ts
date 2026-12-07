@@ -23,6 +23,16 @@ describe("calculerMeta", () => {
     ]);
   });
 
+  it("mesure la conversion de chaque Légende et celle du format", () => {
+    const avecCoupe = [
+      { legendName: "A", tournament: "T", set: "S", count: 40, coupe: 8, apresBan: true },
+      { legendName: "B", tournament: "T", set: "S", count: 60, coupe: 2, apresBan: true },
+    ];
+    const meta = calculerMeta(avecCoupe, { tournoi: "all", set: "all", periode: "tout" });
+    expect(meta.conversionMoyenne).toBe(10);
+    expect(meta.legendes.map((l) => [l.legendName, l.conversion])).toEqual([["B", 3.3], ["A", 20]]);
+  });
+
   it("agrège plusieurs tournois sans conserver le total historique", () => {
     const meta = calculerMeta(tranches, { tournoi: "all", set: "all", periode: "tout" });
 

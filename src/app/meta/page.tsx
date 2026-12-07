@@ -38,10 +38,16 @@ const getMetaData = unstable_cache(
       tournament: p.tournament,
       set: p.set,
       count: p.joueurs,
+      coupe: p.coupe,
       apresBan: joueDepuisBan(p.tournament, depuis),
     }));
 
-    return { tranches, tierList, tournoisClasses: new Set(partsDeClassement.map((p) => p.tournament)).size };
+    // Domaines des Légendes, pour le bloc « Les domaines » de la maquette.
+    const cartesLegende = await prisma.card.findMany({ where: { type: "Legend" }, select: { name: true, domains: true } });
+    const domaines: Record<string, string[]> = {};
+    for (const c of cartesLegende) domaines[c.name] ??= c.domains;
+
+    return { tranches, tierList, domaines, tournoisClasses: new Set(partsDeClassement.map((p) => p.tournament)).size };
   },
   // La clé porte la taille de l'agrégat : sans ça, régénérer
   // `meta-parts.json` laissait /meta servir l'ancien cache pendant cinq
@@ -64,7 +70,7 @@ export default async function MetaSnapshotPage() {
   try {
     data = await getMetaData();
   } catch {
-    data = { tranches: [], tierList: null, tournoisClasses: 0 };
+    data = { tranches: [], tierList: null, domaines: {}, tournoisClasses: 0 };
   }
 
   if (data.tranches.length === 0) {
@@ -81,6 +87,7 @@ export default async function MetaSnapshotPage() {
     legendName,
     shortName: displayLegendName(legendName),
     iconUrl: getLegendIconUrl(legendName),
+    domaines: data.domaines[legendName] ?? [],
   }));
   const sets = [...new Set(data.tranches.map((tranche) => tranche.set))]
     .filter(Boolean)

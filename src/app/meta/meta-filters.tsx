@@ -9,11 +9,18 @@ import { legendHref } from "@/lib/legend-fiche";
 import { cn } from "@/lib/utils";
 import { calculerMeta, type FiltresMeta, type TrancheMeta } from "@/lib/meta-stats";
 import { SET_EN_COURS } from "@/lib/tournament-order";
+import { DOMAIN_ICONS, DOMAIN_LABELS_FR } from "@/lib/domains";
+
+// Ordre et seuil de la maquette Nuit. Sous 25 joueurs, une conversion ne dit rien.
+const DOMAINES = ["Fury", "Calm", "Mind", "Body", "Chaos", "Order"];
+const SEUIL_CONVERSION = 25;
+const VISIBLES = 15;
 
 interface LegendeMeta {
   legendName: string;
   shortName: string;
   iconUrl: string | null;
+  domaines: string[];
 }
 
 interface Props {
@@ -92,21 +99,55 @@ export function MetaFilters({ tranches, legendes, sets, jourDuBan }: Props) {
   );
   const maximum = meta.legendes[0]?.deckCount ?? 0;
 
+  // Les six qui convertissent le mieux et les trois derniers, comme la maquette.
+  const eligibles = meta.legendes.filter((l) => l.deckCount >= SEUIL_CONVERSION).sort((a, b) => b.conversion - a.conversion);
+  const convertissent = eligibles.length > 9 ? [...eligibles.slice(0, 6), ...eligibles.slice(-3)] : eligibles;
+  const parDomaine = DOMAINES.map((domaine) => [
+    domaine,
+    meta.legendes.reduce((n, l) => n + (details.get(l.legendName)?.domaines.includes(domaine) ? l.deckCount : 0), 0),
+  ] as const);
+
+  // Ligne de la maquette : rang, icône, nom court avec la jauge dessous, part à droite.
+  const ligne = (legende: (typeof meta.legendes)[number], index: number) => {
+    const detail = details.get(legende.legendName);
+    return (
+      <li key={legende.legendName}>
+        <Link href={legendHref(legende.legendName)} className="group grid grid-cols-[1.75rem_2.75rem_minmax(0,1fr)_5rem] items-center gap-x-3 py-2">
+          <span className="text-sm tabular-nums text-ink-muted">{index + 1}</span>
+          {detail?.iconUrl ? (
+            <Image src={detail.iconUrl} alt="" width={44} height={44} className="size-11 object-cover" />
+          ) : (
+            <span className="flex size-11 items-center justify-center bg-surface-raised text-xs text-ink-muted">?</span>
+          )}
+          <span className="min-w-0">
+            <span className="block truncate text-[15px] font-bold text-ink group-hover:text-arcane" title={legende.legendName}>{(detail?.shortName ?? legende.legendName).split(",")[0]}</span>
+            <span className="mt-1.5 block h-1.5 bg-surface-raised">
+              <span className="block h-full bg-arcane" style={{ width: `${maximum ? (legende.deckCount / maximum) * 100 : 0}%` }} />
+            </span>
+          </span>
+          <span className="text-right">
+            <span className="block text-xl font-black tabular-nums text-ink">{pourcent(legende.popularity)}</span>
+            <span className="block text-xs tabular-nums text-ink-muted">{legende.deckCount.toLocaleString("fr-FR")} {t("joueurs")}</span>
+          </span>
+        </Link>
+      </li>
+    );
+  };
+
   return (
     <>
-      <section className="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-3" aria-label={t("Périmètre analysé")}>
-        <div className="bg-canvas px-5 py-4">
-          <p className="text-3xl font-black tabular-nums text-ink sm:text-4xl">{meta.totalDecks.toLocaleString("fr-FR")}</p>
-          <p className="mt-1 text-sm text-ink-muted">{t("joueurs classés")}</p>
-        </div>
-        <div className="bg-canvas px-5 py-4">
-          <p className="text-3xl font-black tabular-nums text-ink sm:text-4xl">{tournoisSelectionnes}</p>
-          <p className="mt-1 text-sm text-ink-muted">{t("tournois")}</p>
-        </div>
-        <div className="col-span-2 bg-canvas px-5 py-4 sm:col-span-1">
-          <p className="text-3xl font-black tabular-nums text-ink sm:text-4xl">{meta.legendes.length}</p>
-          <p className="mt-1 text-sm text-ink-muted">{t("Légendes représentées")}</p>
-        </div>
+      <section className="mt-8 grid grid-cols-2 gap-px border border-hairline bg-hairline lg:grid-cols-4" aria-label={t("Périmètre analysé")}>
+        {([
+          [tournoisSelectionnes.toLocaleString("fr-FR"), t("tournois")],
+          [meta.totalDecks.toLocaleString("fr-FR"), t("joueurs classés")],
+          [String(meta.legendes.length), t("Légendes représentées")],
+          [pourcent(meta.conversionMoyenne), t("conversion moyenne du format")],
+        ] as const).map(([valeur, libelle]) => (
+          <div key={libelle} className="bg-canvas px-5 py-4">
+            <p className="text-3xl font-black tabular-nums text-ink sm:text-4xl">{valeur}</p>
+            <p className="mt-1 text-sm text-ink-muted">{libelle}</p>
+          </div>
+        ))}
       </section>
 
       <section className="mt-6 border border-hairline bg-surface p-4 sm:p-5" aria-label={t("Filtres du méta")}>
@@ -162,15 +203,13 @@ export function MetaFilters({ tranches, legendes, sets, jourDuBan }: Props) {
         )}
       </section>
 
-      <section className="mt-14" aria-labelledby="classement-meta">
+      <div className="mt-14 grid gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start">
+      <section aria-labelledby="classement-meta">
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <h2 id="classement-meta" className="titre-bloc text-3xl font-black tracking-tight text-ink sm:text-4xl">{t("Légendes les plus jouées")}</h2>
-            <p className="mt-1 text-sm text-ink-muted">{t("Classement recalculé selon les filtres actifs.")}</p>
+            <h2 id="classement-meta" className="titre-bloc text-3xl font-black tracking-tight text-ink sm:text-4xl">{t("Les plus jouées")}</h2>
+            <p className="mt-1 text-sm text-ink-muted">{t("Part des joueurs classés, recalculée selon les filtres actifs.")}</p>
           </div>
-          <p className="text-sm tabular-nums text-ink-secondary" aria-live="polite">
-            {meta.totalDecks.toLocaleString("fr-FR")} {t("joueurs classés")}
-          </p>
         </div>
 
         {meta.legendes.length === 0 ? (
@@ -178,42 +217,68 @@ export function MetaFilters({ tranches, legendes, sets, jourDuBan }: Props) {
             {t("Aucune légende trouvée avec ces filtres.")}
           </div>
         ) : (
-          <ol className="mt-4 border-t border-hairline">
-            {meta.legendes.map((legende, index) => {
+          <>
+            <ol className="mt-5">{meta.legendes.slice(0, VISIBLES).map((legende, index) => ligne(legende, index))}</ol>
+            {meta.legendes.length > VISIBLES && (
+              <details className="group mt-2">
+                <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-1.5 text-sm font-semibold text-arcane [&::-webkit-details-marker]:hidden">
+                  <ChevronDown size={15} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+                  {t("Voir les")} {meta.legendes.length - VISIBLES} {t("autres")}
+                </summary>
+                <ol start={VISIBLES + 1}>{meta.legendes.slice(VISIBLES).map((legende, index) => ligne(legende, index + VISIBLES))}</ol>
+              </details>
+            )}
+          </>
+        )}
+      </section>
+
+      {convertissent.length > 0 && (
+        <aside aria-labelledby="conversion-meta" className="border border-hairline bg-surface p-5 lg:sticky lg:top-24">
+          <h2 id="conversion-meta" className="text-lg font-black text-ink">{t("Qui convertit le mieux")}</h2>
+          <p className="mt-1 text-sm text-ink-muted">
+            {t("Part des joueurs d’une Légende finis dans les 10 % de tête, Légendes à")} {SEUIL_CONVERSION} {t("joueurs et plus.")}
+          </p>
+          <ul className="mt-4 space-y-1.5">
+            {convertissent.map((legende) => {
+              const ecart = legende.conversion - meta.conversionMoyenne;
               const detail = details.get(legende.legendName);
               return (
-                <li key={legende.legendName} className="border-b border-hairline">
-                  <Link
-                    href={legendHref(legende.legendName)}
-                    className="group grid min-h-20 grid-cols-[2rem_3.5rem_minmax(0,1fr)] items-center gap-x-3 gap-y-1 px-1 py-3 transition-colors hover:bg-arcane/5 sm:grid-cols-[2.5rem_3.5rem_minmax(180px,0.8fr)_minmax(180px,1.2fr)_6rem] sm:gap-x-4 sm:px-3"
-                  >
-                    <span className="text-center text-sm font-bold tabular-nums text-ink-muted">{index + 1}</span>
-                    {detail?.iconUrl ? (
-                      <Image src={detail.iconUrl} alt="" width={56} height={56} className="size-14 object-cover" />
-                    ) : (
-                      <span className="flex size-14 items-center justify-center bg-surface-raised text-xs text-ink-muted">?</span>
-                    )}
-                    <div className="min-w-0">
-                      <p className="truncate text-lg font-bold text-ink group-hover:text-arcane">{detail?.shortName ?? legende.legendName}</p>
-                      <p className="mt-0.5 text-xs text-ink-muted sm:hidden">{legende.deckCount.toLocaleString("fr-FR")} {t("joueurs")} · {pourcent(legende.popularity)}</p>
-                    </div>
-                    <div className="col-start-2 col-span-2 h-2 bg-surface-raised sm:col-start-auto sm:col-span-1">
-                      <div
-                        className="h-full bg-arcane"
-                        style={{ width: `${maximum ? (legende.deckCount / maximum) * 100 : 0}%` }}
-                      />
-                    </div>
-                    <div className="hidden text-right sm:block">
-                      <p className="text-2xl font-black tabular-nums text-ink">{pourcent(legende.popularity)}</p>
-                      <p className="text-xs tabular-nums text-ink-muted">{legende.deckCount.toLocaleString("fr-FR")} {t("joueurs")}</p>
-                    </div>
+                <li key={legende.legendName}>
+                  <Link href={legendHref(legende.legendName)} className="group flex items-center gap-3 py-0.5">
+                    {detail?.iconUrl ? <Image src={detail.iconUrl} alt="" width={28} height={28} className="size-7 object-cover" /> : <span className="size-7 bg-surface-raised" />}
+                    <span className="min-w-0 flex-1 truncate text-sm text-ink group-hover:text-arcane">
+                      {(detail?.shortName ?? legende.legendName).split(",")[0]}, {pourcent(legende.conversion)}
+                    </span>
+                    <span className={cn("text-sm font-bold tabular-nums", ecart >= 0 ? "text-success" : "text-corail")}>
+                      {ecart >= 0 ? "+" : "−"}{Math.abs(ecart).toLocaleString(anglais ? "en-US" : "fr-FR", { maximumFractionDigits: 1 })} pt
+                    </span>
                   </Link>
                 </li>
               );
             })}
-          </ol>
-        )}
-      </section>
+          </ul>
+          <p className="mt-4 border-t border-hairline pt-3 text-xs text-ink-muted">
+            {t("Le format est à")} {pourcent(meta.conversionMoyenne)}{t(" : une Légende au-dessus fait mieux que la moyenne.")}
+          </p>
+        </aside>
+      )}
+      </div>
+
+      {parDomaine.some(([, n]) => n > 0) && (
+        <section className="mt-16" aria-labelledby="domaines-meta">
+          <h2 id="domaines-meta" className="titre-bloc text-3xl font-black tracking-tight text-ink sm:text-4xl">{t("Les domaines")}</h2>
+          <p className="mt-1 text-sm text-ink-muted">{t("Nombre de joueurs classés dont la Légende joue ce domaine (une Légende en joue deux).")}</p>
+          <ul className="mt-5 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
+            {parDomaine.map(([domaine, joueurs]) => (
+              <li key={domaine} className="flex flex-col items-center gap-1.5 bg-surface px-3 py-5">
+                {DOMAIN_ICONS[domaine] && <Image src={DOMAIN_ICONS[domaine]} alt="" width={28} height={28} className="size-7" />}
+                <span className="text-2xl font-black tabular-nums text-ink">{joueurs.toLocaleString("fr-FR")}</span>
+                <span className="text-sm text-ink-muted">{t(DOMAIN_LABELS_FR[domaine] ?? domaine)}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
     </>
   );
 }
