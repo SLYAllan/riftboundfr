@@ -1,12 +1,19 @@
 {
-  "releveLe": "2026-12-05",
-  "note": "Tarifs nets au guichet, relevés à la main sur laposte.fr le 5 décembre 2026. Poids en grammes (jusqu'à), prix en centimes. France métropolitaine, Monaco, Andorre. À relever de nouveau chaque fin d'année : La Poste change ses prix au 1er janvier.",
+  "releveLe": "2026-12-07",
+  "note": "Tarifs nets relevés à la main sur laposte.fr : au guichet le 5 décembre 2026, au tarif pro le 7 décembre 2026 (seule la Lettre suivie y est moins chère, Colissimo a les mêmes prix). Poids en grammes (jusqu'à), prix en centimes. France métropolitaine, Monaco, Andorre. À relever de nouveau chaque fin d'année : La Poste change ses prix au 1er janvier.",
   "sources": {
+    "tarifsPro": "https://www.laposte.fr/professionnel/tarifs-postaux-colis",
     "lettreSuivie": "https://www.laposte.fr/tarif-lettre-suivie",
     "colissimo": "https://www.laposte.fr/tarif-colissimo",
     "mondialRelayStart": "https://www.mondialrelay.fr/solutions-professionnels/nos-offres-ecommercants/offre-start?tab=tarifs"
   },
   "grilles": {
+    "lettre-suivie-pro": {
+      "nom": "Lettre suivie, tarif pro",
+      "detail": "Lettre verte suivie au tarif net publié pour les professionnels (laposte.fr/professionnel, relevé le 7 décembre 2026). Ce prix suppose d'acheter tes envois par le canal pro de La Poste, que la page ne précise pas : vérifie-le avant de régler tes frais, au guichet la lettre coûte 2,17 € jusqu'à 20 g. Jusqu'à 2 kg et 3 cm d'épaisseur.",
+      "2026": [[20, 180], [100, 312], [250, 565], [500, 765], [1000, 959], [2000, 1151]],
+      "2027": [[20, 194], [100, 338], [250, 621], [500, 843], [1000, 1058], [2000, 1271]]
+    },
     "lettre-suivie": {
       "nom": "Lettre suivie",
       "detail": "Lettre verte suivie, timbre au guichet. Jusqu'à 2 kg et 3 cm d'épaisseur.",
@@ -21,13 +28,13 @@
     },
     "colissimo": {
       "nom": "Colissimo",
-      "detail": "Colissimo livraison à domicile, affranchissement au guichet.",
+      "detail": "Colissimo livraison à domicile, affranchissement au guichet. Même prix au tarif pro (relevé le 7 décembre 2026).",
       "2026": [[250, 549], [500, 759], [750, 929], [1000, 959], [2000, 1119], [5000, 1739], [10000, 2529], [15000, 3199], [30000, 3959]],
       "2027": [[250, 579], [500, 799], [750, 979], [1000, 1009], [2000, 1179], [5000, 1829], [10000, 2669], [15000, 3379], [30000, 4179]]
     },
     "colissimo-point-retrait": {
       "nom": "Colissimo en point de retrait",
-      "detail": "Colissimo livré en bureau de poste, relais ou consigne. Jusqu'à 5 kg.",
+      "detail": "Colissimo livré en bureau de poste, relais ou consigne. Jusqu'à 5 kg. Même prix au tarif pro (relevé le 7 décembre 2026).",
       "2026": [[250, 479], [500, 689], [750, 859], [1000, 889], [2000, 1049], [5000, 1669]],
       "2027": [[250, 509], [500, 729], [750, 909], [1000, 939], [2000, 1109], [5000, 1759]]
     },

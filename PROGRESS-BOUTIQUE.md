@@ -15,6 +15,9 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 19 | Un template pour les produits (« les images juste ») | **Fait** : `public/img/boutique/gabarits/gabarit-produit.psd`, 1488 × 2078 (le format des tuiles), proposé au téléchargement dans la fiche d'un scellé. Aucun texte dans l'image |
 | 25 | Rayon Accessoires, et Précommandes seulement quand il y en a | **Fait** : case « Accessoire » sur la fiche d'un scellé (`accessory`, `rayonArticle`). Un accessoire reste du scellé pour le poids, la livraison et le paiement. Onglet, tuile et section n'apparaissent que s'il y a un article. Colonne `accessory` passée en prod par le tunnel le 7 décembre, avant le push (fin de `prisma/boutique.sql`) |
 | 26 | Voile des tuiles des rayons moins marqué | **Fait** |
+| 27 | Le point et la virgule dans les poids de livraison | **Fait** (`lireGrammes`), message qui dit quel champ |
+| 28 | Les prix pro de La Poste | **Fait** : grille « Lettre suivie, tarif pro » (2026, 2027), proposée d'office. **À vérifier par toi** : le canal d'achat qui donne ce prix (compte pro, achat en ligne), que la page ne précise pas ; acheté au guichet, l'envoi coûte 0,23 € de plus jusqu'à 20 g. Colissimo, domicile et point de retrait : mêmes prix au tarif pro, relevé le 7 décembre sur laposte.fr/professionnel/tarifs-postaux-colis |
+| 29 | Refaire le tutoriel Boxtal | **Fait** : « Points relais avec Boxtal : le brancher, pas à pas », plus bas |
 | 24 | Tuiles des rayons sans vieilles Légendes | **Fait** (piste A de la page d'essai `essais-design-decembre/page-rayons.html`) : éventail de surnumérotées du set en cours pour les cartes ; photo du scellé et de la précommande les plus récents, fondue sur le fond Nuit |
 | 22 | Les runes hors de « Nouveautés » et « Cartes à l'unité » sur l'accueil de la boutique | **Fait** : elles restent dans le rayon Cartes et la recherche |
 | 23 | Pas de pastille « Plus que N » / « Dernier exemplaire » sur les cartes à l'unité | **Fait** : l'urgence ne reste que sur le scellé et les accessoires ; une carte montre « 2 en stock » (`texteStock`, `boutique.ts`) |
@@ -131,7 +134,7 @@ Pris pour la fiche : le choix normal ou foil avec le prix de départ de chacun, 
 offerte dans les garanties. Pas pris : les points de fidélité, « les clients ont aussi
 acheté », la valeur des cartes d'un scellé (règle du 22 septembre sur le prix).
 
-## Mondial Relay : ce qu'il faudrait (5 décembre 2026)
+## Points relais avec Boxtal : le brancher, pas à pas (7 décembre 2026)
 
 **L'offre qui te correspond : Start.** Sans engagement, sans frais d'abonnement, jusqu'à
 5 000 colis par an, payée par un compte prépayé, livraison en 3 jours ouvrés en point relais
@@ -145,33 +148,46 @@ paies TTC en franchise de TVA :
 | 2 kg | 5,27 € | 6,32 € | 11,79 €, 11,09 € |
 
 Un display (720 g, plus le carton) passerait de 10,09 € à 4,51 €. Pour une carte seule, la
-Lettre suivie reste moins chère (2,17 € jusqu'à 20 g en 2027). La grille est dans l'onglet
+Lettre suivie reste moins chère (1,94 € jusqu'à 20 g au tarif pro 2027). La grille est dans l'onglet
 Livraison de l'admin (« Mondial Relay, Offre Start ») : le calcul des frais peut déjà
 comparer, sans rien proposer aux acheteurs.
 
-**Ce que demande l'intégration, et pourquoi c'est un vrai chantier :**
-1. **Le choix du point relais se fait sur le site, avant Stripe.** La page de paiement
-   Stripe ne sait pas afficher une carte de points relais. Il faut donc, dans le panier,
-   quand l'acheteur choisit Mondial Relay, afficher le widget officiel (un script
-   JavaScript qui montre la carte et rend l'identifiant du point choisi, il demande ton
-   code client Mondial Relay : storage.mondialrelay.fr/widget-v-411.pdf), puis garder ce
-   point avec la commande.
-2. **La commande garde le point relais** (un champ de plus sur `Order`, son adresse sur la
-   facture et dans le mail de confirmation), et l'admin l'affiche pour l'étiquette.
-3. **La politique de sécurité du site doit accepter le script et la carte du widget**
-   (`src/proxy.ts`), seulement sur la page panier.
-4. **Les étiquettes.** Avec Start, rien ne dit que l'API (WSI) est ouverte : l'offre
-   Evolution annonce une « intégration directe ». Sans API, tu crées chaque étiquette à
-   la main sur ton compte Mondial Relay, avec le numéro du point choisi. Supportable à
-   quelques colis par semaine.
-5. **Les textes** : CGV (section 7), page Livraison et service client citent La Poste
-   seule ; ils devront citer Mondial Relay.
-6. **Les lockers** : un forum Shopify signale qu'ils s'affichent dans le widget même
-   filtrés. À vérifier au branchement, si tu ne veux que des points relais.
+**Ce qui est déjà construit** : la carte des points relais dans le panier (le composant
+carte de Boxtal), le point choisi gardé avec la commande (fiche commande de l'admin et mail de
+confirmation ; pas sur la facture), la politique de sécurité qui n'ouvre la carte que sur le panier, et les CGV et la page
+Livraison qui citent le réseau choisi. Il ne manque que tes deux clés. Sans elles, aucun mode
+en point relais n'est proposé, et l'admin le dit (« Clés Boxtal absentes »).
 
-**Ce qu'il me faudrait de toi** : créer le compte pro Start (c'est à toi de le faire),
-puis ton code client pour le widget, et savoir si ton compte donne accès à l'API.
+1. **Un compte Boxtal** : à créer sur boxtal.com, à ton nom de pro.
+2. **Les deux clés** : dans ton compte, application **Développeur**, page **Applications**,
+   bouton **Nouvelle application**, de type **Composant carte**. Note la **clé d'accès** et la
+   **clé secrète** (developer.boxtal.com, « Créer une application rattachée à votre compte »).
+   Ne les colle pas dans une conversation : elles vont dans des fichiers et dans Coolify.
+3. **Essai en local, d'abord** : dans `.claude/worktrees/boutique/.env.local` (ignoré par Git),
+   ajoute deux lignes, `BOXTAL_ACCESS_KEY=…` et `BOXTAL_SECRET_KEY=…`, puis lance le site
+   d'essai (config « boutique », port 3100).
+   - Admin, onglet **Livraison** : sur un mode, champ **Point relais (Boxtal)**, choisis
+     « Mondial Relay, points relais sans lockers (30 kg) ». Le champ doit dire « L'acheteur
+     choisit son point dans le panier ». Mets **Pour** sur « Tous les paniers », remplis les
+     tranches avec la grille « Mondial Relay, Offre Start », enregistre.
+   - Ajoute un article au panier, choisis ce mode : la carte s'ouvre. Choisis un point, paie
+     avec la carte de test Stripe 4242 4242 4242 4242. La commande, dans l'admin, montre un
+     bloc « Point relais » avec l'adresse et le réseau.
+4. **En prod** : dans Coolify, pose `BOXTAL_ACCESS_KEY` et `BOXTAL_SECRET_KEY`, puis Deploy.
+   Refais le réglage du mode dans l'onglet Livraison de la prod. **Pas de paiement d'essai en
+   prod** : il prendrait un vrai numéro de facture.
+5. **À chaque commande** : la fiche commande donne le point relais (adresse et réseau). Crée
+   l'étiquette chez le transporteur avec ce point (ton compte Mondial Relay Start, ou Boxtal,
+   qui vend aussi des étiquettes : prix à comparer sur ton compte), puis colle le numéro de
+   suivi et marque la commande expédiée.
+6. **Si la carte ne s'ouvre pas** : l'acheteur lit « La carte des points relais ne répond
+   pas », et le journal du serveur dit `[boutique] jeton Boxtal : Boxtal refuse le jeton (401)`
+   quand une clé est fausse. Vérifie les deux variables dans Coolify.
 
+Pourquoi « sans lockers » : le réseau Mondial Relay complet affiche aussi les consignes
+automatiques ; celui-ci les écarte (`RESEAUX_RELAIS`, `boutique.ts`).
+
+## Audit des précommandes (5 décembre 2026)
 
 Lu de bout en bout : paiement, places, annulation par le client, nouvelle date, stock
 reçu, remboursement.

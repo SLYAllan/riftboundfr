@@ -134,7 +134,7 @@ export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
         <p className="max-w-3xl text-sm text-ink-muted">
           Le prix suit le poids du colis : articles plus emballage. Au-delà de la dernière tranche, le mode n&apos;est pas proposé.
           Un panier avec du scellé ne voit que les modes « Paniers avec scellé » et « Tous ». Stripe en montre cinq au plus.
-          Grilles La Poste relevées le {new Date(releveLe).toLocaleDateString("fr-FR")} sur laposte.fr, au guichet.
+          Grilles La Poste relevées le {new Date(releveLe).toLocaleDateString("fr-FR")} sur laposte.fr, au guichet et au tarif pro.
         </p>
         {modes.map((m, i) => (
           <ModeLivraison key={i} m={m} grilles={grilles} boxtal={boxtal} onMaj={(p) => majMode(i, p)} onTranche={(k, p) => majTranche(i, k, p)}
