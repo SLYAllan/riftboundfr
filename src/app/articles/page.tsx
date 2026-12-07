@@ -110,7 +110,8 @@ export default async function ArticlesPage({
               <div className="absolute inset-0 bg-gradient-to-t from-canvas/95 via-canvas/35 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
               <div className="texte-sur-art absolute inset-x-5 bottom-5 max-w-[860px] sm:inset-x-9 sm:bottom-8">
                 <p className="flex items-center gap-2.5 text-sm">{meta(une)}</p>
-                <h2 className="mt-2.5 text-[clamp(28px,3.4vw,46px)] font-extrabold leading-[1.05] tracking-[-0.02em]">{t(une.title)}</h2>
+                {/* En style, pas en classe : la règle des titres de globals.css, hors calque, passait devant la taille et le titre restait à 26 px. */}
+                <h2 className="mt-2.5 font-extrabold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(28px, 3.4vw, 46px)" }}>{t(une.title)}</h2>
                 {une.excerpt && <p className="mt-2.5 max-w-[60ch] text-[17px]">{t(une.excerpt)}</p>}
               </div>
             </Link>

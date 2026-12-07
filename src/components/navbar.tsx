@@ -17,15 +17,16 @@ const mainLinks = [
   { href: "/meta", label: "Méta" },
   { href: "/legendes", label: "Légendes" },
   { href: "/decks", label: "Decks" },
-  { href: "/guides", label: "Guides" },
+  { href: "/cartes", label: "Cartes" },
   { href: "/tournois", label: "Tournois" },
+  { href: "/guides", label: "Guides" },
   { href: "/articles", label: "Articles" },
   { href: "/profil/overlay", label: "Overlay" },
   { href: "/boutique", label: "Boutique" },
 ];
 
+// Cartes est passé dans la barre, comme la maquette Nuit validée le 6 décembre 2026.
 const outilsLinks = [
-  { href: "/cartes", label: "Cartes" },
   { href: "/deckbuilder", label: "Deckbuilder" },
   { href: "/collection", label: "Ma collection" },
   { href: "/outils/regles", label: "Chercher une règle" },
@@ -35,6 +36,12 @@ const outilsLinks = [
 // Fond neutre sous un texte coloré : un `bg-arcane/5` sous `text-arcane` mettait
 // la teinte des deux côtés, ce que la charte du site interdit.
 const navigationActive = "bg-surface-raised text-arcane";
+// Barre du bureau, comme la maquette Nuit : texte clair, la page en cours soulignée d'aqua.
+const lienBarre = (actif: boolean) =>
+  cn(
+    "flex min-h-11 items-center whitespace-nowrap border-b-2 px-1 text-sm font-medium xl:text-[15px] text-ink transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
+    actif ? "border-arcane" : "border-transparent hover:border-hairline-strong",
+  );
 
 /**
  * Rechargement complet plutôt que navigation client : changer de langue change
@@ -63,7 +70,8 @@ function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?
           aria-current={langue === l.code ? "true" : undefined}
           className={cn(
             "flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-md px-1.5 text-xs font-bold uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-            langue === l.code ? "bg-arcane text-canvas" : "text-ink hover:bg-surface-raised",
+            // Langue en cours sur fond neutre : en aqua, elle volait la vedette au bouton de connexion.
+            langue === l.code ? "bg-surface-raised text-ink" : "text-ink-secondary hover:text-ink",
           )}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -121,8 +129,8 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
   const isOutilsActive = outilsLinks.some((l) => pathname.startsWith(l.href));
 
   return (
-    <header data-chrome="site" className="sticky top-0 z-50 glass border-b border-hairline">
-      <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6">
+    <header data-chrome="site" className="sticky top-0 z-50 glass">
+      <nav className="mx-auto flex h-[76px] max-w-7xl items-center justify-between gap-8 px-4 sm:px-6">
         {/* shrink-0 : à 1024 px, la rangée de liens écrasait le logo à 0 px de large (mesuré le 5 décembre 2026). */}
         <Link href="/" className="flex min-h-11 shrink-0 items-center gap-2 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane">
           <Image src="/logorbfr.png" alt="Riftbound France" width={224} height={112} className="h-8 w-auto" priority />
@@ -132,7 +140,13 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
             l'écran et poussait TOUTE la page de 182 px vers la droite, sur chaque
             page du site. Mesuré au balayage responsive du 24 août. Elle n'apparaît
             donc qu'à partir de 1024 px, le menu déroulant prend le relais en dessous. */}
-        <div className="hidden items-center gap-1 lg:flex">
+        {/* Serré jusqu'à xl : la boutique ouverte ajoute un lien, et à 1024 px la barre en 15 px débordait. */}
+        <div className="hidden flex-1 items-center gap-2.5 lg:flex xl:gap-5">
+          {liensPrincipaux.map((link) => (
+            <Link key={link.href} href={link.href} aria-current={pathname.startsWith(link.href) ? "page" : undefined} className={lienBarre(pathname.startsWith(link.href))}>
+              {t(link.label)}
+            </Link>
+          ))}
           {/* Outils dropdown */}
           <div
             ref={outilsRef}
@@ -145,10 +159,7 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
               ref={outilsBoutonRef}
               onClick={() => setOutilsOpen(!outilsOpen)}
               aria-expanded={outilsOpen}
-              className={cn(
-                "flex min-h-11 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                isOutilsActive ? navigationActive : "text-ink hover:bg-surface-raised"
-              )}
+              className={cn(lienBarre(isOutilsActive), "gap-1")}
             >
               {t("Outils")}
               <ChevronDown size={14} className={cn("transition-transform", outilsOpen && "rotate-180")} />
@@ -175,23 +186,7 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
             )}
           </div>
 
-          {liensPrincipaux.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-              className={cn(
-                // px-1.5 jusqu'à xl : avec « Boutique », px-3 faisait déborder la barre de 50 px à 1024 px (mesuré le 5 décembre 2026).
-                "flex min-h-11 items-center whitespace-nowrap rounded-lg px-1.5 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane xl:px-3",
-                pathname.startsWith(link.href)
-                  ? navigationActive
-                  : "text-ink hover:bg-surface-raised"
-              )}
-            >
-              {t(link.label)}
-            </Link>
-          ))}
-          <div className="ml-2 flex items-center gap-2 border-l border-hairline pl-3">
+          <div className="ml-auto flex items-center gap-2">
             <SelecteurLangue chemin={chemin} />
             <Notifications />
             <UserMenu />

@@ -883,6 +883,7 @@ export const EN: Record<string, string> = {
   "Résultats de tournois": "Tournament results",
   "Résultats pour": "Results for",
   "Se connecter avec Discord": "Sign in with Discord",
+  "Se connecter": "Sign in",
   "Soyez le premier à partager un deck !": "Be the first to share a deck.",
   "Stratégie agressive": "Aggressive strategy",
   "Stratégie contrôle": "Control strategy",

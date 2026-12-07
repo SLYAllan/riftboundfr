@@ -46,14 +46,14 @@ body[data-police="grift"] {
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Canvas & Surfaces. Gris d'eau profonde, teinte 218 en OKLCH, mêmes
-     luminosités que les anciens gris violacés : les contrastes mesurés ailleurs
-     dans ce fichier tiennent toujours. DA du 2 décembre 2026, autour de l'aqua. */
-  --color-canvas: #121b1e;
-  --color-surface: #182427;
-  --color-surface-raised: #1f2e32;
-  --color-surface-overlay: #293a3f;
-  --color-surface-glass: rgba(18, 27, 30, 0.85);
+  /* Canvas & Surfaces : les bleus nuit des maquettes validées le 6 décembre 2026
+     (abysse, fosse, nuit-base.css). Le gris d'eau d'avant faisait paraître tout le
+     site différent des maquettes, même page par page conforme. */
+  --color-canvas: #0b2227;
+  --color-surface: #0f2d34;
+  --color-surface-raised: #153b43;
+  --color-surface-overlay: #1b4851;
+  --color-surface-glass: rgba(11, 34, 39, 0.85);
 
   /* Couleur principale : Pantone Aqua Splash (#85CED1), choix d'Allan du
      2 décembre 2026. Le nom « arcane » reste : 500 classes le portent. Claire
@@ -83,16 +83,16 @@ body[data-police="grift"] {
   --color-violet-light: #a78bfa;
   --color-violet-dark: #7c3aed;
 
-  /* Tiers. Les valeurs servent de texte sur surface-raised (#1f2e32) : la
+  /* Tiers. Les valeurs servent de texte sur surface-raised (#153b43) : la
      luminosité est réglée pour tenir 4,5:1, teinte et saturation inchangées. */
   /* Teintes des bandeaux de tier (S rouge, A orange, B jaune, C turquoise), en
      version claire pour tenir 4,5:1 en texte. Le rouge voulait dire S sur les
      bandeaux et A en texte. Choix d'Allan du 12 novembre 2026 (E6). */
-  --color-tier-s: #f87171;
+  --color-tier-s: #fb8585;
   --color-tier-a: #fb923c;
   --color-tier-b: #fde047;
   --color-tier-c: #2dd4bf;
-  --color-tier-d: #949aa6;
+  --color-tier-d: #a3a9b4;
   --color-tier-s-bg: rgba(248, 113, 113, 0.08);
   --color-tier-a-bg: rgba(251, 146, 60, 0.08);
   --color-tier-b-bg: rgba(253, 224, 71, 0.08);
@@ -110,14 +110,14 @@ body[data-police="grift"] {
   /* Ink (Text). ink-muted porte des dates, des compteurs et des libellés à 10-12px :
      il lui faut 4,5:1 sur le fond le plus clair où il apparaît (surface-raised).
      ink-disabled ne sert qu'aux contrôles réellement inactifs. */
-  --color-ink: #eff6f7;
-  --color-ink-secondary: #9eb8be;
+  --color-ink: #e3f4f4;
+  --color-ink-secondary: #93b9bd;
   --color-ink-muted: #89a4ab;
   --color-ink-disabled: #455d63;
 
   /* Hairline (Borders) */
-  --color-hairline: rgba(158, 184, 190, 0.1);
-  --color-hairline-strong: rgba(158, 184, 190, 0.2);
+  --color-hairline: rgba(147, 185, 189, 0.16);
+  --color-hairline-strong: rgba(147, 185, 189, 0.26);
   --color-hairline-accent: rgba(133, 206, 209, 0.3);
   /* Bordure des CHAMPS de saisie. hairline et hairline-strong tiennent 1,2 et
      1,4:1 : sur un fond sombre on ne voyait pas où finissait le champ. Celle-ci
@@ -223,23 +223,23 @@ body[data-police="grift"] {
 
 .dark, :root {
   --radius: 0px;
-  --background: #121b1e;
-  --foreground: #eff6f7;
-  --card: #182427;
-  --card-foreground: #eff6f7;
-  --popover: #1f2e32;
-  --popover-foreground: #eff6f7;
+  --background: #0b2227;
+  --foreground: #e3f4f4;
+  --card: #0f2d34;
+  --card-foreground: #e3f4f4;
+  --popover: #153b43;
+  --popover-foreground: #e3f4f4;
   --primary: #85ced1;
-  --primary-foreground: #121b1e;
-  --secondary: #1f2e32;
-  --secondary-foreground: #eff6f7;
-  --muted: #293a3f;
+  --primary-foreground: #0b2227;
+  --secondary: #153b43;
+  --secondary-foreground: #e3f4f4;
+  --muted: #1b4851;
   --muted-foreground: #89a4ab;
-  --accent: #1f2e32;
-  --accent-foreground: #eff6f7;
+  --accent: #153b43;
+  --accent-foreground: #e3f4f4;
   --destructive: #ef4444;
-  --border: rgba(158, 184, 190, 0.12);
-  --input: rgba(158, 184, 190, 0.18);
+  --border: rgba(147, 185, 189, 0.16);
+  --input: rgba(147, 185, 189, 0.26);
   --ring: #85ced1;
 }
 

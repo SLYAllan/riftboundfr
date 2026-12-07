@@ -19,20 +19,22 @@ boutons, la date de la tier list et le nombre de cartes.
 ## Couleurs
 
 Les jetons du site font foi (`src/app/globals.css`). Les maquettes ont leurs propres noms
-(`nuit-base.css` : abysse, fosse, écume, brume), proches mais pas identiques.
+(`nuit-base.css` : abysse, fosse, écume, brume) ; depuis le 7 décembre 2026 le site en
+reprend les valeurs. Le gris d'eau d'avant faisait paraître chaque page différente de sa
+maquette.
 
 | Jeton | Valeur | Sert à |
 |---|---|---|
-| `--color-canvas` | `#121b1e` | Fond de page |
-| `--color-surface` | `#182427` | Panneaux, tuiles, tableaux |
-| `--color-surface-raised` | `#1f2e32` | Survol d'un panneau, champ |
+| `--color-canvas` | `#0b2227` (abysse) | Fond de page |
+| `--color-surface` | `#0f2d34` (fosse) | Panneaux, tuiles, tableaux |
+| `--color-surface-raised` | `#153b43` | Survol d'un panneau, champ |
 | `--color-arcane` | `#85ced1` | **La** couleur : liens, actions, onglet actif, filet de jauge |
 | `--color-corail` | `#f99f90` | Joueurs, nouveautés, achat. Rien d'autre |
 | `--color-gold` | `#f59e0b` | Niveau d'un tournoi seulement |
-| `--color-ink` | `#eff6f7` | Texte |
-| `--color-ink-secondary` | `#9eb8be` | Texte d'appoint |
+| `--color-ink` | `#e3f4f4` (écume) | Texte |
+| `--color-ink-secondary` | `#93b9bd` (brume) | Texte d'appoint |
 | `--color-ink-muted` | `#89a4ab` | Étiquettes, dates |
-| `--color-hairline` | `rgba(158,184,190,.1)` | Filets |
+| `--color-hairline` | `rgba(147,185,189,.16)` | Filets |
 
 - Pastille de couleur unie + texte neutre, ou texte coloré sur fond neutre. Jamais de fond
   teinté sous un texte de la même couleur.
