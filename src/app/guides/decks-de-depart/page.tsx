@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CarteBanniere } from "@/components/carte-banniere";
 import { DecklistInteractive } from "@/components/decklist-interactive";
 import { LigneDeck } from "@/components/ligne-deck";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { findCard } from "@/lib/card-printing";
 import { chiffrerDeck, lienAchatDeck, type Carte } from "@/lib/cardnexus";
 import { encodeDeckBase64 } from "@/lib/deck-codec";
@@ -175,7 +175,7 @@ export default async function DecksDeDepartPage() {
             <section key={deck.legende.riftboundId} id={ancre(deck)} className="scroll-mt-20">
               <header className="relative flex min-h-40 flex-col justify-end overflow-clip bg-surface sm:min-h-48">
                 {banniere && (
-                  <Image src={banniere} alt="" fill sizes="(max-width: 1024px) 100vw, 1232px" className="object-cover object-[50%_22%]" />
+                  <Image src={banniere} alt="" fill sizes="(max-width: 1024px) 100vw, 1232px" style={{ objectPosition: cadrageBanniere(deck.legende.name) }} className="object-cover" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
                 <div className="relative flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">

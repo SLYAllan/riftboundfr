@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { interdictionsParDate } from "@/lib/bans";
 import { BoutonLien } from "@/components/bouton";
 import { tr, langueCourante } from "@/lib/i18n-server";
@@ -39,7 +39,7 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
             height={420}
             priority
             sizes="(max-width: 1024px) 100vw, 860px"
-            className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3"
+            style={{ objectPosition: cadrageBanniere(legendName) }} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover grayscale contrast-125 lg:w-2/3"
           />
           <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />

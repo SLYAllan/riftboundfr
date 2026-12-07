@@ -1,5 +1,6 @@
 "use client";
 
+import { cadrageBanniere } from "@/lib/banners";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import { useLien } from "@/components/i18n-provider";
@@ -233,7 +234,7 @@ function TopDeckCard({ deck }: { deck: DeckEntry }) {
             src={deck.bannerUrl}
             alt=""
             fill
-            className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110"
+            style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110"
             sizes="(max-width: 1024px) 50vw, 25vw"
             quality={75}
           />

@@ -22,7 +22,7 @@ import { DecklistInteractive } from "@/components/decklist-interactive";
 import { DeckCoveragePanel } from "@/components/collection/deck-coverage-panel";
 import { cartesDeck, chiffrerDeck, lienAchatDeck } from "@/lib/cardnexus";
 import { encodeDeckBase64 } from "@/lib/deck-codec";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { cartesInterdites, isBanned } from "@/lib/banned-cards";
 import { interdictionsCitees } from "@/lib/bans";
 import { PastilleInterdite } from "@/components/pastille-interdite";
@@ -978,7 +978,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
               height={420}
               priority
               sizes="(max-width: 1024px) 100vw, 860px"
-              className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3"
+              style={{ objectPosition: cadrageBanniere(legendName) }} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover grayscale contrast-125 lg:w-2/3"
             />
             {/* La bichromie : l'image grise teintée d'aqua, comme les grandes
                 illustrations de l'accueil. */}

@@ -3,7 +3,7 @@
 import { Fragment, useMemo, useState } from "react";
 import Link from "@/components/lien";
 import { cn, formatDate, displayLegendName } from "@/lib/utils";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { CountryBadge } from "@/components/country-badge";
 import { Search } from "lucide-react";
 import type { TournamentData } from "@/app/tournois/page";
@@ -41,7 +41,7 @@ function TournamentRow({
     <div className={cn("group relative grid grid-cols-[88px_1fr] border border-hairline bg-surface transition-colors hover:border-arcane sm:grid-cols-[150px_1fr_220px]", featured && "border-hairline-strong")}>
       <Link href={`/tournois/${tournament.slug}`} aria-hidden="true" tabIndex={-1} className="relative block overflow-hidden bg-surface-raised">
         {bannerUrl && (
-          <img src={bannerUrl} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" />
+          <img src={bannerUrl} alt="" loading="lazy" decoding="async" style={{ objectPosition: cadrageBanniere(winner?.legendName ?? "") }} className="absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 group-hover:brightness-110" />
         )}
       </Link>
       <div className="min-w-0 px-4 py-3 sm:px-5">

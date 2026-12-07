@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/lien";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,7 +32,7 @@ export function CarteBanniere({
       <div className="relative flex h-44 flex-col justify-end">
         <Link href={href} className="absolute inset-0 z-10" aria-label={titre} />
         {banniere ? (
-          <Image src={banniere} alt="" fill className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+          <Image src={banniere} alt="" fill style={{ objectPosition: cadrageBanniere(legende) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
         ) : (
           <div className="absolute inset-0 bg-surface-raised" />
         )}

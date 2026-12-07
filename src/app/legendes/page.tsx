@@ -5,7 +5,7 @@ import Link from "@/components/lien";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { legendsWithDecks } from "@/lib/legend-fiche";
 import { prisma } from "@/lib/prisma";
 import { displayLegendName } from "@/lib/utils";
@@ -124,8 +124,8 @@ function LegendCard({ fiche, part, large }: { fiche: FicheSummary; part?: LigneP
           width={640}
           height={280}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className={cn(
-            "w-full object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110",
+          style={{ objectPosition: cadrageBanniere(fiche.legendName) }} className={cn(
+            "w-full object-cover transition-[filter] duration-200 group-hover:brightness-110",
             large ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[3/4]",
           )}
         />

@@ -28,3 +28,14 @@ describe("habillage d’une Légende", () => {
     expect(getLegendIconUrl("Champion inconnu, Titre")).toBeNull();
   });
 });
+
+describe("cadrageBanniere", () => {
+  it("centre chaque bannière sur le visage relevé, jamais sur le repli", async () => {
+    const { BANNER_MAP, cadrageBanniere } = await import("./banners");
+    // Une bannière ajoutée sans visage relevé retomberait sur 50% 22% et couperait la tête.
+    const sansVisage = Object.keys(BANNER_MAP).filter((cle) => cadrageBanniere(cle) === "50% 22%");
+    expect(sansVisage).toEqual([]);
+    expect(cadrageBanniere("Garen, Might of Demacia")).toBe("23% 36%");
+    expect(cadrageBanniere("Inconnue, Personne")).toBe("50% 22%");
+  });
+});

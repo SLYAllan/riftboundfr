@@ -10,7 +10,7 @@ import { DeckLegendFilter } from "@/components/deck-legend-filter";
 import { DeckFiltreSelect } from "@/components/deck-filtre-select";
 import { DeckTournamentFilter } from "@/components/deck-tournament-filter";
 import { DeckLikeButton } from "@/components/deck-like-button";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { legendHref } from "@/lib/legend-fiche";
 import { getTournamentCountryCode, getTournamentInfo } from "@/lib/tournament-flags";
 import { getUserFromSession } from "@/lib/session";
@@ -296,7 +296,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                   <Link href={`/d/${deck.shareCode}`} className="absolute inset-0 z-10" aria-label={`${t("Voir le deck")} ${deck.title}`} />
                   <div className="relative flex aspect-[16/11] flex-col justify-end">
                     {bannerUrl ? (
-                      <Image src={bannerUrl} alt={deck.legendName} fill className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+                      <Image src={bannerUrl} alt={deck.legendName} fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
                     ) : (
                       <div className="absolute inset-0 bg-surface-raised" />
                     )}
@@ -586,7 +586,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                 <Link href={`/decks/${deck.slug}`} className="absolute inset-0 z-10" aria-label={`${t("Voir le deck")} ${displayLegendName(deck.legendName)}`} />
                 <div className="relative flex aspect-[16/11] flex-col justify-end">
                   {bannerUrl ? (
-                    <Image src={bannerUrl} alt={deck.legendName} fill className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+                    <Image src={bannerUrl} alt={deck.legendName} fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
                   ) : (
                     <div className="absolute inset-0 bg-surface-raised" />
                   )}

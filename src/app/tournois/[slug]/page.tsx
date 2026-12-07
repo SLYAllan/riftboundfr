@@ -7,7 +7,7 @@ import { slugify, formatDate, displayLegendName } from "@/lib/utils";
 import { getTournamentCountryCode, getTournamentInfo, isTournamentHidden } from "@/lib/tournament-flags";
 import { articleDuTournoi } from "@/lib/tournament-articles";
 import { voisinsDuTournoi } from "@/lib/tournament-order";
-import { getLegendIconUrl, getBannerUrl } from "@/lib/banners";
+import { getLegendIconUrl, getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { BANNED_CARD_NAMES, cartesInterdites } from "@/lib/banned-cards";
 import { legendHref } from "@/lib/legend-fiche";
 import { CountryBadge } from "@/components/country-badge";
@@ -305,7 +305,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
         {winner?.bannerUrl && (
           <>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={winner.bannerUrl} alt="" className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3" />
+            <img src={winner.bannerUrl} alt="" style={{ objectPosition: cadrageBanniere(winner.legendName) }} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover grayscale contrast-125 lg:w-2/3" />
             <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
