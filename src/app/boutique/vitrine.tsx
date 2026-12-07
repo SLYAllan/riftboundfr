@@ -198,7 +198,9 @@ export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVi
           disponible={Number.isFinite(e.dispo) ? e.dispo : null}
           max={e.maxPerOrder}
           choixQuantite={choixQuantite}
-          verbe={e.isPreorder ? `Précommander${e.releaseDate ? ` · expédition prévue vers le ${dateCourte(e.releaseDate)}` : ""}` : "Ajouter au panier"}
+          // La date sur le bouton le faisait passer sur quatre lignes dans le tableau de la fiche
+          // (154 px de large, texte de 76 px dans 44) : elle est dans la phrase en dessous.
+          verbe={e.isPreorder ? "Précommander" : "Ajouter au panier"}
           apercu={apercu}
         />
       );

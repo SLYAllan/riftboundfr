@@ -4,13 +4,16 @@ import { Prisma, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, reductionCode, lireOffrePrecommande, etatOffrePrecommande, reductionRetenue, type PointRelais, type CodeReduction, numeroFacture, formatEuros, slugProduit,
-  retractationPossible, lireRetractation, texteRetractation,
+  retractationPossible, lireRetractation, texteRetractation, delaiExpedition, phraseRelais,
   effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
 import { envoyerSansBloquer } from "@/lib/mail";
 import { facturePdf } from "@/lib/facture";
-import { vendeur } from "@/lib/vendeur";
+import { vendeur, vendeurObligatoire } from "@/lib/vendeur";
+import { contenuCgv } from "@/lib/cgv";
+import { cgvPdf } from "@/lib/cgv-pdf";
+import { boxtalActif } from "@/lib/boxtal";
 
 /**
  * Commandes de la boutique : réservation, paiement Stripe, libération,
@@ -42,6 +45,19 @@ export function cronAutorise(req: Request): boolean {
 
 export function urlSite(): string {
   return exiger("NEXT_PUBLIC_SITE_URL").replace(/\/+$/, "");
+}
+
+/**
+ * Les CGV telles qu'elles s'affichent aujourd'hui : la page /cgv et le PDF joint au mail de
+ * confirmation passent par ici, avec les mêmes réglages (délai, points relais). Sans
+ * réglages lisibles, le délai par défaut et aucun relais, comme la page l'a toujours fait.
+ */
+export function cgvDuJour(r: { shippingDelay: string | null; shippingRates: Prisma.JsonValue } | null) {
+  const v = vendeurObligatoire();
+  return {
+    v,
+    blocs: contenuCgv({ v, delai: delaiExpedition(r?.shippingDelay), relais: phraseRelais(r ? lireTarifs(r.shippingRates).tarifs : [], boxtalActif()) }),
+  };
 }
 
 export function reglages() {
@@ -395,11 +411,21 @@ function recapitulatif(c: {
 async function mailConfirmation(orderId: string): Promise<void> {
   const c = await commandeAvecItems(orderId);
   if (!c?.email) return;
-  let pieces: { nom: string; contenu: Uint8Array }[] | undefined;
+  const pieces: { nom: string; contenu: Uint8Array }[] = [];
   try {
-    pieces = [{ nom: `facture-${c.invoiceNumber}.pdf`, contenu: await facturePdf(c) }];
+    pieces.push({ nom: `facture-${c.invoiceNumber}.pdf`, contenu: await facturePdf(c) });
   } catch (cause) {
     console.error(`[boutique] facture de ${orderId} non jointe :`, cause instanceof Error ? cause.message : cause);
+  }
+  // Les CGV du jour, sur un support durable (art. L. 221-13 du code de la consommation) :
+  // le lien vers la page ne suffit pas, elle peut changer après la commande.
+  let cgvJointes = false;
+  try {
+    const { v, blocs } = cgvDuJour(await reglages());
+    pieces.push({ nom: "conditions-generales-de-vente.pdf", contenu: await cgvPdf(blocs, v, urlSite()) });
+    cgvJointes = true;
+  } catch (cause) {
+    console.error(`[boutique] CGV de ${orderId} non jointes :`, cause instanceof Error ? cause.message : cause);
   }
   const precommande = c.type === "PREORDER";
   await envoyerSansBloquer({
@@ -417,10 +443,11 @@ async function mailConfirmation(orderId: string): Promise<void> {
       `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
       `Facture : ${urlSite()}/api/boutique/facture?commande=${c.id}&cle=${cleCommande(c.id)}`,
       `Renoncer au contrat ici : ${urlSite()}${cheminRetractation(c.id)}`,
+      cgvJointes ? "Les conditions générales de vente du jour de ta commande sont jointes à ce mail, avec le formulaire de rétractation en annexe." : `Conditions générales de vente : ${urlSite()}/cgv`,
       "",
       "UwUTCG",
     ].join("\n"),
-    pieces,
+    pieces: pieces.length ? pieces : undefined,
   });
 }
 

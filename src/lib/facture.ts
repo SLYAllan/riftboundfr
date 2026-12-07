@@ -1,6 +1,7 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
 import { formatEuros, lignePointRelais, lirePointRelais } from "@/lib/boutique";
 import { vendeur as identiteVendeur } from "@/lib/vendeur";
+import { couper, winAnsi } from "@/lib/pdf-texte";
 
 /**
  * Facture PDF d'une commande payée. Elle se refait à la demande depuis la commande :
@@ -37,11 +38,6 @@ export function lignesAdresse(adresse: unknown): string[] {
   );
 }
 
-// Les polices standard du PDF ne savent écrire que le jeu WinAnsi : une espace fine
-// insécable (celle d'Intl en français) ou un caractère chinois ferait lever pdf-lib.
-function winAnsi(texte: string): string {
-  return texte.replace(/[  ]/g, " ").replace(/[^\x20-\x7e -ÿ€’‘“”–—…•]/g, "?");
-}
 
 export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   if (!c.invoiceNumber || !c.paidAt) throw new Error("Commande non payée : pas de facture.");
@@ -62,19 +58,6 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   const ecrire = (texte: string, x: number, taille = 10, police = normal) => {
     page.drawText(winAnsi(texte), { x, y, size: taille, font: police, color: rgb(0.1, 0.1, 0.1) });
   };
-  // Un nom de relais et sa rue peuvent dépasser la largeur de la page : coupés aux espaces.
-  const couper = (texte: string, largeur: number, taille: number) => {
-    const lignes: string[] = [];
-    let ligne = "";
-    for (const mot of winAnsi(texte).split(" ")) {
-      const essai = ligne ? `${ligne} ${mot}` : mot;
-      if (ligne && normal.widthOfTextAtSize(essai, taille) > largeur) {
-        lignes.push(ligne);
-        ligne = mot;
-      } else ligne = essai;
-    }
-    return ligne ? [...lignes, ligne] : lignes;
-  };
   const aDroite = (texte: string, xDroit: number, taille = 10, police = normal) => {
     const t = winAnsi(texte);
     page.drawText(t, { x: xDroit - police.widthOfTextAtSize(t, taille), y, size: taille, font: police });
@@ -85,6 +68,9 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   y -= 18;
   for (const l of adresseVendeur) { ecrire(l, 50); y -= 13; }
   ecrire(`SIRET : ${siret}`, 50); y -= 13;
+  // Numéro RCS et ville du greffe : obligatoires sur la facture d'un commerçant immatriculé
+  // (art. R123-237 du code de commerce). Écrit tel que posé dans BOUTIQUE_RCS.
+  if (v.rcs) { ecrire(`Immatriculation : ${v.rcs}`, 50); y -= 13; }
   if (emailVendeur) { ecrire(emailVendeur, 50); y -= 13; }
 
   y = 740;
@@ -120,7 +106,7 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   // cette ligne, la facture taisait où il était livré (demande d'Allan, 7 décembre 2026).
   const point = lirePointRelais(c.relayPoint);
   if (point) {
-    for (const ligne of couper(`Point relais : ${lignePointRelais(point)}`, 480, 9)) {
+    for (const ligne of couper(`Point relais : ${lignePointRelais(point)}`, normal, 9, 480)) {
       y -= 12;
       ecrire(ligne, 50, 9);
     }

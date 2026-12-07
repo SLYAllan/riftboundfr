@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
-import { etapesCommande, formatEuros, retractationPossible, type StatutCommande } from "@/lib/boutique";
+import { etapesCommande, formatEuros, lignePointRelais, lirePointRelais, retractationPossible, type StatutCommande } from "@/lib/boutique";
 import { cheminRetractation, cheminSuivi, cleCommandeValide } from "@/lib/boutique-serveur";
 import { lignesAdresse } from "@/lib/facture";
 import { vendeur } from "@/lib/vendeur";
 import { BoutonLien } from "@/components/bouton";
 import { EtapesCommande } from "../etapes-commande";
 import { chercherCommande, FormulaireRetrouver } from "../retrouver-commande";
+import { RecapCommande } from "../recap-commande";
 
 export const metadata: Metadata = { title: { absolute: "Suivre ma commande - Boutique Riftbound France" }, robots: { index: false } };
 
@@ -55,6 +56,8 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
   const etapes = etapesCommande(c.type, c.status);
   const contact = vendeur().email;
   const numeroCommande = c.invoiceNumber ?? "en attente";
+  // L'adresse saisie chez Stripe n'est pas celle du colis quand il part en point relais.
+  const pointRelais = lirePointRelais(c.relayPoint);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
@@ -114,22 +117,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
         <aside className="space-y-6">
           <section aria-labelledby="recap">
             <h2 id="recap" className="titre-bloc text-lg font-semibold text-ink">Récapitulatif</h2>
-            <ul className="mt-3 divide-y divide-hairline border border-hairline bg-surface">
-              {c.items.map((i) => (
-                <li key={i.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                  <span className="text-ink">{i.quantity} × {i.titleSnapshot}</span>
-                  <span className="tabular-nums text-ink-secondary">{formatEuros(i.unitPrice * i.quantity)}</span>
-                </li>
-              ))}
-              <li className="flex justify-between px-4 py-3 text-sm">
-                <span className="text-ink-secondary">Livraison{c.shippingMethod ? ` (${c.shippingMethod})` : ""}</span>
-                <span className="tabular-nums text-ink-secondary">{formatEuros(c.shippingCost)}</span>
-              </li>
-              <li className="flex justify-between px-4 py-3 font-semibold">
-                <span className="text-ink">Total</span>
-                <span className="tabular-nums text-ink">{formatEuros(c.status === "PENDING" ? c.subtotal : c.total)}</span>
-              </li>
-            </ul>
+            <div className="mt-3"><RecapCommande c={c} /></div>
             {c.invoiceNumber && (
               <a
                 href={`/api/boutique/facture?commande=${c.id}&cle=${cle}`}
@@ -140,6 +128,12 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
             )}
           </section>
 
+          {pointRelais && (
+            <section aria-labelledby="relais">
+              <h2 id="relais" className="titre-bloc text-lg font-semibold text-ink">Point relais</h2>
+              <p className="mt-3 text-sm leading-relaxed text-ink-secondary">{lignePointRelais(pointRelais)}</p>
+            </section>
+          )}
           {lignesAdresse(c.shippingAddress).length > 0 && (
             <section aria-labelledby="adresse">
               <h2 id="adresse" className="titre-bloc text-lg font-semibold text-ink">Livraison</h2>

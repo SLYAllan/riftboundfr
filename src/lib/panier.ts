@@ -21,6 +21,20 @@ export function lirePanier(): LignePanier[] {
   }
 }
 
+// Le code promo reste sur l'appareil d'une visite à l'autre, comme le panier. Le volet le
+// lit aussi : sans lui, il annonçait la livraison offerte sur le sous-total brut, et
+// Stripe faisait payer le port une fois le code déduit.
+const CLE_CODE = "boutique-code";
+
+export function codeEnregistre(): string {
+  return typeof localStorage === "undefined" ? "" : localStorage.getItem(CLE_CODE) ?? "";
+}
+
+export function enregistrerCode(code: string | null): void {
+  if (code) localStorage.setItem(CLE_CODE, code);
+  else localStorage.removeItem(CLE_CODE);
+}
+
 export function ecrirePanier(lignes: LignePanier[]): void {
   localStorage.setItem(CLE, JSON.stringify(lignes.filter((l) => l.quantity > 0)));
   window.dispatchEvent(new Event(EVENEMENT));

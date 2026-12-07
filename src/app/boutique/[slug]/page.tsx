@@ -14,7 +14,7 @@ import {
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
-import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, RAYONS, Stock, texteAlt } from "../vitrine";
+import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, RAYONS, Stock, dateCourte, texteAlt } from "../vitrine";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 
@@ -106,7 +106,7 @@ function DetailsAction({ e }: { e: ExemplaireVitrine }) {
   if (e.action.genre === "panier" && e.isPreorder) {
     return (
       <p className="mt-1.5 text-xs text-ink-secondary">
-        Débité aujourd&apos;hui.{e.preorderLimit != null && Number.isFinite(e.dispo) ? ` ${e.dispo} place${e.dispo > 1 ? "s" : ""} restante${e.dispo > 1 ? "s" : ""} sur ${e.preorderLimit}.` : ""}{" "}
+        {e.releaseDate ? `Expédition prévue vers le ${dateCourte(e.releaseDate)}. ` : ""}Débité aujourd&apos;hui.{e.preorderLimit != null && Number.isFinite(e.dispo) ? ` ${e.dispo} place${e.dispo > 1 ? "s" : ""} restante${e.dispo > 1 ? "s" : ""} sur ${e.preorderLimit}.` : ""}{" "}
         Si la date change, tu es prévenu et tu peux annuler pour être remboursé en entier.{" "}
         <Link href="/cgv" className="underline">Conditions</Link>
       </p>
@@ -340,7 +340,8 @@ export default async function Fiche({ params, searchParams }: Props) {
                 titre: "Livraison",
                 lignes: [
                   scelle ? "Expédié en colis protégé." : "Sleeve, toploader et enveloppe rigide.",
-                  `Expédition ${delaiExpedition(r.shippingDelay)}.`,
+                  // Une précommande part après réception du stock (CGV, section 6), pas sous le délai habituel.
+                  p.isPreorder ? `Expédition ${delaiExpedition(r.shippingDelay)} après réception du stock.` : `Expédition ${delaiExpedition(r.shippingDelay)}.`,
                   <>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></>,
                   r.freeShippingThreshold != null ? `Offerte dès ${formatEuros(r.freeShippingThreshold)} d'achat.` : null,
                 ],

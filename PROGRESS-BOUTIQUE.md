@@ -188,6 +188,54 @@ en point relais n'est proposé, et l'admin le dit (« Clés Boxtal absentes »).
 Pourquoi « sans lockers » : le réseau Mondial Relay complet affiche aussi les consignes
 automatiques ; celui-ci les écarte (`RESEAUX_RELAIS`, `boutique.ts`).
 
+## Audit avant ouverture (7 et 8 décembre 2026)
+
+Ta demande : vérifier que tout marche avant la mise en ligne. Fait : les quatre portes, les
+30 pages de la boutique chargées en visiteur et en admin, un achat complet contre le Stripe de
+test, trois relectures du code, la base de production lue sans rien écrire. Tout ce qui suit
+est corrigé, poussé et vérifié en local contre le Stripe de test (commits 33d9e088d,
+7213aab80 et suivant).
+
+- **Argent et stock** : remboursement partiel (la commande reste expédiable, remise en stock
+  réservée au remboursement qui solde la commande) ; code de fidélité coupé dès un
+  remboursement, même partiel (ton choix, CGV section 4) ; prélèvement ou virement en cours
+  jamais annulé par le filet d'une heure ; encaissement pris sous condition de statut ;
+  point relais gardé si Stripe ne répond pas ; précommande fermée par un arrivage partiel
+  (plus en vente, second arrivage ajouté au stock gardé, annulation sans exemplaire
+  fantôme) ; fiche admin qui refuse une quantité devenue fausse depuis son ouverture.
+- **Vie privée** : Google Analytics ne reçoit plus rien des pages de commande (elles portent
+  la clé de la commande dans l'adresse) ; boutique fermée, chaque page de la vitrine refait le
+  contrôle ; export compta protégé des formules Excel.
+- **Affichage** : bouton « Précommander » sur une ligne (la date est dans la phrase en
+  dessous) ; récapitulatifs merci et suivi avec réduction et cadeau, sans total faux avant la
+  confirmation de Stripe ; point relais sur la page de suivi ; volet du panier qui déduit le
+  code promo avant d'annoncer la livraison offerte ; délai d'une précommande « après réception
+  du stock ».
+- **Légal** : CGV jointes en PDF au mail de confirmation (art. L. 221-13), même texte que la
+  page (`src/lib/cgv.ts`, une seule source) ; RCS sur la facture ; après une première vente,
+  /cgv reste en ligne même boutique refermée.
+
+**À faire de ton côté avant d'ouvrir :**
+1. Poser dans Coolify `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`, puis
+   t'envoyer un vrai mail avec le formulaire du service client. Un mail raté ne bloque pas la
+   commande : seul le journal du serveur le dit. Le mail de confirmation, facture et CGV
+   jointes, a été vérifié le 8 décembre avec un faux serveur d'envoi local.
+2. Adhérer à un médiateur et poser `BOUTIQUE_MEDIATEUR` : sans elle, les CGV affichent
+   « [À COMPLÉTER] ».
+3. **Rembourser toujours depuis la fiche commande de l'admin**, jamais depuis le tableau de
+   bord Stripe : le site n'en saurait rien (commande toujours « payée », stock et code de
+   fidélité intacts). Même chose pour une contestation bancaire : corriger la commande à la
+   main.
+4. **« Stock reçu » d'une précommande : taper les exemplaires du nouveau colis seulement.**
+   Le site ajoute lui-même ceux gardés par l'arrivage précédent.
+5. Les runes baissent sous 999 à chaque vente : relancer `scripts/boutique-runes.mts` de
+   temps en temps.
+
+**Laissé de côté (mineur)** : limite de débit sur le scan par l'IA (un jeton qui fuite coûte
+jusqu'à sa révocation), jeton de l'extension sans expiration, alerte de retour en stock sans
+confirmation par mail, une précommande payée pendant « Stock reçu » (fenêtre de 30 minutes),
+deux paniers qui réservent les mêmes articles dans l'ordre inverse.
+
 ## Audit des précommandes (5 décembre 2026)
 
 Lu de bout en bout : paiement, places, annulation par le client, nouvelle date, stock
@@ -266,7 +314,7 @@ la boutique). Lint : 0 erreur.
      fin d'année sur laposte.fr : La Poste change ses prix au 1er janvier ;
    - glisser dans chaque colis un mot qui rappelle le droit d'émettre des réserves
      (art. L. 216-5) ;
-   - ajouter le numéro RCS à la facture (`src/lib/facture.ts`) ;
+   - ~~ajouter le numéro RCS à la facture~~ : fait le 8 décembre (ligne « Immatriculation », lue dans `BOUTIQUE_RCS`) ;
    - vérifier l'identifiant unique REP des emballages (art. L. 541-10-13 du code de
      l'environnement), à afficher dans les CGV une fois obtenu ;
    - faire relire les trois pages par un juriste, et `/confidentialite`.

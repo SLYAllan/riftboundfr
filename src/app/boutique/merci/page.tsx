@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { prisma, safeQuery } from "@/lib/prisma";
-import { etapesCommande, formatEuros } from "@/lib/boutique";
+import { etapesCommande } from "@/lib/boutique";
 import { cheminSuivi } from "@/lib/boutique-serveur";
 import { BoutonLien } from "@/components/bouton";
 import { EtapesCommande } from "../etapes-commande";
 import { ViderPanier } from "./vider-panier";
+import { RecapCommande } from "../recap-commande";
 
 export const metadata: Metadata = { title: { absolute: "Merci - Boutique Riftbound France" }, robots: { index: false } };
 
@@ -35,22 +36,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
               ? "Ton paiement est en cours de confirmation. Le mail récapitulatif arrive d'ici quelques minutes."
               : `${commande.type === "PREORDER" ? "Ta précommande" : "Ta commande"} ${commande.invoiceNumber ?? ""} est confirmée. Le récapitulatif et la facture partent à ${commande.email}.`}
           </p>
-          <ul className="mt-6 divide-y divide-hairline border border-hairline bg-surface">
-            {commande.items.map((i) => (
-              <li key={i.id} className="flex justify-between gap-4 px-4 py-3 text-sm">
-                <span className="text-ink">{i.quantity} × {i.titleSnapshot}</span>
-                <span className="tabular-nums text-ink-secondary">{formatEuros(i.unitPrice * i.quantity)}</span>
-              </li>
-            ))}
-            <li className="flex justify-between px-4 py-3 text-sm">
-              <span className="text-ink-secondary">Livraison{commande.shippingMethod ? ` (${commande.shippingMethod})` : ""}</span>
-              <span className="tabular-nums text-ink-secondary">{formatEuros(commande.shippingCost)}</span>
-            </li>
-            <li className="flex justify-between px-4 py-3 font-semibold">
-              <span className="text-ink">Total</span>
-              <span className="tabular-nums text-ink">{formatEuros(commande.status === "PENDING" ? commande.subtotal : commande.total)}</span>
-            </li>
-          </ul>
+          <div className="mt-6"><RecapCommande c={commande} /></div>
           {commande.invoiceNumber && (
             <a
               href={`/api/boutique/facture?session_id=${encodeURIComponent(session_id!)}`}

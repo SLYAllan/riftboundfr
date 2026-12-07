@@ -5,7 +5,7 @@ import { Lock, Trash2 } from "lucide-react";
 import Link from "@/components/lien";
 import { formatEuros, type LignePanier, type PointRelais } from "@/lib/boutique";
 import { ChoixPointRelais, pointEnregistre } from "./point-relais";
-import { ecouterPanier, ecrirePanier, lirePanier } from "@/lib/panier";
+import { codeEnregistre, ecouterPanier, ecrirePanier, enregistrerCode, lirePanier } from "@/lib/panier";
 import { resized } from "@/lib/utils";
 
 interface ArticleServeur {
@@ -35,9 +35,6 @@ interface Reponse {
   fidelite: { offert: number; prochain: { seuil: number; offert: number } | null } | null;
 }
 
-// Le code reste sur l'appareil d'une visite à l'autre, comme le panier.
-const CLE_CODE = "boutique-code";
-const codeEnregistre = () => (typeof localStorage === "undefined" ? "" : localStorage.getItem(CLE_CODE) ?? "");
 
 export function Panier() {
   // null tant que le localStorage n'est pas lu : le rendu serveur n'y a pas accès.
@@ -73,12 +70,12 @@ export function Panier() {
 
   function appliquerCode(e: React.FormEvent) {
     e.preventDefault();
-    localStorage.setItem(CLE_CODE, saisieCode.trim());
+    enregistrerCode(saisieCode.trim());
     setSaisieCode("");
     void relire();
   }
   function retirerCode() {
-    localStorage.removeItem(CLE_CODE);
+    enregistrerCode(null);
     void relire();
   }
 

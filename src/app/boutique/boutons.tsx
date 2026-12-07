@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Check, Plus, ShoppingCart, SlidersHorizontal, X } from "lucide-react";
 import Link from "@/components/lien";
 import { formatEuros } from "@/lib/boutique";
-import { ajouterAuPanier, ecouterPanier, lirePanier } from "@/lib/panier";
+import { ajouterAuPanier, codeEnregistre, ecouterPanier, lirePanier } from "@/lib/panier";
 
 /** Ce que le tiroir montre de l'article qu'on vient d'ajouter. */
 export interface AjoutPanier {
@@ -110,9 +110,12 @@ export function TiroirPanier() {
       ref.current?.showModal();
       setPanier(null);
       try {
-        const r = await fetch("/api/boutique/panier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier() }) });
+        const r = await fetch("/api/boutique/panier", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier(), code: codeEnregistre() || undefined }) });
         const d = await r.json().catch(() => null);
-        if (r.ok && d && "sousTotal" in d) setPanier({ sousTotal: d.sousTotal, seuil: d.seuilLivraisonOfferte ?? null });
+        // La livraison offerte se juge code déduit, comme au panier et au paiement.
+        if (r.ok && d && "sousTotal" in d) {
+          setPanier({ sousTotal: d.sousTotal == null ? null : d.sousTotal - (d.reduction?.montant ?? 0), seuil: d.seuilLivraisonOfferte ?? null });
+        }
       } catch {
         // Sans réponse, le tiroir montre l'article ajouté sans la barre de livraison.
       }
