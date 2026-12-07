@@ -6,9 +6,10 @@ import { prisma, safeQuery } from "@/lib/prisma";
 import { slugProduit } from "@/lib/boutique";
 import { CardImage } from "@/components/card-image";
 import { CarteInclinable } from "@/components/carte-inclinable";
-import { RarityBadge } from "@/components/rarity-badge";
 import { CardTextRenderer } from "@/components/card-text-renderer";
-import { DOMAIN_COLORS, DOMAIN_LABELS_FR, DOMAIN_ICONS, RARITY_LABELS_FR, TYPE_ICONS, TYPE_LABELS_FR } from "@/lib/domains";
+import { DOMAIN_LABELS_FR, DOMAIN_ICONS, RARITY_LABELS_FR, TYPE_LABELS_FR } from "@/lib/domains";
+import { getLegendIconUrl } from "@/lib/banners";
+import { BoutonLien } from "@/components/bouton";
 import { couperAuMot, texteSansCodes } from "@/lib/apercu";
 import { isBanned } from "@/lib/banned-cards";
 import { getErrata } from "@/lib/errata";
@@ -155,38 +156,81 @@ export default async function CardDetailPage({ params }: PageProps) {
           tout le premier écran et le titre arrivait à 719 px. La colonne de droite est
           « dépliée » (`contents`) pour que `order` range ses enfants avec l'image. */}
       <div className="mt-6 grid gap-8 max-lg:gap-0 lg:grid-cols-[400px_1fr]">
-        {/* Collée sous la barre sur ordinateur : la colonne de droite fait 1 000 px de
-            plus que l'image, qui laissait un grand vide en défilant. Choix d'Allan du
-            12 novembre 2026 (E11, réglage 1). */}
+        {/* Collée sous la barre sur ordinateur : la colonne de droite est plus haute que
+            l'image, qui laissait un grand vide en défilant. Choix d'Allan du 12 novembre
+            2026 (E11, réglage 1). */}
         <div className="max-lg:-order-1 max-lg:my-5"><div className="lg:sticky lg:top-22"><CarteInclinable><CardImage src={card.imageUrl} alt={card.name} size="xl" priority hoverZoom={false} /></CarteInclinable></div></div>
+        {/* Sur téléphone, le nom et sa ligne passent AU-DESSUS de l'image : elle prenait
+            tout le premier écran. La colonne est « dépliée » (`contents`) pour que
+            `order` range ses enfants avec l'image. */}
         <div className="max-lg:contents">
           <h1 className="text-[clamp(40px,5.5vw,72px)] font-black leading-[0.95] tracking-[-0.02em] max-lg:-order-3">{card.name}</h1>
-          <div className="mt-3 flex flex-wrap items-center gap-3 max-lg:-order-2">
-            <RarityBadge rarity={card.rarity} />
-            <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-semibold text-violet-light">{card.setName}</span>
-            {isBanned(card.name) && <span className="rounded-full bg-corail px-2.5 py-0.5 text-xs font-bold text-canvas">Banni</span>}
-            {errata && <span className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-bold text-ink">Errata</span>}
-            <span className="text-sm text-ink-secondary">{card.riftboundId}</span>
+          {/* Ligne de la maquette Nuit : type, rareté, domaines, set et numéro, puis les chiffres de jeu. */}
+          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[15px] text-ink-secondary max-lg:-order-2">
+            <span className="font-semibold text-ink">
+              {langue === "fr" ? (TYPE_FR[card.type] ?? card.type) : card.type}
+              {card.supertype && card.supertype !== card.type ? ` ${card.supertype}` : ""}, {(langue === "fr" ? (RARITY_LABELS_FR[card.rarity] ?? card.rarity) : card.rarity).toLowerCase()}
+            </span>
+            {card.domains.map((domain) => (
+              DOMAIN_ICONS[domain]
+                // eslint-disable-next-line @next/next/no-img-element
+                ? <img key={domain} src={DOMAIN_ICONS[domain]} alt={DOMAIN_LABELS_FR[domain] ?? domain} title={DOMAIN_LABELS_FR[domain] ?? domain} className="size-5" />
+                : <span key={domain}>{DOMAIN_LABELS_FR[domain] ?? domain}</span>
+            ))}
+            <span>{card.setName}, {card.riftboundId}</span>
+            {isBanned(card.name) && <span className="bg-corail px-2 py-0.5 text-xs font-bold text-canvas">Banni</span>}
+            {errata && <span className="bg-surface-raised px-2 py-0.5 text-xs font-bold text-ink">Errata</span>}
+          </div>
+          {(card.energy !== null || card.might !== null || card.power !== null) && (
+            <p className="mt-1.5 flex flex-wrap gap-x-4 text-sm text-ink-secondary max-lg:-order-2">
+              {card.energy !== null && <span>{t("Énergie")} <strong className="tabular-nums text-ink">{card.energy}</strong></span>}
+              {card.might !== null && <span>Puissance <strong className="tabular-nums text-ink">{card.might}</strong></span>}
+              {card.power !== null && <span>Power <strong className="tabular-nums text-ink">{card.power}</strong></span>}
+            </p>
+          )}
+          <div className="mt-6 space-y-4">
+            {card.textPlain && (
+              <div className="border-l-[3px] border-arcane bg-surface p-5">
+                <p className="text-[15px] leading-relaxed text-ink"><CardTextRenderer text={card.textPlain} /></p>
+                {card.artist && <p className="mt-3 text-xs text-ink-muted">{t("Illustration")} : {card.artist}</p>}
+              </div>
+            )}
+            {!card.textPlain && card.artist && <p className="text-sm text-ink-muted">{t("Illustration")} : {card.artist}</p>}
+            {errata && (
+              <div className="border border-hairline bg-surface p-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-[13px] font-semibold text-ink-muted">{t(`Errata du ${errata.date}`)}</span>
+                </div>
+                <div className="mt-2"><ErrataDiff before={errata.before} after={errata.after} /></div>
+                <p className="mt-2 text-sm text-ink-secondary">{errata.change}</p>
+                <Link href="/guides/ban-list" className="mt-2 inline-block text-xs text-arcane hover:underline">{t("Voir tous les erratas")}</Link>
+              </div>
+            )}
+            {card.flavorText && (
+              <p className="border-l-2 border-hairline-strong pl-4 text-sm italic text-ink-muted">{card.flavorText}</p>
+            )}
+            {card.tags.length > 0 && (
+              <div className="flex flex-wrap gap-1.5">
+                {card.tags.map((tag) => (
+                  <span key={tag} className="bg-surface-raised px-2.5 py-0.5 text-xs text-ink-secondary">{tag}</span>
+                ))}
+              </div>
+            )}
           </div>
           {prixCarte && (
-            <div className="mt-4 flex flex-wrap items-center gap-3 border border-hairline bg-surface p-3">
+            <div className="mt-5 flex flex-wrap items-center gap-4 border border-hairline bg-surface p-5">
               <div>
-                <div className="text-2xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {prixCarte.eur.toFixed(2).replace(".", ",")} &euro;
+                <div className="text-4xl font-black leading-none tabular-nums text-corail">
+                  {prixCarte.eur.toFixed(2).replace(".", ",")}&nbsp;&euro;
                 </div>
-                <div className="text-xs text-ink-muted">
+                <div className="mt-1.5 text-xs text-ink-muted">
                   {t("chez CardNexus")}
                   {releveLe ? ` · ${t("relevé le")} ${formatDate(new Date(releveLe))}` : ""}
                 </div>
               </div>
-              <a
-                href={lienProduit(prixCarte.productId, prixCarte.nom)}
-                target="_blank"
-                rel="sponsored noopener"
-                className="ml-auto inline-flex min-h-11 items-center rounded-lg bg-corail px-4 text-sm font-semibold text-canvas transition-opacity hover:opacity-90"
-              >
-                {t("Acheter cette carte")}
-              </a>
+              <BoutonLien href={lienProduit(prixCarte.productId, prixCarte.nom)} target="_blank" rel="sponsored noopener" variante="achat" className="ml-auto">
+                <span aria-hidden="true" className="logo-cardnexus size-5" />{t("Acheter cette carte")}
+              </BoutonLien>
               <p className="w-full text-xs text-ink-muted">
                 {t("Un achat passé par ce lien nous verse une commission, sans changer ton prix.")}
               </p>
@@ -202,235 +246,160 @@ export default async function CardDetailPage({ params }: PageProps) {
             </Link>
           )}
           <CardCollectionQuantity cardId={card.id} />
-          <div className="mt-6 space-y-4">
-            <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-              <div>
-                <div className="text-[13px] font-semibold text-ink-muted">Type</div>
-                <div className="mt-1 flex items-center gap-1.5 text-sm">
-                  {TYPE_ICONS[card.type] && <img src={TYPE_ICONS[card.type]} alt="" className="h-4 w-4" />}
-                  {langue === "fr" ? (TYPE_FR[card.type] ?? card.type) : card.type}
-                </div>
-              </div>
-              <div>
-                <div className="text-[13px] font-semibold text-ink-muted">{t("Rareté")}</div>
-                <div className="mt-1 text-sm">{langue === "fr" ? (RARITY_LABELS_FR[card.rarity] ?? card.rarity) : card.rarity}</div>
-              </div>
-              <div>
-                <div className="text-[13px] font-semibold text-ink-muted">Supertype</div>
-                <div className="mt-1 text-sm">{card.supertype || "-"}</div>
-              </div>
-              <div>
-                <div className="text-[13px] font-semibold text-ink-muted">Domaines</div>
-                <div className="mt-1 flex flex-wrap gap-1">
-                  {card.domains.length > 0 ? card.domains.map((domain) => (
-                    <span
-                      key={domain}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-surface-raised px-2.5 py-0.5 text-xs font-semibold"
-                      style={{ color: DOMAIN_COLORS[domain] ?? "#6b7280" }}
-                    >
-                      {DOMAIN_ICONS[domain] && <img src={DOMAIN_ICONS[domain]} alt="" className="h-4 w-4" />}
-                      {DOMAIN_LABELS_FR[domain] ?? domain}
-                    </span>
-                  )) : <span className="text-sm text-ink-muted">-</span>}
-                </div>
-              </div>
-            </div>
-            {(card.energy !== null || card.power !== null || card.might !== null) && (
-              <div className="grid grid-cols-3 gap-4">
-                {card.energy !== null && (
-                  <div className="bg-surface-raised p-3 text-center">
-                    <div className="text-xs text-ink-muted">{t("Énergie")}</div>
-                    <div className="text-2xl font-bold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.energy}</div>
-                  </div>
-                )}
-                {card.might !== null && (
-                  <div className="bg-surface-raised p-3 text-center">
-                    <div className="text-xs text-ink-muted">Puissance</div>
-                    <div className="text-2xl font-bold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.might}</div>
-                  </div>
-                )}
-                {card.power !== null && (
-                  <div className="bg-surface-raised p-3 text-center">
-                    <div className="text-xs text-ink-muted">Power</div>
-                    <div className="text-2xl font-bold text-violet-light" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{card.power}</div>
-                  </div>
-                )}
-              </div>
-            )}
-            {card.textPlain && (
-              <div className="border-l-[3px] border-arcane bg-surface p-4">
-                <div className="text-[13px] font-semibold text-ink-muted">Texte</div>
-                <p className="mt-2 text-sm leading-relaxed text-ink-secondary"><CardTextRenderer text={card.textPlain} /></p>
-              </div>
-            )}
-            {errata && (
-              <div className="border border-hairline bg-surface p-4">
-                <div className="flex items-center gap-2">
-                  <span className="text-[13px] font-semibold text-ink-muted">{t(`Errata du ${errata.date}`)}</span>
-                </div>
-                <div className="mt-2"><ErrataDiff before={errata.before} after={errata.after} /></div>
-                <p className="mt-2 text-sm text-ink-secondary">{errata.change}</p>
-                <Link href="/guides/ban-list" className="mt-2 inline-block text-xs text-arcane hover:underline">{t("Voir tous les erratas")}</Link>
-              </div>
-            )}
-            {card.flavorText && (
-              <p className="border-l-2 border-violet/30 pl-4 text-sm text-ink-muted">{card.flavorText}</p>
-            )}
-            {card.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2">
-                {card.tags.map((tag) => (
-                  <span key={tag} className="rounded-full bg-surface-raised px-2.5 py-0.5 text-xs text-ink-secondary">{tag}</span>
-                ))}
-              </div>
-            )}
-            {card.artist && <div className="text-sm text-ink-muted">Artiste : <span className="text-ink-secondary">{card.artist}</span></div>}
-          </div>
-          <div className="mt-8">
-            <h2 className="text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">
-              {t("En tournoi")}
-            </h2>
-
-            {!jeu || jeu.decks === 0 ? (
-              // Le dire plutôt que de masquer la section : « aucun deck ne la joue »
-              // est une réponse, une section absente n'en est pas une.
-              <p className="mt-3 text-sm text-ink-muted">
-                {t("Aucun deck de tournoi publié ne joue cette carte pour l’instant.")}
-              </p>
-            ) : (
-              <>
-                <div className="mt-3 grid gap-2 sm:grid-cols-3">
-                  <Chiffre valeur={jeu.decks.toLocaleString("fr-FR")} libelle={t(jeu.decks > 1 ? "decks de tournoi" : "deck de tournoi")} />
-                  <Chiffre valeur={jeu.decksClasses.toLocaleString("fr-FR")} libelle={t(jeu.decksClasses > 1 ? "listes classées" : "liste classée")} />
-                  <Chiffre
-                    valeur={jeu.emplacements[0]?.moyenne != null ? jeu.emplacements[0].moyenne.toLocaleString("fr-FR") : "-"}
-                    libelle={`${t("exemplaires en moyenne")}${jeu.emplacements[0] ? ` (${libelleSection(jeu.emplacements[0].section)})` : ""}`}
-                  />
-                </div>
-
-                {/* Une ligne par emplacement réellement occupé. Une carte peut
-                    être au deck principal chez les uns et en réserve chez les
-                    autres, et une rune ou un champ de bataille n'est ni l'un ni
-                    l'autre. */}
-                <ul className="mt-2 space-y-0.5 text-sm text-ink-secondary">
-                  {jeu.emplacements.map((e) => (
-                    <li key={e.section}>
-                      {e.decks.toLocaleString("fr-FR")}{" "}
-                      {t(e.decks > 1 ? "listes" : "liste")} {placeSection(e.section)}
-                      {e.moyenne != null && <span className="text-ink-muted"> &middot; &times;{e.moyenne} {t("en moyenne")}</span>}
-                    </li>
-                  ))}
-                </ul>
-
-                {jeu.legendes.length > 0 && (
-                  <div className="mt-5">
-                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Légendes qui l’emploient")}</h3>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {jeu.legendes.map((l) => (
-                        <Link
-                          key={l.nom}
-                          href={`/decks?legend=${encodeURIComponent(l.nom)}&set=all`}
-                          className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-2.5 py-1.5 text-sm transition-colors hover:border-hairline-accent"
-                        >
-                          <span className="text-arcane">{displayLegendName(l.nom)}</span>
-                          <span className="tabular-nums text-xs text-ink-muted">{l.decks}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {jeu.evenements.length > 0 && (
-                  <div className="mt-5">
-                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Événements")}</h3>
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {jeu.evenements.map((e) => (
-                        <span key={e.nom} className="inline-flex items-center gap-1.5 border border-hairline bg-surface px-2.5 py-1.5 text-sm">
-                          <span className="text-ink-secondary">{nomEvenement(e.nom)}</span>
-                          {e.date && <span className="text-xs text-ink-muted">{formatDate(new Date(e.date))}</span>}
-                          <span className="tabular-nums text-xs text-ink-muted">{e.decks}</span>
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-
-                {/* Comparaison des impressions : à la table elles sont la MÊME
-                    carte, le règlement les accepte toutes. Une seule ligne ne
-                    servirait à rien, on ne l'affiche donc qu'à partir de deux. */}
-                {jeu.impressions.length > 1 && (
-                  <div className="mt-5">
-                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Par impression")}</h3>
-                    <div className="mt-2 overflow-x-auto">
-                      <table className="w-full text-sm">
-                        <thead>
-                          <tr className="text-left text-[13px] text-ink-muted">
-                            <th className="pb-1 font-semibold">{t("Impression")}</th>
-                            <th className="pb-1 font-semibold">Set</th>
-                            <th className="pb-1 text-right font-semibold">{t("Listes")}</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {jeu.impressions.map((i) => (
-                            <tr key={i.cardId} className={i.cardId === card.id ? "border-t border-hairline text-arcane" : "border-t border-hairline"}>
-                              <td className="py-1.5">
-                                {i.cardId === card.id ? (
-                                  <span className="font-semibold">{i.riftboundId}</span>
-                                ) : (
-                                  <Link href={`/cartes/${i.riftboundId}`} className="hover:underline">{i.riftboundId}</Link>
-                                )}
-                                {i.alternateArt && <span className="ml-1.5 text-xs text-ink-muted">{t("art alternatif")}</span>}
-                                {i.overnumbered && <span className="ml-1.5 text-xs text-ink-muted">{t("surnumérotée")}</span>}
-                              </td>
-                              <td className="py-1.5 text-ink-secondary">{i.set}</td>
-                              <td className="py-1.5 text-right tabular-nums">{i.decks.toLocaleString("fr-FR")}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  </div>
-                )}
-
-                {jeu.meilleurs.length > 0 && (
-                  <div className="mt-5">
-                    <h3 className="text-[13px] font-semibold text-ink-muted">{t("Les mieux classées")}</h3>
-                    <div className="mt-2 space-y-2">
-                      {jeu.meilleurs.map((d) => (
-                        <Link key={d.slug} href={`/decks/${d.slug}`} className="block border border-hairline bg-surface p-3 transition-colors hover:border-hairline-accent">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-medium">{d.title}</span>
-                            {d.placement && (
-                              <span className="rounded-full bg-gold px-2 py-0.5 text-[10px] font-bold text-canvas">{afficherPlacement(d.placement, langue)}</span>
-                            )}
-                            {d.featured && (
-                              <span className="rounded-full bg-violet-dark px-2 py-0.5 text-[10px] font-bold text-white">Best of</span>
-                            )}
-                            <span className="ml-auto text-xs text-ink-muted">
-                              &times;{d.quantite}{d.section !== "main" ? ` ${t("en réserve")}` : ""}
-                            </span>
-                          </div>
-                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-sm">
-                            <span className="text-arcane">{displayLegendName(d.legendName)}</span>
-                            {d.tournamentContext && <span className="text-ink-muted">&middot; {nomEvenement(d.tournamentContext)}</span>}
-                            {d.date && <span className="text-ink-muted">&middot; {formatDate(new Date(d.date))}</span>}
-                          </div>
-                        </Link>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
-            )}
-
-            <Link
-              href={`/decks?q=${encodeURIComponent(card.name)}&set=all`}
-              className="mt-4 inline-flex min-h-6 items-center text-sm text-arcane hover:underline"
-            >
-              {t("Voir tous les decks avec cette carte")}
-            </Link>
-          </div>
         </div>
       </div>
+
+      {/* En tournoi, sur toute la largeur comme la maquette Nuit. */}
+      <section className="mt-16" aria-labelledby="en-tournoi">
+        <h2 id="en-tournoi" className="text-[clamp(30px,3.6vw,46px)] font-black leading-none tracking-[-0.02em]">{t("En tournoi")}</h2>
+        {!jeu || jeu.decks === 0 ? (
+          // Le dire plutôt que de masquer la section : « aucun deck ne la joue »
+          // est une réponse, une section absente n'en est pas une.
+          <p className="mt-3 text-sm text-ink-muted">
+            {t("Aucun deck de tournoi publié ne joue cette carte pour l’instant.")}
+          </p>
+        ) : (
+          <>
+            <p className="mt-2 text-sm text-ink-secondary">{t("Tous sets confondus, sur les decks importés par le site.")}</p>
+            <div className="mt-5 grid gap-px border border-hairline bg-hairline sm:grid-cols-3">
+              <Chiffre valeur={jeu.decks.toLocaleString("fr-FR")} libelle={t(jeu.decks > 1 ? "decks de tournoi" : "deck de tournoi")} />
+              <Chiffre valeur={jeu.decksClasses.toLocaleString("fr-FR")} libelle={t(jeu.decksClasses > 1 ? "listes classées" : "liste classée")} />
+              <Chiffre
+                valeur={jeu.emplacements[0]?.moyenne != null ? jeu.emplacements[0].moyenne.toLocaleString("fr-FR") : "-"}
+                libelle={`${t("exemplaires en moyenne")}${jeu.emplacements[0] ? ` (${libelleSection(jeu.emplacements[0].section)})` : ""}`}
+              />
+            </div>
+            {/* Une ligne par emplacement réellement occupé : une carte peut être au deck
+                principal chez les uns et en réserve chez les autres. */}
+            <ul className="mt-3 space-y-0.5 text-sm text-ink-secondary">
+              {jeu.emplacements.map((e) => (
+                <li key={e.section}>
+                  {e.decks.toLocaleString("fr-FR")}{" "}
+                  {t(e.decks > 1 ? "listes" : "liste")} {placeSection(e.section)}
+                  {e.moyenne != null && <span className="text-ink-muted"> &middot; &times;{e.moyenne} {t("en moyenne")}</span>}
+                </li>
+              ))}
+            </ul>
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-2">
+              {jeu.legendes.length > 0 && (
+                <div>
+                  <h3 className="text-[clamp(24px,2.6vw,34px)] font-black leading-tight tracking-[-0.02em]">{t("Les Légendes qui la jouent")}</h3>
+                  <ul className="mt-5 space-y-2.5">
+                    {jeu.legendes.map((l) => {
+                      const icone = getLegendIconUrl(l.nom);
+                      return (
+                        <li key={l.nom}>
+                          <Link href={`/decks?legend=${encodeURIComponent(l.nom)}&set=all`} className="group grid grid-cols-[2.25rem_minmax(0,1fr)_auto] items-center gap-x-3">
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            {icone ? <img src={icone} alt="" className="size-9 object-cover" /> : <span className="size-9 bg-surface-raised" />}
+                            <span className="min-w-0">
+                              <span className="block truncate text-sm font-semibold text-ink group-hover:text-arcane">{displayLegendName(l.nom)}</span>
+                              <span className="mt-1 block h-1 bg-surface-raised">
+                                <span className="block h-full bg-arcane" style={{ width: `${(l.decks / jeu.legendes[0].decks) * 100}%` }} />
+                              </span>
+                            </span>
+                            <span className="text-sm font-bold tabular-nums text-ink">{l.decks.toLocaleString("fr-FR")}</span>
+                          </Link>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+              {jeu.evenements.length > 0 && (
+                <div>
+                  <h3 className="text-[clamp(24px,2.6vw,34px)] font-black leading-tight tracking-[-0.02em]">{t("Les tournois où elle compte le plus")}</h3>
+                  <ul className="mt-5 border-t border-hairline">
+                    {jeu.evenements.map((e) => (
+                      <li key={e.nom} className="flex items-center justify-between gap-4 border-b border-hairline py-2.5">
+                        <span className="min-w-0">
+                          <span className="block truncate text-sm font-semibold text-ink">{nomEvenement(e.nom)}</span>
+                          {e.date && <span className="text-xs text-ink-muted">{formatDate(new Date(e.date))}</span>}
+                        </span>
+                        <span className="shrink-0 text-sm font-bold tabular-nums text-ink">{e.decks.toLocaleString("fr-FR")} {t(e.decks > 1 ? "listes" : "liste")}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+
+            <div className="mt-12 grid gap-12 lg:grid-cols-2">
+              {/* Comparaison des impressions : à la table elles sont la MÊME carte, le
+                  règlement les accepte toutes. Affichée à partir de deux. */}
+              {jeu.impressions.length > 1 && (
+                <div>
+                  <h3 className="text-xl font-black">{t("Par impression")}</h3>
+                  <div className="mt-3 overflow-x-auto">
+                    <table className="w-full text-sm">
+                      <thead>
+                        <tr className="text-left text-[13px] text-ink-muted">
+                          <th className="pb-1 font-semibold">{t("Impression")}</th>
+                          <th className="pb-1 font-semibold">Set</th>
+                          <th className="pb-1 text-right font-semibold">{t("Listes")}</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {jeu.impressions.map((i) => (
+                          <tr key={i.cardId} className={i.cardId === card.id ? "border-t border-hairline text-arcane" : "border-t border-hairline"}>
+                            <td className="py-1.5">
+                              {i.cardId === card.id ? (
+                                <span className="font-semibold">{i.riftboundId}</span>
+                              ) : (
+                                <Link href={`/cartes/${i.riftboundId}`} className="hover:underline">{i.riftboundId}</Link>
+                              )}
+                              {i.alternateArt && <span className="ml-1.5 text-xs text-ink-muted">{t("art alternatif")}</span>}
+                              {i.overnumbered && <span className="ml-1.5 text-xs text-ink-muted">{t("surnumérotée")}</span>}
+                            </td>
+                            <td className="py-1.5 text-ink-secondary">{i.set}</td>
+                            <td className="py-1.5 text-right tabular-nums">{i.decks.toLocaleString("fr-FR")}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+              {jeu.meilleurs.length > 0 && (
+                <div>
+                  <h3 className="text-xl font-black">{t("Les mieux classées")}</h3>
+                  <div className="mt-3 space-y-2">
+                    {jeu.meilleurs.map((d) => (
+                      <Link key={d.slug} href={`/decks/${d.slug}`} className="block border border-hairline bg-surface p-3 transition-colors hover:border-hairline-accent">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium">{d.title}</span>
+                          {d.placement && (
+                            <span className="bg-gold px-2 py-0.5 text-[10px] font-bold text-canvas">{afficherPlacement(d.placement, langue)}</span>
+                          )}
+                          {d.featured && (
+                            <span className="bg-arcane px-2 py-0.5 text-[10px] font-bold text-canvas">Best of</span>
+                          )}
+                          <span className="ml-auto text-xs text-ink-muted">
+                            &times;{d.quantite}{d.section !== "main" ? ` ${t("en réserve")}` : ""}
+                          </span>
+                        </div>
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-sm">
+                          <span className="text-arcane">{displayLegendName(d.legendName)}</span>
+                          {d.tournamentContext && <span className="text-ink-muted">&middot; {nomEvenement(d.tournamentContext)}</span>}
+                          {d.date && <span className="text-ink-muted">&middot; {formatDate(new Date(d.date))}</span>}
+                        </div>
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </>
+        )}
+
+        <Link
+          href={`/decks?q=${encodeURIComponent(card.name)}&set=all`}
+          className="mt-6 inline-flex min-h-6 items-center text-sm text-arcane hover:underline"
+        >
+          {t("Voir tous les decks avec cette carte")}
+        </Link>
+      </section>
     </div>
   );
 }
@@ -438,11 +407,9 @@ export default async function CardDetailPage({ params }: PageProps) {
 /** Un chiffre et sa légende. Trois fois le même bloc, une seule écriture. */
 function Chiffre({ valeur, libelle }: { valeur: string; libelle: string }) {
   return (
-    <div className="border border-hairline bg-surface p-3">
-      <div className="text-2xl font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-        {valeur}
-      </div>
-      <div className="text-xs text-ink-muted">{libelle}</div>
+    <div className="bg-canvas px-5 py-4">
+      <div className="text-4xl font-black tabular-nums text-ink">{valeur}</div>
+      <div className="mt-1 text-sm text-ink-muted">{libelle}</div>
     </div>
   );
 }
