@@ -132,6 +132,9 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
       deckSlug: f.type === "SEALED" ? f.deckSlug : null,
       accessory: f.type === "SEALED" && f.accessory,
       complementIds: f.complementIds,
+      // La quantité en base quand la page a été rendue (rendue à nouveau après chaque
+      // enregistrement) : le serveur refuse si une vente l'a changée entre-temps.
+      ...(initial ? { quantiteLue: initial.quantity } : {}),
     };
     setOccupe(true);
     const r = initial

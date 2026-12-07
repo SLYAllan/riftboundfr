@@ -5,6 +5,7 @@ import { prisma } from "@/lib/prisma";
 import {
   verifierPanier, lireTarifs, tarifsPourPanier, poidsPanier, repartirStockPrecommandes, lirePointRelais, lignePointRelais, reductionCode, lireOffrePrecommande, etatOffrePrecommande, reductionRetenue, type PointRelais, type CodeReduction, numeroFacture, formatEuros, slugProduit,
   retractationPossible, lireRetractation, texteRetractation,
+  effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation,
   type ArticlePanier, type LignePanier,
 } from "@/lib/boutique";
 import { envoyerSansBloquer } from "@/lib/mail";
@@ -235,6 +236,18 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
   if (!commande) throw new Error(`Commande ${orderId} introuvable pour la session ${session.id}`);
   if ((STATUTS_PAYES as readonly string[]).includes(commande.status)) return null;
   const reservee = commande.status === "PENDING";
+  // Lu avant le compteur : l'appel réseau ne retient pas la ligne des factures. Une panne
+  // de Stripe lève et l'événement se rejoue, au lieu d'effacer le point relais choisi.
+  const choisi = await tarifChoisi(session);
+  // Le webhook et le filet d'une heure peuvent encaisser la même commande au même instant :
+  // la condition sur le statut lu ne laisse passer que le premier (le second attend le
+  // verrou de la ligne, puis ne trouve plus ce statut). Sans elle, le stock était décompté
+  // deux fois et un numéro de facture se perdait.
+  const prise = await tx.order.updateMany({
+    where: { id: orderId, status: commande.status },
+    data: { status: commande.type === "PREORDER" ? "PREORDER_PAID" : "PAID" },
+  });
+  if (prise.count === 0) return null;
   if (!reservee) {
     // Payée après sa libération (cron ou expiration en retard) : on encaisse quand
     // même, l'argent est là, mais le stock a pu repartir ailleurs.
@@ -261,11 +274,9 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
       WHERE id = ${it.listingId}`;
   }
   const livraison = session.collected_information?.shipping_details ?? null;
-  const choisi = await tarifChoisi(session);
   await tx.order.update({
     where: { id: orderId },
     data: {
-      status: commande.type === "PREORDER" ? "PREORDER_PAID" : "PAID",
       invoiceNumber: numeroFacture(compteur.invoiceCounter),
       email: session.customer_details?.email ?? "",
       name: livraison?.name ?? session.customer_details?.name ?? "",
@@ -288,13 +299,8 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
 async function tarifChoisi(session: Stripe.Checkout.Session): Promise<{ nom: string; id: string | null }> {
   const rate = session.shipping_cost?.shipping_rate;
   if (!rate) return { nom: "", id: null };
-  try {
-    const r = typeof rate === "string" ? await stripe().shippingRates.retrieve(rate) : rate;
-    return { nom: r.display_name ?? "", id: r.metadata?.id ?? null };
-  } catch (cause) {
-    console.error(`[boutique] tarif ${typeof rate === "string" ? rate : rate.id} illisible :`, cause instanceof Error ? cause.message : cause);
-    return { nom: "", id: null };
-  }
+  const r = typeof rate === "string" ? await stripe().shippingRates.retrieve(rate) : rate;
+  return { nom: r.display_name ?? "", id: r.metadata?.id ?? null };
 }
 
 /**
@@ -311,9 +317,11 @@ export async function traiterEvenement(event: Stripe.Event): Promise<"traite" | 
       case "checkout.session.completed":
       case "checkout.session.async_payment_succeeded": {
         const session = event.data.object;
+        // Une session sans commande vient d'une autre vente sur le même compte Stripe : la
+        // refuser faisait rejouer l'événement pendant trois jours.
         // Un virement ou un prélèvement arrive « completed » mais pas encore payé :
         // on attend async_payment_succeeded.
-        if (session.payment_status === "paid") payee = await encaisser(session, tx);
+        if (session.metadata?.orderId && sessionPayee(session)) payee = await encaisser(session, tx);
         else resultat = "ignore";
         break;
       }
@@ -346,12 +354,15 @@ export async function libererReservationsAnciennes(): Promise<{ liberees: number
   for (const c of vieilles) {
     if (c.stripeSessionId) {
       const session = await stripe().checkout.sessions.retrieve(c.stripeSessionId);
-      if (session.status === "complete" && session.payment_status === "paid") {
+      const suite = suiteSessionEnAttente(session);
+      if (suite === "encaisser") {
         const id = await prisma.$transaction((tx) => encaisser(session, tx), { timeout: 20_000 });
         if (id) { encaissees++; await mailConfirmation(id); }
         continue;
       }
-      if (session.status === "open") await stripe().checkout.sessions.expire(session.id);
+      // Prélèvement ou virement en cours : async_payment_succeeded ou _failed tranchera.
+      if (suite === "attendre") continue;
+      if (suite === "expirer") await stripe().checkout.sessions.expire(session.id);
     }
     if (await libererCommande(c.id)) liberees++;
   }
@@ -453,9 +464,9 @@ export async function expedier(orderId: string, suivi: string): Promise<boolean>
 }
 
 /**
- * Rembourse tout ou partie d'une commande payée. `remettreEnStock` rend les
- * quantités vendues à leurs articles (une partie seulement n'a pas de sens ici :
- * l'admin ajuste à la main dans ce cas).
+ * Rembourse tout ou partie d'une commande payée. `remettreEnStock` rend les quantités
+ * vendues à leurs articles, et seulement avec le remboursement qui solde la commande
+ * (`effetRemboursement`) : pour une partie, l'admin ajuste à la main.
  */
 export async function rembourser(orderId: string, montant: number | null, remettreEnStock: boolean): Promise<number> {
   const c = await commandeAvecItems(orderId);
@@ -464,11 +475,9 @@ export async function rembourser(orderId: string, montant: number | null, remett
     throw new ErreurBoutique("Seule une commande payée se rembourse.");
   }
   if (!c.stripePaymentIntentId) throw new ErreurBoutique("Paiement Stripe inconnu pour cette commande.");
-  const reste = c.total - c.refundedAmount;
-  const somme = montant ?? reste;
-  if (!Number.isInteger(somme) || somme < 1 || somme > reste) {
-    throw new ErreurBoutique(`Montant invalide : il reste ${formatEuros(reste)} remboursables.`);
-  }
+  const somme = montant ?? c.total - c.refundedAmount;
+  const effet = effetRemboursement(c.total, c.refundedAmount, somme, remettreEnStock);
+  if (!effet.ok) throw new ErreurBoutique(effet.erreur);
   await stripe().refunds.create(
     { payment_intent: c.stripePaymentIntentId, amount: somme, metadata: { orderId } },
     // Un double clic ne rembourse pas deux fois la même somme.
@@ -479,7 +488,8 @@ export async function rembourser(orderId: string, montant: number | null, remett
     // cette condition la base comptait la somme deux fois et remettait le stock deux fois.
     const n = await tx.order.updateMany({
       where: { id: orderId, refundedAmount: c.refundedAmount },
-      data: { status: "REFUNDED", refundedAmount: { increment: somme } },
+      // Remboursée en partie, elle garde son statut : elle doit encore pouvoir partir.
+      data: { ...(effet.complet ? { status: "REFUNDED" as const } : {}), refundedAmount: { increment: somme } },
     });
     if (n.count === 0) return false;
     if (remettreEnStock) {
@@ -494,8 +504,9 @@ export async function rembourser(orderId: string, montant: number | null, remett
   });
   if (!compte) return somme;
   if (remettreEnStock) await prevenirRetour(c.items.map((i) => i.listingId));
-  // Remboursée en entier, la commande ne mérite plus son code de fidélité.
-  if (c.loyaltyCode && c.refundedAmount + somme >= c.total) {
+  // Remboursée, même en partie, la commande ne mérite plus son code de fidélité (choix
+  // d'Allan, 7 décembre 2026) : il était calculé sur le montant d'avant.
+  if (c.loyaltyCode) {
     try {
       const codes = await stripe().promotionCodes.list({ code: c.loyaltyCode, active: true, limit: 1 });
       if (codes.data[0]) await stripe().promotionCodes.update(codes.data[0].id, { active: false });
@@ -581,9 +592,14 @@ export async function retrouverCommande(numero: string, email: string): Promise<
  */
 export async function stockRecu(listingId: string, recus: number): Promise<{ servies: number; enAttente: number; reste: number }> {
   if (!Number.isInteger(recus) || recus < 0) throw new ErreurBoutique("Quantité reçue invalide.");
+  const article = await prisma.shopListing.findUnique({ where: { id: listingId } });
+  if (!article) throw new ErreurBoutique("Article introuvable.");
+  // Un second arrivage s'ajoute au stock gardé par le premier : le remplacer faisait
+  // disparaître ces exemplaires et laissait des commandes servables en attente.
+  const enMain = precommandeFermee(article) ? article.quantity : 0;
   const commandes = await commandesDePrecommande(listingId);
   const unites = (c: (typeof commandes)[number]) => c.items.filter((i) => i.listingId === listingId).reduce((s, i) => s + i.quantity, 0);
-  const plan = repartirStockPrecommandes(commandes.map((c) => ({ id: c.id, unites: unites(c), payeeLe: c.paidAt })), recus);
+  const plan = repartirStockPrecommandes(commandes.map((c) => ({ id: c.id, unites: unites(c), payeeLe: c.paidAt })), recus + enMain);
   let servies = 0;
   for (const c of commandes) {
     if (plan.servies.includes(c.id)) {
@@ -620,7 +636,8 @@ export async function stockRecu(listingId: string, recus: number): Promise<{ ser
     where: { id: listingId },
     data: toutesServies
       ? { isPreorder: false, preorderLimit: null, quantity: plan.reste, status: plan.reste > 0 ? "AVAILABLE" : "SOLD_OUT" }
-      : { quantity: plan.reste, status: "SOLD_OUT" },
+      // Fermée : `precommandeFermee` la reconnaît à SOLD_OUT sans limite.
+      : { quantity: plan.reste, status: "SOLD_OUT", preorderLimit: null },
   });
   if (toutesServies && plan.reste > 0) await prevenirRetour([listingId]);
   return { servies, enAttente: plan.enAttente.length, reste: plan.reste };
@@ -665,9 +682,18 @@ export async function changerDateSortie(listingId: string, date: Date): Promise<
 /** Annulation demandée par le client depuis le lien du mail : remboursement total, places rendues. */
 export async function annulerParClient(orderId: string, cle: string): Promise<void> {
   if (!cleCommandeValide(orderId, cle)) throw new ErreurBoutique("Lien d'annulation invalide.");
-  const c = await prisma.order.findUnique({ where: { id: orderId } });
+  const c = await prisma.order.findUnique({ where: { id: orderId }, include: { items: { include: { listing: true } } } });
   if (c?.status !== "PREORDER_PAID") throw new ErreurBoutique("Cette précommande ne peut plus être annulée en ligne.");
-  await rembourser(orderId, null, true);
+  // ponytail: une seule décision pour toute la commande ; si ses articles divergent (rare), rien n'est rendu et l'admin ajuste.
+  await rembourser(orderId, null, c.items.every((i) => placeRendueAAnnulation(i.listing)));
+  // La dernière commande en attente d'une précommande fermée s'en va : le stock en main
+  // n'est plus gardé pour personne, il passe en vente normale. Sans ça il restait bloqué,
+  // et « Stock reçu » est grisé sans commande payée.
+  for (const l of new Map(c.items.map((i) => [i.listingId, i.listing])).values()) {
+    if (!precommandeFermee(l) || (await commandesDePrecommande(l.id)).length > 0) continue;
+    await prisma.shopListing.update({ where: { id: l.id }, data: { isPreorder: false, status: l.quantity > 0 ? "AVAILABLE" : "SOLD_OUT" } });
+    if (l.quantity > 0) await prevenirRetour([l.id]);
+  }
 }
 
 // ─── Rétractation en ligne ─────────────────────────────────────────────────────

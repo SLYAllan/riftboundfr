@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
+  effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation, quantitePerimee,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
   prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
@@ -550,4 +551,56 @@ describe("lireGrammes", () => {
   it.each([["3", 3], ["3,5", 4], ["3.5", 4], ["0.2", 1], ["1 000", 1000], ["120 g", 120]])("lit %s", (saisie, g) => expect(lireGrammes(saisie)).toBe(g));
   it("vide : null", () => expect(lireGrammes("  ")).toBeNull());
   it.each(["1.000", "abc", "-3", "3,555"])("refuse %s", (saisie) => expect(lireGrammes(saisie)).toBeNaN());
+});
+
+describe("audit du 7 décembre : argent et stock", () => {
+  it("un remboursement partiel garde la commande, sans remise en stock", () => {
+    expect(effetRemboursement(520, 0, 100, false)).toEqual({ ok: true, complet: false });
+    const r = effetRemboursement(520, 0, 100, true);
+    expect(r.ok).toBe(false);
+  });
+  it("le remboursement qui solde la commande la passe en remboursée, stock rendu si demandé", () => {
+    expect(effetRemboursement(520, 0, 520, true)).toEqual({ ok: true, complet: true });
+    expect(effetRemboursement(520, 100, 420, true)).toEqual({ ok: true, complet: true });
+  });
+  it("refuse un montant nul, décimal ou au-delà du reste", () => {
+    for (const somme of [0, 1.5, 421]) expect(effetRemboursement(520, 100, somme, false).ok).toBe(false);
+  });
+
+  it("session restée en attente : on n'annule jamais un paiement différé en cours", () => {
+    expect(suiteSessionEnAttente({ status: "complete", payment_status: "paid" })).toBe("encaisser");
+    expect(suiteSessionEnAttente({ status: "complete", payment_status: "no_payment_required" })).toBe("encaisser");
+    expect(suiteSessionEnAttente({ status: "complete", payment_status: "unpaid" })).toBe("attendre");
+    expect(suiteSessionEnAttente({ status: "open", payment_status: "unpaid" })).toBe("expirer");
+    expect(suiteSessionEnAttente({ status: "expired", payment_status: "unpaid" })).toBe("liberer");
+  });
+  it("une commande à 0 € (code à 100 %, port offert) compte comme payée", () => {
+    expect(sessionPayee({ payment_status: "no_payment_required" })).toBe(true);
+    expect(sessionPayee({ payment_status: "unpaid" })).toBe(false);
+  });
+
+  it("précommande fermée par un arrivage partiel : plus en vente, ses places ne reviennent pas", () => {
+    const fermee = article({ isPreorder: true, preorderLimit: null, status: "SOLD_OUT", quantity: 2 });
+    expect(precommandeFermee(fermee)).toBe(true);
+    expect(actionArticle(fermee, ouvert)).toEqual({ genre: "epuise" });
+    expect(placeRendueAAnnulation(fermee)).toBe(false);
+  });
+  it("précommande limitée : l'annulation rend la place ; sans limite, rien à rendre", () => {
+    const limitee = article({ isPreorder: true, preorderLimit: 6, status: "SOLD_OUT", quantity: 0 });
+    expect(precommandeFermee(limitee)).toBe(false);
+    expect(placeRendueAAnnulation(limitee)).toBe(true);
+    expect(placeRendueAAnnulation(article({ isPreorder: true, preorderLimit: null }))).toBe(false);
+    expect(actionArticle(article({ isPreorder: true, preorderLimit: null, status: "AVAILABLE" }), ouvert)).toEqual({ genre: "panier" });
+  });
+
+  it("fiche admin périmée : une vente a changé la quantité depuis son ouverture", () => {
+    expect(quantitePerimee(0, { quantity: 1, quantiteLue: 1 })).toBe(true);
+    expect(quantitePerimee(1, { quantity: 3, quantiteLue: 1 })).toBe(false);
+    expect(quantitePerimee(0, { price: 500 })).toBe(false);
+    expect(quantitePerimee(0, { quantity: 1 })).toBe(false);
+  });
+
+  it("export CSV : une cellule qui commence par une formule est neutralisée", () => {
+    expect(ecrireCsv([["=HYPERLINK(\"x\")", "+1", "-2", "@a", "Jinx", 12]])).toBe("\"'=HYPERLINK(\"\"x\"\")\",'+1,'-2,'@a,Jinx,12\r\n");
+  });
 });

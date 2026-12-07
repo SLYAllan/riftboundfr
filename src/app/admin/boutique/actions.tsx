@@ -27,6 +27,7 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
   }
 
   const payee = ["PAID", "PREORDER_PAID", "READY_TO_SHIP", "SHIPPED", "REFUNDED"].includes(statut);
+  const toutLeReste = !montant.trim() || lireEuros(montant) === reste;
   return (
     <div className="space-y-6">
       <Message texte={message} />
@@ -45,9 +46,12 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Montant à rembourser (vide = {formatEuros(reste)})
             <ChampUnite unite="€" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
           </label>
-          <label className="flex h-9 items-center gap-2 text-sm text-ink">
-            <input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /> Remettre en stock
-          </label>
+          {/* La remise en stock ne va qu'avec le remboursement de tout le reste (effetRemboursement). */}
+          {toutLeReste && (
+            <label className="flex h-9 items-center gap-2 text-sm text-ink">
+              <input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /> Remettre en stock
+            </label>
+          )}
           <button
             className={BOUTON}
             disabled={occupe}
@@ -55,7 +59,7 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
               const centimes = montant.trim() ? lireEuros(montant) : null;
               if (montant.trim() && centimes == null) return setMessage("Montant illisible.");
               if (!confirm(`Rembourser ${formatEuros(centimes ?? reste)} ? Le remboursement Stripe ne s'annule pas.`)) return;
-              agir({ action: "rembourser", montant: centimes, remettreEnStock: stock }, "Remboursement envoyé à Stripe.");
+              agir({ action: "rembourser", montant: centimes, remettreEnStock: toutLeReste && stock }, "Remboursement envoyé à Stripe.");
             }}
           >
             Rembourser
@@ -88,7 +92,7 @@ export function ActionsPrecommande({ id, payees, unites }: { id: string; payees:
     router.refresh();
   }
   function recevoir() {
-    const saisie = prompt(`Combien d'exemplaires as-tu reçus ? ${unites} sont commandés. Les premiers payés sont servis d'abord.`, String(unites));
+    const saisie = prompt(`Combien d'exemplaires viens-tu de recevoir (cet arrivage seulement) ? ${unites} sont commandés en attente. Les premiers payés sont servis d'abord.`, String(unites));
     if (saisie == null) return;
     const n = Number(saisie.trim());
     if (!Number.isInteger(n) || n < 0) return setMessage("Quantité illisible.");

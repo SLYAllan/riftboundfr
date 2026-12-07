@@ -93,6 +93,70 @@ export function stockDisponible(a: ArticleStock): number {
   return Math.max(0, a.quantity - a.reservedQuantity);
 }
 
+type EtatPrecommande = { isPreorder: boolean; preorderLimit: number | null; status: string };
+
+/**
+ * Précommande fermée par un arrivage partiel (`stockRecu`) : ses commandes attendent un
+ * réassort et `quantity` est le stock en main, gardé pour elles. Une précommande sans
+ * limite n'est jamais épuisée autrement : SOLD_OUT ne se pose sur elle qu'à cet arrivage.
+ */
+export function precommandeFermee(a: EtatPrecommande): boolean {
+  return a.isPreorder && a.preorderLimit == null && a.status === "SOLD_OUT";
+}
+
+/**
+ * Une précommande annulée rend sa place si les places se comptent (limite posée). Sans
+ * limite, il n'y a rien à rendre ; fermée par un arrivage, ses exemplaires n'ont jamais
+ * été reçus : les rendre la remettait en vente sans plafond (audit du 7 décembre 2026).
+ */
+export function placeRendueAAnnulation(a: EtatPrecommande): boolean {
+  return a.isPreorder && a.preorderLimit != null;
+}
+
+/**
+ * La fiche de l'admin envoie la quantité qu'elle affichait : si une vente l'a changée
+ * depuis, enregistrer remettait l'ancienne et la carte se vendait deux fois.
+ */
+export function quantitePerimee(enBase: number, envoi: Record<string, unknown>): boolean {
+  return envoi.quantity !== undefined && typeof envoi.quantiteLue === "number" && envoi.quantiteLue !== enBase;
+}
+
+// ─── Paiement et remboursement ─────────────────────────────────────────────────
+
+/** Payée, ou rien à payer (code à 100 % et port offert) : Stripe dit alors no_payment_required. */
+export function sessionPayee(s: { payment_status: string }): boolean {
+  return s.payment_status === "paid" || s.payment_status === "no_payment_required";
+}
+
+/**
+ * Ce que le filet d'une heure fait d'une session Stripe restée en attente. Une session
+ * terminée mais pas payée est un prélèvement ou un virement en cours : la libérer rendait
+ * le stock, puis le paiement arrivait et la carte était vendue deux fois.
+ */
+export function suiteSessionEnAttente(s: { status: string | null; payment_status: string }): "encaisser" | "attendre" | "expirer" | "liberer" {
+  if (s.status === "complete") return sessionPayee(s) ? "encaisser" : "attendre";
+  return s.status === "open" ? "expirer" : "liberer";
+}
+
+/**
+ * Un remboursement de `somme` centimes sur une commande de `total`, dont `deja` est déjà
+ * rendu. Seul celui qui solde la commande la passe en remboursée ; un remboursement
+ * partiel la laisse partir. La remise en stock ne va qu'avec lui : un geste de 1 € remettait
+ * toutes les cartes du colis en vente (audit du 7 décembre 2026).
+ */
+export function effetRemboursement(total: number, deja: number, somme: number, remettreEnStock: boolean):
+  { ok: true; complet: boolean } | { ok: false; erreur: string } {
+  const reste = total - deja;
+  if (!Number.isInteger(somme) || somme < 1 || somme > reste) {
+    return { ok: false, erreur: `Montant invalide : il reste ${formatEuros(reste)} remboursables.` };
+  }
+  const complet = deja + somme >= total;
+  if (remettreEnStock && !complet) {
+    return { ok: false, erreur: "La remise en stock ne va qu'avec le remboursement de toute la commande. Décoche-la, et ajuste le stock à la main si un article te revient." };
+  }
+  return { ok: true, complet };
+}
+
 // ─── Boutique fermée ───────────────────────────────────────────────────────────
 
 // Elles servent une commande déjà passée : un lien reçu par mail doit marcher même
@@ -139,6 +203,9 @@ export function actionArticle(a: ArticleVitrine, r: ReglagesVitrine): ActionArti
     // Une précommande se paie toujours ici : sans vente directe, elle n'a pas de bouton.
     if (!r.preordersEnabled) return null;
     if (!r.directSalesEnabled) return { genre: "bientot" };
+    // Fermée par un arrivage partiel : sans limite, le stock vaut l'infini, et la fiche
+    // affichait « Précommander » pour un paiement que le serveur refuse ensuite.
+    if (a.status === "SOLD_OUT") return { genre: "epuise" };
     return stockDisponible(a) > 0 && a.price != null ? { genre: "panier" } : { genre: "epuise" };
   }
   switch (a.channel) {
@@ -1407,7 +1474,9 @@ export function lireCsv(texte: string): string[][] {
 
 export function ecrireCsv(lignes: (string | number | null | undefined)[][]): string {
   const champ = (v: string | number | null | undefined) => {
-    const s = v == null ? "" : String(v);
+    // Un texte qui commence par = + - @ s'exécute comme une formule dans Excel : le nom
+    // de livraison, tapé par l'acheteur chez Stripe, part dans l'export compta.
+    const s = v == null ? "" : typeof v === "string" && /^[=+\-@\t\r]/.test(v) ? `'${v}` : String(v);
     return /[",;\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
   };
   return lignes.map((l) => l.map(champ).join(",")).join("\r\n") + "\r\n";

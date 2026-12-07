@@ -51,7 +51,7 @@ export function ArticlesAdmin({ articles, sansIdCardmarket }: { articles: Ligne[
   async function quantite(a: Ligne, delta: number) {
     const r = await appel(`/api/admin/boutique/articles/${a.id}`, {
       method: "PATCH",
-      body: JSON.stringify({ quantity: Math.max(0, a.quantity + delta) }),
+      body: JSON.stringify({ quantity: Math.max(0, a.quantity + delta), quantiteLue: a.quantity }),
     });
     if (!r.ok) return setMessage(r.erreur);
     router.refresh();

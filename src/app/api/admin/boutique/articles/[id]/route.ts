@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { consignesChangementCanal, photosManquantes, validerArticle } from "@/lib/boutique";
+import { consignesChangementCanal, photosManquantes, quantitePerimee, validerArticle } from "@/lib/boutique";
 import { changerDateSortie, erreurDeckMonte, prevenirRetour, reglages } from "@/lib/boutique-serveur";
 
 type Ctx = { params: Promise<{ id: string }> };
@@ -14,6 +14,9 @@ export async function PATCH(req: NextRequest, { params }: Ctx) {
   if (!d || typeof d !== "object") return NextResponse.json({ error: "JSON invalide" }, { status: 400 });
   const avant = await prisma.shopListing.findUnique({ where: { id } });
   if (!avant) return NextResponse.json({ error: "Article introuvable" }, { status: 404 });
+  if (quantitePerimee(avant.quantity, d)) {
+    return NextResponse.json({ error: `La quantité est passée à ${avant.quantity} depuis l'ouverture de cette fiche (une vente ?). Recharge la page avant d'enregistrer.` }, { status: 409 });
+  }
 
   const v = validerArticle({ ...avant, ...d });
   if (!v.ok) return NextResponse.json({ error: v.erreur }, { status: 400 });

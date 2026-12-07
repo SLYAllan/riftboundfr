@@ -91,7 +91,7 @@ export default async function Cgv() {
         Un code de réduction se saisit dans le panier, un seul par commande. Il s’applique aux articles, pas à la
         livraison, dans ses conditions : date de fin, nombre d’utilisations, montant minimum. Le code de fidélité, envoyé
         par mail quand une commande part, vaut une fois pour une commande suivante, jusqu’à la date qu’il indique. Il ne
-        se rembourse pas en argent.
+        se rembourse pas en argent, et il est annulé si la commande qui l’a fait gagner est remboursée, même en partie.
       </p>
 
       <h2 className={h2}>5. Commande et paiement</h2>
