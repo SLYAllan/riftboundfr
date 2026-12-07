@@ -241,10 +241,13 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
     console.error(`[boutique] commande ${orderId} payée alors qu'elle était ${commande.status} : vérifier le stock.`);
   }
 
+  // Le compteur seul : lire toute la ligne faisait échouer le webhook, donc une commande
+  // payée, dès qu'une colonne des réglages manquait en base (déployée avant son SQL).
   const compteur = await tx.shopSettings.upsert({
     where: { id: "boutique" },
     create: { id: "boutique", invoiceCounter: 1 },
     update: { invoiceCounter: { increment: 1 } },
+    select: { invoiceCounter: true },
   });
   for (const it of commande.items) {
     const illimitee = it.listing.isPreorder && it.listing.preorderLimit == null;

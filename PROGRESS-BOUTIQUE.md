@@ -26,9 +26,10 @@ La bannière « Decks montés » mène à `/boutique/scelle`, où vivent les dec
 ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;
 ```
 
-Sans elle, les pages de la boutique et son admin tombent en erreur : elles lisent tous les
-réglages (`reglages()`). Le reste du site tient, la boutique étant fermée : son ouverture se
-lit seule (`boutiqueOuverte`, colonne `shopOpen`). Elle est à la fin de `prisma/boutique.sql`.
+Sans elle, les pages de la boutique, son admin, le panier et le passage en caisse tombent en
+erreur : ils lisent tous les réglages (`reglages()`). Le reste du site tient, la boutique étant
+fermée : son ouverture se lit seule (`boutiqueOuverte`, colonne `shopOpen`), et le webhook
+Stripe ne lit plus que le compteur de factures. Elle est à la fin de `prisma/boutique.sql`.
 Sous `/en`, le titre de la bannière reste en français.
 
 ## Demandes du 5 décembre 2026
