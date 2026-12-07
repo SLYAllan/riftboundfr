@@ -238,7 +238,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
               // Une case par carte, le nombre de copies en pastille. La pile de copies
               // décalées d'avant rognait chaque carte en lamelles, et les champs de
               // bataille (en paysage) flottaient dans une case verticale.
-              <div className="mt-3 grid grid-cols-4 gap-3 sm:grid-cols-6 lg:grid-cols-8">
+              <div className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(84px,1fr))] gap-3">
                 {manquantes.map((e, i) => {
                   const p = prixParNom.get(e.name);
                   const paysage = e.type === "Battlefield";

@@ -900,7 +900,9 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
             />
           </div>
           {!isEmpty && (
-            <div className="shrink-0 border-t border-hairline p-2">
+            // Hauteur bornée et défilement propre : ouvert, le bloc des cartes manquantes
+            // (jusqu'à 66 cartes) débordait du panneau, qui le coupait net.
+            <div className="max-h-[55%] shrink-0 overflow-y-auto border-t border-hairline p-2 thin-scrollbar">
               <DeckCoveragePanel items={coverageItems} />
             </div>
           )}
@@ -945,7 +947,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
             />
           </div>
           {!isEmpty && (
-            <div className="shrink-0 border-t border-hairline p-2">
+            <div className="max-h-[55%] shrink-0 overflow-y-auto border-t border-hairline p-2 thin-scrollbar">
               <DeckCoveragePanel items={coverageItems} />
             </div>
           )}

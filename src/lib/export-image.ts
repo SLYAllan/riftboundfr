@@ -14,12 +14,14 @@ const GAP = 5;
 const PAD = 24;
 const LEFT_W = 190;
 const GRID_COLS = 8;
-const BG = "#1a1a2e";
-const BG_PANEL = "#12121e";
-const TEXT = "#e2e0dc";
-const MUTED = "#8b8680";
-const ACCENT = "#a78bfa";
-const GOLD = "#d4a843";
+// Couleurs Nuit (globals.css), comme l'image de deck du serveur : abysse, fosse,
+// écume, brume, aqua. L'export gardait le violet d'avant la charte du 6 décembre 2026.
+const BG = "#0b2227";
+const BG_PANEL = "#0f2d34";
+const TEXT = "#e3f4f4";
+const MUTED = "#93b9bd";
+const ACCENT = "#85ced1";
+const GOLD = "#f59e0b";
 
 async function loadImg(url: string): Promise<HTMLImageElement> {
   const res = await fetch(`/api/image-proxy?url=${encodeURIComponent(url)}`);
@@ -85,7 +87,7 @@ function drawCard(
   if (img) {
     ctx.drawImage(img, x, y, w, h);
   } else {
-    ctx.fillStyle = "#2a2a3e";
+    ctx.fillStyle = "#153b43";
     ctx.fillRect(x, y, w, h);
     ctx.fillStyle = MUTED;
     ctx.font = "9px system-ui, sans-serif";
@@ -152,7 +154,6 @@ export async function generateDeckImage(params: {
   for (const e of side) allEntries.push({ entry: e, key: `s-${e.cardId}` });
 
   const imgMap = new Map<string, HTMLImageElement>();
-  let bgImg: HTMLImageElement | null = null;
 
   const loadPromises = allEntries
     .filter((a) => a.entry.imageUrl)
@@ -163,7 +164,6 @@ export async function generateDeckImage(params: {
       } catch { /* placeholder fallback */ }
     });
 
-  const bgPromise = loadLocalImg("/img/fond-export.png").then((img) => { bgImg = img; }).catch(() => {});
 
   const domainIconMap = new Map<string, HTMLImageElement>();
   const domainIconPromises = rune.map(async (r) => {
@@ -177,7 +177,7 @@ export async function generateDeckImage(params: {
     } catch { /* fallback to circle */ }
   });
 
-  await Promise.all([...loadPromises, bgPromise, ...domainIconPromises]);
+  await Promise.all([...loadPromises, ...domainIconPromises]);
 
   const canvas = document.createElement("canvas");
   const ratio = 2;
@@ -188,9 +188,6 @@ export async function generateDeckImage(params: {
 
   ctx.fillStyle = BG;
   ctx.fillRect(0, 0, totalW, totalH);
-  if (bgImg) {
-    ctx.drawImage(bgImg, 0, 0, totalW, totalH);
-  }
 
   ctx.fillStyle = TEXT;
   ctx.font = "bold 22px system-ui, sans-serif";

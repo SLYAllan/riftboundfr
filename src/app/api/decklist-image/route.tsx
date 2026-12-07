@@ -189,16 +189,16 @@ function CardSlot({ card, w, h }: { card: CardInfo; w: number; h: number }) {
             display: "flex",
             width: w,
             height: h,
-            backgroundColor: "#1e1b2e",
+            backgroundColor: "#0f2d34",
             alignItems: "center",
             justifyContent: "center",
             borderRadius: 12,
-            border: "2px solid #2a2740",
+            border: "2px solid #153b43",
           }}
         >
           <span
             style={{
-              color: "#6b6580",
+              color: "#89a4ab",
               fontSize: 20,
               textAlign: "center",
               padding: 8,
@@ -215,7 +215,7 @@ function CardSlot({ card, w, h }: { card: CardInfo; w: number; h: number }) {
             position: "absolute",
             top: 8,
             right: 8,
-            backgroundColor: "rgba(8, 8, 14, 0.85)",
+            backgroundColor: "rgba(11, 34, 39, 0.85)",
             borderRadius: 8,
             padding: "2px 12px",
             alignItems: "center",
@@ -250,7 +250,7 @@ function SectionHeader({ label, count }: { label: string; count: number }) {
     >
       <span
         style={{
-          color: "#d4a843",
+          color: "#85ced1",
           fontSize: 28,
           fontWeight: 700,
           textTransform: "uppercase",
@@ -259,13 +259,13 @@ function SectionHeader({ label, count }: { label: string; count: number }) {
       >
         {label}
       </span>
-      <span style={{ color: "#6b6580", fontSize: 26 }}>({count})</span>
+      <span style={{ color: "#89a4ab", fontSize: 26 }}>({count})</span>
       <div
         style={{
           display: "flex",
           flex: 1,
           height: 2,
-          backgroundColor: "#2a2740",
+          backgroundColor: "#153b43",
         }}
       />
     </div>
@@ -493,25 +493,36 @@ function getLegendDomains(cards: CardInfo[]): string[] {
   return legend?.domains ?? [];
 }
 
-// Fond de l'export, lu sur le disque et posé en data URI. Le chercher par
-// req.nextUrl.origin échoue en prod : derrière le proxy de Coolify, l'origine est
-// l'hôte interne du conteneur, que satori ne joint pas (« Can't load image »).
-// Préparé une seule fois : le PNG de 2,8 Mo était relu et encodé à chaque image.
-// En JPEG, sans perte visible : il n'a pas de transparence et passe sous un voile à 82 %.
-let fondEnCache: Promise<string | null> | undefined;
-function fondExport(): Promise<string | null> {
-  fondEnCache ??= (async () => {
-    try {
-      const sharp = (await import("sharp")).default;
-      const brut = await readFile(join(process.cwd(), "public", "img", "fond-export.png"));
-      const jpeg = await sharp(brut).jpeg({ quality: 85 }).toBuffer();
-      return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
-    } catch (cause) {
-      console.error("[decklist-image] fond illisible :", cause instanceof Error ? cause.message : cause);
-      return null;
-    }
-  })();
-  return fondEnCache;
+// Fond Nuit de l'export : la bannière de la Légende en bichromie aqua, comme les
+// ouvertures des pages, fondue dans le bleu nuit. Elle remplace l'ancien tourbillon
+// gris-violet (fond-export.png), d'avant la charte du 6 décembre 2026. Lue sur le
+// disque et posée en data URI : par l'origine de la requête, satori ne joint pas
+// l'hôte interne du conteneur en prod (« Can't load image »). Une fois par bannière.
+const bannieresNuit = new Map<string, Promise<string | null>>();
+function banniereNuit(chemin: string | null): Promise<string | null> {
+  if (!chemin) return Promise.resolve(null);
+  let promesse = bannieresNuit.get(chemin);
+  if (!promesse) {
+    promesse = (async () => {
+      try {
+        const sharp = (await import("sharp")).default;
+        const brut = await readFile(join(process.cwd(), "public", chemin));
+        const jpeg = await sharp(brut)
+          .resize({ width: 1400 })
+          .grayscale()
+          .linear(1.25, -20)
+          .tint({ r: 133, g: 206, b: 209 })
+          .jpeg({ quality: 82 })
+          .toBuffer();
+        return `data:image/jpeg;base64,${jpeg.toString("base64")}`;
+      } catch (cause) {
+        console.error("[decklist-image] bannière illisible :", cause instanceof Error ? cause.message : cause);
+        return null;
+      }
+    })();
+    bannieresNuit.set(chemin, promesse);
+  }
+  return promesse;
 }
 
 export async function GET(req: NextRequest) {
@@ -525,7 +536,6 @@ export async function GET(req: NextRequest) {
   }
   await allowSvgInSharp();
   const { searchParams } = req.nextUrl;
-  const bgUrl = await fondExport();
   const slug = searchParams.get("slug");
   const code = searchParams.get("code");
   const shareCode = searchParams.get("share");
@@ -566,6 +576,7 @@ export async function GET(req: NextRequest) {
   }
 
   const { legendName, cards, domains } = deckData;
+  const bgUrl = await banniereNuit(getBannerUrl(legendName));
   // Le code de deck ne transporte que des cartes : le titre saisi dans le deckbuilder
   // s'y perdait et l'image retombait sur le nom de la Légende. On l'accepte en
   // paramètre plutôt que de changer le format du code, qui sert aussi aux liens de
@@ -663,39 +674,46 @@ export async function GET(req: NextRequest) {
           height: HEIGHT,
           display: "flex",
           flexDirection: "column",
-          backgroundColor: "#0a0a12",
+          backgroundColor: "#0b2227",
           position: "relative",
         }}
       >
-        {/* Branded background image */}
+        {/* La Légende en bichromie aqua, en haut à droite, fondue dans le bleu nuit :
+            vers la gauche pour le texte de l'en-tête, vers le bas pour les cartes. */}
         {bgUrl && (
           <img
             src={bgUrl}
-            width={WIDTH}
-            height={HEIGHT}
+            width={Math.round(WIDTH * 0.72)}
+            height={Math.round(HEIGHT * (formatKey === "story" ? 0.24 : 0.3))}
+            style={{ position: "absolute", top: 0, right: 0, width: Math.round(WIDTH * 0.72), height: Math.round(HEIGHT * (formatKey === "story" ? 0.24 : 0.3)), objectFit: "cover", objectPosition: "50% 25%", opacity: 0.55 }}
+          />
+        )}
+        {bgUrl && (
+          <div
             style={{
               position: "absolute",
               top: 0,
               left: 0,
               width: WIDTH,
-              height: HEIGHT,
-              objectFit: "cover",
+              height: Math.round(HEIGHT * (formatKey === "story" ? 0.24 : 0.3)),
+              display: "flex",
+              backgroundImage: "linear-gradient(90deg, #0b2227 28%, rgba(11, 34, 39, 0.55) 62%, rgba(11, 34, 39, 0.1) 100%)",
             }}
           />
         )}
-
-        {/* Voile sombre uni : lisibilité, sans teinte ni dégradé */}
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-            backgroundColor: "rgba(10, 10, 18, 0.82)",
-            display: "flex",
-          }}
-        />
+        {bgUrl && (
+          <div
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: WIDTH,
+              height: Math.round(HEIGHT * (formatKey === "story" ? 0.24 : 0.3)),
+              display: "flex",
+              backgroundImage: "linear-gradient(180deg, rgba(11, 34, 39, 0) 45%, #0b2227 100%)",
+            }}
+          />
+        )}
 
         {/* Filet du haut : une couleur pleine par domaine, pas de dégradé */}
         <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: 6, display: "flex" }}>
@@ -754,7 +772,7 @@ export async function GET(req: NextRequest) {
                   display: "flex",
                   fontSize: 56,
                   fontWeight: 800,
-                  color: "#ffffff",
+                  color: "#e3f4f4",
                   lineHeight: 1.2,
                 }}
               >
@@ -780,7 +798,7 @@ export async function GET(req: NextRequest) {
                         alignItems: "center",
                         gap: 12,
                         marginRight: 12,
-                        color: "#c4c0d0",
+                        color: "#93b9bd",
                         fontSize: 30,
                         fontWeight: 700,
                       }}
@@ -820,7 +838,7 @@ export async function GET(req: NextRequest) {
                       alignItems: "center",
                       gap: 12,
                       fontSize: 28,
-                      color: "#a3a3b8",
+                      color: "#93b9bd",
                     }}
                   >
                     <span style={{ display: "flex" }}>{tournamentContext}</span>
@@ -828,7 +846,7 @@ export async function GET(req: NextRequest) {
                       <span
                         style={{
                           display: "flex",
-                          color: "#d4a843",
+                          color: "#f59e0b",
                           fontWeight: 700,
                         }}
                       >
@@ -836,7 +854,7 @@ export async function GET(req: NextRequest) {
                       </span>
                     )}
                     {record && (
-                      <span style={{ display: "flex", color: "#8b8698", fontWeight: 600 }}>
+                      <span style={{ display: "flex", color: "#89a4ab", fontWeight: 600 }}>
                         ({record})
                       </span>
                     )}
@@ -847,7 +865,7 @@ export async function GET(req: NextRequest) {
                     style={{
                       display: "flex",
                       fontSize: 28,
-                      color: "#8b8698",
+                      color: "#89a4ab",
                     }}
                   >
                     par {playerName}
@@ -862,7 +880,7 @@ export async function GET(req: NextRequest) {
                     display: "flex",
                     fontSize: 32,
                     fontWeight: 600,
-                    color: "#c4c0d0",
+                    color: "#93b9bd",
                     marginTop: 4,
                   }}
                 >
@@ -879,7 +897,7 @@ export async function GET(req: NextRequest) {
             display: "flex",
             height: 2,
             margin: `0 ${SIDE_PAD}px`,
-            backgroundColor: "#2a2740",
+            backgroundColor: "#153b43",
           }}
         />
 
@@ -913,7 +931,10 @@ export async function GET(req: NextRequest) {
               </div>
             </div>
           ) : (
-            <>
+            // Une vraie colonne et pas un fragment : satori posait les deux blocs du
+            // fragment sur une même ligne, et en 9:16 le troisième champ de bataille
+            // sortait du cadre (mesuré le 7 décembre 2026).
+            <div style={{ display: "flex", flexDirection: "column" }}>
               {runeCards.length > 0 && (
                 <div style={{ display: "flex", flexDirection: "column", marginTop: 24 }}>
                   <SectionHeader label="Runes" count={runeCards.reduce((s, r) => s + r.quantity, 0)} />
@@ -929,7 +950,7 @@ export async function GET(req: NextRequest) {
                   <CardRow cards={battlefieldCards} w={lw} h={lh} />
                 </div>
               )}
-            </>
+            </div>
           )}
 
           {/* Side deck section */}
@@ -948,7 +969,7 @@ export async function GET(req: NextRequest) {
             alignItems: "center",
             justifyContent: "space-between",
             padding: `32px ${SIDE_PAD}px 48px`,
-            borderTop: "2px solid #1e1b2e",
+            borderTop: "2px solid #0f2d34",
           }}
         >
           <div
@@ -956,7 +977,7 @@ export async function GET(req: NextRequest) {
               display: "flex",
               alignItems: "center",
               gap: 32,
-              color: "#6b6580",
+              color: "#89a4ab",
               fontSize: 26,
             }}
           >
@@ -977,7 +998,7 @@ export async function GET(req: NextRequest) {
               display: "flex",
               alignItems: "center",
               gap: 16,
-              color: "#c4c0d0",
+              color: "#93b9bd",
               fontSize: 32,
               fontWeight: 700,
             }}
