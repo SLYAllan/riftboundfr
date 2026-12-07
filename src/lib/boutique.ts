@@ -1571,3 +1571,41 @@ export function lireInventaire(texte: string): { lignes: LigneInventaire[]; refu
   });
   return { lignes, refus };
 }
+
+/** La bannière en tête de la vitrine (`ShopSettings.banner`). Le titre est du texte posé sur l'image, jamais écrit dedans. */
+export interface Banniere {
+  image: string;
+  titre: string;
+  texte: string | null;
+  lien: string;
+  active: boolean;
+}
+
+export const LIMITES_BANNIERE = { titre: 80, texte: 160 } as const;
+
+/** Visuels fournis avec le site (`scripts/gen-visuels-boutique.py`), proposés dans l'admin. */
+export const VISUELS_BANNIERE = [
+  { image: "/img/boutique/bannieres/cartes.webp", nom: "Cartes à l'unité" },
+  { image: "/img/boutique/bannieres/precommandes.webp", nom: "Précommandes" },
+  { image: "/img/boutique/bannieres/decks-montes.webp", nom: "Decks montés" },
+] as const;
+
+// Une image de la base (envoyée dans l'admin) ou un visuel fourni : une adresse d'un autre
+// site ferait charger la vitrine depuis n'importe où.
+const IMAGE_BANNIERE = /^(\/api\/boutique\/images\/[A-Za-z0-9_-]+|\/img\/boutique\/bannieres\/[a-z0-9-]+\.(webp|png|jpg))$/;
+// Lien interne seulement : « //site.fr » et « /\site.fr » partent ailleurs dans un navigateur.
+const LIEN_BANNIERE = /^\/(?![/\\])[^\s\\]*$/;
+
+/** `null` si la forme ne tient pas : la vitrine n'affiche alors rien, la route refuse. */
+export function lireBanniere(v: unknown): Banniere | null {
+  if (!v || typeof v !== "object") return null;
+  const b = v as Record<string, unknown>;
+  if (typeof b.image !== "string" || !IMAGE_BANNIERE.test(b.image)) return null;
+  if (typeof b.lien !== "string" || !LIEN_BANNIERE.test(b.lien.trim())) return null;
+  if (typeof b.titre !== "string" || typeof b.active !== "boolean") return null;
+  if (b.texte != null && typeof b.texte !== "string") return null;
+  const titre = b.titre.trim();
+  const texte = typeof b.texte === "string" ? b.texte.trim() : "";
+  if (!titre || titre.length > LIMITES_BANNIERE.titre || texte.length > LIMITES_BANNIERE.texte) return null;
+  return { image: b.image, titre, texte: texte || null, lien: b.lien.trim(), active: b.active };
+}

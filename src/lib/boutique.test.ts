@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -496,5 +496,44 @@ describe("rétractation en ligne", () => {
     expect(texte).toContain("Commande : F000002");
     expect(texte).toContain("- 2 x Display Origins");
     expect(texte).toMatch(/4 décembre 2026.*00:30:05 \(heure de Paris\)/);
+  });
+});
+
+describe("lireBanniere", () => {
+  const ok = { image: "/img/boutique/bannieres/cartes.webp", titre: " Les cartes à l'unité ", texte: "  ", lien: "/boutique/cartes", active: true };
+
+  it("rend la bannière nettoyée, texte vide = null", () => {
+    expect(lireBanniere(ok)).toEqual({ image: ok.image, titre: "Les cartes à l'unité", texte: null, lien: "/boutique/cartes", active: true });
+  });
+
+  it("garde une bannière coupée : la vitrine la tait, l'admin la garde", () => {
+    expect(lireBanniere({ ...ok, active: false })?.active).toBe(false);
+  });
+
+  it("accepte une image envoyée dans l'admin", () => {
+    expect(lireBanniere({ ...ok, image: "/api/boutique/images/clx9abc123" })?.image).toBe("/api/boutique/images/clx9abc123");
+  });
+
+  it.each(["https://autre.fr/a.png", "/img/autre/a.webp", "/img/boutique/bannieres/../x.webp", ""])("refuse l'image %s", (image) => {
+    expect(lireBanniere({ ...ok, image })).toBeNull();
+  });
+
+  // Un lien externe ferait de la vitrine une redirection ouverte.
+  it.each(["https://x.fr", "//x.fr", "/\\x.fr", "javascript:alert(1)", "", "/a b"])("refuse le lien %s", (lien) => {
+    expect(lireBanniere({ ...ok, lien })).toBeNull();
+  });
+
+  it("refuse un titre vide ou trop long, un texte trop long", () => {
+    expect(lireBanniere({ ...ok, titre: "  " })).toBeNull();
+    expect(lireBanniere({ ...ok, titre: "x".repeat(LIMITES_BANNIERE.titre + 1) })).toBeNull();
+    expect(lireBanniere({ ...ok, titre: "x".repeat(LIMITES_BANNIERE.titre) })).not.toBeNull();
+    expect(lireBanniere({ ...ok, texte: "x".repeat(LIMITES_BANNIERE.texte + 1) })).toBeNull();
+  });
+
+  it("refuse une forme abîmée au lieu de casser la vitrine", () => {
+    expect(lireBanniere({})).toBeNull();
+    expect(lireBanniere(null)).toBeNull();
+    expect(lireBanniere("x")).toBeNull();
+    expect(lireBanniere({ ...ok, active: "oui" })).toBeNull();
   });
 });
