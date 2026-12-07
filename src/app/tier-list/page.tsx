@@ -91,19 +91,23 @@ export default async function TierListPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: t("Tier List"), href: "/tier-list" }]} className="mb-3" />
-      <h1 className="max-w-4xl text-balance text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
-        {t("Tier List Riftbound - Les meilleures Légendes du méta")}
-      </h1>
-      <p className="mt-3 max-w-2xl text-ink-secondary">
-        {t("Comparez les Légendes pour chaque set ou sur l’ensemble du format. Nous les classons selon leurs résultats en tournoi.")}
-      </p>
-      <p className="mt-2 text-sm">
-        <Link href="/outils/tier-list" className="font-semibold text-arcane hover:underline">
-          {t("Pas d’accord ? Créez la vôtre et partagez-la")}
-        </Link>
-      </p>
       <TierListTabs
+        entete={
+          <>
+            <Breadcrumbs items={[{ name: t("Tier List"), href: "/tier-list" }]} className="mb-3" />
+            <h1 className="text-balance text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
+              {t("Tier List Riftbound - Les meilleures Légendes du méta")}
+            </h1>
+            <p className="mt-3 max-w-2xl text-ink-secondary">
+              {t("Comparez les Légendes pour chaque set ou sur l’ensemble du format. Nous les classons selon leurs résultats en tournoi.")}
+            </p>
+            <p className="mt-2 text-sm">
+              <Link href="/outils/tier-list" className="font-semibold text-arcane hover:underline">
+                {t("Pas d’accord ? Créez la vôtre et partagez-la")}
+              </Link>
+            </p>
+          </>
+        }
         tierLists={tierLists}
         legendMap={legendMap}
         deckSlugMap={deckSlugMap}
