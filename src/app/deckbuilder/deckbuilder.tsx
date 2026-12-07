@@ -665,12 +665,76 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
   const isEmpty = !deck.legend && deck.main.length === 0 && deck.rune.length === 0;
 
   // `short` évite que les onglets passent sur deux lignes sur un téléphone.
+  const ONGLETS_ICONES: Partial<Record<BuilderTab, string>> = { legend: "/icons/Legend.webp", main: "/icons/Unit.webp", rune: "/icons/Rune.webp" };
+  const COMPTES: Record<BuilderTab, string> = {
+    legend: deck.legend ? "✓" : "",
+    main: String(mainTotal + sideTotal),
+    rune: `${runeTotal}/12`,
+    battlefield: `${bfTotal}/3`,
+  } as Record<BuilderTab, string>;
+  const NOMS: Record<BuilderTab, string> = { legend: "Légende", main: "Deck et réserve", rune: "Runes", battlefield: "Champs de bataille" } as Record<BuilderTab, string>;
   const tabs: { key: BuilderTab; label: string; short: string; done: boolean }[] = [
     { key: "legend", label: "Légende", short: "Légende", done: !!deck.legend },
     { key: "main", label: `Deck/Réserve (${mainTotal + sideTotal})`, short: `Deck (${mainTotal + sideTotal})`, done: mainTotal >= 40 },
     { key: "rune", label: `Runes (${runeTotal}/12)`, short: `Runes (${runeTotal}/12)`, done: runeTotal === 12 },
     { key: "battlefield", label: `Champs de bataille (${bfTotal}/3)`, short: `Champs (${bfTotal}/3)`, done: bfTotal === 3 },
   ];
+
+  // Bureau : les onglets se posent entre les filtres et les cartes, comme la maquette.
+  const ongletsBureau = (
+    <div role="tablist" aria-label={t("Étapes du deck")} className="hidden shrink-0 border-b border-hairline sm:flex">
+      {tabs.map((tab) => {
+        const actif = activeTab === tab.key;
+        return (
+          <button
+            key={tab.key}
+            role="tab"
+            aria-selected={actif}
+            onClick={() => setActiveTab(tab.key)}
+            className={cn(
+              "-mb-px flex flex-1 items-center justify-center gap-2.5 border-b-2 py-3 text-[15px] font-bold transition-colors",
+              actif ? "border-arcane bg-surface text-ink" : "border-transparent text-ink-muted hover:text-ink",
+            )}
+          >
+            {ONGLETS_ICONES[tab.key] && <img src={ONGLETS_ICONES[tab.key]} alt="" className={cn("size-5", !actif && "opacity-60")} />}
+            {t(NOMS[tab.key])}
+            {COMPTES[tab.key] && <span className={cn("text-sm tabular-nums", tab.done ? "text-arcane" : "text-ink-muted")}>{COMPTES[tab.key]}</span>}
+          </button>
+        );
+      })}
+    </div>
+  );
+
+  // Bureau : l'identité du deck et ses actions ouvrent le panneau de droite (maquette).
+  const enteteDeck = (
+    <div className="shrink-0 space-y-3 border-b border-hairline p-4">
+      {deck.legend ? (
+        <div className="flex items-center gap-3">
+          {deck.legend.imageUrl && <img src={deck.legend.imageUrl} alt="" className="h-14 w-10 object-cover object-top" />}
+          <div className="min-w-0">
+            <p className="truncate text-xl font-black leading-tight">{deck.legend.name}</p>
+            <p className="text-sm text-ink-secondary">
+              {legendDomains.map((d) => DOMAIN_LABELS_FR[d] ?? d).join(" · ")}
+            </p>
+          </div>
+        </div>
+      ) : (
+        <p className="text-xl font-black leading-tight">{t("Nouveau deck")}</p>
+      )}
+      <input
+        type="text"
+        value={deckTitle}
+        onChange={(e) => setDeckTitle(e.target.value)}
+        aria-label={t("Nom du deck")}
+        className="h-10 w-full border border-hairline-strong bg-canvas px-3 text-sm font-semibold focus:border-arcane"
+      />
+      <div className="grid grid-cols-3 gap-1.5">
+        <button onClick={() => setShowImport(true)} className="h-10 border border-hairline-strong text-sm font-semibold text-ink-secondary transition-colors hover:border-arcane hover:text-ink">{t("Importer")}</button>
+        <button onClick={() => setShowExport(true)} disabled={isEmpty} className="h-10 border border-hairline-strong text-sm font-semibold text-ink-secondary transition-colors hover:border-arcane hover:text-ink disabled:opacity-30">{t("Exporter")}</button>
+        <button onClick={clearDeck} disabled={isEmpty} className="h-10 border border-hairline-strong text-sm font-semibold text-ink-secondary transition-colors hover:border-error hover:text-error-light disabled:opacity-30">{t("Vider")}</button>
+      </div>
+    </div>
+  );
 
   return (
     <div className="flex h-[calc(100dvh-69px)] flex-col">
@@ -691,8 +755,9 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
         </div>
       )}
 
-      {/* Header */}
-      <div className="shrink-0 border-b border-hairline">
+      {/* En-tête du téléphone : au bureau, son contenu vit dans le panneau de droite et
+          les onglets entre les filtres et les cartes. */}
+      <div className="shrink-0 border-b border-hairline sm:hidden">
         <div className="flex items-center gap-2 px-4 py-3 flex-wrap">
           <h1 className="text-sm font-black shrink-0 sm:text-xl">
             Deckbuilder<span className="hidden sm:inline"> Riftbound</span>
@@ -797,6 +862,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
             hasLegend={!!deck.legend}
             activeTab={activeTab}
             legendFirstName={deck.legend?.name.split(",")[0] ?? null}
+            onglets={ongletsBureau}
           />
         </div>
 
@@ -820,6 +886,7 @@ export function DeckbuilderV2({ initialCards, idAliases = {}, isAdmin = false }:
             }
           }}
         >
+          {enteteDeck}
           <div className="flex-1 overflow-hidden">
             <DeckPanelV2
               deck={deck}

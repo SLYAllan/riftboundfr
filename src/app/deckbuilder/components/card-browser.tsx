@@ -21,6 +21,8 @@ interface CardBrowserProps {
   hasLegend: boolean;
   activeTab: BuilderTab;
   legendFirstName: string | null;
+  /** Les onglets du constructeur, posés entre les filtres et les cartes (maquette du 6 décembre 2026). */
+  onglets?: React.ReactNode;
 }
 
 const DOMAIN_ORDER = ["Fury", "Calm", "Order", "Chaos", "Mind", "Body"];
@@ -215,7 +217,7 @@ function BoutonFiltre({ actif, onClick, children }: { actif: boolean; onClick: (
   );
 }
 
-export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains, hasLegend, activeTab, legendFirstName }: CardBrowserProps) {
+export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains, hasLegend, activeTab, legendFirstName, onglets }: CardBrowserProps) {
   const t = useT();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomains, setSelectedDomains] = useState<Set<string>>(new Set());
@@ -492,6 +494,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
         </div>
       </div>
 
+      {onglets}
       <div className="flex-1 overflow-y-auto thin-scrollbar p-3">
         {activeTab === "legend" && !hasLegend && !searchQuery && selectedDomains.size === 0 && (
           <div className="mb-3 rounded-lg bg-surface-raised border border-corail/20 p-2.5 text-center text-sm text-corail">
