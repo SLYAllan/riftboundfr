@@ -11,7 +11,7 @@ export default async function Reglages() {
   const [r, jetons] = await Promise.all([reglages(), prisma.apiToken.findMany({ orderBy: { createdAt: "desc" } })]);
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Réglages et accès</h1>
+      <h1 className="text-3xl font-bold text-ink">Réglages et accès</h1>
       <OngletsBoutique actif="/admin/boutique/reglages" />
       <FormulaireReglages
         initial={{

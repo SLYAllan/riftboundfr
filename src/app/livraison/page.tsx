@@ -34,7 +34,7 @@ export default async function Livraison() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Livraison", href: "/livraison" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Livraison</h1>
+      <h1 className="mt-4 text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">Livraison</h1>
       <p className={p}>
         Les colis partent par La Poste, en Lettre suivie ou en Colissimo{phraseRelais(tarifs, boxtalActif())}. Les modes proposés pour ta commande s’affichent
         au moment de payer.

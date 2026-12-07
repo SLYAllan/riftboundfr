@@ -98,13 +98,11 @@ function TierHeader({ tier, label, count }: { tier: "S" | "A"; label: string; co
     <div className="mb-4 flex items-center gap-2.5">
       <span
         className="flex h-9 w-9 items-center justify-center rounded-lg text-lg font-black text-ink ring-1 ring-hairline-field ring-inset"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         {tier}
       </span>
       <h2
         className="titre-bloc text-base font-bold text-ink-secondary"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         {label}
       </h2>

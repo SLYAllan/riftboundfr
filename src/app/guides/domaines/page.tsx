@@ -155,7 +155,7 @@ export default async function DomainesGuidePage() {
                 )}
               </div>
               <div>
-                <h2 className="text-2xl font-bold" style={{ color: d.color, fontFamily: "var(--font-rubik), sans-serif" }}>
+                <h2 className="text-2xl font-bold" style={{ color: d.color }}>
                   {t(d.fr)} <span className="text-base font-normal text-ink-muted">({t(d.name)})</span>
                 </h2>
               </div>
@@ -205,7 +205,7 @@ export default async function DomainesGuidePage() {
             )}
 
             <div className="mt-4 bg-surface-raised p-4">
-              <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment jouer ce domaine ?")}</h3>
+              <h3 className="text-sm font-semibold">{t("Comment jouer ce domaine ?")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t(d.playstyle)}</p>
             </div>
 
@@ -214,7 +214,7 @@ export default async function DomainesGuidePage() {
               <div className="mt-2 space-y-1">
                 {d.legends.map((l) => (
                   <div key={t(l.name)} className="flex items-center gap-3 bg-surface p-2 text-sm">
-                    <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(l.name)}</span>
+                    <span className="font-semibold">{t(l.name)}</span>
                     <span
                       className="rounded-full border px-1.5 py-0.5 text-[10px] font-semibold"
                       style={{

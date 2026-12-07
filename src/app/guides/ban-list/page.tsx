@@ -163,7 +163,6 @@ function ListeErrata({ errata, cards, t }: { errata: ErrataEntry[]; cards: BanCa
 export default async function BanListPage() {
   const t = await tr();
   const cards = await getBanCards();
-  const heading = { fontFamily: "var(--font-rubik), sans-serif" };
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">

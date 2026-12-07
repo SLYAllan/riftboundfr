@@ -74,7 +74,7 @@ function CardTooltip({ card }: { card: DecklistCard }) {
       <div className="p-3 space-y-2">
         {/* Aperçu au survol, pas une section du document : un titre ici polluait
             le plan de la page avec un h4 sous un h2. */}
-        <p className="text-lg font-bold leading-tight" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <p className="text-lg font-bold leading-tight">
           {card.name}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -114,7 +114,7 @@ function MobileCardModal({ card, onClose }: { card: DecklistCard; onClose: () =>
           <img src={card.artUrl} alt={card.name} className="w-full object-contain bg-canvas" />
         )}
         <div className="p-4 space-y-2.5">
-          <h4 id="mobile-card-title" className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h4 id="mobile-card-title" className="text-xl font-bold">
             {card.name}
           </h4>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -228,7 +228,7 @@ function ExportPanel({ cards, deckName, onClose }: { cards: DecklistCard[]; deck
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 backdrop-blur-sm p-4" onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="export-panel-title" tabIndex={-1} className="w-full max-w-lg rounded-card border border-hairline bg-surface" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
-          <h3 id="export-panel-title" className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h3 id="export-panel-title" className="text-lg font-bold">
             Exporter - {deckName}
           </h3>
           <button onClick={onClose} aria-label={t("Fermer")} className="flex min-h-11 min-w-11 items-center justify-center text-ink-muted hover:text-ink text-xl leading-none">&times;</button>
@@ -413,7 +413,7 @@ export function DecklistInteractive({
               {/* h2 et pas h3 : sur une page deck, ce bloc suit directement le h1
                   et sautait un niveau. Ailleurs (article, légende) il titre le
                   bloc decklist, donc il doit rester un titre. */}
-              <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <h2 className="text-lg font-semibold">
                 {deckName}
               </h2>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">

@@ -39,7 +39,7 @@ export function CarteBanniere({
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
         {haut && <div className="absolute left-2 right-2 top-2 z-20 flex flex-wrap items-start gap-1.5">{haut}</div>}
         <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-          <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md">
             {titre}
           </div>
           {children && <div className="texte-sur-art mt-2 space-y-1 text-xs text-white/90">{children}</div>}

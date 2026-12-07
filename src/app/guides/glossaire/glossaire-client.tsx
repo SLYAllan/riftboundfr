@@ -148,7 +148,6 @@ function TermCard({
         <dt className="flex flex-wrap items-center gap-2">
           <span
             className={`font-semibold ${isMechanic ? "text-arcane" : "text-corail"}`}
-            style={{ fontFamily: "var(--font-rubik), sans-serif" }}
           >
             {item.term}
             {item.en && item.en !== item.term && (
@@ -428,7 +427,6 @@ export function GlossaireClient({ terms, cardByKeyword }: GlossaireClientProps) 
               <div className="sticky top-16 z-10 mb-3 flex items-center gap-3 bg-canvas/95 py-2 backdrop-blur-sm">
                 <span
                   className="flex h-9 w-9 items-center justify-center rounded-lg bg-arcane text-lg font-bold text-canvas"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
                 >
                   {letter}
                 </span>

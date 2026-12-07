@@ -19,7 +19,7 @@ export default async function Codes() {
   }
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Codes et fidélité</h1>
+      <h1 className="text-3xl font-bold text-ink">Codes et fidélité</h1>
       <OngletsBoutique actif="/admin/boutique/codes" />
       <FormulaireFidelite initial={{ paliers: lirePaliers(r.loyaltyTiers) ?? [], minimum: r.loyaltyMinOrder, jours: r.loyaltyDays }} />
       <FormulaireCodes codes={codes.filter((c) => !c.code.startsWith("MERCI-"))} fidelite={codes.filter((c) => c.code.startsWith("MERCI-"))} erreur={erreur} />

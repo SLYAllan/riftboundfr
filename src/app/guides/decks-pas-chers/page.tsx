@@ -19,7 +19,7 @@ import { getTournamentCountryCode } from "@/lib/tournament-flags";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 import { cn, displayLegendName, formatDate } from "@/lib/utils";
 
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
+
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 // Seule page bâtie sur le prix d'un deck entier : demande d'Allan du 19 novembre
@@ -91,7 +91,7 @@ export default async function DecksPasChersPage() {
         <dl className="mt-6 grid grid-cols-2 overflow-hidden bg-surface lg:grid-cols-4">
           {tuiles.map((c) => (
             <div key={c.libelle} className="border-hairline px-5 py-4 max-lg:border-b lg:border-r lg:last:border-r-0">
-              <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{c.valeur}</dd>
+              <dd className="text-2xl font-bold tabular-nums text-ink">{c.valeur}</dd>
               <dt className="text-xs text-ink-muted">{c.libelle}</dt>
             </div>
           ))}
@@ -124,7 +124,7 @@ export default async function DecksPasChersPage() {
                   <>
                     <div className="mr-auto">
                       <div className="text-[11px] text-ink-muted">{t("Le deck complet")}</div>
-                      <div className="text-xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(d.prix)}</div>
+                      <div className="text-xl font-bold tabular-nums text-corail">{euros.format(d.prix)}</div>
                     </div>
                     {/* Les deux boutons restent côte à côte : sur téléphone, « Acheter »
                         passait seul à la ligne, loin de « Voir le deck ». */}
@@ -167,7 +167,7 @@ export default async function DecksPasChersPage() {
       </p>
 
       <div className="mt-12 bg-surface p-5">
-        <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
+        <h2 className="text-lg font-semibold">{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Ce que le dernier ban change à chaque Légende est sur la page")}{" "}
           <Link href="/guides/apres-ban" className="text-arcane hover:underline">{t("après le ban")}</Link>.{" "}

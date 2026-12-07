@@ -27,7 +27,7 @@ export default async function Confidentialite() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Confidentialité", href: "/confidentialite" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Confidentialité et cookies</h1>
+      <h1 className="mt-4 text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">Confidentialité et cookies</h1>
       <p className={p}>
         Tu peux lire tout le site sans compte et sans rien nous donner. Cette page dit ce que nous gardons quand tu vas plus
         loin, et comment l&apos;effacer. Pour toute question : {mail}.

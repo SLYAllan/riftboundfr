@@ -22,7 +22,7 @@ export default async function Commandes({ searchParams }: { searchParams: Promis
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Commandes</h1>
+      <h1 className="text-3xl font-bold text-ink">Commandes</h1>
       <OngletsBoutique actif="/admin/boutique/commandes" />
       <div className="flex flex-wrap items-center gap-2 text-sm">
         <Link href="/admin/boutique/commandes" className={`rounded-lg px-3 py-1.5 ${!filtre ? "bg-surface-overlay text-ink" : "text-ink-muted hover:text-ink"}`}>À traiter et passées</Link>

@@ -34,7 +34,7 @@ export function TournamentBracket({ title, rounds }: { title?: string; rounds: B
   return (
     <div className="my-6">
       {title && (
-        <h3 className="mb-3 text-base font-semibold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <h3 className="mb-3 text-base font-semibold text-ink">
           {title}
         </h3>
       )}

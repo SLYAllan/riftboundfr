@@ -27,7 +27,7 @@ import { displayLegendName, formatDate } from "@/lib/utils";
 import type { DecklistCard, DeckSection } from "@/types";
 import releve from "../../../../data/decks-de-depart.json";
 
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
+
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 const decks = releve.decks as DeckDeDepart[];
 
@@ -180,7 +180,7 @@ export default async function DecksDeDepartPage() {
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
                 <div className="relative flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">
                   <div className="min-w-0">
-                    <h2 className="text-2xl font-bold text-white drop-shadow sm:text-3xl" style={rubik}>{nom}</h2>
+                    <h2 className="text-2xl font-bold text-white drop-shadow sm:text-3xl">{nom}</h2>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Domaines deck={deck} />
                       <span className="rounded bg-violet-dark px-2 py-0.5 text-xs font-semibold text-white">{`${deck.produit} · ${deck.set}`}</span>
@@ -194,7 +194,7 @@ export default async function DecksDeDepartPage() {
 
               <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
                 <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 text-xl font-semibold text-arcane" style={rubik}>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-ink">
                     <Layers size={18} aria-hidden="true" />
                     {t("Dans la boîte")}
                   </h3>
@@ -222,7 +222,7 @@ export default async function DecksDeDepartPage() {
                 </div>
 
                 <aside className="space-y-3 max-lg:order-first">
-                  <h3 className="flex items-center gap-2 text-xl font-semibold text-arcane" style={rubik}>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-ink">
                     <Trophy size={18} aria-hidden="true" />
                     {t("Pour jouer en tournoi")}
                   </h3>
@@ -230,11 +230,11 @@ export default async function DecksDeDepartPage() {
                     <>
                       <dl className="grid grid-cols-2 overflow-hidden bg-surface">
                         <div className="border-r border-hairline px-4 py-3">
-                          <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{montee.nombre}</dd>
+                          <dd className="text-2xl font-bold tabular-nums text-ink">{montee.nombre}</dd>
                           <dt className="text-xs text-ink-muted">{t("cartes à ajouter, réserve comprise")}</dt>
                         </div>
                         <div className="px-4 py-3">
-                          <dd className="text-2xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(montee.prix)}</dd>
+                          <dd className="text-2xl font-bold tabular-nums text-corail">{euros.format(montee.prix)}</dd>
                           <dt className="text-xs text-ink-muted">{t("chez CardNexus")}</dt>
                         </div>
                       </dl>
@@ -293,7 +293,7 @@ export default async function DecksDeDepartPage() {
       )}
 
       <div className="mt-16 bg-surface p-5">
-        <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
+        <h2 className="text-lg font-semibold">{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Les règles de base sont dans le guide pour")}{" "}
           <Link href="/guides/debuter" className="text-arcane hover:underline">{t("débuter")}</Link>.{" "}

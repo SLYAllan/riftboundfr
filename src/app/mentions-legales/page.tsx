@@ -23,7 +23,7 @@ export default async function MentionsLegales() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Mentions légales", href: "/mentions-legales" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Mentions légales</h1>
+      <h1 className="mt-4 text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">Mentions légales</h1>
 
       <h2 className={h2}>Éditeur du site</h2>
       <p className={p}>Riftbound France est édité par :</p>

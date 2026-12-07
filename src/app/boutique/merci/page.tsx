@@ -22,7 +22,7 @@ export default async function Merci({ searchParams }: { searchParams: Promise<{ 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <ViderPanier actif={!!commande} />
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Merci pour ta commande</h1>
+      <h1 className="text-3xl font-bold text-ink">Merci pour ta commande</h1>
       {!commande && (
         <p className="mt-4 text-ink-secondary">
           Je ne retrouve pas cette commande. Si tu as payé, tu vas recevoir un mail de confirmation : garde-le, il fait foi.

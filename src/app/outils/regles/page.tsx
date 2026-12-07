@@ -320,7 +320,6 @@ export default async function ReglesPage({
                 <summary className="flex min-h-12 cursor-pointer items-center justify-between gap-4 px-4 py-2.5">
                   <h2
                     className="titre-bloc text-balance text-lg font-bold text-ink"
-                    style={{ fontFamily: "var(--font-rubik), sans-serif" }}
                   >
                     {c.title}
                   </h2>
@@ -357,7 +356,7 @@ export default async function ReglesPage({
 function Section({ title, tone, children }: { title: string; tone: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className={`text-balance text-lg font-semibold ${tone}`} style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+      <h2 className={`text-balance text-lg font-semibold ${tone}`}>
         {title}
       </h2>
       <div className="mt-3 space-y-2">{children}</div>

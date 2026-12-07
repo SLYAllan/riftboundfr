@@ -38,7 +38,7 @@ export async function LigneDeck({
         {placement ? afficherPlacement(placement, langue) : "·"}
       </span>
       <div className="min-w-0 flex-1 basis-48">
-        <Link href={`/decks/${slug}`} className="block truncate text-sm font-bold text-ink transition-colors hover:text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <Link href={`/decks/${slug}`} className="block truncate text-sm font-bold text-ink transition-colors hover:text-arcane">
           {titre}
         </Link>
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-ink-muted">
@@ -49,7 +49,7 @@ export async function LigneDeck({
       {avecPrix && (
         <div className="text-right">
           <div className="text-xs text-ink-muted">{t("À partir de")}</div>
-          <div className="text-sm font-bold tabular-nums text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{euros.format(prix)}</div>
+          <div className="text-sm font-bold tabular-nums text-arcane">{euros.format(prix)}</div>
         </div>
       )}
       <div className="flex items-center gap-2">

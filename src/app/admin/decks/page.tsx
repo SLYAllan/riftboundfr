@@ -352,7 +352,7 @@ function Header({ tabs, activeTab }: { tabs: { key: Tab; label: string; count: n
   return (
     <div className="flex items-center justify-between gap-4 flex-wrap">
       <div className="flex flex-wrap items-center gap-4">
-        <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+        <h1 className="text-3xl font-bold text-ink">
           Decks
         </h1>
         {/* flex-wrap : les onglets avec leur compteur dépassaient de 20px à 390px. */}

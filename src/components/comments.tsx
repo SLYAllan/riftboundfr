@@ -109,7 +109,7 @@ export function CommentsSection({ articleId, communityDeckId }: CommentsSectionP
 
   return (
     <div id="commentaires" className="mt-12 border-t border-hairline pt-8">
-      <h2 className="text-xl font-bold mb-6" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h2 className="text-xl font-bold mb-6">
         <MessageSquare size={20} className="inline mr-2 -mt-0.5" />
         Commentaires ({comments.reduce((a, c) => a + 1 + (c.replies?.length || 0), 0)})
       </h2>

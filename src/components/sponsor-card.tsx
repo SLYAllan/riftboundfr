@@ -64,7 +64,6 @@ export function SponsorCard({ title, description, imageUrl, ctaText, url, style,
             "font-semibold leading-snug",
             style === "highlight" ? "text-corail" : "text-ink"
           )}
-          style={{ fontFamily: "var(--font-rubik), sans-serif" }}
         >
           {title}
         </h4>

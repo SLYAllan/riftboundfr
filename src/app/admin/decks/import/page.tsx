@@ -90,7 +90,7 @@ export default function ImportDeckPage() {
         <Link href="/admin/decks" aria-label="Retour aux decks" className="text-ink-muted hover:text-ink">
           <ArrowLeft size={18} />
         </Link>
-        <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+        <h1 className="text-3xl font-bold text-ink">
           Importer un deck
         </h1>
       </div>
@@ -148,7 +148,7 @@ export default function ImportDeckPage() {
 
           {/* Metadata */}
           <div className="rounded-xl bg-surface border border-hairline p-6 space-y-4">
-            <h2 className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik)" }}>Informations</h2>
+            <h2 className="text-lg font-bold">Informations</h2>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="col-span-2">

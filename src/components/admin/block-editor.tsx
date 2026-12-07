@@ -776,7 +776,7 @@ export function BlockEditor({ article }: BlockEditorProps) {
 
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-semibold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Contenu</h2>
+          <h2 className="text-lg font-semibold text-ink">Contenu</h2>
           <span className="text-xs text-ink-muted">{blocks.length} bloc{blocks.length > 1 ? "s" : ""}</span>
         </div>
 

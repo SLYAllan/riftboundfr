@@ -101,7 +101,7 @@ export default async function JouerEnLignePage() {
 
             <p className="mt-2 text-ink-secondary">{t(platform.description)}</p>
 
-            <h3 className="mt-6 text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h3 className="mt-6 text-lg font-semibold">
               Comment commencer
             </h3>
             <ol className="mt-3 space-y-3">
@@ -118,7 +118,7 @@ export default async function JouerEnLignePage() {
               ))}
             </ol>
 
-            <h3 className="mt-6 text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h3 className="mt-6 text-lg font-semibold">
               Astuces
             </h3>
             <ul className="mt-3 space-y-2">
@@ -137,7 +137,7 @@ export default async function JouerEnLignePage() {
         <h2 className="text-2xl font-extrabold tracking-[-0.02em]">{t("Quelle plateforme choisir pour jouer à Riftbound en ligne ?")}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2">
           <div className="border-l-[3px] border-arcane bg-surface-raised p-4">
-            <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h3 className="font-bold text-ink">
               TCG Arena
             </h3>
             <ul className="mt-2 space-y-1 text-sm text-ink-secondary">
@@ -148,7 +148,7 @@ export default async function JouerEnLignePage() {
             </ul>
           </div>
           <div className="border-l-[3px] border-violet bg-surface-raised p-4">
-            <h3 className="font-semibold text-violet-light" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h3 className="font-semibold text-violet-light">
               RiftAtlas
             </h3>
             <ul className="mt-2 space-y-1 text-sm text-ink-secondary">

@@ -13,7 +13,7 @@ export default function PagePanier() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Boutique", href: "/boutique" }, { name: "Panier", href: "/boutique/panier" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Panier</h1>
+      <h1 className="mt-4 text-3xl font-bold text-ink">Panier</h1>
       <Panier />
     </div>
   );

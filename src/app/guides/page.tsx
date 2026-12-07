@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "@/components/lien";
 import { EntetePage } from "@/components/entete-page";
-import { getBannerUrl } from "@/lib/banners";
+import { cadrageBanniere, getBannerUrl } from "@/lib/banners";
 import type { Metadata } from "next";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 
@@ -27,10 +27,13 @@ const DEBUT = guides[0];
 // Même découpage que la maquette : « Construire et jouer », puis « Suivre le méta ».
 const JOUER = [guides[1], guides[2], guides[3], guides[6], guides[8]];
 const META = [guides[4], guides[5], guides[7]];
+// Étiquette au-dessus du titre, comme la maquette : le sujet du guide.
+const SUJET: Record<string, string> = { "/guides/apres-ban": "Méta", "/guides/decks-pas-chers": "Méta", "/guides/ban-list": "Règles" };
 
 function CarteGuide({ guide, t }: { guide: (typeof guides)[number]; t: (s: string) => string }) {
   return (
     <Link href={guide.href} className="block border border-transparent bg-surface p-6 transition-colors duration-150 hover:border-arcane/50 group">
+      {SUJET[guide.href] && <p className="mb-1.5 text-xs font-bold text-corail">{t(SUJET[guide.href])}</p>}
       <h3 className="text-[22px] font-extrabold leading-tight group-hover:text-arcane">{t(guide.title)}</h3>
       <p className="mt-2 text-[14.5px] text-ink-secondary">{t(guide.description)}</p>
     </Link>
@@ -51,7 +54,7 @@ export default async function GuidesPage() {
           <span className="bouton mt-2 self-start">{t("Lire le guide")}</span>
         </div>
         <div className="relative order-first h-56 overflow-hidden md:order-none md:h-auto">
-          {art && <Image src={art} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" />}
+          {art && <Image src={art} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" style={{ objectPosition: cadrageBanniere("Lillia") }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" />}
           {/* Seul dégradé permis : le voile qui fond l'illustration dans le panneau. */}
           <div className="absolute inset-0 bg-gradient-to-r from-surface to-transparent to-40% max-md:hidden" />
         </div>

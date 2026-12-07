@@ -1,6 +1,9 @@
+export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { EntetePage } from "@/components/entete-page";
 import { metaTraduite, tr } from "@/lib/i18n-server";
+import { prisma, safeQuery } from "@/lib/prisma";
+import { GLOSSARY_TERMS } from "@/lib/glossary";
 
 const metadata: Metadata = {
   title: { absolute: "À propos - Riftbound France" },
@@ -39,6 +42,24 @@ const jsonLd = {
 
 export default async function AProposPage() {
   const t = await tr();
+  // Les quatre chiffres de la maquette, comptés en base. Base injoignable : la bande se tait.
+  const chiffres = await safeQuery(
+    async () => {
+      const [cartes, decks, articles] = await Promise.all([
+        prisma.card.count(),
+        prisma.deck.count({ where: { published: true, tournamentContext: { not: null } } }),
+        prisma.article.count({ where: { published: true } }),
+      ]);
+      return [
+        [cartes, t("cartes en base")],
+        [decks, t("decks de tournoi")],
+        [articles, t("articles")],
+        [GLOSSARY_TERMS.length, t("termes au glossaire")],
+      ] as [number, string][];
+    },
+    null,
+    "chiffres de la page à propos",
+  );
   return (
     <div className="mx-auto max-w-7xl px-4 pb-10 sm:px-6">
       <script
@@ -73,6 +94,17 @@ export default async function AProposPage() {
           </div>
         </aside>
       </div>
+
+      {chiffres && (
+        <dl className="mt-12 grid grid-cols-2 gap-px border border-hairline bg-hairline lg:grid-cols-4">
+          {chiffres.map(([valeur, libelle]) => (
+            <div key={libelle} className="flex flex-col-reverse bg-canvas px-5 py-4">
+              <dt className="mt-1 text-sm text-ink-muted">{libelle}</dt>
+              <dd className="text-3xl font-black tabular-nums text-ink sm:text-4xl">{valeur.toLocaleString("fr-FR")}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
 
       <p className="mt-10 max-w-[70ch] text-[13.5px] text-ink-muted">
         {t("Site non approuvé par Riot Games. Riftbound et les propriétés associées sont des marques de Riot Games, Inc.")}

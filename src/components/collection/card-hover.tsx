@@ -125,7 +125,7 @@ export function CardHover({
             style={{ aspectRatio: type === "Battlefield" ? "419 / 300" : "300 / 419" }}
           />
           <div className="space-y-1.5 px-3 py-2.5">
-            <div className="text-sm font-bold leading-tight text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <div className="text-sm font-bold leading-tight text-ink">
               {name}
             </div>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">

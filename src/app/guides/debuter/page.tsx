@@ -77,7 +77,7 @@ export default async function GuideDebuterPage() {
         <section id="but" className="scroll-mt-5">
           <h2 className={H2_NUIT}>{t("Quel est le but du jeu ?")}</h2>
           <div className="mt-4 border-l-[3px] border-arcane bg-surface p-6">
-            <p className="text-lg font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Premier joueur à atteindre 8 points")}</p>
+            <p className="text-lg font-semibold text-arcane">{t("Premier joueur à atteindre 8 points")}</p>
             <p className="mt-2 text-sm text-ink-secondary">{t("Il y a 2 champs de bataille en jeu. Vous marquez des points en y envoyant vos unités :")}</p>
             <div className="mt-4 space-y-3 text-sm text-ink-secondary">
               <div className="flex gap-3">
@@ -112,7 +112,7 @@ export default async function GuideDebuterPage() {
               { name: "Réserve", desc: "Cartes de rechange pour adapter votre deck entre les manches (uniquement en match en 3 manches)." },
             ].map((item) => (
               <div key={t(item.name)} className="bg-surface p-4">
-                <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(item.name)}</h3>
+                <h3 className="font-bold text-ink">{t(item.name)}</h3>
                 <p className="mt-1 text-sm text-ink-secondary">{t(item.desc)}</p>
               </div>
             ))}
@@ -138,7 +138,7 @@ export default async function GuideDebuterPage() {
                   )}
                 </div>
                 <div>
-                  <span className="font-semibold" style={{ color: d.color, fontFamily: "var(--font-rubik), sans-serif" }}>{t(d.fr)}</span>
+                  <span className="font-semibold" style={{ color: d.color }}>{t(d.fr)}</span>
                   <p className="text-xs text-ink-secondary">{t(d.desc)}</p>
                 </div>
               </div>
@@ -154,11 +154,11 @@ export default async function GuideDebuterPage() {
           <p className="mt-2 text-sm text-ink-secondary">{t("Vos runes produisent deux types de ressources :")}</p>
           <div className="mt-4 space-y-3">
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Énergie - la ressource de base")}</h3>
+              <h3 className="font-bold text-ink">{t("Énergie - la ressource de base")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t("Tournez une rune à l’horizontale (")}<strong>{t("épuiser")}</strong>{t(") pour produire 1 énergie. La rune reste en jeu et sera de nouveau disponible au prochain tour. C’est votre « mana » principal.")}</p>
             </div>
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Puissance - la ressource avancée")}</h3>
+              <h3 className="font-bold text-ink">{t("Puissance - la ressource avancée")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t("Placez une rune sous votre deck de runes (")}<strong>recycler</strong>{t(") pour produire 1 Puissance de sa couleur. Vous perdez la rune pour ce tour, mais certaines cartes puissantes l’exigent.")}</p>
             </div>
           </div>
@@ -179,7 +179,7 @@ export default async function GuideDebuterPage() {
               <div key={t(p.phase)} className="flex gap-3 bg-surface p-3">
                 <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-arcane text-xs font-bold text-canvas">{i + 1}</span>
                 <div>
-                  <h3 className="text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(p.phase)}</h3>
+                  <h3 className="text-sm font-semibold">{t(p.phase)}</h3>
                   <p className="text-xs text-ink-secondary">{t(p.desc)}</p>
                 </div>
               </div>
@@ -193,11 +193,11 @@ export default async function GuideDebuterPage() {
           <p className="mt-2 text-sm text-ink-secondary">{t("Un combat se déclenche quand des unités des deux joueurs se retrouvent sur le même champ de bataille.")}</p>
           <div className="mt-4 space-y-3">
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("1. Avant les dégâts")}</h3>
+              <h3 className="font-bold text-ink">{t("1. Avant les dégâts")}</h3>
               <p className="mt-1 text-sm text-ink-secondary">{t("Certaines unités ont des effets qui se déclenchent en attaque ou en défense. Ensuite, les deux joueurs peuvent jouer des cartes pour renforcer leur camp ou affaiblir l’adversaire. Quand les deux passent, on passe aux dégâts.")}</p>
             </div>
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("2. Résolution des dégâts")}</h3>
+              <h3 className="font-bold text-ink">{t("2. Résolution des dégâts")}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-ink-secondary">
                 <li><span className="text-arcane">&#x2022;</span>{" "}{t("Chaque camp additionne la")}{" "}<strong>Puissance</strong>{" "}{t("de toutes ses unités")}</li>
                 <li><span className="text-arcane">&#x2022;</span>{" "}{t("Les deux camps infligent leurs dégâts")}{" "}<strong>{t("en même temps")}</strong></li>
@@ -206,7 +206,7 @@ export default async function GuideDebuterPage() {
               </ul>
             </div>
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-success" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("3. Résultat")}</h3>
+              <h3 className="font-semibold text-success">{t("3. Résultat")}</h3>
               <ul className="mt-2 space-y-1.5 text-sm text-ink-secondary">
                 <li><span className="text-arcane">&#x2022;</span> <strong>L&apos;attaquant gagne</strong>{" "}{t("(plus de défenseurs) → il conquiert le champ, +1 point")}</li>
                 <li><span className="text-arcane">&#x2022;</span> <strong>{t("Le défenseur tient")}</strong>{" "}{t("(au moins une unité survit) → les attaquants sont renvoyés à la base")}</li>
@@ -247,7 +247,7 @@ export default async function GuideDebuterPage() {
             ))}
           </div>
 
-          <h3 className="mt-6 text-lg font-semibold text-ink-secondary" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Autres mots-clés")}</h3>
+          <h3 className="mt-6 text-lg font-semibold text-ink-secondary">{t("Autres mots-clés")}</h3>
           <p className="mt-1 text-xs text-ink-muted">{t("Vous les rencontrerez en jouant. Pas besoin de les apprendre par cœur - ils sont rappelés sur les cartes.")}</p>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
             {keywordsOther.map((kw) => (
@@ -288,19 +288,19 @@ export default async function GuideDebuterPage() {
           <p className="mt-2 text-sm text-ink-secondary">{t("Une fois à l’aise avec les bases, choisissez une légende dont le style vous parle. Ces légendes offrent des points de départ accessibles pour apprendre le jeu :")}</p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             <div className="bg-surface p-3 text-sm">
-              <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Irelia, Blade Dancer</span>
+              <span className="font-semibold">Irelia, Blade Dancer</span>
               <p className="mt-0.5 text-xs text-ink-secondary">{t("Tempo réactif (Calme/Ordre). La légende la plus constante du méta. Cœur de deck bien établi.")}</p>
             </div>
             <div className="bg-surface p-3 text-sm">
-              <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Master Yi, Wuju Master</span>
+              <span className="font-semibold">Master Yi, Wuju Master</span>
               <p className="mt-0.5 text-xs text-ink-secondary">{t("Corps/Calme. Gagne en puissance avec l’XP. Récompense le jeu patient.")}</p>
             </div>
             <div className="bg-surface p-3 text-sm">
-              <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Diana, Scorn of the Moon</span>
+              <span className="font-semibold">Diana, Scorn of the Moon</span>
               <p className="mt-0.5 text-xs text-ink-secondary">{t("Agro-tempo (Esprit/Chaos). Rapide et directe, idéale pour apprendre à mettre la pression.")}</p>
             </div>
             <div className="bg-surface p-3 text-sm">
-              <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>Draven, Glorious Executioner</span>
+              <span className="font-semibold">Draven, Glorious Executioner</span>
               <p className="mt-0.5 text-xs text-ink-secondary">{t("Agression pure (Chaos/Furie). Très fort sur le set précédent - parfait si vous aimez foncer.")}</p>
             </div>
           </div>

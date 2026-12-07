@@ -92,7 +92,7 @@ export default async function GuideDeckbuildingPage() {
             {ratios.map((r) => (
               <div key={t(r.label)} className="flex flex-col gap-1 bg-surface p-4 sm:flex-row sm:items-center sm:gap-4">
                 <div className="flex items-center gap-3 sm:min-w-[200px]">
-                  <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(r.label)}</span>
+                  <span className="font-semibold">{t(r.label)}</span>
                   <span className="text-sm text-arcane">{r.range}</span>
                   <span className="text-xs text-ink-muted">({r.pct})</span>
                 </div>
@@ -113,7 +113,7 @@ export default async function GuideDeckbuildingPage() {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{c.range}</span>
+                    <span className="font-semibold">{c.range}</span>
                     <span className="text-xs text-arcane">{c.count}</span>
                   </div>
                   <p className="mt-0.5 text-xs text-ink-secondary">{c.role}</p>
@@ -131,7 +131,7 @@ export default async function GuideDeckbuildingPage() {
             {runeStrategies.map((r) => (
               <div key={t(r.name)} className="bg-surface p-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(r.name)}</span>
+                  <span className="font-semibold">{t(r.name)}</span>
                   <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs font-semibold text-arcane">{t(r.split)}</span>
                 </div>
                 <p className="mt-1 text-sm text-ink-secondary">{t(r.desc)}</p>
@@ -148,7 +148,7 @@ export default async function GuideDeckbuildingPage() {
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {domainSynergies.map((s) => (
               <div key={t(s.combo)} className="bg-surface p-4">
-                <h3 className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(s.combo)}</h3>
+                <h3 className="font-semibold">{t(s.combo)}</h3>
                 <span className="text-xs font-semibold text-arcane">{t(s.style)}</span>
                 <p className="mt-1 text-xs text-ink-secondary">{t(s.desc)}</p>
                 <p className="mt-1 text-xs text-ink-muted">Légendes : {t(s.ex)}</p>
@@ -162,7 +162,7 @@ export default async function GuideDeckbuildingPage() {
           <p className="mt-2 text-sm text-ink-secondary">{t("Rappel : le premier à")}{" "}<strong>8 points</strong>{" "}{t("gagne. Il y a deux grandes approches pour y arriver.")}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie agressive")}</h3>
+              <h3 className="font-bold text-ink">{t("Stratégie agressive")}</h3>
               <ul className="mt-2 space-y-1.5 text-xs text-ink-secondary">
                 <li>{t("• Unités rapides qui arrivent prêtes à agir (Accélération)")}</li>
                 <li>{t("• Sorts pas chers pour éliminer les bloqueurs (")}<CardRef name="Defy">Defy</CardRef>, <CardRef name="Charm">Charm</CardRef>)</li>
@@ -171,7 +171,7 @@ export default async function GuideDeckbuildingPage() {
               </ul>
             </div>
             <div className="bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie contrôle")}</h3>
+              <h3 className="font-bold text-ink">{t("Stratégie contrôle")}</h3>
               <ul className="mt-2 space-y-1.5 text-xs text-ink-secondary">
                 <li>{t("• Grosses unités résistantes avec Bouclier et Tank pour tenir les positions")}</li>
                 <li>{t("• Surprenez l’adversaire avec des renforts (Embuscade)")}</li>
@@ -228,7 +228,7 @@ export default async function GuideDeckbuildingPage() {
           <div className="mt-4 space-y-2">
             {mistakes.map((m) => (
               <div key={t(m.name)} className="bg-surface p-3">
-                <h3 className="text-sm font-semibold text-danger" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(m.name)}</h3>
+                <h3 className="text-sm font-semibold text-danger">{t(m.name)}</h3>
                 <p className="mt-0.5 text-xs text-ink-secondary">{m.fix}</p>
               </div>
             ))}

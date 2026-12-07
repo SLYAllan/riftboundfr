@@ -13,7 +13,7 @@ export default async function AdminArticlesPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+        <h1 className="text-3xl font-bold text-ink">
           Articles
         </h1>
         <Link

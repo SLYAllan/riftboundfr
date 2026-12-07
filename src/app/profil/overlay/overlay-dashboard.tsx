@@ -532,7 +532,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
     <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:items-start xl:gap-8">
     <div className="min-w-0 space-y-6">
       <header>
-        <h1 className="text-balance text-3xl font-bold" style={{ fontFamily: "var(--font-rubik), \"Noto Sans TC\", sans-serif" }}>
+        <h1 className="text-balance text-3xl font-bold" style={{ fontFamily: "var(--font-grift), \"Noto Sans TC\", sans-serif" }}>
           {t("Overlay de stream")}
         </h1>
         <p className="mt-2 max-w-2xl text-pretty text-sm text-ink-secondary">
@@ -866,7 +866,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       </details>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Joueurs et score")}</h2>
+        <h2 className="text-lg font-semibold">{t("Joueurs et score")}</h2>
         {/* Une liste qui n'a pas chargé se voit et se retente. Muette, elle laissait
             un menu vide sans dire pourquoi, en plein direct. */}
         {([
@@ -1024,7 +1024,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Match et chrono")}</h2>
+        <h2 className="text-lg font-semibold">{t("Match et chrono")}</h2>
         <div className="flex flex-wrap items-end gap-3 rounded-xl border border-hairline bg-surface p-4 text-sm">
           <label className="block">
             <span className="mb-1 block text-xs text-ink-muted">{t("Format")}</span>
