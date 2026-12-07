@@ -1,0 +1,834 @@
+{
+ "ahri": {
+  "carte": "Ahri, Nine-Tailed Fox",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fbce641f5e4d8cdf2956e8ead5884b6cd3ccd90d-744x1040.png",
+  "visage": [
+   156,
+   82,
+   356,
+   356
+  ],
+  "source": [
+   744,
+   1040
+  ]
+ },
+ "akali": {
+  "carte": "Akali, Rogue Assassin",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0d53b477ed43fb9bbed84858443a606b2b51a2b5-744x1039.png",
+  "visage": [
+   196,
+   21,
+   393,
+   393
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ambessa": {
+  "carte": "Ambessa, Matriarch of War",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/49e81916d7ae72b24de845223e1798652d26e789-744x1039.png",
+  "visage": [
+   190,
+   14,
+   365,
+   365
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "annie": {
+  "carte": "Annie, Dark Child",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/89963e1d1cffd69c620fb5d6b037f50d5c334463-744x1039.png",
+  "visage": [
+   175,
+   43,
+   412,
+   412
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "azir": {
+  "carte": "Azir, Emperor of the Sands (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0472274c49f6540858758ebf9bd2f107a601541a-744x1039.png",
+  "visage": [
+   172,
+   63,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "darius": {
+  "carte": "Darius, Hand of Noxus",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/5b9a904048b7fb936377844ec2d31564b7fedf81-744x1039.png",
+  "visage": [
+   195,
+   79,
+   338,
+   338
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "diana": {
+  "carte": "Diana, Scorn of the Moon",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b00d922d62daca19190e13149fe3cf725c900330-744x1039.png",
+  "visage": [
+   279,
+   33,
+   278,
+   278
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "draven": {
+  "carte": "Draven, Glorious Executioner (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b01b2d0454ceeffdc106c4c64a390b275ebf390b-744x1039.png",
+  "visage": [
+   261,
+   120,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ekko": {
+  "carte": "Ekko, Boy Who Shattered Time",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8ca3ef446631784ce1d261e30f6a163843ffcb2b-744x1039.png",
+  "visage": [
+   227,
+   54,
+   332,
+   332
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "evelynn": {
+  "carte": "Evelynn, Agony's Embrace",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ca217b57d0e8d2e04e7a35105deaa6be17e854f0-744x1039.png",
+  "visage": [
+   232,
+   14,
+   376,
+   376
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ezreal": {
+  "carte": "Ezreal, Prodigal Explorer (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d0e143d9edbc14971b2a7b463b3c25b2b6a0c098-744x1039.png",
+  "visage": [
+   172,
+   85,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "fiora": {
+  "carte": "Fiora, Grand Duelist (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/37064aa79c13316b5dd28f0a2b054821a43f6650-744x1039.png",
+  "visage": [
+   172,
+   51,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "garen": {
+  "carte": "Garen, Might of Demacia",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e7185deb46f17770802d06aeddfe3b929afff880-744x1039.png",
+  "visage": [
+   83,
+   84,
+   289,
+   289
+  ],
+  "source": [
+   744,
+   1039
+  ],
+  "cadres": {
+   "portrait": [
+    0.21,
+    0.075,
+    0.6075
+   ],
+   "carre": [
+    0.21,
+    0.075,
+    0.72
+   ],
+   "paysage": [
+    0.21,
+    0.1055,
+    0.72
+   ]
+  }
+ },
+ "irelia": {
+  "carte": "Irelia, Blade Dancer (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/656ef2d1724b818e9e737ec5dcce923de067a316-744x1039.png",
+  "visage": [
+   172,
+   37,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ivern": {
+  "carte": "Ivern, Green Father",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a2ca02d26c1e95db03690729bd31113bda7e4140-744x1039.png",
+  "visage": [
+   242,
+   78,
+   359,
+   359
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "jarvaniv": {
+  "carte": "Jarvan IV, Exemplar of Demacia",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/e85c005f938e44655f926bb406a47359ae51ecc1-744x1039.png",
+  "visage": [
+   172,
+   26,
+   410,
+   410
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "jax": {
+  "carte": "Jax, Grandmaster At Arms (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c6ddf49d7249bc8ac194fd9b194bfcb8857a4466-744x1039.png",
+  "visage": [
+   249,
+   221,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "jayce": {
+  "carte": "Jayce, Defender of Tomorrow",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/670b7efd367a42beba11c18fb59e240a7c574a57-744x1039.png",
+  "visage": [
+   218,
+   6,
+   330,
+   330
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "jhin": {
+  "carte": "Jhin, Virtuoso",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d1e6947cf43a19488a2c31f71a4887aa0423a966-744x1039.png",
+  "visage": [
+   207,
+   53,
+   330,
+   330
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "jinx": {
+  "carte": "Jinx, Loose Cannon",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f57c14381b126e9f5a7b5bc4913151cb24c14fc3-744x1039.png",
+  "visage": [
+   214,
+   43,
+   356,
+   356
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "kaisa": {
+  "carte": "Kai'Sa, Daughter of the Void",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a576472c7bb00f475882ac814e1d8f9be233b402-744x1040.png",
+  "visage": [
+   286,
+   93,
+   340,
+   340
+  ],
+  "source": [
+   744,
+   1040
+  ]
+ },
+ "kennen": {
+  "carte": "Kennen, Heart of the Tempest",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/0eab83392b310417d2630d50a3bfee3dd02b31c4-744x1039.png",
+  "visage": [
+   225,
+   54,
+   433,
+   433
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "khazix": {
+  "carte": "Kha'Zix, Voidreaver",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/a5db0b3340a189de1cf9d8174b11eb583f19ea28-744x1039.png",
+  "visage": [
+   198,
+   194,
+   347,
+   347
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ksante": {
+  "carte": "K'Sante, Pride of Nazumah",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/190a27bf844fa21105824efc19de4e71c3137df6-744x1039.png",
+  "visage": [
+   327,
+   18,
+   331,
+   331
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "leblanc": {
+  "carte": "LeBlanc, Deceiver",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/c17d29602d61d6702372fec4db44c6fb2a29e8a2-744x1039.png",
+  "visage": [
+   153,
+   134,
+   263,
+   263
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "leesin": {
+  "carte": "Lee Sin, Blind Monk",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ffe064e002d3b9a366748eb85102a769b2545835-744x1039.png",
+  "visage": [
+   183,
+   101,
+   378,
+   378
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "leona": {
+  "carte": "Leona, Radiant Dawn",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/822b8bc7987a47498550708b18ef166b121fd620-744x1039.png",
+  "visage": [
+   199,
+   48,
+   347,
+   347
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "lillia": {
+  "carte": "Lillia, Bashful Bloom",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7e1554365120c5042947aef8bcac48a07445e9f3-744x1039.png",
+  "visage": [
+   172,
+   91,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "lucian": {
+  "carte": "Lucian, Purifier (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/450cfb71b8890904d48b37a24bbdc78f8d849614-744x1039.png",
+  "visage": [
+   148,
+   60,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ],
+  "cadres": {
+   "portrait": [
+    0.21,
+    0.075,
+    0.6075
+   ],
+   "carre": [
+    0.21,
+    0.075,
+    0.72
+   ],
+   "paysage": [
+    0.21,
+    0.1479,
+    0.72
+   ]
+  }
+ },
+ "lux": {
+  "carte": "Lux, Lady of Luminosity",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/44885d811b70621b188d9813b2b10b5cff1b81e6-744x1039.png",
+  "visage": [
+   228,
+   30,
+   288,
+   288
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "masteryi_1": {
+  "carte": "Master Yi, Wuju Bladesman",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8231ced23eaf22ca3bf62ec8cb86b83a3e222da6-744x1039.png",
+  "visage": [
+   239,
+   49,
+   375,
+   375
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "mel": {
+  "carte": "Mel, Soul's Reflection",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2e9e60b3f161b41219c40ef0426049634fb7ba1a-744x1039.png",
+  "visage": [
+   277,
+   19,
+   355,
+   355
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "missfortune": {
+  "carte": "Miss Fortune, Bounty Hunter",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/cc11261fcdbf0851525030bd9e835b718efad3bc-744x1040.png",
+  "visage": [
+   261,
+   58,
+   402,
+   402
+  ],
+  "source": [
+   744,
+   1040
+  ]
+ },
+ "mordekaiser": {
+  "carte": "Mordekaiser, Iron Revenant",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/90ec3319518771820909592eee963d34dab037bc-744x1039.png",
+  "visage": [
+   192,
+   126,
+   435,
+   435
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "nasus": {
+  "carte": "Nasus, Curator of the Sands",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f26a25c5fddba7da788455c3d82b85c5abc7a2eb-744x1039.png",
+  "visage": [
+   161,
+   8,
+   412,
+   412
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "orianna": {
+  "carte": "Orianna, Lady of Clockwork",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/d1f940425d4d913d8f56c017254343bc898f4892-744x1039.png",
+  "visage": [
+   224,
+   32,
+   412,
+   412
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ornn": {
+  "carte": "Ornn, Fire Below the Mountain (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ed58d654034d545e54c85d836f3a6552772dd75b-744x1039.png",
+  "visage": [
+   172,
+   96,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "poppy": {
+  "carte": "Poppy, Keeper of the Hammer",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/ee1393b9bace7bfea4e87405b793bb5462305ed0-744x1039.png",
+  "visage": [
+   225,
+   110,
+   483,
+   483
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "pyke": {
+  "carte": "Pyke, Bloodharbor Ripper",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/8ca1bfde8d898a11a6abc73bbab8fc7092b0dcb4-744x1039.png",
+  "visage": [
+   241,
+   120,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "reksai": {
+  "carte": "Rek'sai, Void Burrower (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/2db78549c30d8f9012af797fe075c4dc2355ec5d-744x1039.png",
+  "visage": [
+   206,
+   21,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "renataglasc": {
+  "carte": "Renata Glasc, Chem-Baroness (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/4bd289c281ad64229061ff909abf88c12a574833-744x1039.png",
+  "visage": [
+   202,
+   45,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "renekton": {
+  "carte": "Renekton, Butcher of the Sands",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/7620595b36b40a0c3d05c4c5469b016d1c18c6f2-744x1039.png",
+  "visage": [
+   266,
+   35,
+   450,
+   450
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "rengar": {
+  "carte": "Rengar, Pridestalker",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b3d3085f62aee993b9f5b80d4659a88439da83be-744x1039.png",
+  "visage": [
+   192,
+   72,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "riven": {
+  "carte": "Riven, The Exile",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/342befcaab98642a2348bd2f6fdb92c68563b6d7-744x1039.png",
+  "visage": [
+   269,
+   19,
+   335,
+   335
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "rumble": {
+  "carte": "Rumble, Mechanized Menace (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f311115e4c527ce82010596ce462d4050a9201b2-744x1039.png",
+  "visage": [
+   145,
+   208,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "seraphine": {
+  "carte": "Seraphine, Starry-Eyed Songstress",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/399262205b15aa3b6306eb1d80a308791dcbe2ca-744x1039.png",
+  "visage": [
+   119,
+   7,
+   384,
+   384
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "sett": {
+  "carte": "Sett, The Boss",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b132becb843b2cf418cb110ead64758f49f51554-744x1039.png",
+  "visage": [
+   199,
+   68,
+   329,
+   329
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "shen": {
+  "carte": "Shen, Eye of Twilight",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/54388a3124b7e1f0331e5970f952778db5f24500-744x1039.png",
+  "visage": [
+   196,
+   7,
+   343,
+   343
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "sivir": {
+  "carte": "Sivir, Battle Mistress (Metal)",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/fd060882c32a8deac04aea4241c6ab7b97236a05-744x1039.png",
+  "visage": [
+   191,
+   70,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "teemo": {
+  "carte": "Teemo, Swift Scout",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/9723181e3392bb61c2aabc804a44f7b0558cedf1-744x1039.png",
+  "visage": [
+   123,
+   157,
+   448,
+   448
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "vex": {
+  "carte": "Vex, Gloomist",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/653e9b8fc4989bba59aa7ade4e0c33ffd5596e5a-744x1039.png",
+  "visage": [
+   205,
+   267,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "vi": {
+  "carte": "Vi, Piltover Enforcer",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/b52fca3d644599008c4b1a67ffd359a9f9c4d8d7-744x1039.png",
+  "visage": [
+   180,
+   22,
+   400,
+   400
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "viktor": {
+  "carte": "Viktor, Herald of the Arcane",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/913236dabf1e4f71650bbba46870fff8163e2eff-744x1039.png",
+  "visage": [
+   153,
+   138,
+   381,
+   381
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "volibear": {
+  "carte": "Volibear, Relentless Storm",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/f1842ef373434db3e8109d8959832f9d184866c3-744x1040.png",
+  "visage": [
+   220,
+   72,
+   340,
+   340
+  ],
+  "source": [
+   744,
+   1040
+  ]
+ },
+ "yasuo": {
+  "carte": "Yasuo, Unforgiven",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/68e4d3230b785738ae9d86f780f7f5607ef11807-744x1040.png",
+  "visage": [
+   188,
+   86,
+   342,
+   342
+  ],
+  "source": [
+   744,
+   1040
+  ]
+ },
+ "zed": {
+  "carte": "Zed, Master of Shadows",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/aa316eb1b01c8d036eaba84b03909027fe69f6e2-744x1039.png",
+  "visage": [
+   276,
+   125,
+   360,
+   360
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ },
+ "ziggs": {
+  "carte": "Ziggs, Hexplosives Expert",
+  "url": "https://cmsassets.rgpub.io/sanity/images/dsfx7636/game_data_live/69899f4d5e05ff0a060b9f38894cd77f9e17d195-744x1039.png",
+  "visage": [
+   228,
+   140,
+   469,
+   469
+  ],
+  "source": [
+   744,
+   1039
+  ]
+ }
+}

@@ -40,3 +40,15 @@ describe("cadrageBanniere", () => {
     expect(cadrageBanniere("Inconnue, Personne")).toBe("50% 22%");
   });
 });
+
+describe("imageLegende", () => {
+  it("rend le fichier taillé au format de la tuile, et rien sans fichier", async () => {
+    const { imageLegende } = await import("./banners");
+    const { existsSync } = await import("node:fs");
+    const chemin = imageLegende("Kai'Sa, Daughter of the Void", "portrait");
+    expect(chemin).toBe("/img/legendes/kaisa-portrait.webp");
+    // Le fichier doit exister : un chemin sans image laisserait une tuile vide.
+    expect(existsSync(`public${chemin}`)).toBe(true);
+    expect(imageLegende("Inconnue, Personne", "carre")).toBeNull();
+  });
+});

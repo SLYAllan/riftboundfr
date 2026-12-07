@@ -5,7 +5,7 @@ import Link from "@/components/lien";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
-import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere, imageLegende } from "@/lib/banners";
 import { legendsWithDecks } from "@/lib/legend-fiche";
 import { prisma } from "@/lib/prisma";
 import { displayLegendName } from "@/lib/utils";
@@ -119,18 +119,18 @@ function LegendCard({ fiche, part, large }: { fiche: FicheSummary; part?: LigneP
     >
       {bannerUrl ? (
         <Image
-          src={bannerUrl}
+          src={imageLegende(fiche.legendName, large ? "paysage" : "portrait") ?? bannerUrl}
           alt=""
           width={640}
           height={280}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           style={{ objectPosition: cadrageBanniere(fiche.legendName) }} className={cn(
             "w-full object-cover transition-[filter] duration-200 group-hover:brightness-110",
-            large ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[3/4]",
+            large ? "aspect-[3/2]" : "aspect-[3/4]",
           )}
         />
       ) : (
-        <div className={cn("w-full bg-surface-raised", large ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[3/4]")} />
+        <div className={cn("w-full bg-surface-raised", large ? "aspect-[3/2]" : "aspect-[3/4]")} />
       )}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
       {fiche.domains.length > 0 && (

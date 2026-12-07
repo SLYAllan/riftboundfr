@@ -7,7 +7,7 @@ import { slugify, formatDate, displayLegendName } from "@/lib/utils";
 import { getTournamentCountryCode, getTournamentInfo, isTournamentHidden } from "@/lib/tournament-flags";
 import { articleDuTournoi } from "@/lib/tournament-articles";
 import { voisinsDuTournoi } from "@/lib/tournament-order";
-import { getLegendIconUrl, getBannerUrl, cadrageBanniere } from "@/lib/banners";
+import { getLegendIconUrl, getBannerUrl, cadrageBanniere, imageLegende } from "@/lib/banners";
 import { BANNED_CARD_NAMES, cartesInterdites } from "@/lib/banned-cards";
 import { legendHref } from "@/lib/legend-fiche";
 import { CountryBadge } from "@/components/country-badge";
@@ -202,7 +202,8 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
       ...d,
       placementNum: Math.min(rangPlacement(d.placement), 9999),
       legendIcon: getLegendIconUrl(d.legendName),
-      bannerUrl: getBannerUrl(d.legendName),
+      // La tuile du Top 8 est verticale : son fichier taillé à ce format, sinon la bannière.
+      bannerUrl: imageLegende(d.legendName, "portrait") ?? getBannerUrl(d.legendName),
       interdites: cartesInterdites(cards.map((c) => c.card.name)),
       placementAffiche: d.placement ? afficherPlacement(d.placement, langue) : null,
     }))

@@ -125,3 +125,6 @@ data/rules/*.pdf
 # nom anglais, quantité, emplacement). Les pages se re-téléchargent par leur URL,
 # gardée dans chaque JSON.
 data/raw-scrapes/hexgate/decks/
+
+# Cartes sources de scripts/gen-images-legendes.py (téléchargées, jamais versionnées)
+data/.cache-cartes/

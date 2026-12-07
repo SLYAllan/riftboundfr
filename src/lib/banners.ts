@@ -1,3 +1,4 @@
+import visagesLegendes from "../../data/legendes-visages.json";
 export const BANNER_MAP: Record<string, string> = {
   irelia: "irelia",
   sivir: "sivir",
@@ -156,6 +157,19 @@ export function cadrageBanniere(legendName: string): string {
   // 66 % tombait au bord. Amplifier l'écart au centre d'environ 1,5 le ramène au milieu.
   const x = Math.min(100, Math.max(0, Math.round(50 + (visage[0] - 50) * 1.5)));
   return `${x}% ${visage[1]}%`;
+}
+
+/**
+ * Image d'une Légende taillée au format exact d'une tuile (maquettes Nuit), écrite par
+ * `scripts/gen-images-legendes.py` depuis la carte officielle et le visage relevé dans
+ * `data/legendes-visages.json`. Une bannière 700x300 posée dans une tuile verticale
+ * était agrandie 2,6 fois et rognée : floue, et des Légendes y perdaient la tête.
+ * `null` pour une Légende sans fichier : l'appelant garde la bannière.
+ */
+export type FormatTuile = "portrait" | "carre" | "paysage";
+export function imageLegende(legendName: string, format: FormatTuile): string | null {
+  const icone = getLegendIconUrl(legendName)?.split("/").pop()?.replace(".webp", "");
+  return icone && icone in visagesLegendes ? `/img/legendes/${icone}-${format}.webp` : null;
 }
 
 export const ICON_MAP: Record<string, string> = {

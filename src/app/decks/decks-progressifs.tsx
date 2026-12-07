@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "@/components/lien";
 import { DeckLikeButton } from "@/components/deck-like-button";
 import { PastilleInterdite } from "@/components/pastille-interdite";
-import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere, imageLegende } from "@/lib/banners";
 import { afficherPlacement, parametresDecks, type DeckListe, type FiltresDecks, type LotDecks } from "@/lib/deck-listing-params";
 import { cn, displayLegendName, tournoiEtDate } from "@/lib/utils";
 import { useLangue, useT } from "@/components/i18n-provider";
@@ -22,9 +22,9 @@ function CarteDeck({ deck }: { deck: DeckListe }) {
   return (
     <article className="card-hover rounded-card border border-hairline overflow-hidden group relative">
       <Link href={`/decks/${deck.slug}`} className="absolute inset-0 z-10" aria-label={`Voir le deck ${displayLegendName(deck.legendName)}`} />
-      <div className="relative flex aspect-[16/11] flex-col justify-end">
+      <div className="relative flex aspect-[3/2] flex-col justify-end">
         {bannerUrl ? (
-          <Image src={bannerUrl} alt="" fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+          <Image src={imageLegende(deck.legendName, "paysage") ?? bannerUrl} alt="" fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
         ) : <div className="absolute inset-0 bg-surface-raised" />}
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
         {deck.placement && <span className="pointer-events-none absolute left-4 top-3 z-20 text-3xl font-black leading-none text-ink [text-shadow:0_2px_10px_rgb(0_0_0/.6)]">{afficherPlacement(deck.placement, langue)}</span>}
