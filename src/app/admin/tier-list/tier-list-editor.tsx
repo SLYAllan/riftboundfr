@@ -2,7 +2,8 @@
 
 import { useState, useMemo } from "react";
 import { cn, displayLegendName } from "@/lib/utils";
-import { TIER_BANNER, TIER_TEXT_CLASS } from "@/lib/tier-colors";
+import { TIER_TEXT_CLASS } from "@/lib/tier-colors";
+import { TIER_NUIT } from "@/components/tier-nuit";
 
 interface Legend {
   riftboundId: string;
@@ -44,6 +45,8 @@ const SET_OPTIONS = [
   { value: "Origins", label: "Origins (OGN)" },
   { value: "Spiritforged", label: "Spiritforged (SFD)" },
   { value: "Unleashed", label: "Unleashed (UNL)" },
+  { value: "Vendetta", label: "Vendetta (VEN)" },
+  { value: "Radiance", label: "Radiance (RAD)" },
 ];
 
 interface Props {
@@ -54,7 +57,7 @@ interface Props {
 
 export function TierListEditor({ initialTierLists, allLegends, idAliases = {} }: Props) {
   const [tierLists, setTierLists] = useState<TierListData[]>(() => {
-    return initialTierLists.map((tl) => {
+    const listes = initialTierLists.map((tl) => {
       const seen = new Set<string>();
       const entries = tl.entries
         .map((e) => ({
@@ -68,9 +71,14 @@ export function TierListEditor({ initialTierLists, allLegends, idAliases = {} }:
         });
       return { ...tl, entries };
     });
+    // Ordre de la maquette Nuit : la tier list globale, puis du set le plus récent au
+    // plus ancien. La base les rend du plus ancien au plus récent.
+    const globales = listes.filter((tl) => !tl.setContext);
+    return [...globales, ...listes.filter((tl) => tl.setContext).reverse()];
   });
+  // S'ouvre sur la tier list en cours, celle que le site affiche, pas sur Origins.
   const [activeId, setActiveId] = useState<string | null>(
-    tierLists[0]?.id ?? null,
+    (tierLists.find((tl) => tl.current) ?? tierLists[0])?.id ?? null,
   );
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState<{
@@ -272,7 +280,10 @@ export function TierListEditor({ initialTierLists, allLegends, idAliases = {} }:
                   }
                   className="w-full px-3 py-2 rounded-lg bg-canvas border border-hairline text-ink text-sm"
                 >
-                  {SET_OPTIONS.map((o) => (
+                  {/* Le set de la liste ouverte figure toujours parmi les choix : absent (Vendetta,
+                      Radiance, « avant le ban »), le champ affichait « Globale » et un clic
+                      distrait l'enregistrait. */}
+                  {[...SET_OPTIONS, ...tierLists.filter((tl) => tl.setContext && !SET_OPTIONS.some((o) => o.value === tl.setContext)).map((tl) => ({ value: tl.setContext!, label: tl.setContext! }))].map((o) => (
                     <option key={o.value} value={o.value}>
                       {o.label}
                     </option>
@@ -327,8 +338,7 @@ export function TierListEditor({ initialTierLists, allLegends, idAliases = {} }:
                   <div
                     className={cn(
                       "flex w-16 shrink-0 items-center justify-center text-2xl font-black",
-                      TIER_BANNER[tier]?.bg,
-                      TIER_BANNER[tier]?.text,
+                      TIER_NUIT[tier]?.fond,
                     )}
                   >
                     {tier}

@@ -48,7 +48,7 @@ export default async function AdminArticlesPage() {
                   <td className="px-4 py-3 text-sm text-ink-secondary truncate">{article.category}</td>
                   <td className="px-4 py-3 text-sm text-ink-secondary">{blocks.length}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${article.published ? "bg-success/10 text-success" : "bg-surface-overlay text-ink-muted"}`}>
+                    <span className={`text-xs px-2 py-0.5 whitespace-nowrap ${article.published ? "bg-success font-bold text-canvas" : "bg-surface-overlay text-ink-muted"}`}>
                       {article.published ? "Publié" : "Brouillon"}
                     </span>
                   </td>
