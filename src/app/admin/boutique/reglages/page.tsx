@@ -26,8 +26,9 @@ export default async function Reglages() {
           shippingDelay: r.shippingDelay,
           banner: lireBanniere(r.banner),
         }}
+        banniereIllisible={r.banner != null && !lireBanniere(r.banner)}
       />
-      <section className="max-w-3xl space-y-3 rounded-xl border border-hairline bg-surface p-5">
+      <section className="max-w-5xl space-y-3 rounded-xl border border-hairline bg-surface p-5">
         <h2 className="text-lg font-bold text-ink">Accès du téléphone et de l&apos;extension</h2>
         <Jetons
           jetons={jetons.map((j) => ({

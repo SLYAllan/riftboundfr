@@ -40,14 +40,16 @@ const NOMS_PAYS = new Intl.DisplayNames(["fr"], { type: "region" });
 // Le nom du pays sous le champ : « BL » au lieu de « BE » se voit avant d'enregistrer.
 const nomPays = (code: string) => (paysLivrable(code) ? NOMS_PAYS.of(code) ?? null : null);
 
-export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
+export function FormulaireReglages({ initial, banniereIllisible }: { initial: ReglagesInitiaux; banniereIllisible: boolean }) {
   const router = useRouter();
   const [depart, setDepart] = useState(() => versSaisie(initial));
   const [s, setS] = useState(depart);
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<{ texte: string; erreur: boolean } | null>(null);
   const [occupe, setOccupe] = useState(false);
   const modifie = JSON.stringify(s) !== JSON.stringify(depart);
-  const maj = (p: Partial<Saisie>) => setS((x) => ({ ...x, ...p }));
+  // Un changement efface le dernier message : sinon une erreur ou « enregistrés » restait
+  // affiché pour un état qui n'est plus celui de l'écran.
+  const maj = (p: Partial<Saisie>) => { setMessage(null); setS((x) => ({ ...x, ...p })); };
 
   // Ne couvre que la fermeture et le rechargement : un onglet de l'admin change de page sans
   // prévenir, d'où la barre du bas qui le dit en permanence.
@@ -60,7 +62,7 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
 
   async function enregistrer() {
     const photos = lireEuros(s.seuilPhotos);
-    if (photos == null) return setMessage("Le seuil des photos réelles est illisible : écris par exemple 50,00.");
+    if (photos == null) return setMessage({ texte: "Le seuil des photos réelles est illisible : écris par exemple 50,00.", erreur: true });
     setOccupe(true);
     const res = await appel("/api/admin/boutique/reglages", {
       method: "PATCH",
@@ -72,19 +74,21 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
         allowedCountries: lirePays(s.pays),
         realPhotosThreshold: photos,
         shippingDelay: s.delai,
-        banner: s.banniere,
+        // Envoyée seulement si elle a changé : une bannière illisible en base, montrée vide
+        // ici, était effacée au premier enregistrement d'un autre réglage.
+        ...(JSON.stringify(s.banniere) !== JSON.stringify(depart.banniere) && { banner: s.banniere }),
       }),
     });
     setOccupe(false);
-    if (!res.ok) return setMessage(res.erreur);
+    if (!res.ok) return setMessage({ texte: res.erreur, erreur: true });
     setDepart(s);
-    setMessage("Réglages enregistrés.");
+    setMessage({ texte: "Réglages enregistrés.", erreur: false });
     router.refresh();
   }
 
   const codes = lirePays(s.pays);
   return (
-    <div className="max-w-3xl space-y-6">
+    <div className="max-w-5xl space-y-6">
       <Panneau titre="Ouverture">
         <Interrupteur
           actif={s.shopOpen}
@@ -93,7 +97,7 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
           aide="Fermée, le public tombe sur une page introuvable. Toi, tu vois tout, avec un bandeau, et tu peux payer pour essayer."
         />
         {depart.shopOpen && !s.shopOpen && (
-          <p className="rounded-lg border border-corail/60 px-3 py-2 text-sm text-ink">
+          <p className="rounded-lg border border-warning/60 px-3 py-2 text-sm text-ink">
             Après une première vente, ne la referme pas : le lien de rétractation doit rester 14 jours dans le pied de page.
           </p>
         )}
@@ -138,7 +142,7 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
         </div>
       </Panneau>
 
-      <ReglageBanniere banniere={s.banniere} onChange={(banniere) => maj({ banniere })} />
+      <ReglageBanniere banniere={s.banniere} illisible={banniereIllisible && !s.banniere} onChange={(banniere) => maj({ banniere })} />
 
       <div className="sticky bottom-0 z-10 -mx-4 flex flex-wrap items-center gap-3 border-t border-hairline bg-canvas/95 px-4 py-3 backdrop-blur">
         <button className={BOUTON_FORT} disabled={occupe || !modifie} onClick={enregistrer}>
@@ -149,9 +153,13 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
             Annuler les changements
           </button>
         )}
-        <p role="status" className="text-sm text-ink-secondary">
-          {modifie ? "Modifications non enregistrées." : message}
-        </p>
+        {message?.erreur ? (
+          <p role="alert" className="text-sm text-error">{message.texte}</p>
+        ) : (
+          <p role="status" className="text-sm text-ink-secondary">
+            {message?.texte ?? (modifie ? "Modifications non enregistrées." : null)}
+          </p>
+        )}
       </div>
     </div>
   );
@@ -196,7 +204,8 @@ function Interrupteur({ actif, onChange, label, aide }: { actif: boolean; onChan
   );
 }
 
-function ReglageBanniere({ banniere, onChange }: { banniere: Saisie["banniere"]; onChange: (b: Saisie["banniere"]) => void }) {
+function ReglageBanniere({ banniere, illisible, onChange }: { banniere: Saisie["banniere"]; illisible: boolean; onChange: (b: Saisie["banniere"]) => void }) {
+  const router = useRouter();
   const [erreur, setErreur] = useState<string | null>(null);
   const b = banniere;
   const maj = (p: Partial<NonNullable<Saisie["banniere"]>>) => b && onChange({ ...b, ...p });
@@ -242,8 +251,23 @@ function ReglageBanniere({ banniere, onChange }: { banniere: Saisie["banniere"];
       </div>
       {erreur && <p role="alert" className="text-sm text-error">{erreur}</p>}
 
+      {illisible && (
+        <div role="alert" className="flex flex-wrap items-center gap-3 rounded-lg border border-warning/60 px-3 py-2 text-sm text-ink">
+          <span>La bannière enregistrée est illisible (image d&apos;un autre site, lien externe ou titre trop long) : la vitrine ne la montre pas. Choisis un visuel pour la remplacer, ou efface-la.</span>
+          <button
+            className={BOUTON}
+            onClick={async () => {
+              const r = await appel("/api/admin/boutique/reglages", { method: "PATCH", body: JSON.stringify({ banner: null }) });
+              if (!r.ok) return setErreur(r.erreur);
+              router.refresh();
+            }}
+          >
+            Effacer la bannière illisible
+          </button>
+        </div>
+      )}
       {!b ? (
-        <p className="text-sm text-ink-muted">Aucune bannière : choisis un visuel ou envoie le tien.</p>
+        !illisible && <p className="text-sm text-ink-muted">Aucune bannière : choisis un visuel ou envoie le tien.</p>
       ) : (
         <>
           <Interrupteur actif={b.active} onChange={(active) => maj({ active })} label="Affichée sur la vitrine" aide="Coupée, elle reste enregistrée ici, prête à resservir." />
