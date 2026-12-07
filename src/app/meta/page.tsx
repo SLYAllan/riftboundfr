@@ -70,7 +70,7 @@ export default async function MetaSnapshotPage() {
   if (data.tranches.length === 0) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-16 text-center sm:px-6">
-        <h1 className="text-4xl font-bold font-display">{t("Méta Riftbound")}</h1>
+        <h1 className="text-4xl font-black tracking-tight sm:text-6xl">{t("Méta Riftbound")}</h1>
         <p className="mt-4 text-ink-secondary">{t("Les données de la méta ne sont pas encore disponibles. Revenez après la prochaine mise à jour.")}</p>
       </div>
     );
@@ -88,13 +88,13 @@ export default async function MetaSnapshotPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: t("Méta"), href: "/meta" }]} className="mb-6" />
+      <Breadcrumbs items={[{ name: t("Méta"), href: "/meta" }]} className="mb-3" />
 
       {/* En-tête resserré : avec le surtitre, un titre en 48 px et de grandes marges, le
           titre finissait à 309 px et les filtres arrivaient au bas du premier écran. */}
-      <header className="grid gap-4 border-b border-hairline pb-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <div className="max-w-4xl">
-          <h1 className="text-balance text-3xl font-bold font-display sm:text-4xl">{t("Le méta Riftbound : decks et Légendes, tournoi par tournoi")}</h1>
+          <h1 className="text-balance text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">{t("Le méta Riftbound : decks et Légendes, tournoi par tournoi")}</h1>
           <p className="mt-3 max-w-2xl text-pretty text-base leading-relaxed text-ink-secondary">
             {t("Comparez la présence des Légendes par set ou par événement. Chaque classement est recalculé sur la sélection affichée.")}
           </p>
@@ -106,7 +106,7 @@ export default async function MetaSnapshotPage() {
 
       <MetaFilters tranches={data.tranches} legendes={legendes} sets={sets} jourDuBan={formatDate(DERNIER_BAN, etiquetteLocale(await langueCourante()))} />
 
-      <footer className="mt-8 border-t border-hairline pt-5">
+      <footer className="mt-12 border-t border-hairline pt-5">
         <p className="max-w-4xl text-sm leading-relaxed text-ink-muted">
           {t("Ces chiffres mesurent la représentation, pas le taux de victoire. Chaque joueur classé est compté, avec ou sans decklist publiée. Un tournoi qui publie moins de 90 % de ses listes est écarté : on ne mesurerait plus le tournoi, mais son top.")}
         </p>

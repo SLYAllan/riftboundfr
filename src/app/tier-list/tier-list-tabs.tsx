@@ -1,12 +1,12 @@
 "use client";
 
-import { classePastilleSet } from "@/components/pastille-set";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "@/components/lien";
 import { cn, formatDate, displayLegendName } from "@/lib/utils";
 import { legendFicheSlug } from "@/lib/legend-fiche";
-import { TIER_BANNER, TIER_ORDER } from "@/lib/tier-colors";
+import { TIER_ORDER } from "@/lib/tier-colors";
+import { TIER_NUIT } from "@/components/tier-nuit";
 import { etiquetteLocale } from "@/lib/i18n";
 import { useLangue, useT } from "@/components/i18n-provider";
 
@@ -71,7 +71,6 @@ export function TierListTabs({
   const t = useT();
   const langue = useLangue();
   const [activeTab, setActiveTab] = useState(defaultTab);
-  const [toucheEntry, setToucheEntry] = useState<string | null>(null);
   const activeTierList = tierLists.find((tl) => tl.id === activeTab)!;
   const avisOnglet = activeTierList.setContext ? avis[activeTierList.setContext] : undefined;
   // « Radiance avant le ban » n'est pas un set : son lien vers /decks garde Radiance
@@ -90,181 +89,121 @@ export function TierListTabs({
     {} as Record<string, typeof activeTierList.entries>,
   );
 
+  const tiersPresents = tierOrder.filter((tier) => grouped[tier]?.length);
+  // Les noms courts portés par deux Légendes de la liste (les deux Master Yi)
+  // gardent leur nom entier sous l'icône.
+  const courts = activeTierList.entries.map((e) => displayLegendName(e.legendName).split(",")[0]);
+  const doublons = new Set(courts.filter((c, i) => courts.indexOf(c) !== i));
+
   return (
     <>
-      <div className="mt-8 flex justify-center px-4">
-        {/* Les onglets font 412px : sans retour à la ligne, ils débordaient
-            l'écran à 320px de large. */}
-        <div className="flex max-w-full flex-wrap justify-center gap-1.5">
-          {tierLists.map((tl) => (
-            <button
-              key={tl.id}
-              onClick={() => setActiveTab(tl.id)}
-              aria-pressed={activeTab === tl.id}
-              className={classePastilleSet(activeTab === tl.id)}
-            >
-              {t(SET_LABELS[tl.setContext ?? ""] ?? tl.title)}
-              {tl.current && (
-                <>
-                  <span className="ml-1.5 inline-block h-1.5 w-1.5 rounded-full bg-corail" aria-hidden="true" />
-                  <span className="sr-only"> (actuelle)</span>
-                </>
-              )}
-            </button>
-          ))}
-        </div>
+      {/* Les onglets font 412px : sans retour à la ligne, ils débordaient
+          l'écran à 320px de large. */}
+      <div className="mt-6 flex max-w-full flex-wrap border border-hairline sm:w-max">
+        {tierLists.map((tl) => (
+          <button
+            key={tl.id}
+            onClick={() => setActiveTab(tl.id)}
+            aria-pressed={activeTab === tl.id}
+            className={cn(
+              "inline-flex min-h-11 items-center border-l border-hairline px-4 text-sm transition-colors first:border-l-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-arcane",
+              activeTab === tl.id ? "bg-arcane font-bold text-canvas" : "text-ink-muted hover:text-ink",
+            )}
+          >
+            {t(SET_LABELS[tl.setContext ?? ""] ?? tl.title)}
+            {tl.current && (
+              <>
+                <span className={cn("ml-1.5 inline-block h-1.5 w-1.5 rounded-full", activeTab === tl.id ? "bg-canvas" : "bg-corail")} aria-hidden="true" />
+                <span className="sr-only"> (actuelle)</span>
+              </>
+            )}
+          </button>
+        ))}
       </div>
 
       {/* Le set de l'onglet suit le lien vers /decks : sans lui, cliquer une Légende
           dans l'onglet Origins tombait sur les listes du set par défaut. */}
-      <p className="mt-4 text-center text-sm text-ink-muted">
+      <p className="mt-4 text-sm text-ink-muted">
         {t("Dernière mise à jour")} : {formatDate(activeTierList.updatedAt, etiquetteLocale(langue))}
         {activeTierList.setContext && ` - Set ${activeTierList.setContext.replace(/ avant le ban$/, "")}`}
       </p>
-      {avisOnglet && <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-ink-secondary">{t(avisOnglet)}</p>}
+      {avisOnglet && <p className="mt-2 max-w-3xl text-sm text-ink-secondary">{t(avisOnglet)}</p>}
 
-      <div className="mt-8 rounded-card border border-hairline overflow-visible">
-        {tierOrder.map((tier, tierIdx) => {
-          // Les noms courts portés par deux Légendes de la liste (les deux Master Yi)
-          // gardent leur nom entier sous l'icône.
-          const courts = activeTierList.entries.map((e) => displayLegendName(e.legendName).split(",")[0]);
-          const doublons = new Set(courts.filter((c, i) => courts.indexOf(c) !== i));
+      {/* Une colonne par rang présent, filet entre elles. Le commentaire de la
+          Légende s'écrit sous son nom : l'infobulle ne s'ouvrait pas au doigt. */}
+      <div
+        className="mt-10 grid border-t border-hairline lg:[grid-template-columns:repeat(var(--rangs),minmax(0,1fr))]"
+        style={{ "--rangs": tiersPresents.length } as React.CSSProperties}
+      >
+        {tiersPresents.map((tier) => {
           const entries = grouped[tier];
-          if (!entries || entries.length === 0) return null;
-          const colors = TIER_BANNER[tier];
-          const isFirst = tierIdx === 0 || tierOrder.slice(0, tierIdx).every((t) => !grouped[t]?.length);
-          const isLast = tierIdx === tierOrder.length - 1 || tierOrder.slice(tierIdx + 1).every((t) => !grouped[t]?.length);
           return (
-            <div key={tier} className="flex border-b border-hairline last:border-b-0">
-              <div
-                className={cn(
-                  "flex w-16 shrink-0 items-center justify-center sm:w-20",
-                  colors.bg,
-                  colors.text,
-                  isFirst && "rounded-tl-xl",
-                  isLast && "rounded-bl-xl",
-                )}
-              >
-                <span
-                  className="text-3xl font-black sm:text-4xl"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                >
+            <section key={tier} className="border-b border-hairline py-6 first:pl-0 lg:border-b-0 lg:border-l lg:px-4 lg:first:border-l-0">
+              <header className="mb-4 flex items-baseline gap-3">
+                <span className={cn("text-7xl font-black leading-[0.8] sm:text-8xl", TIER_NUIT[tier]?.lettre)} aria-label={`Tier ${tier}`}>
                   {tier}
                 </span>
-              </div>
-              <div className="flex flex-wrap items-start gap-1 bg-surface p-2 sm:gap-2 sm:p-3 flex-1 min-h-[80px]">
+                <span className="text-sm text-ink-muted">
+                  {entries.length} {t(entries.length > 1 ? "Légendes" : "Légende")}
+                </span>
+              </header>
+              <ul className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-1">
                 {entries.map((entry) => {
                   const card = legendMap[entry.legendId];
                   const nom = displayLegendName(entry.legendName);
                   const court = nom.split(",")[0];
                   return (
-                    <Link
-                      key={entry.id}
-                      // L'infobulle ne se déclenche jamais au doigt : sur mobile
-                      // la vignette était muette. Le lien donne une sortie.
-                      //
-                      // Il mène à la page de la Légende, qui porte le guide, ses
-                      // meilleures listes ET toutes ses listes de tournoi : plus que
-                      // /decks filtré, et c'est la page qu'on veut faire remonter. Une
-                      // Légende sans un seul deck publié n'a pas de page, elle garde
-                      // donc le filtre /decks.
-                      href={
-                        avecPage.has(legendFicheSlug(entry.legendName))
-                          ? `/legendes/${legendFicheSlug(entry.legendName)}`
-                          : `/decks?legend=${encodeURIComponent(entry.legendName)}&set=${setOnglet}`
-                      }
-                      aria-label={`${t("Voir les decks")} ${nom}`}
-                      aria-describedby={entry.comment ? `tier-comment-${entry.id}` : undefined}
-                      title={nom}
-                      className="group relative flex w-16 flex-col items-center gap-1 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane sm:w-20"
-                      onClick={(event) => {
-                        if (entry.comment && window.matchMedia("(hover: none)").matches && toucheEntry !== entry.id) {
-                          event.preventDefault();
-                          setToucheEntry(entry.id);
+                    <li key={entry.id}>
+                      <Link
+                        // Il mène à la page de la Légende, qui porte le guide, ses
+                        // meilleures listes ET toutes ses listes de tournoi : plus que
+                        // /decks filtré, et c'est la page qu'on veut faire remonter. Une
+                        // Légende sans un seul deck publié n'a pas de page, elle garde
+                        // donc le filtre /decks.
+                        href={
+                          avecPage.has(legendFicheSlug(entry.legendName))
+                            ? `/legendes/${legendFicheSlug(entry.legendName)}`
+                            : `/decks?legend=${encodeURIComponent(entry.legendName)}&set=${setOnglet}`
                         }
-                      }}
-                    >
-                      {card?.imageUrl ? (
-                        <Image
-                          src={card.imageUrl}
-                          alt={entry.legendName}
-                          width={80}
-                          height={80}
-                          suppressHydrationWarning
-                          className={cn(
-                            "h-16 w-16 rounded-lg object-cover transition-[filter] sm:h-20 sm:w-20",
-                            "hover:brightness-110",
-                          )}
-                        />
-                      ) : (
-                        <div className="flex h-16 w-16 items-center justify-center rounded-lg bg-surface-raised text-[10px] text-ink-muted sm:h-20 sm:w-20">
-                          {displayLegendName(entry.legendName)}
-                        </div>
-                      )}
-                      {/* Le nom sous l'icône, comme sur l'accueil : 36 visages sans nom
-                          demandaient de connaître chaque champion de vue, et l'infobulle
-                          ne s'ouvre pas au doigt. */}
-                      <span className="line-clamp-2 w-full text-center text-xs leading-tight text-ink-secondary group-hover:text-ink">
-                        {doublons.has(court) ? nom : court}
-                      </span>
-                      <div
-                        id={`tier-comment-${entry.id}`}
-                        role="tooltip"
-                        className={cn(
-                          "invisible absolute left-1/2 z-30 -translate-x-1/2 pointer-events-none opacity-0 transition-opacity group-hover:visible group-hover:opacity-100 group-focus-visible:visible group-focus-visible:opacity-100",
-                          toucheEntry === entry.id && "visible opacity-100",
-                          isFirst ? "top-full mt-1" : "-top-1 -translate-y-full",
-                        )}
+                        aria-label={`${t("Voir les decks")} ${nom}`}
+                        title={nom}
+                        className="group flex min-h-14 items-center gap-3 py-1.5 pr-2 transition-colors hover:bg-arcane/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
                       >
-                          {!isFirst && (
-                            <div className="rounded-lg border border-hairline bg-canvas px-3 py-2 shadow-xl whitespace-nowrap max-w-[240px]">
-                              <p
-                                className="text-sm font-semibold text-ink"
-                                style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                              >
-                                {displayLegendName(entry.legendName)}
-                              </p>
-                              {entry.comment && (
-                                <p className="mt-0.5 text-xs text-ink-secondary whitespace-normal">
-                                  {entry.comment}
-                                </p>
-                              )}
-                            </div>
+                        {card?.imageUrl ? (
+                          <Image
+                            src={card.imageUrl}
+                            alt={entry.legendName}
+                            width={80}
+                            height={80}
+                            suppressHydrationWarning
+                            className={cn("shrink-0 object-cover transition-[filter] group-hover:brightness-110", tier === "S" ? "size-14" : "size-11")}
+                          />
+                        ) : (
+                          <div className={cn("flex shrink-0 items-center justify-center bg-surface-raised text-[10px] text-ink-muted", tier === "S" ? "size-14" : "size-11")}>
+                            ?
+                          </div>
+                        )}
+                        <span className="min-w-0">
+                          <span className={cn("block font-semibold leading-tight text-ink group-hover:text-arcane", tier === "S" ? "text-lg" : "text-[15px]")}>
+                            {doublons.has(court) ? nom : court}
+                          </span>
+                          {entry.comment && (
+                            <span className="mt-0.5 line-clamp-2 block text-xs leading-snug text-ink-muted">{entry.comment}</span>
                           )}
-                          {!isFirst && (
-                            <div className="mx-auto h-2 w-2 rotate-45 border-b border-r border-hairline bg-canvas -mt-1" />
-                          )}
-                          {isFirst && (
-                            <div className="mx-auto h-2 w-2 rotate-45 border-t border-l border-hairline bg-canvas mb-[-5px] relative z-10" />
-                          )}
-                          {isFirst && (
-                            <div className="rounded-lg border border-hairline bg-canvas px-3 py-2 shadow-xl whitespace-nowrap max-w-[240px]">
-                              <p
-                                className="text-sm font-semibold text-ink"
-                                style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                              >
-                                {displayLegendName(entry.legendName)}
-                              </p>
-                              {entry.comment && (
-                                <p className="mt-0.5 text-xs text-ink-secondary whitespace-normal">
-                                  {entry.comment}
-                                </p>
-                              )}
-                            </div>
-                          )}
-                      </div>
-                    </Link>
+                        </span>
+                      </Link>
+                    </li>
                   );
                 })}
-              </div>
-            </div>
+              </ul>
+            </section>
           );
         })}
       </div>
 
-      <div className="mt-8 rounded-lg border border-hairline bg-surface p-6 text-center">
-        <p className="text-sm text-ink-muted">{t("Nous classons les Légendes à partir des résultats de tournois publics. Ce classement repose sur notre analyse, pas sur un calcul automatique.")}</p>
-      </div>
+      <p className="mt-12 max-w-3xl border-t border-hairline pt-5 text-sm text-ink-muted">
+        {t("Nous classons les Légendes à partir des résultats de tournois publics. Ce classement repose sur notre analyse, pas sur un calcul automatique.")}
+      </p>
     </>
   );
 }

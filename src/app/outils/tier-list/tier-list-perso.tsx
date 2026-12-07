@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import { Check, Copy, RotateCcw, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { TIER_BANNER } from "@/lib/tier-colors";
+import { TIER_NUIT } from "@/components/tier-nuit";
 import { useT } from "@/components/i18n-provider";
 import { Bouton } from "@/components/bouton";
 import {
@@ -109,8 +109,8 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
         aria-label={legende.nom}
         title={legende.nom}
         className={cn(
-          "flex w-16 flex-col items-center gap-1 rounded-lg p-0.5 transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane sm:w-[72px]",
-          active && "scale-105 ring-2 ring-arcane",
+          "flex w-16 flex-col items-center gap-1 border border-transparent p-0.5 transition-colors hover:border-hairline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane sm:w-[72px]",
+          active && "border-arcane bg-arcane/10",
         )}
       >
         {legende.icone ? (
@@ -120,10 +120,10 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
             width={72}
             height={72}
             draggable={false}
-            className="h-12 w-12 rounded-lg object-cover sm:h-16 sm:w-16"
+            className="h-12 w-12 object-cover sm:h-16 sm:w-16"
           />
         ) : (
-          <span className="flex h-12 w-12 items-center justify-center rounded-lg bg-surface-raised text-xs text-ink-muted sm:h-16 sm:w-16">
+          <span className="flex h-12 w-12 items-center justify-center bg-surface-raised text-xs text-ink-muted sm:h-16 sm:w-16">
             ?
           </span>
         )}
@@ -136,7 +136,7 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
 
   return (
     <div className="mt-6">
-      <div className="flex flex-col gap-3 rounded-card border border-hairline bg-surface p-3 lg:flex-row lg:items-center">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
         <input
           value={titre}
           onChange={(e) => {
@@ -146,7 +146,7 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
           maxLength={TITRE_MAX}
           placeholder={t("Titre de votre tier list (facultatif)")}
           aria-label={t("Titre de votre tier list")}
-          className="min-h-11 flex-1 rounded-lg border border-hairline-strong bg-surface-raised px-3 text-base text-ink placeholder:text-ink-muted sm:text-sm"
+          className="min-h-12 flex-1 border border-hairline bg-surface px-3.5 text-base text-ink placeholder:text-ink-muted focus:border-arcane focus:outline-none"
         />
         <div className="flex flex-wrap gap-2">
           {officiel && (
@@ -163,14 +163,14 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
         </div>
       </div>
       {copie === "erreur" && (
-        <div role="alert" className="mt-2 text-sm text-red-400">
+        <div role="alert" className="mt-2 text-sm text-corail">
           {t("La copie a échoué. Copiez l’adresse à la main :")}
           <input
             readOnly
             value={window.location.href}
             onFocus={(e) => e.currentTarget.select()}
             aria-label={t("Lien de votre tier list")}
-            className="mt-1 block w-full rounded-lg border border-hairline-strong bg-surface-raised px-3 py-2 font-mono text-xs text-ink"
+            className="mt-1 block w-full border border-hairline bg-surface-raised px-3 py-2 font-mono text-xs text-ink"
           />
         </div>
       )}
@@ -180,14 +180,14 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
       </p>
 
       {titre.trim() && (
-        <h2 className="mt-6 text-2xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <h2 className="titre-bloc mt-6 text-3xl font-black tracking-tight text-ink">
           {titre.trim()}
         </h2>
       )}
 
-      <div className="mt-4 overflow-hidden rounded-card border border-hairline">
+      <div className="mt-4 grid gap-1">
         {RANGS.map((rang) => (
-          <div key={rang} className="flex border-b border-hairline last:border-b-0" {...deposer(rang)}>
+          <div key={rang} className="flex" {...deposer(rang)}>
             {/* La lettre est le bouton : sans souris ni glisser, c'est par elle
                 qu'on range la Légende choisie, au doigt comme au clavier. */}
             <button
@@ -196,11 +196,9 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
               disabled={!choisie}
               aria-label={`${t("Ranger en")} ${rang}`}
               className={cn(
-                "flex w-14 shrink-0 items-center justify-center text-3xl font-black focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-canvas disabled:cursor-default sm:w-20 sm:text-4xl",
-                TIER_BANNER[rang].bg,
-                TIER_BANNER[rang].text,
+                "flex w-14 shrink-0 items-center justify-center text-3xl font-black focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-canvas enabled:hover:brightness-110 disabled:cursor-default sm:w-[72px] sm:text-4xl",
+                TIER_NUIT[rang].fond,
               )}
-              style={{ fontFamily: "var(--font-rubik), sans-serif" }}
             >
               {rang}
             </button>
@@ -218,7 +216,7 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
 
       <section className="mt-6" aria-labelledby="reserve-titre" {...deposer(null)}>
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="reserve-titre" className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h2 id="reserve-titre" className="titre-bloc text-2xl font-black text-ink">
             {t("À classer")} <span className="font-normal text-ink-muted">({reserve.length})</span>
           </h2>
           {choisie && rangees.has(choisie) && (
@@ -229,7 +227,7 @@ export function TierListPerso({ legendes, initial, titreInitial, officiel }: Pro
         </div>
         <div
           className={cn(
-            "mt-3 flex min-h-[88px] flex-wrap content-start gap-1.5 rounded-xl border border-dashed border-hairline-strong p-3 transition-colors sm:gap-2",
+            "mt-3 flex min-h-[88px] flex-wrap content-start gap-1.5 bg-surface p-3 transition-colors sm:gap-2",
             survol === "reserve" && "bg-surface-raised",
           )}
         >
