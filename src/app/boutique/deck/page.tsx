@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import Link from "@/components/lien";
 import { prisma, safeQuery } from "@/lib/prisma";
 import { findCard } from "@/lib/card-printing";
@@ -49,6 +50,7 @@ async function cartesDu(p: Params): Promise<{ titre: string; retour: string; car
 }
 
 export default async function AcheterDeck({ searchParams }: { searchParams: Promise<Params> }) {
+  await exigerBoutique();
   const p = await searchParams;
   const etatMin: Etat = (ETATS as readonly string[]).includes(p.etat ?? "") ? (p.etat as Etat) : ETAT_DECK_DEFAUT;
   const deck = await cartesDu(p);

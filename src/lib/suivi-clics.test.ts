@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evenementClic, typeClicAchat } from "./suivi-clics";
+import { evenementClic, typeClicAchat, pagePrivee } from "./suivi-clics";
 import { lienBoutique, lienPanier, lienProduit } from "./cardnexus";
 
 const O = "https://riftboundfrance.fr";
@@ -32,5 +32,18 @@ describe("typeClicAchat", () => {
     expect(typeClicAchat("/decks/x", O)).toBeNull();
     expect(typeClicAchat("https://cardnexus.com/", O)).toBeNull();
     expect(typeClicAchat("mailto:contact@riftboundfrance.fr", O)).toBeNull();
+  });
+});
+
+describe("pagePrivee", () => {
+  it("les pages qui portent une clé de commande ou un mail dans l'adresse", () => {
+    for (const c of ["/boutique/commande", "/boutique/merci", "/boutique/annuler", "/boutique/retractation", "/en/boutique/commande", "/zh/boutique/merci"]) {
+      expect(pagePrivee(c)).toBe(true);
+    }
+  });
+  it("le reste du site et de la boutique reste mesuré", () => {
+    for (const c of ["/boutique", "/boutique/cartes", "/boutique/commandes", "/boutique/merci-beaucoup--abc12345", "/decks", "/en/boutique/panier"]) {
+      expect(pagePrivee(c)).toBe(false);
+    }
   });
 });

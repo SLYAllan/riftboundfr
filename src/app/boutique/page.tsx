@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
 import { jsonLdHtml } from "@/lib/json-ld";
@@ -125,6 +126,7 @@ function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
 }
 
 export default async function Boutique() {
+  await exigerBoutique();
   const vitrine = await chargerVitrine();
   const produits = vitrine?.produits ?? [];
   const banniere = lireBanniere(vitrine?.reglages.banner);

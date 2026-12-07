@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import { metaTraduite } from "@/lib/i18n-server";
 import { BLANC_IMPRESSION, ETATS, NOM_ETAT } from "@/lib/boutique";
 import { EnteteBoutique } from "../vitrine";
@@ -21,7 +22,8 @@ const DESCRIPTION: Record<(typeof ETATS)[number], string> = {
   PL: "Très jouée : plis, marques ou déformation. Elle reste jouable sous sleeve opaque.",
 };
 
-export default function Etats() {
+export default async function Etats() {
+  await exigerBoutique();
   return (
     <div className="mx-auto max-w-5xl px-4 pb-16 pt-10 sm:px-6">
       <EnteteBoutique

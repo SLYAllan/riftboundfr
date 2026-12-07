@@ -58,3 +58,15 @@ export function evenementClic(href: string | null, suivi: string | null, origine
   }
   return suivi ? { nom: suivi, params: {} } : null;
 }
+
+/**
+ * Les pages de la boutique qui portent dans leur adresse une clé de commande, un
+ * `session_id` Stripe ou le mail de l'acheteur. Google Analytics recevait l'adresse
+ * entière : qui lisait les rapports pouvait ouvrir la commande, sa facture, et annuler
+ * une précommande (audit du 7 décembre 2026). Le site n'y envoie donc rien.
+ */
+export const CHEMINS_PRIVES = /^\/(?:en\/|zh\/)?boutique\/(?:commande|annuler|retractation|merci)(?:\/|$)/;
+
+export function pagePrivee(chemin: string): boolean {
+  return CHEMINS_PRIVES.test(chemin);
+}

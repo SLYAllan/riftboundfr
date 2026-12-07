@@ -1,4 +1,5 @@
 import { Search, X } from "lucide-react";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import Link from "@/components/lien";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { jsonLdHtml } from "@/lib/json-ld";
@@ -453,6 +454,7 @@ export function jsonLdProduits(produits: ProduitVitrine[]) {
 // ─── Page de rayon ─────────────────────────────────────────────────────────────
 
 export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
+  await exigerBoutique();
   const base = RAYONS.find((r) => r.cle === rayon)!.chemin;
   const vitrine = await chargerVitrine();
   const tous = vitrine?.produits ?? [];

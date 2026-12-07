@@ -2,10 +2,11 @@
 
 import Script from "next/script";
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n-provider";
 import { Bouton } from "@/components/bouton";
 import { Check, X } from "lucide-react";
-import { evenementClic } from "@/lib/suivi-clics";
+import { CHEMINS_PRIVES, evenementClic, pagePrivee } from "@/lib/suivi-clics";
 
 // Measurement ID hardcoded as the default (a GA4 ID is a public, client-side
 // value, not a secret). NEXT_PUBLIC_GA_ID can still override it if needed.
@@ -21,6 +22,15 @@ function getConsent(): boolean | null {
 
 export function Analytics() {
   const [consent, setConsent] = useState<boolean | null>(null);
+  const chemin = usePathname();
+
+  // Le drapeau officiel de gtag coupe tout envoi tant qu'on est sur une page de commande
+  // (`pagePrivee`) ; le script d'init le pose avant le premier envoi, ceci le suit au fil
+  // de la navigation. Les liens qui mènent à ces pages avec une clé sont des chargements
+  // complets (mails, retour de Stripe, formulaire GET) : le script d'init les couvre.
+  useEffect(() => {
+    (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = pagePrivee(chemin);
+  }, [chemin]);
 
   useEffect(() => {
     const consentTimer = setTimeout(() => setConsent(getConsent()), 0);
@@ -62,7 +72,7 @@ export function Analytics() {
         strategy="afterInteractive"
       />
       <Script id="ga-init" strategy="afterInteractive">
-        {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
+        {`window['ga-disable-${GA_ID}']=${CHEMINS_PRIVES}.test(location.pathname);window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${GA_ID}',{anonymize_ip:true});`}
       </Script>
     </>
   );

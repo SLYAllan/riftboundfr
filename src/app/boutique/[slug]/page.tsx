@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { exigerBoutique } from "@/lib/boutique-acces";
 import { notFound, permanentRedirect } from "next/navigation";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "@/components/lien";
@@ -200,6 +201,7 @@ function ChoixFinition({ slug, finitions, choisie }: { slug: string; finitions: 
 }
 
 export default async function Fiche({ params, searchParams }: Props) {
+  await exigerBoutique();
   const { slug } = await params;
   const { finition } = await searchParams;
   const t = await trouver(slug);
