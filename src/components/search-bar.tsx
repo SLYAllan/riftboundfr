@@ -40,7 +40,7 @@ export function SearchBar({ placeholder = "Rechercher une carte...", basePath = 
         onChange={(e) => setQuery(e.target.value)}
         placeholder={etiquette}
         aria-label={etiquette}
-        className="h-12 w-full rounded-full border border-hairline-strong bg-surface pl-12 pr-4 text-ink placeholder:text-ink-muted focus:border-arcane focus:ring-2 focus:ring-arcane-glow"
+        className="h-12 w-full border border-hairline-strong bg-surface pl-12 pr-4 text-ink placeholder:text-ink-muted focus:border-arcane focus:ring-2 focus:ring-arcane-glow"
       />
     </form>
   );

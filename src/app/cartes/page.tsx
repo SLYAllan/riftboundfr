@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { prisma } from "@/lib/prisma";
 import { SearchBar } from "@/components/search-bar";
 import { CardGrid } from "@/components/card-grid";
-import { CardFilters } from "@/components/card-filters";
+import { CardFilters, ResumeFiltres, TriCartes } from "@/components/card-filters";
 import { Pagination } from "@/components/pagination";
 import type { Metadata } from "next";
 import type { Prisma } from "@prisma/client";
@@ -52,6 +52,7 @@ export default async function CartesPage({ searchParams }: PageProps) {
   const type = params.type;
   const rarity = params.rarity;
   const domain = params.domain;
+  const energie = params.energy;
 
   const where: Prisma.CardWhereInput = {};
   if (search) where.name = { contains: search, mode: "insensitive" };
@@ -74,6 +75,9 @@ export default async function CartesPage({ searchParams }: PageProps) {
   if (type && type !== "all") where.type = type;
   if (rarity && rarity !== "all") where.rarity = rarity;
   if (domain && domain !== "all") where.domains = { has: domain };
+  // Énergie 0 à 6, et « 7+ » pour le reste, comme la maquette Nuit.
+  if (energie === "7+") where.energy = { gte: 7 };
+  else if (energie && /^\d$/.test(energie)) where.energy = Number(energie);
 
   const candidates = await prisma.card.findMany({
     where,
@@ -110,10 +114,19 @@ export default async function CartesPage({ searchParams }: PageProps) {
         titre={t("Base de données des cartes Riftbound")}
         chapo={t("Consultez toutes les cartes Riftbound des sets Origins, Spiritforged, Unleashed, Vendetta et Radiance. Filtrez-les par set, type, rareté ou domaine, puis lisez leurs statistiques et leur texte officiel, en anglais.")}
       />
-      <div className="mt-6 sm:mt-8"><Suspense><SearchBar /></Suspense></div>
-      <div className="mt-4"><Suspense><CardFilters total={total} mecaniques={mecaniques} /></Suspense></div>
-      <div className="mt-6 sm:mt-8"><CardGrid cards={cards} /></div>
-      <div className="mt-8"><Suspense><Pagination currentPage={page} totalPages={totalPages} /></Suspense></div>
+      {/* Maquette Nuit : les filtres en colonne à gauche, la recherche et le tri au-dessus des cartes. */}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+        <aside aria-label={t("Filtres")}><Suspense><CardFilters mecaniques={mecaniques} /></Suspense></aside>
+        <div className="min-w-0">
+          <div className="flex flex-col gap-2.5 sm:flex-row">
+            <Suspense><SearchBar /></Suspense>
+            <Suspense><TriCartes /></Suspense>
+          </div>
+          <div className="mt-3"><Suspense><ResumeFiltres total={total} mecaniques={mecaniques} /></Suspense></div>
+          <div className="mt-5"><CardGrid cards={cards} /></div>
+          <div className="mt-8"><Suspense><Pagination currentPage={page} totalPages={totalPages} /></Suspense></div>
+        </div>
+      </div>
     </div>
   );
 }
@@ -129,7 +142,7 @@ export default async function CartesPage({ searchParams }: PageProps) {
 export async function generateMetadata({ searchParams }: PageProps): Promise<Metadata> {
   const params = await searchParams;
   const page = Math.max(1, Number(params.page) || 1);
-  const filtre = ["q", "set", "type", "rarity", "domain", "mechanic", "sort"].some((c) => params[c]);
+  const filtre = ["q", "set", "type", "rarity", "domain", "energy", "mechanic", "sort"].some((c) => params[c]);
   const canonical = !filtre && page > 1 ? `/cartes?page=${page}` : "/cartes";
   return metaTraduite({ ...metadata, alternates: { ...metadata.alternates, canonical } });
 }

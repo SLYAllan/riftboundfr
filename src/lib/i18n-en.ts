@@ -858,6 +858,7 @@ export const EN: Record<string, string> = {
   "une unité épuisée peut quand même défendre. Pas besoin de la redresser pour bloquer.": "an exhausted unit can still defend. You do not need to ready it to block.",
   "À lire aussi": "Also worth reading",
   "Énergie": "Energy",
+  "Mécanique": "Mechanic",
   "Énergie - la ressource de base": "Energy - the basic resource",
   "éliminer une unité complètement": "destroy a unit outright",
   "épuiser": "exhaust",
