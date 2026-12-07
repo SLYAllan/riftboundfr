@@ -1,5 +1,6 @@
 "use client";
 
+import type { InputHTMLAttributes } from "react";
 import Link from "@/components/lien";
 
 export const CHAMP =
@@ -8,6 +9,21 @@ export const BOUTON =
   "h-9 rounded-lg border border-hairline-field bg-surface-raised px-3 text-sm text-ink hover:bg-surface-overlay disabled:opacity-50";
 export const BOUTON_FORT =
   "h-9 rounded-lg bg-arcane px-3 text-sm font-semibold text-canvas hover:bg-arcane-light disabled:opacity-50";
+
+/**
+ * Un champ de mesure, son unité écrite dedans, à droite : « Poids en grammes » au-dessus du
+ * champ ne se lisait pas, Allan se demandait si c'étaient des grammes ou des kilos. Le libellé
+ * garde l'unité pour les lecteurs d'écran ; celle du champ leur est cachée. `className`
+ * règle la largeur.
+ */
+export function ChampUnite({ unite, className = "", style, ...props }: InputHTMLAttributes<HTMLInputElement> & { unite: string }) {
+  return (
+    <span className={`relative flex ${className}`}>
+      <input {...props} className={`${CHAMP} w-full min-w-0`} style={{ paddingRight: `calc(${unite.length}ch + 1rem)`, ...style }} />
+      <span aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-sm text-ink-muted">{unite}</span>
+    </span>
+  );
+}
 
 /**
  * Un appel d'API de l'admin. Vérifie `r.ok` puis la forme, et rend l'erreur en

@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   CANAUX, ETATS, LANGUES, NOM_CANAL, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, STATUTS, VARIANTES, lireEuros,
 } from "@/lib/boutique";
-import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../../ui";
+import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "../../ui";
 
 interface Carte { id: string; name: string; set: string; riftboundId: string; imageUrl: string | null }
 
@@ -218,8 +218,8 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
           </select>
         ))}
         {champ("Prix (€)", (
-          <input
-            className={CHAMP}
+          <ChampUnite
+            unite="€"
             inputMode="decimal"
             value={f.prix}
             // Un prix tapé à la main serait écrasé le lendemain matin : il coupe le calcul.
@@ -307,7 +307,7 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
 
       <fieldset className="grid gap-4 sm:grid-cols-3">
         {champ("Limite par commande (vide = aucune)", <input className={CHAMP} type="number" min={1} value={f.maxPerOrder} onChange={maj("maxPerOrder")} />)}
-        {champ(f.type === "SEALED" ? "Poids en grammes (obligatoire pour la vente)" : "Poids en grammes (vide = poids d'une carte)", <input className={CHAMP} type="number" min={1} value={f.weightGrams} onChange={maj("weightGrams")} />)}
+        {champ(f.type === "SEALED" ? "Poids en grammes (obligatoire pour la vente)" : "Poids en grammes (vide = poids d'une carte)", <ChampUnite unite="g" type="number" min={1} value={f.weightGrams} onChange={maj("weightGrams")} />)}
       </fieldset>
       {f.type === "SEALED" && champ(
         "Deck monté : fin de l'adresse du deck sur le site (/decks/…), sinon vide. La fiche montrera sa liste.",

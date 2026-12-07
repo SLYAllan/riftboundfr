@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import qrcode from "qrcode-generator";
 import { formatEuros, lireEuros } from "@/lib/boutique";
-import { BOUTON, BOUTON_FORT, CHAMP, appel } from "./ui";
+import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "./ui";
 
 function Message({ texte }: { texte: string | null }) {
   return texte ? <p role="status" className="rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink">{texte}</p> : null;
@@ -43,7 +43,7 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
       {payee && reste > 0 && (
         <div className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Montant à rembourser (vide = {formatEuros(reste)})
-            <input className={CHAMP} inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
+            <ChampUnite unite="€" inputMode="decimal" value={montant} onChange={(e) => setMontant(e.target.value)} />
           </label>
           <label className="flex h-9 items-center gap-2 text-sm text-ink">
             <input type="checkbox" checked={stock} onChange={(e) => setStock(e.target.checked)} /> Remettre en stock

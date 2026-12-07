@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { RESEAUX_RELAIS, formatEuros, lireEuros, lireTarifs, simulerLivraison, type TarifLivraison } from "@/lib/boutique";
-import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
+import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "../ui";
 
 export interface GrilleLaPoste {
   cle: string;
@@ -119,11 +119,11 @@ export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
 
       <section className="grid gap-4 sm:grid-cols-2 lg:max-w-3xl">
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Poids d&apos;une carte protégée, en grammes (sleeve, toploader)
-          <input className={CHAMP} inputMode="numeric" value={poidsCarte} onChange={(e) => setPoidsCarte(e.target.value)} placeholder="à peser" />
+          <ChampUnite unite="g" inputMode="numeric" value={poidsCarte} onChange={(e) => setPoidsCarte(e.target.value)} placeholder="à peser" />
           <span className="text-xs">Sert aux cartes sans poids propre. Le scellé a toujours le sien, sur sa fiche.</span>
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Livraison offerte dès (€, vide = jamais)
-          <input className={CHAMP} inputMode="decimal" value={seuilOffert} onChange={(e) => setSeuilOffert(e.target.value)} />
+          <ChampUnite unite="€" inputMode="decimal" value={seuilOffert} onChange={(e) => setSeuilOffert(e.target.value)} />
         </label>
       </section>
 
@@ -156,10 +156,10 @@ export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
             <input className={CHAMP} inputMode="numeric" value={simu.cartes} onChange={(e) => setSimu((s) => ({ ...s, cartes: e.target.value }))} />
           </label>
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Scellé, poids total (g)
-            <input className={CHAMP} inputMode="numeric" value={simu.scelle} onChange={(e) => setSimu((s) => ({ ...s, scelle: e.target.value }))} />
+            <ChampUnite unite="g" inputMode="numeric" value={simu.scelle} onChange={(e) => setSimu((s) => ({ ...s, scelle: e.target.value }))} />
           </label>
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Montant des articles (€)
-            <input className={CHAMP} inputMode="decimal" value={simu.sousTotal} onChange={(e) => setSimu((s) => ({ ...s, sousTotal: e.target.value }))} />
+            <ChampUnite unite="€" inputMode="decimal" value={simu.sousTotal} onChange={(e) => setSimu((s) => ({ ...s, sousTotal: e.target.value }))} />
           </label>
         </div>
         {!simulation ? (
@@ -239,10 +239,10 @@ function ModeLivraison({ m, grilles, boxtal, onMaj, onTranche, onRemplir, onReti
       </div>
       <div className="flex flex-wrap gap-2">
         <label className="flex w-40 flex-col gap-1 text-sm text-ink-muted">Emballage (g)
-          <input className={CHAMP} inputMode="numeric" value={m.emballagePoids} onChange={(e) => onMaj({ emballagePoids: e.target.value })} />
+          <ChampUnite unite="g" inputMode="numeric" value={m.emballagePoids} onChange={(e) => onMaj({ emballagePoids: e.target.value })} />
         </label>
         <label className="flex w-40 flex-col gap-1 text-sm text-ink-muted">Coût de l&apos;emballage (€)
-          <input className={CHAMP} inputMode="decimal" value={m.emballageCout} onChange={(e) => onMaj({ emballageCout: e.target.value })} />
+          <ChampUnite unite="€" inputMode="decimal" value={m.emballageCout} onChange={(e) => onMaj({ emballageCout: e.target.value })} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Point relais (Boxtal)
           <select className={CHAMP} value={m.reseauRelais} onChange={(e) => onMaj({ reseauRelais: e.target.value })}>
@@ -254,7 +254,7 @@ function ModeLivraison({ m, grilles, boxtal, onMaj, onTranche, onRemplir, onReti
         </label>
         {m.tranches.length === 0 && (
           <label className="flex w-40 flex-col gap-1 text-sm text-ink-muted">Prix fixe (€)
-            <input className={CHAMP} inputMode="decimal" value={m.prixFixe} onChange={(e) => onMaj({ prixFixe: e.target.value })} />
+            <ChampUnite unite="€" inputMode="decimal" value={m.prixFixe} onChange={(e) => onMaj({ prixFixe: e.target.value })} />
           </label>
         )}
       </div>
@@ -267,9 +267,9 @@ function ModeLivraison({ m, grilles, boxtal, onMaj, onTranche, onRemplir, onReti
           <tbody>
             {m.tranches.map((t, k) => (
               <tr key={k}>
-                <td className="py-1 pr-2"><input className={`${CHAMP} w-24`} aria-label="Jusqu'à, en grammes" inputMode="numeric" value={t.jusqua} onChange={(e) => onTranche(k, { jusqua: e.target.value })} /></td>
-                <td className="py-1 pr-2"><input className={`${CHAMP} w-24`} aria-label="Coût La Poste" inputMode="decimal" value={t.cout} onChange={(e) => onTranche(k, { cout: e.target.value })} /></td>
-                <td className="py-1 pr-2"><input className={`${CHAMP} w-24`} aria-label="Prix payé par l'acheteur" inputMode="decimal" value={t.prix} onChange={(e) => onTranche(k, { prix: e.target.value })} /></td>
+                <td className="py-1 pr-2"><ChampUnite unite="g" className="w-24" aria-label="Jusqu'à, en grammes" inputMode="numeric" value={t.jusqua} onChange={(e) => onTranche(k, { jusqua: e.target.value })} /></td>
+                <td className="py-1 pr-2"><ChampUnite unite="€" className="w-24" aria-label="Coût La Poste, en euros" inputMode="decimal" value={t.cout} onChange={(e) => onTranche(k, { cout: e.target.value })} /></td>
+                <td className="py-1 pr-2"><ChampUnite unite="€" className="w-24" aria-label="Prix payé par l'acheteur, en euros" inputMode="decimal" value={t.prix} onChange={(e) => onTranche(k, { prix: e.target.value })} /></td>
                 <td className="py-1">
                   <button className={BOUTON} aria-label="Retirer cette tranche" onClick={() => onMaj({ tranches: m.tranches.filter((_, l) => l !== k) })}>×</button>
                 </td>
@@ -285,7 +285,7 @@ function ModeLivraison({ m, grilles, boxtal, onMaj, onTranche, onRemplir, onReti
             <select className={CHAMP} aria-label="Grille La Poste" value={grille} onChange={(e) => setGrille(e.target.value)}>
               {grilles.map((g) => <option key={g.cle} value={g.cle} title={g.detail}>{g.nom}</option>)}
             </select>
-            <input className={`${CHAMP} w-36`} aria-label="Ajouter au prix acheteur (€)" placeholder="+ 0,00 € par envoi" inputMode="decimal" value={majoration} onChange={(e) => setMajoration(e.target.value)} />
+            <ChampUnite unite="€" className="w-36" aria-label="Ajouter au prix acheteur (€)" placeholder="+ 0,00 par envoi" inputMode="decimal" value={majoration} onChange={(e) => setMajoration(e.target.value)} />
             <button className={BOUTON} onClick={() => onRemplir(grille, majoration)}>Remplir avec cette grille</button>
           </>
         )}

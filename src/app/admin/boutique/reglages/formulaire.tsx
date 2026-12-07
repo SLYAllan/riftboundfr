@@ -4,7 +4,7 @@ import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { LIMITES_BANNIERE, VISUELS_BANNIERE, delaiExpedition, lireEuros, paysLivrable, type Banniere } from "@/lib/boutique";
 import { BanniereVitrine } from "@/app/boutique/banniere";
-import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
+import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "../ui";
 
 export interface ReglagesInitiaux {
   shopOpen: boolean;
@@ -136,7 +136,7 @@ export function FormulaireReglages({ initial, banniereIllisible }: { initial: Re
           </label>
           <label className="flex flex-col gap-1 text-sm text-ink-muted">
             Photos réelles exigées au-delà de (€)
-            <input className={CHAMP} inputMode="decimal" value={s.seuilPhotos} onChange={(e) => maj({ seuilPhotos: e.target.value })} />
+            <ChampUnite unite="€" inputMode="decimal" value={s.seuilPhotos} onChange={(e) => maj({ seuilPhotos: e.target.value })} />
             <span className="text-xs">Recto et verso de l&apos;exemplaire, pour le mettre en vente.</span>
           </label>
         </div>

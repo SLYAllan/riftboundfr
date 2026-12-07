@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatEuros, lireEuros, type PalierFidelite } from "@/lib/boutique";
 import type { CodeAdmin } from "@/lib/boutique-codes";
-import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
+import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "../ui";
 
 function Message({ texte }: { texte: string | null }) {
   return texte ? <p role="status" className="rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink">{texte}</p> : null;
@@ -48,10 +48,10 @@ export function FormulaireFidelite({ initial }: { initial: { paliers: PalierFide
       {paliers.map((p, i) => (
         <div key={i} className="flex flex-wrap items-end gap-2">
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Commande dès (€)
-            <input className={`${CHAMP} w-32`} inputMode="decimal" value={p.seuil} onChange={(e) => majPalier(i, "seuil", e.target.value)} />
+            <ChampUnite unite="€" className="w-32" inputMode="decimal" value={p.seuil} onChange={(e) => majPalier(i, "seuil", e.target.value)} />
           </label>
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Offert sur la suivante (€)
-            <input className={`${CHAMP} w-32`} inputMode="decimal" value={p.offert} onChange={(e) => majPalier(i, "offert", e.target.value)} />
+            <ChampUnite unite="€" className="w-32" inputMode="decimal" value={p.offert} onChange={(e) => majPalier(i, "offert", e.target.value)} />
           </label>
           <button className={BOUTON} aria-label="Retirer ce palier" onClick={() => setPaliers((x) => x.filter((_, j) => j !== i))}>×</button>
         </div>
@@ -59,10 +59,10 @@ export function FormulaireFidelite({ initial }: { initial: { paliers: PalierFide
       <button className={BOUTON} onClick={() => setPaliers((x) => [...x, { seuil: "", offert: "" }])}>Ajouter un palier</button>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Code utilisable dès (€ d&apos;articles, vide = toujours)
-          <input className={CHAMP} inputMode="decimal" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
+          <ChampUnite unite="€" inputMode="decimal" value={minimum} onChange={(e) => setMinimum(e.target.value)} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Code valable (jours)
-          <input className={CHAMP} inputMode="numeric" value={jours} onChange={(e) => setJours(e.target.value)} />
+          <ChampUnite unite="jours" inputMode="numeric" value={jours} onChange={(e) => setJours(e.target.value)} />
         </label>
       </div>
       <button className={BOUTON_FORT} onClick={enregistrer}>Enregistrer la fidélité</button>
@@ -145,10 +145,10 @@ export function FormulaireCodes({ codes, fidelite, erreur }: { codes: CodeAdmin[
           <select className={CHAMP} value={f.genre} onChange={maj("genre")}><option value="pourcentage">Pourcentage</option><option value="montant">Montant (€)</option></select>
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">{f.genre === "pourcentage" ? "Pourcentage" : "Montant (€)"}
-          <input className={CHAMP} inputMode="decimal" value={f.valeur} onChange={maj("valeur")} />
+          <ChampUnite unite={f.genre === "pourcentage" ? "%" : "€"} inputMode="decimal" value={f.valeur} onChange={maj("valeur")} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Dès (€, optionnel)
-          <input className={CHAMP} inputMode="decimal" value={f.minimum} onChange={maj("minimum")} />
+          <ChampUnite unite="€" inputMode="decimal" value={f.minimum} onChange={maj("minimum")} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Utilisations max
           <input className={CHAMP} inputMode="numeric" value={f.plafond} onChange={maj("plafond")} />

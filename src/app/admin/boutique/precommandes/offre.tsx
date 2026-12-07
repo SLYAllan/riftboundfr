@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { lireEuros, type OffrePrecommande } from "@/lib/boutique";
-import { BOUTON_FORT, CHAMP, appel } from "../ui";
+import { BOUTON_FORT, CHAMP, ChampUnite, appel } from "../ui";
 
 const enEuros = (c: number) => (c / 100).toFixed(2).replace(".", ",");
 
@@ -46,7 +46,7 @@ export function FormulaireOffrePrecommande({ initial }: { initial: OffrePrecomma
       </label>
       <div className="grid gap-3 sm:grid-cols-3">
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Dès (€ de précommandes)
-          <input className={CHAMP} inputMode="decimal" value={f.seuil} onChange={(e) => setF((x) => ({ ...x, seuil: e.target.value }))} />
+          <ChampUnite unite="€" inputMode="decimal" value={f.seuil} onChange={(e) => setF((x) => ({ ...x, seuil: e.target.value }))} />
         </label>
         <label className="flex flex-col gap-1 text-sm text-ink-muted">Ce qui est offert
           <select className={CHAMP} value={f.genre} onChange={(e) => setF((x) => ({ ...x, genre: e.target.value as OffrePrecommande["genre"] }))}>
@@ -61,7 +61,7 @@ export function FormulaireOffrePrecommande({ initial }: { initial: OffrePrecomma
           </label>
         ) : (
           <label className="flex flex-col gap-1 text-sm text-ink-muted">{f.genre === "montant" ? "Réduction (€)" : "Réduction (%)"}
-            <input className={CHAMP} inputMode="decimal" value={f.valeur} onChange={(e) => setF((x) => ({ ...x, valeur: e.target.value }))} />
+            <ChampUnite unite={f.genre === "montant" ? "€" : "%"} inputMode="decimal" value={f.valeur} onChange={(e) => setF((x) => ({ ...x, valeur: e.target.value }))} />
           </label>
         )}
       </div>
