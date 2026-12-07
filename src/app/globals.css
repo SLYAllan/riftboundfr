@@ -134,12 +134,14 @@ body[data-police="grift"] {
   --color-error-light: #ff6b6b;
   --color-info: #85ced1;
 
-  /* Radii */
-  --radius-card: 12px;
+  /* Radii. Refonte « Nuit » (validée par Allan le 6 décembre 2026) : angles droits
+     partout, seules les pastilles rondes (rounded-full) le restent. Avant :
+     --radius-card 12px, --radius-feature 24px, --radius 0.625rem. */
+  --radius-card: 0px;
   /* Angles droits sur l'art de carte : choix d'Allan. Un seul point à changer,
      les 10 usages de rounded-game-card suivent. */
   --radius-game-card: 0px;
-  --radius-feature: 24px;
+  --radius-feature: 0px;
 
   /* Spacing */
   --spacing-section: 64px;
@@ -220,7 +222,7 @@ body[data-police="grift"] {
 }
 
 .dark, :root {
-  --radius: 0.625rem;
+  --radius: 0px;
   --background: #121b1e;
   --foreground: #eff6f7;
   --card: #182427;
