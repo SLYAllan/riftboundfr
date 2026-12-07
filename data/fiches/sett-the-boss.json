@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Origins",
-  "tier": 1,
+  "tier": 2,
   "archetype": "Unité sauvée par son bonus",
   "legendAbility": "Si une de vos unités améliorée devait mourir, payez une Puissance, épuisez Sett et dépensez le bonus pour la soigner et la rappeler à la base. Sett se prépare aussi quand vous conquérez.",
   "keyCards": [
@@ -21,28 +21,28 @@
       "noyau": true
     },
     {
-      "name": "First Mate",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Call to Glory",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Pillaged Armory",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
+      "name": "First Mate",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Call to Glory",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Rampage",
-      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -52,22 +52,27 @@
     },
     {
       "name": "Irresistible Faefolk",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "role": "Standard, 67 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Ruin Runner",
-      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "role": "Souple, 51 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
       "role": "Souple, 46 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Portable Portal",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -81,12 +86,12 @@
     "Aucun titre depuis le ban"
   ],
   "competitiveResults": {
-    "joueursClasses": 25,
-    "coupe10": 6,
+    "joueursClasses": 40,
+    "coupe10": 7,
     "titres": 0,
-    "conversion": "24 %",
-    "tournois": 7,
-    "listesPubliees": 24,
+    "conversion": "17.5 %",
+    "tournois": 8,
+    "listesPubliees": 39,
     "bestPlacements": [
       {
         "placement": "4th",
@@ -134,7 +139,7 @@
   },
   "champions": {
     "Sett, Kingpin": {
-      "usage": "100 %",
+      "usage": "95 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vi, Peacekeeper": {
@@ -142,28 +147,29 @@
       "role": "2 exemplaires en moyenne"
     },
     "Fiora, Victorious": {
-      "usage": "88 %",
+      "usage": "90 %",
       "role": "3 exemplaires en moyenne"
     },
     "Rengar, Trophy Hunter": {
       "usage": "79 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Kayle, Justified": {
+    "Nidalee, Cat Form": {
       "usage": "54 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Nidalee, Cat Form": {
-      "usage": "50 %",
-      "role": "1,5 exemplaire en moyenne"
+    "Kayle, Justified": {
+      "usage": "49 %",
+      "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Monastery of Hirana (92 %)",
-    "Valley of Idols (83 %)",
-    "Packed Amphitheater (63 %)"
+    "Monastery of Hirana (90 %)",
+    "Valley of Idols (85 %)",
+    "Packed Amphitheater (54 %)",
+    "Sunken Temple (36 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 25 joueurs classés, 7 tournois, dont 24 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 40 joueurs classés, 8 tournois, dont 39 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "gameplan": {

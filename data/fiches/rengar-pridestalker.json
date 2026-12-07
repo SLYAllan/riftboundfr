@@ -17,11 +17,6 @@
   },
   "keyCards": [
     {
-      "name": "Thrill of the Hunt",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Pit Rookie",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
@@ -42,39 +37,44 @@
       "noyau": true
     },
     {
-      "name": "Noxus Hopeful",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Punch First",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "First Mate",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "name": "Thrill of the Hunt",
+      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Elnuk Herd",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "name": "Noxus Hopeful",
+      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "First Mate",
+      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Rampage",
-      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Elnuk Herd",
+      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Inferna",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Standard, 87 % des listes, 1 exemplaire",
-      "noyau": false
+      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
+      "noyau": true
     },
     {
       "name": "Sabotage",
@@ -92,12 +92,12 @@
     "Le deck veut jouer beaucoup d'unités par tour : une main pauvre en unités le ralentit"
   ],
   "competitiveResults": {
-    "joueursClasses": 65,
-    "coupe10": 10,
+    "joueursClasses": 82,
+    "coupe10": 13,
     "titres": 0,
-    "conversion": "15.4 %",
-    "tournois": 6,
-    "listesPubliees": 63,
+    "conversion": "15.9 %",
+    "tournois": 7,
+    "listesPubliees": 77,
     "bestPlacements": [
       {
         "placement": "5th",
@@ -105,24 +105,24 @@
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
+        "placement": "9th",
+        "player": "Ai.L",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
         "placement": "10th",
         "player": "Justin Cu",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
+        "placement": "20th",
+        "player": "宝库卡牌-戏精",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
         "placement": "21th",
         "player": "旋木时光.三哥",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "24th",
-        "player": "John Barrion",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "25th",
-        "player": "DWT-集換社Pro-杰（恩师啦啦啦）",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       }
     ]
   },
@@ -149,30 +149,29 @@
       "usage": "100 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Nidalee, Cat Form": {
-      "usage": "100 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Rengar, Trophy Hunter": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
+    "Nidalee, Cat Form": {
+      "usage": "99 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Pyke, Dockside Butcher": {
-      "usage": "75 %",
+      "usage": "70 %",
       "role": "1 exemplaire en moyenne"
     },
     "Darius, Trifarian": {
-      "usage": "33 %",
+      "usage": "35 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Seat of Power (100 %)",
-    "Sunken Temple (78 %)",
-    "Hunters' Circle (65 %)",
-    "Sandswept Tomb (33 %)"
+    "Sunken Temple (75 %)",
+    "Hunters' Circle (65 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 65 joueurs classés, 6 tournois, dont 63 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 82 joueurs classés, 7 tournois, dont 77 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

@@ -9,33 +9,38 @@
   "tier": 5,
   "keyCards": [
     {
-      "name": "Imperial Decree",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "name": "Encore",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Encore",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "name": "Imperial Decree",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Bellows Breath",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Concert Poster",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Bellows Breath",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Vanguard Armory",
-      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Raucous Anthem",
-      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "role": "Standard, 73 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -44,18 +49,18 @@
       "noyau": false
     },
     {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "name": "Stupefy",
+      "role": "Standard, 65 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Plundering Poro",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Shadow's Call",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Stupefy",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -69,13 +74,13 @@
       "noyau": false
     },
     {
-      "name": "Plundering Poro",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
+      "name": "Wages of Pain",
+      "role": "Souple, 47 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Wages of Pain",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
+      "name": "Carrion Dredger",
+      "role": "Souple, 44 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -83,31 +88,30 @@
   "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Jayce, Man of Progress": {
-      "usage": "71 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "73 %",
+      "role": "2,5 exemplaires en moyenne"
     },
     "Seraphine, Inspiring": {
-      "usage": "65 %",
+      "usage": "71 %",
       "role": "1 exemplaire en moyenne"
     },
     "Seraphine, Not Alone": {
-      "usage": "38 %",
+      "usage": "31 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Trifarian War Camp (62 %)",
+    "Trifarian War Camp (65 %)",
     "Forbidding Waste (56 %)",
-    "Rockfall Path (35 %)",
-    "Treasure Hoard (32 %)"
+    "Rockfall Path (38 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 34,
+    "joueursClasses": 56,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 5,
-    "listesPubliees": 34,
+    "tournois": 6,
+    "listesPubliees": 55,
     "bestPlacements": [
       {
         "placement": "39th",
@@ -136,7 +140,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 34 joueurs classés, 5 tournois, dont 34 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 56 joueurs classés, 6 tournois, dont 55 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Jetons Recrue et sorts moins chers",
   "legendAbility": "Pour jouer un sort, vous pouvez en plus épuiser Seraphine et trois de vos unités : le sort coûte alors 2 énergie de moins.",
   "gameplan": {

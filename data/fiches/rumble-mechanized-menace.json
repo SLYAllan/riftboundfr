@@ -115,36 +115,22 @@
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 479,
-    "coupe10": 5,
+    "joueursClasses": 2,
+    "coupe10": 0,
     "titres": 0,
-    "conversion": "1 %",
-    "tournois": 66,
+    "conversion": "0 %",
+    "tournois": 2,
+    "listesPubliees": 2,
     "bestPlacements": [
       {
-        "placement": "6th",
-        "player": null,
-        "tournament": "Shanghai City Challenge (2025-12-20)"
+        "placement": "41th",
+        "player": "守失舞火",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
-        "placement": "13th",
-        "player": "迷死他晓冬",
-        "tournament": "S4 Hangzhou City Challenge (2026-08-09)"
-      },
-      {
-        "placement": "19th",
-        "player": null,
-        "tournament": "S2 Shanghai City Challenge (2026-03-15)"
-      },
-      {
-        "placement": "24th",
-        "player": "电话手表",
-        "tournament": "S4 Guangzhou City Challenge (2026-08-09)"
-      },
-      {
-        "placement": "25th",
-        "player": "NGUSevenStar",
-        "tournament": "S4 Beijing City Challenge (2026-08-08)"
+        "placement": "289th",
+        "player": "虫需云力白勺虫且",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
@@ -169,6 +155,5 @@
     "Heisho, Shell of the World (35 %)",
     "Startipped Peak (35 %)"
   ],
-  "dataSource": "Classement complet des tournois, TOUTES ÈRES : 479 joueurs classés sur 66 tournois. Cette Légende n'est plus jouée dans le format en cours, ses cartes clés datent donc du dernier set où elle l'était. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
-  "cartesDepuisBan": "2026-09-15"
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 2 joueurs classés, 2 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts."
 }

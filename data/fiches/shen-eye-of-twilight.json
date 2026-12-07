@@ -9,142 +9,111 @@
   "keyCards": [
     {
       "name": "Defy",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Cœur du deck, 100 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Back Off",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
-      "noyau": true
+      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "noyau": false
     },
     {
-      "name": "Disciple of Shen",
-      "role": "Cœur du deck, 92 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Mournful Witness",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "name": "Hidden Blade",
+      "role": "Standard, 88 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Shadow Dash",
-      "role": "Standard, 69 % des listes, 2 exemplaires",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Astral Heron",
-      "role": "Standard, 62 % des listes, 2,5 exemplaires",
+      "name": "Mournful Witness",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Not So Fast",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Emperor's Divide",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Block",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "role": "Souple, 58 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
-      "name": "Ki Barrier",
+      "name": "Disciple of Shen",
       "role": "Souple, 54 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Scuttle Crab",
-      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "name": "Emperor's Divide",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Guardian Angel",
-      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "name": "Astral Heron",
+      "role": "Souple, 46 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Vilemaw",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Divining Shells",
-      "role": "Souple, 38 % des listes, 2 exemplaires",
+      "name": "Ki Barrier",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Block",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
-    "Kayle, Justified": {
-      "usage": "62 %",
-      "role": "3 exemplaires en moyenne"
-    },
-    "Fiora, Victorious": {
-      "usage": "54 %",
-      "role": "3 exemplaires en moyenne"
+    "Vi, Peacekeeper": {
+      "usage": "71 %",
+      "role": "2 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "54 %",
-      "role": "2 exemplaires en moyenne"
+      "usage": "63 %",
+      "role": "3 exemplaires en moyenne"
     },
-    "Vi, Peacekeeper": {
-      "usage": "54 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Shen, Leader of the Kinkou Order": {
-      "usage": "46 %",
-      "role": "1 exemplaire en moyenne"
-    },
-    "Blitzcrank, Impassive": {
-      "usage": "38 %",
+    "Shen, Kinkou": {
+      "usage": "50 %",
       "role": "1 exemplaire en moyenne"
     },
     "Sona, Harmonious": {
-      "usage": "31 %",
-      "role": "2,5 exemplaires en moyenne"
-    },
-    "Irelia, Fervent": {
-      "usage": "31 %",
+      "usage": "42 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Shen, Scourge of Shadows": {
-      "usage": "31 %",
-      "role": "1 exemplaire en moyenne"
+    "Kayle, Justified": {
+      "usage": "38 %",
+      "role": "3 exemplaires en moyenne"
+    },
+    "Fiora, Victorious": {
+      "usage": "33 %",
+      "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Kinkou Temple (92 %)",
-    "Risen Altar (46 %)",
-    "Forgotten Monument (38 %)",
-    "Packed Amphitheater (31 %)",
-    "Grove of the God-Willow (31 %)"
+    "Kinkou Temple (92 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 13,
+    "joueursClasses": 27,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 13,
+    "tournois": 5,
+    "listesPubliees": 24,
     "bestPlacements": [
       {
         "placement": "54th",
@@ -173,7 +142,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 4 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 27 joueurs classés, 5 tournois, dont 24 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Défense et réactions",
   "legendAbility": "En Action, épuisez Shen : une de vos unités gagne Tank pour le tour.",
   "gameplan": {

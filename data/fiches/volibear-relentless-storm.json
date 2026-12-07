@@ -10,6 +10,11 @@
   "legendAbility": "Quand vous jouez une unité Puissante, cinq Puissance ou plus, épuisez Volibear pour canaliser une rune épuisée.",
   "keyCards": [
     {
+      "name": "Seraphic Wyvern",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Kadregrin the Infernal",
       "role": "Cœur du deck, Core et finisher dragon, 100 % des listes, 3 exemplaires",
       "noyau": true
@@ -20,91 +25,96 @@
       "noyau": true
     },
     {
-      "name": "Mobilize",
-      "role": "Cœur du deck, Ramp essentiel, 100 % des listes, 3 exemplaires",
+      "name": "Gentle Gemdragon",
+      "role": "Cœur du deck, Dragon de mid game, 91 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sky Splitter",
-      "role": "Cœur du deck, Removal et board control, 96 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, Removal et board control, 91 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Gentle Gemdragon",
-      "role": "Standard, Dragon de mid game, 81 % des listes, 3 exemplaires",
+      "name": "Falling Star",
+      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
+      "noyau": true
+    },
+    {
+      "name": "Portable Portal",
+      "role": "Standard, 82 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Seraphic Wyvern",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Blazing Scorcher",
-      "role": "Standard, Dragon d'early game, 78 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Dragonsoul Sage",
-      "role": "Standard, 74 % des listes, 3 exemplaires",
+      "name": "Bilgewater Tracker",
+      "role": "Standard, 73 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Herald of Scales",
-      "role": "Standard, Dragon d'early game, 67 % des listes, 3 exemplaires",
+      "role": "Standard, Dragon d'early game, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Challenge",
-      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Direwing",
-      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "name": "Blazing Scorcher",
+      "role": "Standard, Dragon d'early game, 64 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Show of Strength",
-      "role": "Standard, 63 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Punch First",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "name": "Mobilize",
+      "role": "Standard, Ramp essentiel, 64 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Souple, Disruption, 56 % des listes, 1 exemplaire",
+      "role": "Standard, Disruption, 64 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Flurry of Blades",
-      "role": "Souple, Combat trick, 44 % des listes, 2 exemplaires",
+      "name": "Dragonsoul Sage",
+      "role": "Souple, 55 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Falling Star",
-      "role": "Souple, 44 % des listes, 1,5 exemplaire",
+      "name": "Dune Drake",
+      "role": "Souple, 45 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Souple, 45 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Punch First",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Minotaur Reckoner",
+      "role": "Souple, 36 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Volibear, Furious": {
-      "usage": "96 %",
+      "usage": "100 %",
       "role": "Seul champion du build, 1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "70 %",
+      "usage": "91 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Dragon Roost (81 %)",
-    "Sigil of the Storm (81 %)",
-    "Black Market (41 %)",
-    "Forgotten Monument (33 %)"
+    "Sigil of the Storm (91 %)",
+    "Dragon Roost (73 %)",
+    "Black Market (45 %)",
+    "Forgotten Monument (45 %)"
   ],
   "strengths": [
     "Kadregrin the Infernal, Elder Dragon et Mobilize dans toutes les listes",
@@ -116,12 +126,12 @@
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 7,
+    "joueursClasses": 11,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "14.3 %",
-    "tournois": 5,
-    "listesPubliees": 7,
+    "conversion": "9.1 %",
+    "tournois": 6,
+    "listesPubliees": 11,
     "bestPlacements": [
       {
         "placement": "9th",
@@ -153,7 +163,7 @@
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 7 joueurs classés, 5 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 11 joueurs classés, 6 tournois, dont 11 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -174,5 +184,7 @@
     "midGame": "Blazing Scorcher, 5 Puissance et Accélération, déclenche la Légende dès qu'il arrive. Gentle Gemdragon, dans 82 % des listes, prépare deux runes quand vous jouez un Dragon. Seraphic Wyvern ajoute une rune épuisée chaque fois que vous en canalisez.",
     "lateGame": "Kadregrin the Infernal, dans toutes les listes, pioche une carte par unité Puissante que vous contrôlez. Elder Dragon, dans toutes les listes aussi, rend mortel le moindre dégât que vous infligez. Sky Splitter inflige 5 dégâts et coûte moins cher selon votre plus grosse unité.",
     "winCondition": "Accélérer les runes avec chaque grosse unité, puis poser les Dragons avant l'adversaire."
-  }
+  },
+  "setDesChiffres": "Radiance",
+  "cartesDepuisBan": "2026-11-23"
 }

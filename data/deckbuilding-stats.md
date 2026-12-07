@@ -1,145 +1,145 @@
-# 36991 listes, sur 36991 decks du corpus
+# 38039 listes, sur 38039 decks du corpus
 
-### Ratio unités / sorts / équipements (moyenne sur 36989 listes)
+### Ratio unités / sorts / équipements (moyenne sur 38037 listes)
 
 | Type | Moyenne par deck | Part |
 |---|---:|---:|
-| Unités | 16,5 | 42,4 % |
-| Sorts | 18,0 | 46,2 % |
+| Unités | 16,6 | 42,5 % |
+| Sorts | 18,0 | 46,1 % |
 | Équipements | 4,4 | 11,4 % |
 
-### Les 30 cartes les plus jouées (toutes Légendes, 36989 listes)
+### Les 30 cartes les plus jouées (toutes Légendes, 38037 listes)
 
 | Carte | Listes | Part | Copies moyennes |
 |---|---:|---:|---:|
-| Defy | 13765 | 37,2 % | 2,75 |
-| Discipline | 13196 | 35,7 % | 2,92 |
-| Thousand-Tailed Watcher | 10451 | 28,3 % | 2,31 |
-| Stupefy | 10187 | 27,5 % | 2,87 |
-| Charm | 9896 | 26,8 % | 2,24 |
-| Ride The Wind | 9401 | 25,4 % | 2,14 |
-| Zhonya's Hourglass | 8947 | 24,2 % | 2,41 |
-| Stacked Deck | 8391 | 22,7 % | 2,71 |
-| Kai'Sa, Survivor | 8334 | 22,5 % | 1,99 |
-| Falling Star | 8246 | 22,3 % | 2,56 |
-| Tideturner | 8141 | 22,0 % | 2,25 |
-| Noxus Hopeful | 7909 | 21,4 % | 2,55 |
-| Gust | 7856 | 21,2 % | 1,96 |
-| Hidden Blade | 7340 | 19,8 % | 2,38 |
-| En Garde | 7059 | 19,1 % | 2,13 |
-| Star-Crossed | 6831 | 18,5 % | 1,67 |
-| Scuttle Crab | 6694 | 18,1 % | 2,63 |
-| Rebuke | 6573 | 17,8 % | 1,53 |
-| Punch First | 6447 | 17,4 % | 2,46 |
-| First Mate | 6316 | 17,1 % | 2,54 |
-| Ravenbloom Student | 6304 | 17,0 % | 2,82 |
-| Switcheroo | 6019 | 16,3 % | 1,62 |
-| Sabotage | 5995 | 16,2 % | 1,77 |
-| Not So Fast | 5850 | 15,8 % | 1,44 |
-| Darius, Trifarian | 5842 | 15,8 % | 2,27 |
-| Singularity | 5501 | 14,9 % | 1,78 |
-| Retreat | 5123 | 13,9 % | 2,02 |
-| Bellows Breath | 5102 | 13,8 % | 2,09 |
-| Watchful Sentry | 5102 | 13,8 % | 2,76 |
-| Time Warp | 5030 | 13,6 % | 1,53 |
+| Defy | 14247 | 37,5 % | 2,75 |
+| Discipline | 13656 | 35,9 % | 2,92 |
+| Thousand-Tailed Watcher | 10673 | 28,1 % | 2,31 |
+| Stupefy | 10519 | 27,7 % | 2,87 |
+| Charm | 10180 | 26,8 % | 2,24 |
+| Ride The Wind | 9619 | 25,3 % | 2,13 |
+| Zhonya's Hourglass | 8947 | 23,5 % | 2,41 |
+| Kai'Sa, Survivor | 8486 | 22,3 % | 2,00 |
+| Tideturner | 8421 | 22,1 % | 2,25 |
+| Falling Star | 8419 | 22,1 % | 2,56 |
+| Stacked Deck | 8391 | 22,1 % | 2,71 |
+| Gust | 8233 | 21,6 % | 1,96 |
+| Noxus Hopeful | 8039 | 21,1 % | 2,55 |
+| Hidden Blade | 7495 | 19,7 % | 2,37 |
+| En Garde | 7194 | 18,9 % | 2,12 |
+| Star-Crossed | 7186 | 18,9 % | 1,66 |
+| Scuttle Crab | 6974 | 18,3 % | 2,62 |
+| Rebuke | 6706 | 17,6 % | 1,52 |
+| Punch First | 6678 | 17,6 % | 2,46 |
+| Ravenbloom Student | 6517 | 17,1 % | 2,82 |
+| First Mate | 6442 | 16,9 % | 2,54 |
+| Switcheroo | 6272 | 16,5 % | 1,62 |
+| Sabotage | 6107 | 16,1 % | 1,76 |
+| Not So Fast | 5974 | 15,7 % | 1,43 |
+| Darius, Trifarian | 5864 | 15,4 % | 2,27 |
+| Singularity | 5561 | 14,6 % | 1,77 |
+| Retreat | 5298 | 13,9 % | 2,03 |
+| Bellows Breath | 5264 | 13,8 % | 2,09 |
+| Fizz, Trickster | 5175 | 13,6 % | 1,77 |
+| Time Warp | 5163 | 13,6 % | 1,53 |
 
-### Les 15 champs de bataille les plus joués (36989 listes)
+### Les 15 champs de bataille les plus joués (38037 listes)
 
 | Champ de bataille | Listes | Part |
 |---|---:|---:|
-| Zaun Warrens | 5607 | 15,2 % |
-| Obelisk of Power | 5007 | 13,5 % |
-| Targon's Peak | 4728 | 12,8 % |
-| Void Gate | 4726 | 12,8 % |
-| Sunken Temple | 4720 | 12,8 % |
-| The Dreaming Tree | 4354 | 11,8 % |
-| Sigil of the Storm | 4280 | 11,6 % |
-| Star Spring | 3949 | 10,7 % |
-| Trifarian War Camp | 3900 | 10,5 % |
-| Aspirant's Climb | 3527 | 9,5 % |
-| Rockfall Path | 3372 | 9,1 % |
-| Vilemaw's Lair | 3273 | 8,8 % |
-| Forbidding Waste | 3061 | 8,3 % |
-| Seat of Power | 2979 | 8,1 % |
-| Abandoned Hall | 2978 | 8,1 % |
+| Zaun Warrens | 5731 | 15,1 % |
+| Obelisk of Power | 5007 | 13,2 % |
+| Targon's Peak | 4854 | 12,8 % |
+| Sunken Temple | 4827 | 12,7 % |
+| Void Gate | 4819 | 12,7 % |
+| Sigil of the Storm | 4384 | 11,5 % |
+| The Dreaming Tree | 4354 | 11,4 % |
+| Trifarian War Camp | 3966 | 10,4 % |
+| Star Spring | 3949 | 10,4 % |
+| Rockfall Path | 3531 | 9,3 % |
+| Aspirant's Climb | 3527 | 9,3 % |
+| Vilemaw's Lair | 3326 | 8,7 % |
+| Seat of Power | 3169 | 8,3 % |
+| Forbidding Waste | 3165 | 8,3 % |
+| Abandoned Hall | 3163 | 8,3 % |
 
 ### Listes par Légende (pour recaler les titres de section)
 
-- Kai'Sa, Daughter of the Void : 4007
-- Master Yi, Wuju Bladesman : 3818
-- Irelia, Blade Dancer : 2456
-- Draven, Glorious Executioner : 1932
-- Viktor, Herald of the Arcane : 1682
-- Kennen, Heart of the Tempest : 1297
-- Fiora, Grand Duelist : 1219
-- Diana, Scorn of the Moon : 1084
-- Azir, Emperor of the Sands : 1027
-- LeBlanc, Deceiver : 1013
-- Vex, Gloomist : 898
-- Riven, The Exile : 836
-- Rek'sai, Void Burrower : 829
-- Sett, The Boss : 775
+- Kai'Sa, Daughter of the Void : 4047
+- Master Yi, Wuju Bladesman : 3860
+- Irelia, Blade Dancer : 2492
+- Draven, Glorious Executioner : 1934
+- Viktor, Herald of the Arcane : 1685
+- Kennen, Heart of the Tempest : 1328
+- Fiora, Grand Duelist : 1244
+- Diana, Scorn of the Moon : 1172
+- Azir, Emperor of the Sands : 1058
+- LeBlanc, Deceiver : 1045
+- Vex, Gloomist : 998
+- Riven, The Exile : 872
+- Rek'sai, Void Burrower : 843
+- Lillia, Bashful Bloom : 808
+- Sett, The Boss : 790
 - Miss Fortune, Bounty Hunter : 748
-- Lillia, Bashful Bloom : 733
-- Ezreal, Prodigal Explorer : 701
-- Rengar, Pridestalker : 647
-- Jayce, Defender of Tomorrow : 645
-- Akali, Rogue Assassin : 633
-- Ahri, Nine-Tailed Fox : 607
-- Ornn, Fire Below the Mountain : 605
-- Teemo, Swift Scout : 597
-- Annie, Dark Child : 561
+- Ezreal, Prodigal Explorer : 706
+- Rengar, Pridestalker : 661
+- Jayce, Defender of Tomorrow : 661
+- Akali, Rogue Assassin : 658
+- Ornn, Fire Below the Mountain : 622
+- Ahri, Nine-Tailed Fox : 609
+- Teemo, Swift Scout : 598
+- Annie, Dark Child : 563
+- Nasus, Curator of the Sands : 514
 - Sivir, Battle Mistress : 475
-- Nasus, Curator of the Sands : 459
-- Kha'Zix, Voidreaver : 436
+- Kha'Zix, Voidreaver : 469
 - Yasuo, Unforgiven : 375
-- Pyke, Bloodharbor Ripper : 358
+- Pyke, Bloodharbor Ripper : 372
 - Leona, Radiant Dawn : 336
 - Jinx, Loose Cannon : 329
 - Lucian, Purifier : 325
-- Volibear, Relentless Storm : 321
-- Lux, Lady of Luminosity : 309
+- Volibear, Relentless Storm : 325
+- Lux, Lady of Luminosity : 310
 - Darius, Hand of Noxus : 308
 - Jax, Grandmaster At Arms : 291
+- Evelynn, Agony's Embrace : 271
 - Lee Sin, Blind Monk : 270
-- Rumble, Mechanized Menace : 262
-- Jhin, Virtuoso : 244
-- Mel, Soul's Reflection : 226
-- Evelynn, Agony's Embrace : 221
-- Ivern, Green Father : 200
-- Vi, Piltover Enforcer : 189
+- Rumble, Mechanized Menace : 263
+- Jhin, Virtuoso : 258
+- Mel, Soul's Reflection : 246
+- Ivern, Green Father : 213
+- Vi, Piltover Enforcer : 208
+- Poppy, Keeper of the Hammer : 198
 - Renata Glasc, Chem-Baroness : 189
-- Poppy, Keeper of the Hammer : 183
-- Orianna, Lady of Clockwork : 154
-- Mordekaiser, Iron Revenant : 143
-- Zed, Master of Shadows : 130
+- Orianna, Lady of Clockwork : 184
+- Mordekaiser, Iron Revenant : 175
+- Zed, Master of Shadows : 141
+- Seraphine, Starry-Eyed Songstress : 136
 - Master Yi, Wuju Master : 126
 - Garen, Might of Demacia : 126
-- Seraphine, Starry-Eyed Songstress : 115
-- Ambessa, Matriarch of War : 106
-- Shen, Eye of Twilight : 105
-- Jarvan IV, Exemplar of Demacia : 79
-- Renekton, Butcher of the Sands : 77
-- Ekko, Boy Who Shattered Time : 61
-- Ziggs, Hexplosives Expert : 61
-- K'Sante, Pride of Nazumah : 52
+- Shen, Eye of Twilight : 116
+- Ambessa, Matriarch of War : 112
+- Jarvan IV, Exemplar of Demacia : 89
+- Renekton, Butcher of the Sands : 88
+- Ziggs, Hexplosives Expert : 68
+- Ekko, Boy Who Shattered Time : 67
+- K'Sante, Pride of Nazumah : 64
 
 ### Paires de domaines
 
 | Paire | Listes | Part |
 |---|---:|---:|
-| Fury/Mind | 4563 | 12,4 % |
-| Calm/Chaos | 4561 | 12,4 % |
-| Body/Calm | 4553 | 12,4 % |
-| Chaos/Fury | 3320 | 9,0 % |
-| Mind/Order | 3296 | 8,9 % |
-| Chaos/Mind | 2597 | 7,0 % |
-| Calm/Mind | 2554 | 6,9 % |
-| Body/Order | 2474 | 6,7 % |
-| Body/Chaos | 1879 | 5,1 % |
-| Calm/Order | 1669 | 4,5 % |
-| Fury/Order | 1445 | 3,9 % |
-| Body/Fury | 1369 | 3,7 % |
-| Chaos/Order | 1289 | 3,5 % |
-| Body/Mind | 645 | 1,8 % |
-| Calm/Fury | 633 | 1,7 % |
+| Calm/Chaos | 4732 | 12,5 % |
+| Fury/Mind | 4624 | 12,2 % |
+| Body/Calm | 4607 | 12,2 % |
+| Chaos/Fury | 3356 | 8,9 % |
+| Mind/Order | 3353 | 8,8 % |
+| Calm/Mind | 2733 | 7,2 % |
+| Chaos/Mind | 2711 | 7,2 % |
+| Body/Order | 2545 | 6,7 % |
+| Body/Chaos | 1962 | 5,2 % |
+| Calm/Order | 1724 | 4,6 % |
+| Fury/Order | 1509 | 4,0 % |
+| Body/Fury | 1398 | 3,7 % |
+| Chaos/Order | 1319 | 3,5 % |
+| Body/Mind | 659 | 1,7 % |
+| Calm/Fury | 658 | 1,7 % |

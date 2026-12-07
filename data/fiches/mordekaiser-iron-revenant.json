@@ -15,62 +15,62 @@
     },
     {
       "name": "Long Sword",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Bilgewater Tracker",
-      "role": "Standard, 82 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Carrion Dredger",
-      "role": "Standard, 80 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Falling Star",
-      "role": "Standard, 80 % des listes, 2 exemplaires",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Trifarian Captain",
-      "role": "Standard, 73 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Honest Broker",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Imperial Decree",
-      "role": "Standard, 66 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Vanguard Captain",
-      "role": "Standard, 61 % des listes, 3 exemplaires",
+      "name": "Carrion Dredger",
+      "role": "Standard, 71 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Shadow's Call",
-      "role": "Souple, 41 % des listes, 2 exemplaires",
+      "name": "Bilgewater Tracker",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Spectral Matron",
-      "role": "Souple, 39 % des listes, 2 exemplaires",
+      "name": "Honest Broker",
+      "role": "Standard, 66 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Trifarian Captain",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Hidden Blade",
+      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Imperial Decree",
+      "role": "Souple, 49 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Vanguard Captain",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sacrifice",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Noxus Hopeful",
+      "role": "Souple, 30 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -78,46 +78,42 @@
   "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Kai'Sa, Survivor": {
-      "usage": "86 %",
+      "usage": "89 %",
       "role": "3 exemplaires en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "75 %",
+      "usage": "78 %",
       "role": "2 exemplaires en moyenne"
     },
     "Mordekaiser, Dominating": {
-      "usage": "75 %",
+      "usage": "74 %",
       "role": "1 exemplaire en moyenne"
     },
     "Shen, Kinkou": {
-      "usage": "59 %",
+      "usage": "50 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Unseen": {
-      "usage": "48 %",
+      "usage": "47 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rek'Sai, Breacher": {
-      "usage": "34 %",
+      "usage": "38 %",
       "role": "2 exemplaires en moyenne"
-    },
-    "Rengar, Pouncing": {
-      "usage": "32 %",
-      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Zaun Warrens (93 %)",
-    "Minefield (77 %)",
-    "Ruined Monastery (70 %)"
+    "Minefield (79 %)",
+    "Ruined Monastery (76 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 49,
-    "coupe10": 4,
+    "joueursClasses": 88,
+    "coupe10": 5,
     "titres": 0,
-    "conversion": "8.2 %",
-    "tournois": 7,
-    "listesPubliees": 44,
+    "conversion": "5.7 %",
+    "tournois": 8,
+    "listesPubliees": 76,
     "bestPlacements": [
       {
         "placement": "18th",
@@ -146,7 +142,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 49 joueurs classés, 7 tournois, dont 44 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 88 joueurs classés, 8 tournois, dont 76 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Unités à Agonie et combats forcés",
   "legendAbility": "En réaction, bannissez une unité ou un équipement de votre défausse et épuisez Mordekaiser : vous gagnez une Puissance, à dépenser seulement pour jouer une unité ou un équipement.",
   "gameplan": {

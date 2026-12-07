@@ -58,17 +58,12 @@
     },
     {
       "name": "Guards!",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Deathgrip",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Back Off",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -77,18 +72,23 @@
       "noyau": true
     },
     {
+      "name": "Back Off",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Hidden Blade",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Battle Preparations",
-      "role": "Standard, 81 % des listes, 2 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Salvage",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 44 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -102,13 +102,23 @@
     "Sans équipement joué dans le tour, la Légende ne fait rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 43,
-    "coupe10": 4,
+    "joueursClasses": 74,
+    "coupe10": 6,
     "titres": 0,
-    "conversion": "9.3 %",
-    "tournois": 7,
-    "listesPubliees": 42,
+    "conversion": "8.1 %",
+    "tournois": 8,
+    "listesPubliees": 73,
     "bestPlacements": [
+      {
+        "placement": "4th",
+        "player": "沈阳哇谷.咸盐一勺半",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
+        "placement": "6th",
+        "player": "TXG.粉色商业街.暗律",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
       {
         "placement": "9th",
         "player": "马特",
@@ -123,16 +133,6 @@
         "placement": "15th",
         "player": "FG.榴莲",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "22th",
-        "player": "剑客桌游 飞行雪绒",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "23th",
-        "player": "友友@幻猫儿",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
@@ -159,7 +159,7 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "79 %",
+      "usage": "78 %",
       "role": "1 exemplaire en moyenne"
     },
     "Kennen, Keeper of Balance": {
@@ -168,12 +168,12 @@
     }
   },
   "topBattlefields": [
-    "Hall of Legends (100 %)",
-    "Trifarian War Camp (100 %)",
-    "Seat of Power (55 %)",
-    "Ornn's Forge (36 %)"
+    "Hall of Legends (97 %)",
+    "Trifarian War Camp (96 %)",
+    "Seat of Power (52 %)",
+    "Ornn's Forge (47 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 43 joueurs classés, 7 tournois, dont 42 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 74 joueurs classés, 8 tournois, dont 73 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

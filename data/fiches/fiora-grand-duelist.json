@@ -6,7 +6,7 @@
     "Body"
   ],
   "set": "Spiritforged",
-  "tier": 3,
+  "tier": 2,
   "archetype": "Duel : une grosse unité, protégée",
   "legendAbility": "Quand une de vos unités devient Puissante (5 Puissance ou plus), vous pouvez épuiser Fiora pour canaliser une rune épuisée. Grossir rapporte des ressources.",
   "gameplan": {
@@ -17,78 +17,83 @@
   },
   "keyCards": [
     {
-      "name": "Rampage",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Punch First",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Riposte",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Rampage",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Shepherd's Heirloom",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Pit Rookie",
-      "role": "Standard, 75 % des listes, 3 exemplaires",
+      "role": "Standard, 80 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Kinkou Initiate",
-      "role": "Standard, 69 % des listes, 2 exemplaires",
+      "role": "Standard, 80 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rift Herald",
-      "role": "Souple, 56 % des listes, 3 exemplaires",
+      "role": "Standard, 71 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Elder Dragon",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sacrifice",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
+      "name": "Kinkou Initiate",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Call to Glory",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Grim Resolve",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Harnessed Dragon",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Hidden Blade",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "role": "Standard, 61 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Pillaged Armory",
-      "role": "Souple, 38 % des listes, 3 exemplaires",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Elder Dragon",
+      "role": "Souple, 54 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sacrifice",
+      "role": "Souple, 51 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Portable Portal",
+      "role": "Souple, 51 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Harnessed Dragon",
+      "role": "Souple, 46 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Trifarian Captain",
+      "role": "Souple, 44 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Hidden Blade",
+      "role": "Souple, 44 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -101,17 +106,22 @@
     "Depuis le ban, 19 joueurs classés sur 6 tournois, 2 dans les 10 % de tête, aucun titre : trop peu pour conclure"
   ],
   "competitiveResults": {
-    "joueursClasses": 19,
-    "coupe10": 2,
+    "joueursClasses": 45,
+    "coupe10": 7,
     "titres": 0,
-    "conversion": "10.5 %",
-    "tournois": 6,
-    "listesPubliees": 16,
+    "conversion": "15.6 %",
+    "tournois": 7,
+    "listesPubliees": 41,
     "bestPlacements": [
       {
         "placement": "2nd",
         "player": "小猪派派",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "3rd",
+        "player": "JHM· 豆浆",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
         "placement": "7th",
@@ -124,14 +134,9 @@
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "28th",
-        "player": "酷猫.电话手表",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "33th",
-        "player": "滑稽",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+        "placement": "19th",
+        "player": "斑马潮玩 Restln",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
@@ -155,35 +160,35 @@
   },
   "champions": {
     "Fiora, Victorious": {
-      "usage": "81 %",
+      "usage": "90 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Vi, Peacekeeper": {
-      "usage": "75 %",
+    "Mordekaiser, Dominating": {
+      "usage": "78 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "69 %",
-      "role": "3 exemplaires en moyenne"
-    },
-    "Mordekaiser, Dominating": {
-      "usage": "63 %",
+      "usage": "76 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Poppy, Paragon": {
-      "usage": "56 %",
-      "role": "1 exemplaire en moyenne"
+    "Vi, Peacekeeper": {
+      "usage": "68 %",
+      "role": "2 exemplaires en moyenne"
     },
     "Kayle, Justified": {
-      "usage": "44 %",
+      "usage": "54 %",
       "role": "3 exemplaires en moyenne"
+    },
+    "Poppy, Paragon": {
+      "usage": "44 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Sunken Temple (94 %)",
-    "Monastery of Hirana (50 %)"
+    "Sunken Temple (93 %)",
+    "Monastery of Hirana (63 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 19 joueurs classés, 6 tournois, dont 16 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 45 joueurs classés, 7 tournois, dont 41 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

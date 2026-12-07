@@ -19,67 +19,62 @@
     },
     {
       "name": "Bewitching Spirit",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Detonate",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Seal of Rage",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Pack of Wonders",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Treasure Trove",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Shimmering Swimmer",
+      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
+      "noyau": true
+    },
+    {
+      "name": "Runeblade Anvil",
       "role": "Standard, 85 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Star-Crossed",
+      "name": "The List",
       "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Runeblade Anvil",
-      "role": "Standard, 77 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "The List",
-      "role": "Standard, 77 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Piercing Light",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "role": "Standard, 75 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Void Seeker",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "role": "Standard, 70 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Amateur Demolitionist",
-      "role": "Souple, 38 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Lost to the Sands",
-      "role": "Souple, 31 % des listes, 1 exemplaire",
+      "name": "An Offer You Can't Refuse",
+      "role": "Souple, 30 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -93,22 +88,22 @@
       "role": "1 exemplaire en moyenne"
     },
     "Fizz, Trickster": {
-      "usage": "92 %",
+      "usage": "95 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Void Gate (92 %)",
-    "Sigil of the Storm (69 %)",
-    "Frozen Fortress (38 %)"
+    "Void Gate (95 %)",
+    "Sigil of the Storm (75 %)",
+    "Rockfall Path (50 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 14,
+    "joueursClasses": 21,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 6,
-    "listesPubliees": 13,
+    "tournois": 7,
+    "listesPubliees": 20,
     "bestPlacements": [
       {
         "placement": "66th",
@@ -137,7 +132,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 14 joueurs classés, 6 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 21 joueurs classés, 7 tournois, dont 20 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Équipements sacrifiés et Bombes",
   "legendAbility": "Pour une énergie et une Puissance, épuisez Ziggs : posez un jeton d'équipement Bombe sur un champ de bataille.",
   "gameplan": {

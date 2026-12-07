@@ -6,7 +6,7 @@
     "Chaos"
   ],
   "set": "Vendetta",
-  "tier": 5,
+  "tier": 4,
   "archetype": "Amplification et sorts pris à l'adversaire",
   "legendAbility": "Chaque fois que vous amplifiez autre chose, Mel s'amplifie aussi. Désamplifiez-la et épuisez-la pour retirer 2 Puissance à une unité au combat.",
   "gameplan": {
@@ -28,116 +28,116 @@
   "keyCards": [
     {
       "name": "Rebuttal",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Star-Crossed",
-      "role": "Cœur du deck, 97 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
       "noyau": true
     },
     {
       "name": "Stupefy",
-      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Applied Researchers",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Dredge Up",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Shock Blast",
-      "role": "Standard, 77 % des listes, 3 exemplaires",
+      "role": "Standard, 84 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Standard, 77 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Applied Researchers",
+      "role": "Standard, 67 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Dredge Up",
+      "role": "Standard, 67 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Shock Blast",
+      "role": "Standard, 65 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Traveling Merchant",
-      "role": "Standard, 71 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Switcheroo",
-      "role": "Standard, 71 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Up from the Deep",
-      "role": "Standard, 68 % des listes, 3 exemplaires",
+      "role": "Standard, 65 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 68 % des listes, 2 exemplaires",
+      "role": "Standard, 65 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Smoke Screen",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
+      "name": "Switcheroo",
+      "role": "Standard, 65 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Time Warp",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
+      "name": "Ride The Wind",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Singularity",
-      "role": "Standard, 61 % des listes, 2 exemplaires",
+      "name": "Tideturner",
+      "role": "Souple, 59 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Ravenbloom Student",
-      "role": "Souple, 58 % des listes, 3 exemplaires",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Up from the Deep",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Mel, Defiant Soul": {
-      "usage": "84 %",
+      "usage": "76 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "61 %",
+      "usage": "65 %",
       "role": "2 exemplaires en moyenne"
     },
     "Fizz, Trickster": {
-      "usage": "55 %",
+      "usage": "63 %",
       "role": "1 exemplaire en moyenne"
     },
     "Hwei, Brooding Painter": {
-      "usage": "48 %",
+      "usage": "57 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (48 %)",
-    "Forbidding Waste (48 %)",
-    "Ravenbloom Conservatory (42 %)",
-    "Threshold of the Gray (35 %)"
+    "Rockfall Path (41 %)",
+    "Threshold of the Gray (35 %)",
+    "Targon's Peak (31 %)",
+    "Forbidding Waste (31 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 32,
-    "coupe10": 0,
+    "joueursClasses": 52,
+    "coupe10": 2,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 31,
+    "conversion": "3.8 %",
+    "tournois": 5,
+    "listesPubliees": 51,
     "bestPlacements": [
       {
         "placement": "13th",
         "player": "华蓝-Tokin",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "13th",
+        "player": "华蓝-Tokin",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
         "placement": "24th",
@@ -153,15 +153,10 @@
         "placement": "52th",
         "player": "69F jeffloldee",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "66th",
-        "player": "Michael Dave Que",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 32 joueurs classés, 4 tournois, dont 31 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 52 joueurs classés, 5 tournois, dont 51 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

@@ -1,5 +1,33 @@
 # HANDOFF — état des lieux
 
+## 7 décembre 2026 — hexgate 350 (Regional Open S5 de Qingdao)
+
+**En local seulement** : ni seed prod, ni Deploy.
+
+hexgate 350 est le Regional Open S5 de Qingdao (5 décembre, 1 240 joueurs, vainqueur
+Kennen). riftdecks le republie (`s5-qingdao-regional-open-tournament-decks-20681`) :
+**ne pas l'importer par riftdecks**, il compterait deux fois. 1 237 listes publiées,
+1 113 complètes (124 incomplètes à la source : réserve ou runes partielles), 1 048
+converties (65 Champion ambigu), aucun Champion sans titre neuf. `青岛` ajouté à
+`VILLES` de `parse-hexgate.mts`.
+
+**Best-of : 42**, `mark-bestof-tournois.mts` avec `--sauf` pour Akali, Mordekaiser,
+Ambessa et Teemo : leur n°1 (22e, 74e, 324e, 1011e) n'a pas de liste convertie, comme
+pour Ningbo. Rek'Sai, Master Yi Wuju Master et Garen n'ont aucune liste convertie.
+
+Validateur : 36 599 vérifiées, 0 MISMATCH. Seed local : 1 048 créées (38 039 decks).
+`maj:stats` sortie 0, puis relancé après les tier lists : plus rien à revoir.
+Tier list d'après le ban sur 8 tournois et 2 697 joueurs, règle du 30 novembre
+appliquée : Kennen, Irelia, Lillia et Vex en S, Sett descend en A (p = 0,109). Tier
+list Globale : chiffres et titres recalés, lettres inchangées. `META-KNOWLEDGE` v24,
+`DECKBUILDING-RULES` v23 (31 cores d'après le ban).
+
+**Pas fait** :
+- La prose de 41 fiches Radiance (`prose-ecarts.mts`, étape 7) : nombres de joueurs
+  et parts de cartes d'avant Qingdao. À réécrire à la main, par lots de cinq.
+- Seed prod : `npx tsx scripts/prod-tunnel.mts prisma/seed-scraped-decks.ts hexgate-350`,
+  puis les best-of et les tier lists, sur le oui d'Allan. Puis le Deploy.
+
 ## 6 décembre 2026 — refonte « Nuit » : police, survol, compagnon, logo CardNexus
 
 **Fait, poussé sur `main`, pas déployé (le Deploy se lance dans Coolify) :**

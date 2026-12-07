@@ -22,7 +22,7 @@ export const DERNIER_BAN = dernierBan(AUJOURDHUI);
  */
 export const AVIS_TIER_LIST: Record<string, string> = {
   Radiance:
-    "Mesurée sur les sept tournois joués depuis le ban du 23 novembre 2026 (1 584 joueurs). Sur si peu de tournois, la liste bougera à chaque nouveau résultat.",
+    "Mesurée sur les huit tournois joués depuis le ban du 23 novembre 2026 (2 697 joueurs), Regional Open de Qingdao compris. La liste bougera encore à chaque nouveau résultat.",
   "Radiance avant le ban": "Relevée avant le ban du 23 novembre 2026, sur 23 tournois et 5 135 joueurs. Gardée telle quelle.",
 };
 

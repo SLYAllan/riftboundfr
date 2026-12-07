@@ -6,7 +6,7 @@
     "Mind"
   ],
   "set": "Radiance",
-  "tier": 5,
+  "tier": 4,
   "keyCards": [
     {
       "name": "Thousand-Tailed Watcher",
@@ -25,102 +25,100 @@
     },
     {
       "name": "Shock Blast",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Bellows Breath",
-      "role": "Standard, 73 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Bilgewater Tracker",
-      "role": "Standard, 67 % des listes, 2,5 exemplaires",
+      "role": "Standard, 76 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
-      "name": "Temporal Breach",
+      "name": "Bellows Breath",
       "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Forecaster",
-      "role": "Standard, 60 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Plundering Poro",
-      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Retreat",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "role": "Souple, 57 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Antagonistic Apparatus",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Watchful Sentry",
-      "role": "Souple, 40 % des listes, 3 exemplaires",
+      "name": "Temporal Breach",
+      "role": "Souple, 57 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "The Empyrean",
-      "role": "Souple, 40 % des listes, 1,5 exemplaire",
+      "role": "Souple, 57 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
-      "name": "Blood Rush",
-      "role": "Souple, 33 % des listes, 2 exemplaires",
+      "name": "Forecaster",
+      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Antagonistic Apparatus",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Time Warp",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "role": "Souple, 48 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Cleave",
+      "role": "Souple, 38 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Souple, 38 % des listes, 1,5 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Ekko, Ingenious": {
-      "usage": "73 %",
+      "usage": "81 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Pyke, Dockside Butcher": {
-      "usage": "67 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Kai'Sa, Survivor": {
-      "usage": "53 %",
+      "usage": "67 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Ekko, Revolutionary": {
+    "Pyke, Dockside Butcher": {
+      "usage": "62 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Vayne, Hunter": {
       "usage": "33 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (67 %)",
-    "Ripper's Bay (40 %)",
-    "Seat of Power (40 %)",
-    "Frozen Fortress (33 %)",
-    "Forbidding Waste (33 %)"
+    "Rockfall Path (62 %)",
+    "Ripper's Bay (52 %)",
+    "Seat of Power (43 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 18,
-    "coupe10": 0,
+    "joueursClasses": 26,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 15,
+    "conversion": "3.8 %",
+    "tournois": 5,
+    "listesPubliees": 21,
     "bestPlacements": [
       {
         "placement": "62th",
@@ -149,7 +147,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 4 tournois, dont 15 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 26 joueurs classés, 5 tournois, dont 21 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo, unités payées moins cher",
   "legendAbility": "Pour une énergie, épuisez Ekko pour l'amplifier, s'il ne l'est pas déjà. Plus tard, désamplifiez-le et épuisez-le : la prochaine unité que vous jouez ce tour coûte 2 énergie et 1 Puissance de moins, mais elle meurt à la fin du tour.",
   "gameplan": {

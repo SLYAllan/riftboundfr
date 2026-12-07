@@ -14,83 +14,83 @@
       "noyau": true
     },
     {
-      "name": "Bewitching Spirit",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "name": "Star-Crossed",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Star-Crossed",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "name": "Bewitching Spirit",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Standard, 76 % des listes, 2,5 exemplaires",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Standard, 76 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Lost to the Sands",
-      "role": "Standard, 76 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Pack of Wonders",
-      "role": "Standard, 72 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Baron Nashor",
-      "role": "Standard, 69 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "The List",
-      "role": "Standard, 66 % des listes, 3 exemplaires",
+      "role": "Standard, 77 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Void Seeker",
-      "role": "Standard, 66 % des listes, 2 exemplaires",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Treasure Trove",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "name": "Pack of Wonders",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Amateur Demolitionist",
-      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "name": "Baron Nashor",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Lost to the Sands",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Shimmering Swimmer",
-      "role": "Souple, 55 % des listes, 3 exemplaires",
+      "role": "Souple, 56 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Cleave",
-      "role": "Souple, 55 % des listes, 2 exemplaires",
+      "name": "The List",
+      "role": "Souple, 56 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Amateur Demolitionist",
+      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Treasure Trove",
+      "role": "Souple, 56 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Souple, 48 % des listes, 3 exemplaires",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 29,
+    "joueursClasses": 43,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 29,
+    "tournois": 5,
+    "listesPubliees": 43,
     "bestPlacements": [
       {
         "placement": "56th",
@@ -126,25 +126,25 @@
       "role": "2 exemplaires en moyenne"
     },
     "Pyke, Dockside Butcher": {
-      "usage": "97 %",
+      "usage": "98 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "83 %",
+      "usage": "84 %",
       "role": "2 exemplaires en moyenne"
     },
     "Ezreal, Prodigy": {
-      "usage": "38 %",
+      "usage": "49 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Ripper's Bay (97 %)",
-    "Frozen Fortress (69 %)",
-    "Void Gate (66 %)",
-    "Forbidding Waste (45 %)"
+    "Ripper's Bay (98 %)",
+    "Void Gate (63 %)",
+    "Frozen Fortress (58 %)",
+    "Forbidding Waste (49 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 29 joueurs classés, 4 tournois, dont 29 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 43 joueurs classés, 5 tournois, dont 43 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Retours en main et or",
   "legendAbility": "Une énergie et épuiser Pyke renvoient une de vos unités en main et posent un jeton Or épuisé. On récupère l'unité et la ressource.",
   "gameplan": {

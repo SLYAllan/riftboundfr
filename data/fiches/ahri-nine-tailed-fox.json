@@ -112,12 +112,12 @@
     "23 listes seulement sur les 8 919 du set Vendetta : la Légende n'est presque plus jouée en tournoi."
   ],
   "competitiveResults": {
-    "joueursClasses": 3,
+    "joueursClasses": 5,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "66.7 %",
-    "tournois": 3,
-    "listesPubliees": 3,
+    "conversion": "40 %",
+    "tournois": 4,
+    "listesPubliees": 5,
     "bestPlacements": [
       {
         "placement": "5th",
@@ -133,13 +133,23 @@
         "placement": "82th",
         "player": "大剑魔",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "203th",
+        "player": "Stanleny",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
+        "placement": "333th",
+        "player": "华蓝-N1u包儿",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 3 joueurs classés, 3 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 5 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

@@ -33,108 +33,102 @@
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Rampage",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Public Execution",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 79 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Guttural Roar",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Noxian Emissary",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Tactical Retreat",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Repulse",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "role": "Standard, 68 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Pit Rookie",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "name": "Repulse",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Noxian Emissary",
+      "role": "Souple, 53 % des listes, 2,5 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Tactical Retreat",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "role": "Souple, 53 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
       "name": "Onslaught",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Souple, 46 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Irresistible Faefolk",
-      "role": "Souple, 38 % des listes, 3 exemplaires",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
-    "Kayle, Justified": {
-      "usage": "100 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Ambessa, The Wolf": {
       "usage": "100 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Rengar, Trophy Hunter": {
-      "usage": "85 %",
+    "Kayle, Justified": {
+      "usage": "89 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Kennen, Keeper of Balance": {
-      "usage": "69 %",
+    "Rengar, Trophy Hunter": {
+      "usage": "79 %",
       "role": "2 exemplaires en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "69 %",
+      "usage": "68 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Kennen, Keeper of Balance": {
+      "usage": "53 %",
+      "role": "1,5 exemplaire en moyenne"
+    },
+    "Mordekaiser, Dominating": {
+      "usage": "42 %",
+      "role": "1,5 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Risen Altar (100 %)",
-    "Sandswept Tomb (54 %)"
+    "Risen Altar (95 %)",
+    "Sandswept Tomb (53 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 13,
+    "joueursClasses": 19,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 3,
-    "listesPubliees": 13,
+    "tournois": 4,
+    "listesPubliees": 19,
     "bestPlacements": [
       {
         "placement": "81th",
@@ -163,7 +157,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 3 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 19 joueurs classés, 4 tournois, dont 19 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

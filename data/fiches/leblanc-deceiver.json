@@ -18,37 +18,22 @@
   "keyCards": [
     {
       "name": "Watchful Sentry",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Soaring Scout",
       "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Mirror Image",
-      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Soaring Scout",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Sacrifice",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Deathgrip",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Glasc Mixologist",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Ruined Rex",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -57,33 +42,48 @@
       "noyau": false
     },
     {
-      "name": "Honest Broker",
-      "role": "Standard, 82 % des listes, 3 exemplaires",
+      "name": "Glasc Mixologist",
+      "role": "Standard, 81 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Deathgrip",
+      "role": "Standard, 81 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ruined Rex",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Honest Broker",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Black Rose Dignitary",
-      "role": "Standard, 72 % des listes, 2 exemplaires",
+      "role": "Standard, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Rift Herald",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "role": "Souple, 55 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Cull the Weak",
-      "role": "Souple, 50 % des listes, 2 exemplaires",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Salvage",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -97,12 +97,12 @@
     "La Légende demande de défausser une carte à chaque copie"
   ],
   "competitiveResults": {
-    "joueursClasses": 72,
-    "coupe10": 9,
+    "joueursClasses": 104,
+    "coupe10": 14,
     "titres": 0,
-    "conversion": "12.5 %",
-    "tournois": 7,
-    "listesPubliees": 72,
+    "conversion": "13.5 %",
+    "tournois": 8,
+    "listesPubliees": 104,
     "bestPlacements": [
       {
         "placement": "7th",
@@ -156,24 +156,28 @@
       "role": "2 exemplaires en moyenne"
     },
     "Karthus, Eternal": {
-      "usage": "85 %",
+      "usage": "82 %",
       "role": "3 exemplaires en moyenne"
     },
     "LeBlanc, Fragmented": {
-      "usage": "83 %",
+      "usage": "80 %",
       "role": "1 exemplaire en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "44 %",
+      "usage": "36 %",
       "role": "1 exemplaire en moyenne"
+    },
+    "Mordekaiser, Dominating": {
+      "usage": "34 %",
+      "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Windswept Hillock (96 %)",
-    "Dusk Rose Lab (76 %)",
-    "Forbidding Waste (46 %)"
+    "Windswept Hillock (94 %)",
+    "Dusk Rose Lab (79 %)",
+    "Forbidding Waste (41 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 72 joueurs classés, 7 tournois, dont 72 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 104 joueurs classés, 8 tournois, dont 104 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

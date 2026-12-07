@@ -9,42 +9,47 @@
   "keyCards": [
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Falling Star",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Kinkou Initiate",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sabotage",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Rampage",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Coalesced Energy",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
+      "role": "Standard, 83 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
+      "role": "Standard, 71 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sabotage",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Pit Rookie",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Coalesced Energy",
+      "role": "Souple, 58 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -53,65 +58,54 @@
       "noyau": false
     },
     {
+      "name": "Bilgewater Tracker",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Long Sword",
+      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
       "name": "Inferna",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Irresistible Faefolk",
-      "role": "Souple, 46 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Ferrous Forerunner",
-      "role": "Souple, 46 % des listes, 1,5 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Mischievous Marai",
-      "role": "Souple, 38 % des listes, 2 exemplaires",
+      "role": "Souple, 33 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Kai'Sa, Survivor": {
-      "usage": "100 %",
+      "usage": "96 %",
       "role": "3 exemplaires en moyenne"
     },
     "Renekton, Rage Fueled": {
-      "usage": "100 %",
+      "usage": "92 %",
       "role": "1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "85 %",
+      "usage": "75 %",
       "role": "3 exemplaires en moyenne"
     },
     "Nidalee, Cat Form": {
-      "usage": "62 %",
-      "role": "2 exemplaires en moyenne"
-    },
-    "Pyke, Dockside Butcher": {
-      "usage": "38 %",
+      "usage": "46 %",
       "role": "2 exemplaires en moyenne"
     },
     "Darius, Trifarian": {
-      "usage": "31 %",
+      "usage": "33 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Black Market (69 %)",
-    "Protective Sands (69 %)",
-    "Sigil of the Storm (31 %)",
-    "Seat of Power (31 %)"
+    "Black Market (67 %)",
+    "Protective Sands (63 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 13,
+    "joueursClasses": 24,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 2,
-    "listesPubliees": 13,
+    "tournois": 3,
+    "listesPubliees": 24,
     "bestPlacements": [
       {
         "placement": "177th",
@@ -124,6 +118,11 @@
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
+        "placement": "290th",
+        "player": "DQYT.木.金.水",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
         "placement": "291th",
         "player": "Wakmat",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
@@ -132,15 +131,10 @@
         "placement": "316th",
         "player": "blachodachowka",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "328th",
-        "player": "UC Tsoka",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 13 joueurs classés, 2 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 24 joueurs classés, 3 tournois, dont 24 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités posées plus tôt",
   "legendAbility": "En réaction, payez 2 Puissance et épuisez Renekton : gagnez 2 énergie, à dépenser seulement pour jouer des unités ou activer leurs capacités.",
   "gameplan": {

@@ -44,6 +44,7 @@ const VILLES: Record<string, string> = {
   "南京": "Nanjing",
   "成都": "Chengdu",
   "宁波": "Ningbo",
+  "青岛": "Qingdao",
 };
 
 // La saison hexgate (`expansion`) donne le set joué. Écrit « Vendetta » en dur

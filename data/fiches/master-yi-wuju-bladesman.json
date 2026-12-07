@@ -38,7 +38,7 @@
     },
     {
       "name": "Lonely Poro",
-      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -48,57 +48,52 @@
     },
     {
       "name": "First Mate",
-      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "En Garde",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Pit Rookie",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Rampage",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
+      "noyau": true
     },
     {
       "name": "Ruin Runner",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Pit Rookie",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Onslaught",
-      "role": "Standard, 72 % des listes, 1 exemplaire",
+      "role": "Standard, 77 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Standard, 70 % des listes, 2 exemplaires",
+      "role": "Standard, 66 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Alpha Strike",
-      "role": "Souple, 49 % des listes, 1 exemplaire",
+      "role": "Souple, 59 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Tomb-Raider Barbara",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Guardian Angel",
-      "role": "Souple, 40 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Back Off",
-      "role": "Souple, 36 % des listes, 1 exemplaire",
+      "role": "Souple, 31 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -114,12 +109,12 @@
     "L'écart avec la moyenne du format ne tient pas le test"
   ],
   "competitiveResults": {
-    "joueursClasses": 54,
-    "coupe10": 7,
+    "joueursClasses": 96,
+    "coupe10": 14,
     "titres": 1,
-    "conversion": "13 %",
-    "tournois": 7,
-    "listesPubliees": 53,
+    "conversion": "14.6 %",
+    "tournois": 8,
+    "listesPubliees": 95,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -168,24 +163,24 @@
   },
   "champions": {
     "Master Yi, Tempered": {
-      "usage": "96 %",
+      "usage": "98 %",
       "role": "1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "92 %",
+      "usage": "96 %",
       "role": "3 exemplaires en moyenne"
     },
     "Irelia, Fervent": {
-      "usage": "49 %",
+      "usage": "40 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Seat of Power (77 %)",
-    "Grove of the God-Willow (55 %)",
-    "Vilemaw's Lair (43 %)"
+    "Seat of Power (83 %)",
+    "Grove of the God-Willow (66 %)",
+    "Vilemaw's Lair (41 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 54 joueurs classés, 7 tournois, dont 53 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 96 joueurs classés, 8 tournois, dont 95 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

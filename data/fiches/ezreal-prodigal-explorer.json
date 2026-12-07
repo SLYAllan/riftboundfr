@@ -27,11 +27,6 @@
       "noyau": true
     },
     {
-      "name": "Wages of Pain",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Thousand-Tailed Watcher",
       "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
       "noyau": true
@@ -47,53 +42,63 @@
       "noyau": true
     },
     {
-      "name": "Bewitching Spirit",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
-      "noyau": false
+      "name": "Wages of Pain",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Deadly Flourish",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Bewitching Spirit",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Pack of Wonders",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "The List",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Treasure Trove",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Singularity",
-      "role": "Standard, 83 % des listes, 1 exemplaire",
+      "role": "Standard, 78 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "An Offer You Can't Refuse",
-      "role": "Souple, 56 % des listes, 1 exemplaire",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Hard Bargain",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Souple, 52 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Temporal Breach",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sprite Fountain",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "role": "Souple, 39 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Eclipse",
-      "role": "Souple, 39 % des listes, 1 exemplaire",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -105,12 +110,12 @@
     "Depuis le ban, 18 joueurs classés sur 7 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une vingt-septième, à la City Challenge de Hangzhou"
   ],
   "competitiveResults": {
-    "joueursClasses": 18,
+    "joueursClasses": 23,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "5.6 %",
-    "tournois": 7,
-    "listesPubliees": 18,
+    "conversion": "4.3 %",
+    "tournois": 8,
+    "listesPubliees": 23,
     "bestPlacements": [
       {
         "placement": "27th",
@@ -167,16 +172,16 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "89 %",
+      "usage": "87 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (89 %)",
-    "Sigil of the Storm (72 %)",
-    "Void Gate (50 %)"
+    "Frozen Fortress (91 %)",
+    "Sigil of the Storm (74 %)",
+    "Void Gate (43 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 7 tournois, dont 18 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 23 joueurs classés, 8 tournois, dont 23 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

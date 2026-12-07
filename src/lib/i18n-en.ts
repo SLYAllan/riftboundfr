@@ -1358,8 +1358,8 @@ export const EN: Record<string, string> = {
   "Voir celles d’avant le ban": "See pre-ban lists",
   "Voir celles d’après le ban": "See post-ban lists",
   "Tout voir": "See all",
-  "Mesurée sur les sept tournois joués depuis le ban du 23 novembre 2026 (1 584 joueurs). Sur si peu de tournois, la liste bougera à chaque nouveau résultat.":
-    "Measured on the seven tournaments played since the 23 November 2026 ban (1,584 players). With so few tournaments, the list will move with every new result.",
+  "Mesurée sur les huit tournois joués depuis le ban du 23 novembre 2026 (2 697 joueurs), Regional Open de Qingdao compris. La liste bougera encore à chaque nouveau résultat.":
+    "Measured on the eight tournaments played since the 23 November 2026 ban (2,697 players), the Qingdao Regional Open included. The list will keep moving with every new result.",
   "Relevée avant le ban du 23 novembre 2026, sur 23 tournois et 5 135 joueurs. Gardée telle quelle.":
     "Compiled before the 23 November 2026 ban, on 23 tournaments and 5,135 players. Kept as it was.",
   "Radiance avant le ban": "Radiance before the ban",

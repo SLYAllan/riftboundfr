@@ -9,11 +9,6 @@
   "tier": 5,
   "keyCards": [
     {
-      "name": "Ntofo Strikes",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Defy",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
       "noyau": true
@@ -24,116 +19,97 @@
       "noyau": true
     },
     {
-      "name": "Mutated Mouser",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "name": "Ntofo Strikes",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "First Mate",
-      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Block",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Nazuman Ntofo",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Scuttle Crab",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "name": "Block",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "First Mate",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Mutated Mouser",
+      "role": "Standard, 72 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Stalwart Poro",
-      "role": "Standard, 77 % des listes, 3 exemplaires",
+      "role": "Standard, 64 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Scuttle Crab",
+      "role": "Standard, 64 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Ruin Runner",
-      "role": "Standard, 77 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Consult the Heavens",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "role": "Standard, 64 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Not So Fast",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Back Off",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Stoic Ferryman",
-      "role": "Souple, 38 % des listes, 2 exemplaires",
+      "role": "Souple, 56 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Portable Portal",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 52 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Serene Ascetic",
-      "role": "Souple, 31 % des listes, 2,5 exemplaires",
+      "name": "Consult the Heavens",
+      "role": "Souple, 44 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Rengar, Trophy Hunter": {
-      "usage": "77 %",
+      "usage": "76 %",
       "role": "2 exemplaires en moyenne"
     },
     "K'Sante, Courageous": {
-      "usage": "69 %",
+      "usage": "64 %",
       "role": "1 exemplaire en moyenne"
     },
     "K'Sante, Dauntless": {
-      "usage": "62 %",
+      "usage": "52 %",
       "role": "1 exemplaire en moyenne"
-    },
-    "Graves, Blasting Through": {
-      "usage": "46 %",
-      "role": "1 exemplaire en moyenne"
-    },
-    "Akali, Silent": {
-      "usage": "31 %",
-      "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Amateur Recital (77 %)",
-    "Grove of the God-Willow (77 %)",
-    "Fortified Position (54 %)",
-    "Sandswept Tomb (31 %)"
+    "Grove of the God-Willow (76 %)",
+    "Amateur Recital (56 %)",
+    "Fortified Position (36 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 16,
+    "joueursClasses": 30,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 3,
-    "listesPubliees": 13,
+    "tournois": 4,
+    "listesPubliees": 25,
     "bestPlacements": [
       {
         "placement": "37th",
@@ -151,18 +127,18 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "176th",
-        "player": "Luka Markuš",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+        "placement": "142th",
+        "player": "橙辛鱼",
+        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
-        "placement": "281th",
-        "player": "Márk Neuperger",
+        "placement": "176th",
+        "player": "Luka Markuš",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 16 joueurs classés, 3 tournois, dont 13 listes publiées d’où viennent les cartes. Relevé du 1 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 30 joueurs classés, 4 tournois, dont 25 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Bouclier qui devient Assaut",
   "legendAbility": "Pour une énergie, épuisez K'Sante : une de vos unités gagne ce tour un Assaut égal à son Bouclier.",
   "gameplan": {
