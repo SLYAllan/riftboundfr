@@ -29,7 +29,9 @@ const RUNES = {
 
 const sec = process.argv.includes("--sec");
 const prisma = new PrismaClient();
-const prix = JSON.parse(readFileSync("data/prices/card-prices.json", "utf8")) as { cards: Record<string, { eur: number; finition: string; finitions?: Record<string, number> }> };
+// À côté du script, pas du dossier courant : le tunnel se lance depuis le checkout qui porte
+// `.env.prod.local`, qui n'a pas forcément le dernier relevé.
+const prix = JSON.parse(readFileSync(new URL("../data/prices/card-prices.json", import.meta.url), "utf8")) as { cards: Record<string, { eur: number; finition: string; finitions?: Record<string, number> }> };
 
 let echecs = 0;
 for (const [couleur, riftboundId] of Object.entries(RUNES)) {
