@@ -404,7 +404,7 @@ export function EnteteBoutique({ titre, intro, fil }: { titre: string; intro?: s
       <Breadcrumbs items={fil} />
       <header className="mt-4 flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-bold text-ink sm:text-4xl">{titre}</h1>
+          <h1 className="text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">{titre}</h1>
           {intro && <p className="mt-2 text-ink-secondary">{intro}</p>}
         </div>
         <div className="hidden md:block"><LienPanier /></div>

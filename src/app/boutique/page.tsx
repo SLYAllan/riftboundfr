@@ -6,8 +6,10 @@ import { lienBoutique } from "@/lib/cardnexus";
 import { formatEuros, prixMin, stockProduit, trierProduits } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
+import Image from "next/image";
+import { cadrageBanniere, getBannerUrl } from "@/lib/banners";
 import { BarrePanierMobile } from "./boutons";
-import { EnteteBoutique, Grille, MentionAffiliation, NavRayons, Recherche, Stock, jsonLdProduits } from "./vitrine";
+import { EnteteBoutique, Grille, MentionAffiliation, RAYONS, Recherche, Stock, jsonLdProduits } from "./vitrine";
 
 const metadata: Metadata = {
   title: { absolute: "Boutique Riftbound : cartes à l'unité, scellé, précommandes - Riftbound France" },
@@ -23,7 +25,7 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
   return (
     <section className="mt-14" aria-labelledby={id}>
       <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h2 id={id} className="text-2xl font-bold text-ink">{titre}</h2>
+        <h2 id={id}>{titre}</h2>
         {lien && <Link href={lien} className="text-sm font-semibold text-arcane hover:underline">Tout voir</Link>}
       </div>
       <Grille produits={produits} />
@@ -31,13 +33,47 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
   );
 }
 
+// Les rayons en tuiles illustrées, comme la maquette Nuit : une Légende par rayon.
+const ILLUSTRATIONS: Record<Rayon, { legende: string; sousTitre: string }> = {
+  cartes: { legende: "Kennen", sousTitre: "Toutes les cartes, par état et par langue" },
+  scelle: { legende: "Sett", sousTitre: "Boosters et displays" },
+  precommandes: { legende: "Evelynn", sousTitre: "Les prochaines sorties" },
+};
+
+function TuilesRayons({ comptes }: { comptes: Record<Rayon, number> }) {
+  // Les précommandes n'ont leur tuile que s'il y en a, comme leur onglet avant.
+  const rayons = RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0);
+  return (
+    <nav aria-label="Rayons" className={`grid grid-cols-1 gap-1.5 ${rayons.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+      {rayons.map((r) => {
+        const { legende, sousTitre } = ILLUSTRATIONS[r.cle];
+        const banniere = getBannerUrl(legende);
+        return (
+          <Link key={r.cle} href={r.chemin} className="group relative block aspect-[16/9] overflow-hidden bg-surface-raised sm:aspect-[4/3]">
+            {banniere && (
+              <Image src={banniere} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" style={{ objectPosition: cadrageBanniere(legende) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+            <div className="absolute inset-x-0 bottom-0 p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
+              <p className="texte-sur-art text-2xl font-black text-ink">{r.label}</p>
+              <p className="texte-sur-art text-sm text-ink-secondary">
+                {sousTitre} <span className="tabular-nums text-ink-muted">· {comptes[r.cle]}</span>
+              </p>
+            </div>
+          </Link>
+        );
+      })}
+    </nav>
+  );
+}
+
 /** Les précommandes en cours, en tête : la date de sortie d'abord, c'est ce qu'on vient chercher. */
 function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
   if (produits.length === 0) return null;
   return (
-    <section aria-labelledby="precos" className="mt-8">
-      <div className="mb-3 flex items-baseline justify-between gap-4">
-        <h2 id="precos" className="titre-bloc text-lg font-semibold text-ink">Précommandes en cours</h2>
+    <section aria-labelledby="precos" className="mt-14">
+      <div className="mb-5 flex items-baseline justify-between gap-4">
+        <h2 id="precos">Précommandes en cours</h2>
         <Link href="/boutique/precommandes" className="text-sm font-semibold text-arcane hover:underline">Toutes les précommandes</Link>
       </div>
       <ul className="flex snap-x gap-3 overflow-x-auto pb-2">
@@ -95,8 +131,8 @@ export default async function Boutique() {
         fil={[{ name: "Boutique", href: "/boutique" }]}
       />
       <div className="mt-6 space-y-4">
-        <NavRayons actif={null} comptes={comptes} />
         <Recherche base="/boutique/cartes" p={{}} suggestions={[...new Set(par("cartes").map((p) => p.titre))]} />
+        <TuilesRayons comptes={comptes} />
       </div>
 
       {!vitrine && <p className="mt-8 text-ink-secondary">La boutique ne répond pas pour le moment. Réessaie dans quelques minutes.</p>}
