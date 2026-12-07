@@ -3,8 +3,10 @@ export const dynamic = "force-dynamic";
 import { prisma } from "@/lib/prisma";
 import { verifyAdmin } from "@/lib/auth";
 import { reglages } from "@/lib/boutique-serveur";
+import { lireBanniere } from "@/lib/boutique";
 import { OngletsBoutique } from "../ui";
-import { FormulaireReglages, Jetons } from "../actions";
+import { Jetons } from "../actions";
+import { FormulaireReglages } from "./formulaire";
 
 export default async function Reglages() {
   await verifyAdmin();
@@ -22,10 +24,11 @@ export default async function Reglages() {
           allowedCountries: r.allowedCountries,
           realPhotosThreshold: r.realPhotosThreshold,
           shippingDelay: r.shippingDelay,
+          banner: lireBanniere(r.banner),
         }}
       />
-      <section className="space-y-3">
-        <h2 className="text-xl font-bold text-ink">Accès du téléphone et de l&apos;extension</h2>
+      <section className="max-w-3xl space-y-3 rounded-xl border border-hairline bg-surface p-5">
+        <h2 className="text-lg font-bold text-ink">Accès du téléphone et de l&apos;extension</h2>
         <Jetons
           jetons={jetons.map((j) => ({
             id: j.id, name: j.name, scope: j.scope,

@@ -1583,11 +1583,23 @@ export interface Banniere {
 
 export const LIMITES_BANNIERE = { titre: 80, texte: 160 } as const;
 
-/** Visuels fournis avec le site (`scripts/gen-visuels-boutique.py`), proposés dans l'admin. */
+/**
+ * Visuels fournis avec le site (`scripts/gen-visuels-boutique.py`), proposés dans l'admin
+ * avec un texte de départ : choisir un visuel remplit les champs, Allan les réécrit.
+ */
 export const VISUELS_BANNIERE = [
-  { image: "/img/boutique/bannieres/cartes.webp", nom: "Cartes à l'unité" },
-  { image: "/img/boutique/bannieres/precommandes.webp", nom: "Précommandes" },
-  { image: "/img/boutique/bannieres/decks-montes.webp", nom: "Decks montés" },
+  {
+    image: "/img/boutique/bannieres/cartes.webp", nom: "Cartes à l'unité", lien: "/boutique/cartes",
+    titre: "Les cartes à l'unité", texte: "Chaque exemplaire avec son état et sa langue, expédié depuis la France.",
+  },
+  {
+    image: "/img/boutique/bannieres/precommandes.webp", nom: "Précommandes", lien: "/boutique/precommandes",
+    titre: "Les précommandes sont ouvertes", texte: "Réserve les prochaines sorties : elles partent dès leur arrivée chez nous.",
+  },
+  {
+    image: "/img/boutique/bannieres/decks-montes.webp", nom: "Decks montés", lien: "/boutique/scelle",
+    titre: "Des decks de tournoi, montés pour toi", texte: "Une liste jouée en tournoi, livrée prête à jouer.",
+  },
 ] as const;
 
 // Une image de la base (envoyée dans l'admin) ou un visuel fourni : une adresse d'un autre
