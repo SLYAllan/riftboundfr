@@ -7,7 +7,6 @@ import { couleurRune, formatEuros, lireBanniere, prixMin, stockProduit, trierPro
 import { chargerVitrine, rayonDe, type ProduitVitrine, type Rayon } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import Image from "next/image";
-import { cadrageBanniere, getBannerUrl } from "@/lib/banners";
 import { BanniereVitrine } from "./banniere";
 import { BarrePanierMobile } from "./boutons";
 import { EnteteBoutique, Grille, RAYONS, Recherche, Stock, jsonLdProduits } from "./vitrine";
@@ -34,31 +33,44 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
   );
 }
 
-// Les rayons en tuiles illustrées, comme la maquette Nuit : une Légende par rayon.
-const ILLUSTRATIONS: Record<Rayon, { legende: string; sousTitre: string }> = {
-  cartes: { legende: "Kennen", sousTitre: "Toutes les cartes, par état et par langue" },
-  scelle: { legende: "Sett", sousTitre: "Boosters et displays" },
-  precommandes: { legende: "Evelynn", sousTitre: "Les prochaines sorties" },
+// Les rayons en tuiles (choix d'Allan du 7 décembre 2026, page d'essai) : les vieilles
+// bannières de Légendes, en 700 px, étaient floues. Cartes : l'éventail du set en cours ;
+// scellé et précommandes : la photo du produit le plus récent, faite avec le gabarit
+// produit, sur le même fond. Visuels : scripts/gen-visuels-boutique.py.
+const SOUS_TITRES: Record<Rayon, string> = {
+  cartes: "Toutes les cartes, par état et par langue",
+  scelle: "Boosters et displays",
+  precommandes: "Les prochaines sorties",
 };
 
-function TuilesRayons({ comptes }: { comptes: Record<Rayon, number> }) {
+function TuilesRayons({ comptes, photos }: { comptes: Record<Rayon, number>; photos: Record<Rayon, string | null> }) {
   // Les précommandes n'ont leur tuile que s'il y en a, comme leur onglet avant.
   const rayons = RAYONS.filter((r) => r.cle !== "precommandes" || comptes.precommandes > 0);
   return (
     <nav aria-label="Rayons" className={`grid grid-cols-1 gap-1.5 ${rayons.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
       {rayons.map((r) => {
-        const { legende, sousTitre } = ILLUSTRATIONS[r.cle];
-        const banniere = getBannerUrl(legende);
+        const photo = photos[r.cle];
         return (
-          <Link key={r.cle} href={r.chemin} className="group relative block aspect-[16/9] overflow-hidden bg-surface-raised sm:aspect-[4/3]">
-            {banniere && (
-              <Image src={banniere} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" style={{ objectPosition: cadrageBanniere(legende) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" />
+          <Link key={r.cle} href={r.chemin} className="group relative block aspect-[16/9] overflow-hidden bg-surface sm:aspect-[4/3]">
+            <Image
+              src={r.cle === "cartes" ? "/img/boutique/rayons/cartes.webp" : "/img/boutique/rayons/fond.webp"}
+              alt="" fill sizes="(max-width: 640px) 100vw, 50vw"
+              className="object-cover transition-[filter] duration-200 group-hover:brightness-110"
+            />
+            {r.cle !== "cartes" && photo && (
+              // Le fondu des bords fond le fond du gabarit dans celui de la tuile : sans lui,
+              // la photo faisait un rectangle sombre au milieu.
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={photo} alt="" loading="lazy"
+                className="absolute left-[60%] top-0 h-full w-auto max-w-none -translate-x-1/2 transition-[filter] duration-200 group-hover:brightness-110 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]"
+              />
             )}
             <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
             <div className="absolute inset-x-0 bottom-0 p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
               <p className="texte-sur-art text-2xl font-black text-ink">{r.label}</p>
               <p className="texte-sur-art text-sm text-ink-secondary">
-                {sousTitre} <span className="tabular-nums text-ink-muted">· {comptes[r.cle]}</span>
+                {SOUS_TITRES[r.cle]} <span className="tabular-nums text-ink-muted">· {comptes[r.cle]}</span>
               </p>
             </div>
           </Link>
@@ -138,7 +150,14 @@ export default async function Boutique() {
       {banniere?.active && <div className="mt-6"><BanniereVitrine b={banniere} /></div>}
       <div className="mt-6 space-y-4">
         <Recherche base="/boutique/cartes" p={{}} suggestions={[...new Set(par("cartes").map((p) => p.titre))]} />
-        <TuilesRayons comptes={comptes} />
+        <TuilesRayons
+          comptes={comptes}
+          photos={{
+            cartes: null,
+            scelle: trierProduits(par("scelle"), "nouveautes").find((p) => p.image)?.image ?? null,
+            precommandes: precos.find((p) => p.image)?.image ?? null,
+          }}
+        />
       </div>
 
       {!vitrine && <p className="mt-8 text-ink-secondary">La boutique ne répond pas pour le moment. Réessaie dans quelques minutes.</p>}

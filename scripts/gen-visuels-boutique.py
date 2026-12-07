@@ -25,6 +25,7 @@ from psd_tools import PSDImage
 CACHE = Path("node_modules/.cache/visuels-boutique")
 GABARITS = Path("public/img/boutique/gabarits")
 BANNIERES = Path("public/img/boutique/bannieres")
+RAYONS = Path("public/img/boutique/rayons")
 
 # Jetons de la direction Nuit (globals.css).
 CANVAS = (11, 34, 39)
@@ -273,7 +274,32 @@ def bannieres():
     return a_relire
 
 
+# ─── Tuiles des rayons (accueil de la boutique) ────────────────────────────────
+
+# Deux fois la tuile de bureau (4:3). Sur téléphone elle passe en 16:9, recadrée au centre :
+# l'éventail tient dans la bande du milieu (de 112 à 787 px de haut).
+TAILLE_RAYON = (1200, 900)
+
+
+def rayons():
+    """Le fond Nuit seul (Scellé, Précommandes : la photo du produit vient dessus, en page)
+    et l'éventail du rayon Cartes, sur les cartes du set en cours (choix d'Allan, 7 décembre)."""
+    RAYONS.mkdir(parents=True, exist_ok=True)
+    w, h = TAILLE_RAYON
+    fond = degrade_horizontal(TAILLE_RAYON, SURFACE, CANVAS)
+    fond.alpha_composite(lueur(TAILLE_RAYON, (w * 0.6, h * 0.46), 250, 0.26, aplatir=0.8))
+    fond.alpha_composite(vignette(TAILLE_RAYON, 0.45))
+    fond.convert("RGB").save(RAYONS / "fond.webp", quality=86, method=6)
+    cartes = fond.copy()
+    for rid, (dx, angle, hauteur, dy) in zip(
+        BANNIERES_FOURNIES["cartes"], [(-230, -10, 470, 24), (230, 10, 470, 24), (0, 0, 510, 0)]
+    ):
+        cartes.alpha_composite(poser_carte(TAILLE_RAYON, carte(rid), hauteur, -angle, (w * 0.6 + dx, h * 0.47 + dy)))
+    cartes.convert("RGB").save(RAYONS / "cartes.webp", quality=86, method=6)
+
+
 GABARITS.mkdir(parents=True, exist_ok=True)
+rayons()
 echec = False
 for chemin, attendu in [gabarit_produit(), *bannieres()]:
     e = ecart(chemin, attendu)
@@ -281,6 +307,6 @@ for chemin, attendu in [gabarit_produit(), *bannieres()]:
     print(f"{chemin} : {chemin.stat().st_size // 1024} Ko, {faux} pixels s'écartent de l'aperçu (écart max {e.max()})")
     if faux > 200:
         echec = True
-for f in sorted(BANNIERES.glob("*.webp")):
+for f in [*sorted(BANNIERES.glob("*.webp")), *sorted(RAYONS.glob("*.webp"))]:
     print(f"{f} : {f.stat().st_size // 1024} Ko")
 sys.exit(1 if echec else 0)

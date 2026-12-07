@@ -13,6 +13,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 |---|---|---|
 | 18 | Réglages de la boutique « pas opti » | **Fait** : panneaux (Ouverture, Vente, Fiches et expédition, Bannière, Accès), interrupteurs avec une aide d'une ligne, barre d'enregistrement collée en bas qui signale les changements pas enregistrés, nom des pays sous leurs codes. Mêmes champs, même API |
 | 19 | Un template pour les produits (« les images juste ») | **Fait** : `public/img/boutique/gabarits/gabarit-produit.psd`, 1488 × 2078 (le format des tuiles), proposé au téléchargement dans la fiche d'un scellé. Aucun texte dans l'image |
+| 24 | Tuiles des rayons sans vieilles Légendes | **Fait** (piste A de la page d'essai `essais-design-decembre/page-rayons.html`) : éventail de surnumérotées du set en cours pour les cartes ; photo du scellé et de la précommande les plus récents, fondue sur le fond Nuit |
 | 22 | Les runes hors de « Nouveautés » et « Cartes à l'unité » sur l'accueil de la boutique | **Fait** : elles restent dans le rayon Cartes et la recherche |
 | 23 | Pas de pastille « Plus que N » / « Dernier exemplaire » sur les cartes à l'unité | **Fait** : l'urgence ne reste que sur le scellé et les accessoires ; une carte montre « 2 en stock » (`texteStock`, `boutique.ts`) |
 | 21 | 999 runes par couleur, runes universelles dans les decks | **Fait** : voir « Runes universelles » plus bas. Articles créés en prod par le tunnel |
