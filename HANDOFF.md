@@ -2,7 +2,8 @@
 
 ## 7 décembre 2026 — hexgate 350 (Regional Open S5 de Qingdao)
 
-**En local seulement** : ni seed prod, ni Deploy.
+**Seedé en prod le 7 décembre**, pas déployé : 1 048 listes, 42 best-of, les sept tier
+lists. `--etat` : 38 085 decks publiés, le compte attendu. **Reste le Deploy.**
 
 hexgate 350 est le Regional Open S5 de Qingdao (5 décembre, 1 240 joueurs, vainqueur
 Kennen). riftdecks le republie (`s5-qingdao-regional-open-tournament-decks-20681`) :
@@ -25,8 +26,7 @@ list Globale : chiffres et titres recalés, lettres inchangées. `META-KNOWLEDGE
 **Pas fait** :
 - La prose de 41 fiches Radiance (`prose-ecarts.mts`, étape 7) : nombres de joueurs
   et parts de cartes d'avant Qingdao. À réécrire à la main, par lots de cinq.
-- Seed prod : `npx tsx scripts/prod-tunnel.mts prisma/seed-scraped-decks.ts hexgate-350`,
-  puis les best-of et les tier lists, sur le oui d'Allan. Puis le Deploy.
+- Le Deploy.
 
 ## 6 décembre 2026 — refonte « Nuit » : police, survol, compagnon, logo CardNexus
 
