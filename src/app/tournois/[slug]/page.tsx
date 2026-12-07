@@ -12,7 +12,7 @@ import { BANNED_CARD_NAMES, cartesInterdites } from "@/lib/banned-cards";
 import { legendHref } from "@/lib/legend-fiche";
 import { CountryBadge } from "@/components/country-badge";
 import { TournamentDeckGrid } from "@/components/tournament-deck-grid";
-import { Users, MapPin, Calendar, Swords, ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import Link from "@/components/lien";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
@@ -20,6 +20,7 @@ import { tr, metaTraduite, langueCourante } from "@/lib/i18n-server";
 import { jsonLdHtml, urlLangue, langueSchema } from "@/lib/json-ld";
 import { datesEnFrancais } from "@/lib/apercu";
 import { cache } from "react";
+import { afficherPlacement } from "@/lib/deck-listing-params";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -157,6 +158,11 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
     if (!playerCount) playerCount = info.playerCount ?? null;
   }
 
+  // La ville, en grand dans l'ouverture : la première partie du lieu, si le nom du
+  // tournoi la contient (« Riftbound Showdown Budapest », lieu « Budapest, Hongrie »).
+  const villeLieu = (location ?? info?.city ?? "").split(",")[0].trim();
+  const ville = villeLieu && name.includes(villeLieu) ? villeLieu : null;
+
   // Dédoublonné, cohérent avec l'affichage (sert aussi aux compteurs/total).
   const deduped = (() => {
     const realRanked = allRaw.filter((d) => !d.slug.startsWith("best-of-") && d.placement !== null);
@@ -198,6 +204,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
       legendIcon: getLegendIconUrl(d.legendName),
       bannerUrl: getBannerUrl(d.legendName),
       interdites: cartesInterdites(cards.map((c) => c.card.name)),
+      placementAffiche: d.placement ? afficherPlacement(d.placement, langue) : null,
     }))
     .sort((a, b) => a.placementNum - b.placementNum);
 
@@ -235,6 +242,37 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
   const fmtShare = (count: number) =>
     ((count / totalDecks) * 100).toFixed(1).replace(".", ",");
 
+  // Les Légendes du tournoi, en tuiles comme la maquette : part des listes publiées,
+  // nombre de listes et de places en Top 8. La tuile filtre la liste sur la Légende.
+  const metaTournoi = legendStats.length > 1 ? (
+    <section className="mt-14" aria-labelledby="legendes-tournoi">
+      <h2 id="legendes-tournoi" className="text-[clamp(30px,3.6vw,46px)] font-black leading-none tracking-[-0.02em] text-ink">{t("Les Légendes du tournoi")}</h2>
+      <p className="mt-2 text-sm text-ink-secondary">
+        {t("Les huit Légendes les plus jouées, en part des")} {totalDecks.toLocaleString("fr-FR")} {t("listes publiées.")}
+      </p>
+      <ul className="mt-5 grid grid-cols-1 gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        {legendStats.slice(0, 8).map((l) => (
+          <li key={l.name} className="group relative flex items-center gap-3 bg-canvas p-4 transition-colors hover:bg-surface">
+            <Link href={`/tournois/${slug}?legend=${encodeURIComponent(l.name)}`} aria-label={`${t("Voir les decklists")} ${displayLegendName(l.name)}`} className="absolute inset-0 z-10" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            {l.icon ? <img src={l.icon} alt="" className="size-12 shrink-0 object-cover" /> : <span className="size-12 shrink-0 bg-surface-raised" />}
+            <div className="min-w-0">
+              <p className="text-2xl font-black leading-none tabular-nums text-ink">{fmtShare(l.count)}&nbsp;%</p>
+              <Link href={legendHref(l.name)} className="relative z-20 mt-1 block truncate text-sm font-semibold text-ink hover:text-arcane">{displayLegendName(l.name).split(",")[0]}</Link>
+              <p className="text-xs text-ink-muted">
+                {l.count.toLocaleString("fr-FR")} {t("listes")}
+                {l.top8 > 0 && <span className="text-gold"> · {l.top8} {t("en Top 8")}</span>}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ul>
+      {legendStats.length > 8 && (
+        <p className="mt-3 text-xs text-ink-muted">+ {legendStats.length - 8} {t("autres Légendes, à retrouver dans le filtre de la liste.")}</p>
+      )}
+    </section>
+  ) : null;
+
   // JSON-LD d'entité (M14) : tournoi = Event citable.
   const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
   const eventJsonLd = {
@@ -260,175 +298,56 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
         ]}
       />
 
-      {/* Hero : l'art de la légende du vainqueur en fond, fondu dans la carte */}
-      <div className="relative mt-6 overflow-hidden border border-hairline bg-surface/50 p-6 sm:p-10">
+      {/* Ouverture de la maquette Nuit : la ville en très grand, l'illustration de la
+          Légende du vainqueur en bichromie aqua, les chiffres dessous. Le nom complet du
+          tournoi reste dans le h1, caché à l'écran. */}
+      <header className="relative isolate -mx-4 mt-4 overflow-clip border-b border-hairline px-4 pb-8 pt-16 sm:-mx-6 sm:px-6 sm:pt-24">
         {winner?.bannerUrl && (
-          <div
-            className="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 max-w-[560px] sm:block"
-            style={{
-              maskImage: "linear-gradient(to right, transparent, black 45%)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 45%)",
-            }}
-          >
-            <img
-              src={winner.bannerUrl}
-              alt=""
-              className="h-full w-full object-cover object-[center_20%] opacity-60"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-canvas via-canvas/45 to-canvas/10" />
-            <div className="absolute bottom-4 right-6 text-right">
-              <div className="text-xs text-ink-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                Vainqueur
-              </div>
-              <div className="text-xl font-extrabold leading-tight text-corail drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                {winner.playerName ?? "Inconnu"}
-              </div>
-              <div className="text-xs leading-tight text-ink-secondary drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]">
-                {displayLegendName(winner.legendName)}
-              </div>
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={winner.bannerUrl} alt="" className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover object-[50%_22%] grayscale contrast-125 lg:w-2/3" />
+            <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
+          </>
+        )}
+        <p className="flex flex-wrap items-center gap-2 text-sm text-ink-secondary">
+          {cc && <CountryBadge code={cc} className="h-3.5 w-5" />}
+          {[ville ? name.replace(ville, "").replace(/\s+/g, " ").trim() : null, date ? formatDate(date) : null].filter(Boolean).join(", ")}
+          {info?.set && <span className="bg-surface-raised px-2 py-0.5 text-xs font-semibold text-ink-secondary">{info.set}</span>}
+        </p>
+        <h1 className="mt-2 text-[clamp(52px,9vw,128px)] font-black leading-[0.9] tracking-[-0.03em] text-arcane">
+          {ville ?? name}
+          {ville && <span className="sr-only"> : {name}</span>}
+        </h1>
+        <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3">
+          {([
+            playerCount ? [playerCount.toLocaleString("fr-FR"), t("Joueurs")] : null,
+            [totalDecks.toLocaleString("fr-FR"), t("Listes publiées")],
+            [String(legendStats.length), t("Légendes jouées")],
+            location && location !== ville ? [location, t("Lieu")] : null,
+          ].filter(Boolean) as [string, string][]).map(([valeur, libelle]) => (
+            <div key={libelle} className="flex flex-col-reverse">
+              <dd className="text-2xl font-black tabular-nums text-ink">{valeur}</dd>
+              <dt className="text-xs text-ink-secondary">{libelle}</dt>
             </div>
+          ))}
+        </dl>
+        {matchedArticles.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-2">
+            {matchedArticles.map((a) => (
+              <Link
+                key={a.slug}
+                href={`/articles/${a.slug}`}
+                className="inline-flex items-center gap-1.5 bg-arcane px-4 py-2 text-sm font-bold text-canvas transition-colors duration-150 hover:bg-arcane-light"
+              >
+                <BookOpen size={12} />
+                {a.title}
+              </Link>
+            ))}
           </div>
         )}
-
-        <div className="relative z-10 sm:max-w-[60%]">
-          {/* Title row */}
-          <div className="flex flex-wrap items-center gap-3">
-            {cc && <CountryBadge code={cc} className="h-7 w-10" />}
-            <h1
-              className="text-[clamp(44px,7vw,104px)] font-black leading-[0.9] tracking-[-0.03em] text-arcane"
-            >
-              {name}
-            </h1>
-            {info?.set && (
-              <span className="rounded-full bg-surface-raised px-3 py-1 text-xs font-semibold text-ink-secondary">
-                {info.set}
-              </span>
-            )}
-          </div>
-
-          {/* Stats row */}
-          <div className="mt-4 flex flex-wrap gap-x-5 gap-y-1.5 text-sm text-ink-secondary">
-            {date && (
-              <span className="flex items-center gap-1.5">
-                <Calendar size={14} className="text-ink-muted" />
-                {formatDate(date)}
-              </span>
-            )}
-            {location && (
-              <span className="flex items-center gap-1.5">
-                <MapPin size={14} className="text-ink-muted" />
-                {location}
-              </span>
-            )}
-            {playerCount && (
-              <span className="flex items-center gap-1.5">
-                <Users size={14} className="text-ink-muted" />
-                {playerCount.toLocaleString("fr-FR")} joueurs
-              </span>
-            )}
-            <span className="flex items-center gap-1.5">
-              <Swords size={14} className="text-ink-muted" />
-              {totalDecks} decklists
-            </span>
-          </div>
-
-          {/* Article links as pill badges */}
-          {matchedArticles.length > 0 && (
-            <div className="mt-5 flex flex-wrap gap-2">
-              {matchedArticles.map((a) => (
-                <Link
-                  key={a.slug}
-                  href={`/articles/${a.slug}`}
-                  className="inline-flex items-center gap-1.5 bg-arcane px-4 py-2 text-sm font-bold text-canvas hover:bg-arcane-light transition-colors duration-150"
-                >
-                  <BookOpen size={12} />
-                  {a.title}
-                </Link>
-              ))}
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Méta du tournoi : chaque barre est une bande d'art de la légende,
-          sa longueur = sa part du champ. Badge or = conversion en Top 8. */}
-      {legendStats.length > 1 && (
-        <section className="mt-10">
-          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              className="text-[clamp(26px,2.6vw,34px)] font-extrabold leading-none tracking-[-0.02em] text-ink"
-            >
-              {t("Méta du tournoi")}</h2>
-            <span className="text-sm text-ink-muted">
-              {legendStats.length} légendes &middot; {totalDecks.toLocaleString("fr-FR")} decklists
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {legendStats.slice(0, 8).map((l) => {
-              const banner = getBannerUrl(l.name);
-              return (
-                // La carte entière filtre le tournoi sur cette Légende, mais son NOM
-                // mène à sa page. Deux destinations, donc la nappe cliquable est une
-                // soeur du contenu et non son parent : deux <a> imbriqués ne sont pas
-                // du HTML valide, et le nom serait de toute façon mangé par la nappe.
-                <div
-                  key={l.name}
-                  className="group relative h-28 overflow-hidden outline outline-1 outline-hairline transition-[outline-color] duration-150 hover:outline-2 hover:outline-arcane"
-                >
-                  <Link
-                    href={`/tournois/${slug}?legend=${encodeURIComponent(l.name)}`}
-                    aria-label={`${t("Voir les decklists")} ${displayLegendName(l.name)}`}
-                    className="absolute inset-0 z-10"
-                  />
-                  {banner ? (
-                    <img
-                      src={banner}
-                      alt=""
-                      loading="lazy"
-                      className="absolute inset-0 h-full w-full object-cover transition-[filter] duration-200 group-hover:brightness-110"
-                      style={{ objectPosition: "center 20%" }}
-                    />
-                  ) : (
-                    <div className="absolute inset-0 bg-surface-raised" />
-                  )}
-                  <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/55 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
-
-                  {l.top8 > 0 && (
-                    <span className="absolute right-2 top-2 bg-canvas/70 px-1.5 py-0.5 text-[11px] font-bold text-gold backdrop-blur-sm">
-                      {l.top8}&nbsp;en Top&nbsp;8
-                    </span>
-                  )}
-
-                  <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-                    <div
-                      className="text-2xl font-black leading-none text-ink drop-shadow-md"
-                    >
-                      {fmtShare(l.count)}&nbsp;%
-                    </div>
-                    <div className="mt-1 flex items-start gap-1.5 text-xs text-ink-secondary">
-                      {l.icon && <img src={l.icon} alt="" className="h-4 w-4 rounded" />}
-                      <Link
-                        href={legendHref(l.name)}
-                        className="relative z-20 min-h-6 min-w-0 line-clamp-2 leading-tight hover:text-arcane-light hover:underline sm:truncate"
-                      >
-                        {displayLegendName(l.name)}
-                      </Link>
-                      <span className="shrink-0 text-ink-muted">&middot; {l.count.toLocaleString("fr-FR")}</span>
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {legendStats.length > 8 && (
-            <div className="mt-3 text-xs text-ink-muted">
-              + {legendStats.length - 8} autres légendes, à retrouver via le filtre ci-dessous
-            </div>
-          )}
-        </section>
-      )}
+      </header>
 
       {/* Deck grid */}
       <TournamentDeckGrid
@@ -439,6 +358,7 @@ export default async function TournamentDetailPage({ params, searchParams }: Pag
         currentLegend={legendFilter ?? null}
         filteredCount={decks.length}
         totalCount={totalDecks}
+        metaTournoi={metaTournoi}
       />
 
       {(voisins.precedent || voisins.suivant) && (
