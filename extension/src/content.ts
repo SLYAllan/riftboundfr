@@ -1,5 +1,6 @@
-import { LANGUES, MISE_EN_VENTE, PAGES, STOCK, VENTES } from "./selectors";
-import { ajouterLignes, appelSite, lirePrix, type LigneStock } from "./commun";
+import { MISE_EN_VENTE, PAGES, VENTES } from "./selectors";
+import { ajouterLignes, appelSite, lirePrix } from "./commun";
+import { lireStock, sansAccent, texte, type Etat } from "./lecture";
 
 /**
  * Règles anti-ban, non négociables : ce script ne lit que la page affichée.
@@ -7,32 +8,6 @@ import { ajouterLignes, appelSite, lirePrix, type LigneStock } from "./commun";
  * aucun bouton de validation. Pour plusieurs pages, Allan clique lui-même sur
  * « page suivante », puis à nouveau sur « Ajouter cette page ».
  */
-
-const ETATS = ["MT", "NM", "EX", "GD", "LP", "PL"] as const;
-type Etat = (typeof ETATS)[number];
-
-const sansAccent = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-const texte = (racine: Element, selecteur: string) => racine.querySelector(selecteur)?.textContent?.trim() ?? "";
-// Bootstrap 5 retire `title` à l'ouverture de l'infobulle et le range dans
-// `data-bs-original-title` : sans lui, une ligne déjà survolée perdait sa langue.
-const titre = (el: Element | null) =>
-  el?.getAttribute("title") || el?.getAttribute("data-bs-original-title") || el?.getAttribute("data-original-title") || el?.getAttribute("aria-label") || "";
-
-/** Les infobulles de la ligne, pour dire ce qui a été vu quand la langue reste illisible. */
-const infobulles = (ligne: Element) => [...ligne.querySelectorAll(STOCK.langue)].map(titre).filter(Boolean);
-
-// La première infobulle qui nomme une langue : l'icône d'extension en porte une aussi,
-// et l'ordre des deux dans la ligne n'a jamais été vu sur une vraie page.
-function langueDe(ligne: Element): LigneStock["langue"] | null {
-  for (const t of infobulles(ligne)) if (LANGUES[sansAccent(t)]) return LANGUES[sansAccent(t)];
-  return null;
-}
-
-function etatDe(texteEtat: string): Etat | null {
-  const e = texteEtat.trim().toUpperCase();
-  // PO (Poor) n'existe pas dans la boutique : la ligne est refusée plutôt que classée PL.
-  return (ETATS as readonly string[]).includes(e) ? (e as Etat) : null;
-}
 
 // ─── Panneau ────────────────────────────────────────────────────────────────────
 
@@ -72,39 +47,6 @@ function panneau(): { ajouterBouton: (libelle: string, action: () => Promise<str
 
 // ─── Stock : Cardmarket → site ─────────────────────────────────────────────────
 
-function lireStock(): { lignes: LigneStock[]; refus: string[] } {
-  const lignes: LigneStock[] = [];
-  const refus: string[] = [];
-  for (const ligne of document.querySelectorAll(STOCK.ligne)) {
-    const lien = ligne.querySelector(STOCK.lienProduit) as HTMLAnchorElement | null;
-    const nom = lien?.textContent?.trim() ?? "";
-    const langue = langueDe(ligne);
-    const etat = etatDe(texte(ligne, STOCK.etat));
-    const prix = lirePrix(texte(ligne, STOCK.prix));
-    const quantite = Number(texte(ligne, STOCK.quantite).replace(/\D/g, ""));
-    const raison = !nom ? "nom" : !langue ? "langue" : !etat ? "état" : prix == null ? "prix" : !Number.isInteger(quantite) ? "quantité" : null;
-    if (raison) {
-      const vu = raison === "langue" ? ` (vu : ${infobulles(ligne).slice(0, 4).map((t) => `« ${t} »`).join(", ") || "aucune infobulle"})` : "";
-      refus.push(`${nom || "ligne sans nom"} : ${raison} illisible${vu}`);
-      continue;
-    }
-    lignes.push({
-      idProduct: STOCK.idProduct(ligne),
-      idArticle: STOCK.idArticle(ligne),
-      nom,
-      extension: titre(ligne.querySelector(STOCK.extension)).match(/\b[A-Z]{3}\b/)?.[0] ?? null,
-      numero: texte(ligne, STOCK.numero).match(/\d{1,3}[a*]?/)?.[0] ?? null,
-      langue: langue!,
-      etat: etat!,
-      foil: !!ligne.querySelector(STOCK.foil),
-      signe: !!ligne.querySelector(STOCK.signe),
-      prix: prix!,
-      quantite,
-      url: lien?.href ?? null,
-    });
-  }
-  return { lignes, refus };
-}
 
 // ─── Mise en vente en masse : site → Cardmarket ────────────────────────────────
 

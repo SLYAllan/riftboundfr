@@ -483,6 +483,24 @@ export interface VenteCardmarket {
   etat?: Etat;
 }
 
+/**
+ * Le nom anglais d'une carte, lu dans son adresse Cardmarket : « …/Singles/Origins/Pouty-Poro »
+ * donne « Pouty-Poro ». L'adresse reste en anglais quelle que soit la langue du compte,
+ * alors que le lien affiche « Poro ronchon » sur un compte en français.
+ */
+export function slugCardmarket(url: string | null): string | null {
+  const m = url?.match(/\/Products\/Singles\/[^/]+\/([^/?#]+)/i);
+  if (!m) return null;
+  try {
+    return decodeURIComponent(m[1]);
+  } catch {
+    return null;
+  }
+}
+
+/** Lettres et chiffres seuls, en minuscules : « Pouty-Poro » et « Pouty Poro » se rejoignent. */
+export const cleNomCardmarket = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
 const texteCourt = (v: unknown, max = 200) => (typeof v === "string" && v.trim() ? v.trim().slice(0, max) : null);
 const entierPositif = (v: unknown) => (Number.isInteger(v) && (v as number) > 0 ? (v as number) : null);
 

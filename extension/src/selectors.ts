@@ -21,34 +21,39 @@ export const PAGES = {
   commande: /\/Riftbound\/Orders\/\d+/i,
 };
 
+// Vu sur une vraie ligne de « Mon stock » le 7 décembre 2026 (compte en français) :
+// ligne, idArticle, lienProduit, idProduct, extension, langue, état, prix, quantité.
 export const STOCK = {
-  // TODO vérifier : une ligne d'article dans le tableau du stock.
   ligne: ".article-row",
-  // TODO vérifier : l'id de l'article, souvent dans l'attribut id de la ligne (« articleRow123456 »).
+  // L'attribut id de la ligne : « stockRow2148156910 ».
   idArticle: (ligne: Element) => ligne.id.match(/\d+/)?.[0] ?? null,
-  // TODO vérifier : le lien vers la fiche produit (son texte est le nom de la carte).
+  // Son texte est le nom dans la langue du compte (« Poro ronchon ») ; son adresse
+  // reste en anglais (…/Singles/Origins/Pouty-Poro), et le site s'en sert.
   lienProduit: ".col-seller a, .product-name a",
-  // TODO vérifier : où se lit l'idProduct. Pistes : un attribut data-* de la ligne, un
-  // champ caché idProduct, ou le chemin d'une image produit (…/<idProduct>/…).
+  // Dans l'adresse de la miniature, rangée dans l'infobulle de l'icône appareil photo :
+  // …/1655/6286/845893/845893.jpg, le dossier et le fichier portent l'identifiant.
   idProduct: (ligne: Element): number | null => {
+    const bulle = ligne.querySelector(".col-thumbnail [data-bs-title], .col-thumbnail [data-bs-original-title], .col-thumbnail [title]");
+    const html = bulle?.getAttribute("data-bs-title") || bulle?.getAttribute("data-bs-original-title") || bulle?.getAttribute("title") || "";
+    const image = html.match(/cardmarket\.com\/(?:\d+\/)*(\d+)\/\1\.\w+/);
+    if (image) return Number(image[1]);
     const attribut = ligne.getAttribute("data-id-product") ?? ligne.querySelector("input[name*='idProduct']")?.getAttribute("value");
     return attribut && /^\d+$/.test(attribut) ? Number(attribut) : null;
   },
-  // TODO vérifier : l'icône d'extension (code dans title ou data-original-title).
+  // Le code est écrit dans le symbole (« OGN ») ; l'infobulle dit le nom (« Origines »).
   extension: ".expansion-symbol",
-  // TODO vérifier : le numéro de collection, s'il est affiché dans la ligne.
+  // Absent de la page du stock le 7 décembre : l'identifiant produit et l'adresse suffisent.
   numero: ".col-number, .collector-number",
-  // TODO vérifier : l'icône de langue. Tout élément de la ligne qui porte une infobulle :
-  // content.ts garde la première qui nomme une langue.
+  // Tout élément de la ligne qui porte une infobulle : lecture.ts garde la première qui
+  // nomme une langue. Le drapeau porte aria-label et data-bs-original-title (« Anglais »).
   langue: "[title], [data-bs-original-title], [data-original-title], [aria-label]",
-  // TODO vérifier : la pastille d'état (MT, NM, EX, GD, LP, PL, PO).
+  // `a.article-condition` contient `span.badge` « NM ».
   etat: ".article-condition, .badge",
-  // TODO vérifier : les icônes foil et signée.
+  // TODO vérifier : les icônes foil et signée (aucune sur la ligne vue le 7 décembre).
   foil: "[title*='Foil' i], [data-bs-original-title*='Foil' i], [data-original-title*='Foil' i], [aria-label*='Foil' i]",
   signe: "[title*='Sign' i], [data-bs-original-title*='Sign' i], [data-original-title*='Sign' i], [aria-label*='Sign' i]",
-  // TODO vérifier : le prix de l'article (« 1,50 € »).
+  // « 0,02 € ». La ligne porte aussi une copie pour mobile, de même valeur.
   prix: ".price-container .color-primary, .price",
-  // TODO vérifier : la quantité en stock.
   quantite: ".amount-container .item-count, .amount",
 };
 

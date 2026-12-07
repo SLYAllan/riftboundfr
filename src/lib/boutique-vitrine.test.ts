@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -19,6 +19,17 @@ describe("lignes de l'extension Cardmarket", () => {
       ["Kai'Sa", null, "VEN", false, null],
     ]);
     expect(r.refus).toEqual(["Sans repère : ni identifiant produit, ni extension et numéro", "Langue ? : langue illisible"]);
+  });
+  it("lit le nom anglais dans l'adresse, quelle que soit la langue du compte", () => {
+    // Adresse relevée sur le stock d'Allan le 7 décembre 2026 (compte en français).
+    expect(slugCardmarket("https://www.cardmarket.com/fr/Riftbound/Products/Singles/Origins/Pouty-Poro")).toBe("Pouty-Poro");
+    expect(slugCardmarket("https://www.cardmarket.com/en/Riftbound/Products/Singles/Spiritforged/Deserts-Call?language=2")).toBe("Deserts-Call");
+    expect(slugCardmarket("https://www.cardmarket.com/fr/Riftbound/Expansions/Origins")).toBeNull();
+    expect(slugCardmarket(null)).toBeNull();
+    expect(cleNomCardmarket("Pouty-Poro")).toBe(cleNomCardmarket("Pouty Poro"));
+    expect(cleNomCardmarket("Deserts-Call")).toBe(cleNomCardmarket("Desert's Call"));
+    expect(cleNomCardmarket("Jinx-Rebel")).toBe(cleNomCardmarket("Jinx, Rebel"));
+    expect(cleNomCardmarket("Jinx-Rebel")).not.toBe(cleNomCardmarket("Jinx, Demolitionist"));
   });
   it("refuse une vente sans commande ou sans article", () => {
     expect(lireVentesCardmarket({ ventes: [{ commande: "123", idArticle: "a9", quantite: 1 }] })).toEqual([

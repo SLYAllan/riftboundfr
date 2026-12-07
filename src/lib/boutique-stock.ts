@@ -5,7 +5,7 @@ import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { FichierPrix } from "@/lib/cardnexus";
 import {
-  cleFusion, decisionPrix, prixCardnexusExemplaire, prixDepuisCardnexus, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
+  cleFusion, cleNomCardmarket, decisionPrix, slugCardmarket, prixCardnexusExemplaire, prixDepuisCardnexus, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
 } from "@/lib/boutique";
 
 /**
@@ -72,6 +72,22 @@ export async function carteParNumero(set: string, numero: string) {
   const cartes = await prisma.card.findMany({ where: { riftboundId: { startsWith: prefixe } }, take: 2 });
   // Deux cartes sous le même préfixe : on ne choisit pas au hasard.
   return cartes.length === 1 ? cartes[0] : null;
+}
+
+/**
+ * Repli de l'extension Cardmarket : la page du stock ne montre pas le numéro, et sur
+ * une boutique vide l'identifiant produit ne désigne encore aucun article. Le code
+ * d'extension et le nom anglais de l'adresse désignent la carte ; une seule carte ou
+ * rien, jamais un choix au hasard. Les cartes d'un set sont lues une fois par import.
+ */
+export async function carteParAdresse(set: string, url: string | null, cache: Map<string, Awaited<ReturnType<typeof prisma.card.findMany>>>) {
+  const slug = slugCardmarket(url);
+  if (!set || !slug) return null;
+  const prefixe = `${set.toLowerCase()}-`;
+  if (!cache.has(prefixe)) cache.set(prefixe, await prisma.card.findMany({ where: { riftboundId: { startsWith: prefixe } } }));
+  const cle = cleNomCardmarket(slug);
+  const memes = cache.get(prefixe)!.filter((c) => cleNomCardmarket(c.name) === cle);
+  return memes.length === 1 ? memes[0] : null;
 }
 
 /**
@@ -253,11 +269,12 @@ function varianteCardmarket(l: LigneCardmarket): Variante {
  * Le stock lu sur Cardmarket par l'extension. `appliquer` à false ne fait que
  * compter (l'aperçu de la popup). Rattachement : l'article Cardmarket s'il est
  * connu ; sinon la carte, retrouvée par l'identifiant produit d'un article déjà
- * rattaché ou par extension et numéro, avec la même langue, le même état et la
- * même variante.
+ * rattaché, par extension et numéro, ou par extension et nom anglais de l'adresse,
+ * avec la même langue, le même état et la même variante.
  */
 export async function importerStockCardmarket(lignes: LigneCardmarket[], appliquer: boolean) {
   const bilan = { nouveaux: 0, misAJour: 0, inchanges: 0, sansCarte: [] as string[] };
+  const cartesDuSet = new Map<string, Awaited<ReturnType<typeof prisma.card.findMany>>>();
   for (const l of lignes) {
     const variante = varianteCardmarket(l);
     const parProduit = l.idProduct
@@ -265,7 +282,8 @@ export async function importerStockCardmarket(lignes: LigneCardmarket[], appliqu
       : null;
     const carte = parProduit
       ? await prisma.card.findUnique({ where: { id: parProduit.cardId! } })
-      : l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null;
+      : (l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null) ??
+        (l.extension ? await carteParAdresse(l.extension, l.url, cartesDuSet) : null);
     const memeArticle = { language: l.langue, condition: l.etat, variant: variante, channel: "CARDMARKET" as const, status: { not: "ARCHIVED" as const } };
     const existant =
       (l.idArticle && (await prisma.shopListing.findFirst({ where: { cardmarketArticleId: l.idArticle } }))) ||
