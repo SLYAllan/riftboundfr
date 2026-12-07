@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { isAdmin } from "@/lib/auth";
-import { LIMITES_BANNIERE, lireBanniere, lireOffrePrecommande, lirePaliers, lireTarifs } from "@/lib/boutique";
+import { LIMITES_BANNIERE, lireBanniere, paysLivrable, lireOffrePrecommande, lirePaliers, lireTarifs } from "@/lib/boutique";
 import { Prisma } from "@prisma/client";
 
 export async function PATCH(req: NextRequest) {
@@ -60,8 +60,9 @@ export async function PATCH(req: NextRequest) {
   }
   if ("allowedCountries" in d) {
     const pays = Array.isArray(d.allowedCountries) ? d.allowedCountries : [];
-    if (pays.length === 0 || !pays.every((p: unknown) => typeof p === "string" && /^[A-Z]{2}$/.test(p))) {
-      return NextResponse.json({ error: "Pays : codes à deux lettres (FR, BE…), au moins un." }, { status: 400 });
+    const faux = pays.filter((p: unknown) => typeof p !== "string" || !paysLivrable(p));
+    if (pays.length === 0 || faux.length) {
+      return NextResponse.json({ error: `Pays : codes à deux lettres que Stripe connaît (FR, BE, GB…), au moins un.${faux.length ? ` Refusé : ${faux.join(", ")}.` : ""}` }, { status: 400 });
     }
     data.allowedCountries = pays;
   }

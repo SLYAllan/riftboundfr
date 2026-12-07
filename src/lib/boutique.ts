@@ -1572,6 +1572,19 @@ export function lireInventaire(texte: string): { lignes: LigneInventaire[]; refu
   return { lignes, refus };
 }
 
+// Codes de deux lettres qui ont un nom mais ne sont pas un pays : Stripe les refuse.
+const NON_PAYS = new Set(["EU", "EZ", "UN", "ZZ", "QO", "XA", "XB"]);
+const NOMS_REGIONS = new Intl.DisplayNames(["fr"], { type: "region" });
+
+/**
+ * Un code qu'on peut passer à Stripe (`allowed_countries`). `Intl.Locale` ramène un ancien
+ * code à l'actuel (UK donne GB, FX donne FR) : un code qui change n'est pas le bon.
+ */
+export function paysLivrable(code: string): boolean {
+  if (!/^[A-Z]{2}$/.test(code) || NON_PAYS.has(code)) return false;
+  return new Intl.Locale(`und-${code}`).region === code && NOMS_REGIONS.of(code) !== code;
+}
+
 /** La bannière en tête de la vitrine (`ShopSettings.banner`). Le titre est du texte posé sur l'image, jamais écrit dedans. */
 export interface Banniere {
   image: string;

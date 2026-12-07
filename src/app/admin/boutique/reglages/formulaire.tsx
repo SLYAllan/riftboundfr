@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { LIMITES_BANNIERE, VISUELS_BANNIERE, delaiExpedition, lireEuros, type Banniere } from "@/lib/boutique";
+import { LIMITES_BANNIERE, VISUELS_BANNIERE, delaiExpedition, lireEuros, paysLivrable, type Banniere } from "@/lib/boutique";
 import { BanniereVitrine } from "@/app/boutique/banniere";
 import { BOUTON, BOUTON_FORT, CHAMP, appel } from "../ui";
 
@@ -38,11 +38,7 @@ const versSaisie = (r: ReglagesInitiaux): Saisie => ({
 const lirePays = (texte: string) => texte.split(/[\s,;]+/).map((p) => p.trim().toUpperCase()).filter(Boolean);
 const NOMS_PAYS = new Intl.DisplayNames(["fr"], { type: "region" });
 // Le nom du pays sous le champ : « BL » au lieu de « BE » se voit avant d'enregistrer.
-function nomPays(code: string): string | null {
-  if (!/^[A-Z]{2}$/.test(code) || code === "ZZ") return null;
-  const nom = NOMS_PAYS.of(code);
-  return nom && nom !== code ? nom : null;
-}
+const nomPays = (code: string) => (paysLivrable(code) ? NOMS_PAYS.of(code) ?? null : null);
 
 export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
   const router = useRouter();
@@ -122,7 +118,7 @@ export function FormulaireReglages({ initial }: { initial: ReglagesInitiaux }) {
               const nom = nomPays(c);
               return (
                 <span key={`${c}-${i}`} className={nom ? "text-ink-secondary" : "text-error"}>
-                  {i > 0 && ", "}{nom ?? `« ${c} » : code inconnu`}
+                  {i > 0 && ", "}{nom ?? `« ${c} » : code refusé par Stripe`}
                 </span>
               );
             })
