@@ -5,21 +5,21 @@ import Link from "@/components/lien";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
 import { Hammer, Users, Trophy, Star, Eye, Heart, Search, SlidersHorizontal, ChevronDown, Info } from "lucide-react";
-import { cn, formatDate, displayLegendName } from "@/lib/utils";
+import { cn, tournoiEtDate, formatDate, displayLegendName } from "@/lib/utils";
 import { DeckLegendFilter } from "@/components/deck-legend-filter";
 import { DeckFiltreSelect } from "@/components/deck-filtre-select";
 import { DeckTournamentFilter } from "@/components/deck-tournament-filter";
 import { DeckLikeButton } from "@/components/deck-like-button";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { legendHref } from "@/lib/legend-fiche";
-import { getTournamentCountryCode, getTournamentInfo, getTournamentTier } from "@/lib/tournament-flags";
+import { getTournamentCountryCode, getTournamentInfo } from "@/lib/tournament-flags";
 import { getUserFromSession } from "@/lib/session";
 import { getOwnedByName } from "@/lib/collection-server";
 import { computeDeckCoverage, type DeckCardLike } from "@/lib/collection";
 import { decodeDeck } from "@/lib/deck-codec";
 import { deckCoverageItems } from "@/lib/deck-cards";
-import { CountryBadge } from "@/components/country-badge";
 import { PastilleInterdite } from "@/components/pastille-interdite";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { Metadata } from "next";
 import { metaTraduite, tr, langueCourante } from "@/lib/i18n-server";
 import { etiquetteLocale } from "@/lib/i18n";
@@ -177,9 +177,9 @@ export default async function DecksPage({ searchParams }: PageProps) {
     return (
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
         <div className="max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Decklists Riftbound")}</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Trouvez un deck à jouer")}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">{t("Parcourez les listes de tournoi et les decks partagés par la communauté.")}</p>
+          <Breadcrumbs items={[{ name: "Decks", href: "/decks" }]} />
+          <h1 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{t("Trouvez un deck à jouer")}</h1>
+          <p className="mt-3 text-base leading-relaxed text-ink-secondary">{t("Parcourez les listes de tournoi et les decks partagés par la communauté.")}</p>
         </div>
       {/* Texte d'entrée : /decks n'avait que des filtres, Google renvoyait l'accueil
           sur « riftbound deck » (86 impressions, 1 clic, GSC juillet 2026). */}
@@ -203,18 +203,18 @@ export default async function DecksPage({ searchParams }: PageProps) {
         </form>
         {search && <p className="mt-2 text-sm text-ink-secondary">{t("Résultats pour")} <strong>{search}</strong>. <Link href={hrefDecks({ q: null })} className="text-arcane hover:underline">{t("Effacer la recherche")}</Link></p>}
 
-        <nav aria-label={t("Catégories de decks")} className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-hairline bg-surface p-1.5 sm:flex sm:flex-wrap">
-          <Link href={hrefDecks({ cat: null, domain: null, tag: null })} className={cn("inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors", !cat ? "bg-arcane text-canvas" : "text-ink-secondary hover:bg-surface-raised hover:text-ink")}>{t("Compétitifs")}</Link>
+        <nav aria-label={t("Catégories de decks")} className="mt-4 grid grid-cols-2 border border-hairline sm:flex sm:flex-wrap">
+          <Link href={hrefDecks({ cat: null, domain: null, tag: null })} className={cn("inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold transition-colors", !cat ? "bg-arcane text-canvas" : "text-ink-secondary hover:bg-surface-raised hover:text-ink")}>{t("Compétitifs")}</Link>
           {CATEGORIES.map((c) => {
             const Icon = c.icon;
             const isActive = !c.isLink && cat === c.key;
             return (
-              <Link key={c.key} href={hrefDecks({ cat: c.key, domain: c.key === "community" ? domainFilter ?? null : null, tag: c.key === "community" ? tagFilter ?? null : null, set: c.key === "community" ? null : setParam ?? null, tournament: c.key === "community" ? null : tournamentFilter ?? null })} className={cn("inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors", isActive ? "bg-arcane text-canvas" : "text-ink-secondary hover:bg-surface-raised hover:text-ink")}>
+              <Link key={c.key} href={hrefDecks({ cat: c.key, domain: c.key === "community" ? domainFilter ?? null : null, tag: c.key === "community" ? tagFilter ?? null : null, set: c.key === "community" ? null : setParam ?? null, tournament: c.key === "community" ? null : tournamentFilter ?? null })} className={cn("inline-flex min-h-11 items-center justify-center gap-2 border-l border-hairline px-5 text-sm font-semibold transition-colors", isActive ? "bg-arcane text-canvas font-bold" : "text-ink-secondary hover:bg-surface-raised hover:text-ink")}>
                 <Icon size={15} /> {t(c.label)}
               </Link>
             );
           })}
-          <Link href="/deckbuilder" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-violet-light transition-colors hover:bg-surface-raised hover:text-white sm:ml-auto"><Hammer size={15} /> {t("Créer un deck")}</Link>
+          <Link href="/deckbuilder" className="inline-flex min-h-11 items-center justify-center gap-2 border-l border-hairline px-5 text-sm font-bold text-ink transition-colors hover:bg-surface-raised sm:ml-auto"><Hammer size={15} /> {t("Créer un deck")}</Link>
         </nav>
 
         {/* Replié sur téléphone, ouvert dès qu'un filtre est posé : même règle que
@@ -223,10 +223,10 @@ export default async function DecksPage({ searchParams }: PageProps) {
           open={Boolean(legendFilter || domainFilter || tagFilter)}
           className={cn("group mt-4 rounded-card border border-hairline bg-surface p-3", DETAILS_OUVERT_SM)}
         >
-          <summary className="flex min-h-11 list-none items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted group-open:mb-3 sm:pointer-events-none sm:mb-3 sm:min-h-6 [&::-webkit-details-marker]:hidden">
+          <summary className="flex min-h-11 list-none items-center justify-between gap-2 text-sm font-bold text-ink group-open:mb-3 sm:pointer-events-none sm:mb-3 sm:min-h-6 [&::-webkit-details-marker]:hidden">
             <span className="flex min-w-0 items-center gap-2">
               <SlidersHorizontal size={14} className="shrink-0" /> {t("Affiner les résultats")}
-              <span className="truncate font-normal normal-case tracking-normal text-ink-secondary sm:hidden">
+              <span className="truncate font-normal text-ink-secondary sm:hidden">
                 {[legendFilter, domainFilter, tagFilter && t(tagFilter)].filter(Boolean).join(" · ")}
               </span>
             </span>
@@ -234,9 +234,9 @@ export default async function DecksPage({ searchParams }: PageProps) {
           </summary>
         {/* Domain filters */}
         <div className="flex flex-wrap gap-1.5">
-          <Link href={comLink({ domain: null })} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", !domainFilter ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Tous domaines")}</Link>
+          <Link href={comLink({ domain: null })} className={cn("px-3 py-1.5 text-sm font-semibold transition-colors", !domainFilter ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Tous domaines")}</Link>
           {DOMAIN_OPTIONS.map((d) => (
-            <Link key={d} href={comLink({ domain: domainFilter === d ? null : d })} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", domainFilter === d ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
+            <Link key={d} href={comLink({ domain: domainFilter === d ? null : d })} className={cn("px-3 py-1.5 text-sm font-semibold transition-colors", domainFilter === d ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
               {d}
             </Link>
           ))}
@@ -244,9 +244,9 @@ export default async function DecksPage({ searchParams }: PageProps) {
 
         {/* Tag filters */}
         <div className="mt-2 flex flex-wrap gap-1.5">
-          <Link href={comLink({ tag: null })} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", !tagFilter ? "bg-violet-dark text-white" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Tous styles")}</Link>
+          <Link href={comLink({ tag: null })} className={cn("px-3 py-1.5 text-sm font-semibold transition-colors", !tagFilter ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Tous styles")}</Link>
           {TAG_OPTIONS.map((tag) => (
-            <Link key={tag} href={comLink({ tag: tagFilter === tag ? null : tag })} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold transition-colors capitalize", tagFilter === tag ? "bg-violet-dark text-white" : "bg-surface-raised text-ink-muted hover:text-ink")}>
+            <Link key={tag} href={comLink({ tag: tagFilter === tag ? null : tag })} className={cn("px-3 py-1.5 text-sm font-semibold transition-colors capitalize", tagFilter === tag ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
               {t(tag)}
             </Link>
           ))}
@@ -258,19 +258,19 @@ export default async function DecksPage({ searchParams }: PageProps) {
             <DeckLegendFilter legends={comLegends.map((l) => l.legendName)} />
           </Suspense>
           <div className="flex w-full flex-wrap items-center gap-1.5 sm:ml-auto sm:w-auto">
-            <span className="text-xs text-ink-muted">{t("Tri")} :</span>
-            <Link href={comLink({ sort: null })} className={cn("rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", !sortParam ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Récent")}</Link>
-            <Link href={comLink({ sort: "popular" })} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", sortParam === "popular" ? "bg-red-500 text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
+            <span className="text-sm text-ink-muted">{t("Tri")} :</span>
+            <Link href={comLink({ sort: null })} className={cn("px-3 py-1.5 text-sm font-semibold transition-colors", !sortParam ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>{t("Récent")}</Link>
+            <Link href={comLink({ sort: "popular" })} className={cn("inline-flex items-center gap-1 px-3 py-1.5 text-sm font-semibold transition-colors", sortParam === "popular" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
               <Heart size={10} /> {t("Populaire")}
             </Link>
-            <Link href={comLink({ sort: "views" })} className={cn("inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-xs font-semibold transition-colors", sortParam === "views" ? "bg-blue-500 text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
+            <Link href={comLink({ sort: "views" })} className={cn("inline-flex items-center gap-1 px-3 py-1.5 text-sm font-semibold transition-colors", sortParam === "views" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink")}>
               <Eye size={10} /> {t("Vues")}
             </Link>
           </div>
         </div>
         </details>
 
-        <div className="mt-4 text-sm text-ink-muted">
+        <div className="mt-6 text-xl font-extrabold text-ink">
           {communityDecks.length} {t(communityDecks.length === 1 ? "deck communautaire" : "decks communautaires")}
           {legendFilter && <span>{" "}{t("pour")}{" "}<strong className="text-arcane">{legendFilter}</strong></span>}
           {domainFilter && <span> &middot; <strong>{domainFilter}</strong></span>}
@@ -294,9 +294,9 @@ export default async function DecksPage({ searchParams }: PageProps) {
                       Un <a> dans un <a>, le navigateur le défait, et React
                       reconstruisait la grille à chaque visite (erreur #418). */}
                   <Link href={`/d/${deck.shareCode}`} className="absolute inset-0 z-10" aria-label={`${t("Voir le deck")} ${deck.title}`} />
-                  <div className="relative flex h-44 flex-col justify-end">
+                  <div className="relative flex aspect-[16/11] flex-col justify-end">
                     {bannerUrl ? (
-                      <Image src={bannerUrl} alt={deck.legendName} fill className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+                      <Image src={bannerUrl} alt={deck.legendName} fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
                     ) : (
                       <div className="absolute inset-0 bg-surface-raised" />
                     )}
@@ -308,8 +308,8 @@ export default async function DecksPage({ searchParams }: PageProps) {
                       return (
                         <span
                           className={cn(
-                            "absolute right-2 top-2 z-20 rounded-full px-2 py-0.5 text-[11px] font-bold shadow",
-                            ok ? "bg-emerald-500/90 text-white" : "bg-canvas/85 text-amber-300 ring-1 ring-amber-400/40",
+                            "absolute bottom-4 right-3 z-20 px-2 py-0.5 text-xs font-bold",
+                            ok ? "bg-emerald-500 text-canvas" : "bg-canvas/85 text-ink ring-1 ring-hairline",
                           )}
                           title={ok ? t("Jouable avec votre collection") : `${t("Il vous manque")} ${cov.missing} ${t(cov.missing > 1 ? "cartes" : "carte")}`}
                         >
@@ -320,7 +320,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                     <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
                       <div className="flex items-end justify-between gap-2">
                         <div className="min-w-0">
-                          <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                          <div className="line-clamp-2 text-2xl font-black leading-[1.05] text-ink drop-shadow-md">
                             {deck.title}
                           </div>
                           <div
@@ -339,7 +339,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
                           {deck.tags.length > 0 && (
                             <div className="mt-1 flex flex-wrap gap-1">
                               {deck.tags.map((t) => (
-                                <span key={t} className="rounded-full bg-violet-dark px-1.5 py-0.5 text-[9px] font-semibold text-white capitalize">{t}</span>
+                                <span key={t} className="bg-surface-raised px-1.5 py-0.5 text-[10px] font-semibold text-ink capitalize">{t}</span>
                               ))}
                             </div>
                           )}
@@ -400,9 +400,9 @@ export default async function DecksPage({ searchParams }: PageProps) {
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
       <div className="max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Decklists Riftbound")}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Trouvez un deck à jouer")}</h1>
-        <p className="mt-2 text-sm leading-relaxed text-ink-secondary sm:text-base">{t("Parcourez les listes qui gagnent en tournoi, puis filtrez par Légende, set ou événement.")}</p>
+        <Breadcrumbs items={[{ name: "Decks", href: "/decks" }]} />
+        <h1 className="mt-3 text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">{t("Trouvez un deck à jouer")}</h1>
+        <p className="mt-3 text-base leading-relaxed text-ink-secondary">{t("Parcourez les listes qui gagnent en tournoi, puis filtrez par Légende, set ou événement.")}</p>
       </div>
       {/* Texte d'entrée : /decks n'avait que des filtres, Google renvoyait l'accueil
           sur « riftbound deck » (86 impressions, 1 clic, GSC juillet 2026). */}
@@ -441,11 +441,11 @@ export default async function DecksPage({ searchParams }: PageProps) {
         </p>
       )}
 
-      <nav aria-label={t("Catégories de decks")} className="mt-6 grid grid-cols-2 gap-1 rounded-xl border border-hairline bg-surface p-1.5 sm:flex sm:flex-wrap">
+      <nav aria-label={t("Catégories de decks")} className="mt-4 grid grid-cols-2 border border-hairline sm:flex sm:flex-wrap">
         <Link
           href={hrefDecks({ cat: null, domain: null, tag: null })}
           className={cn(
-            "inline-flex min-h-11 items-center justify-center rounded-lg px-4 text-sm font-semibold transition-colors",
+            "inline-flex min-h-11 items-center justify-center px-5 text-sm font-semibold transition-colors",
             !cat ? "bg-arcane text-canvas" : "text-ink-secondary hover:bg-surface-raised hover:text-ink",
           )}
         >{t("Tous")}</Link>
@@ -457,15 +457,15 @@ export default async function DecksPage({ searchParams }: PageProps) {
               key={c.key}
               href={hrefDecks({ cat: c.key, domain: null, tag: null, set: c.key === "community" ? null : setParam ?? null, tournament: c.key === "community" ? null : tournamentFilter ?? null })}
               className={cn(
-                "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold transition-colors",
-                isActive ? "bg-arcane text-canvas" : "text-ink-secondary hover:bg-surface-raised hover:text-ink",
+                "inline-flex min-h-11 items-center justify-center gap-2 border-l border-hairline px-5 text-sm font-semibold transition-colors",
+                isActive ? "bg-arcane text-canvas font-bold" : "text-ink-secondary hover:bg-surface-raised hover:text-ink",
               )}
             >
               <Icon size={15} /> {t(c.label)}
             </Link>
           );
         })}
-        <Link href="/deckbuilder" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 text-sm font-semibold text-violet-light transition-colors hover:bg-surface-raised hover:text-white sm:ml-auto"><Hammer size={15} /> {t("Créer un deck")}</Link>
+        <Link href="/deckbuilder" className="inline-flex min-h-11 items-center justify-center gap-2 border-l border-hairline px-5 text-sm font-bold text-ink transition-colors hover:bg-surface-raised sm:ml-auto"><Hammer size={15} /> {t("Créer un deck")}</Link>
       </nav>
 
 
@@ -479,10 +479,10 @@ export default async function DecksPage({ searchParams }: PageProps) {
         open={Boolean(params.legend || (params.set && params.set !== "all") || params.tournament || filtres.legales)}
         className={cn("group mt-4 rounded-card border border-hairline bg-surface p-3", DETAILS_OUVERT_SM)}
       >
-        <summary className="flex min-h-11 list-none items-center justify-between gap-2 text-xs font-semibold uppercase tracking-wider text-ink-muted group-open:mb-3 sm:pointer-events-none sm:mb-3 sm:min-h-6 [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 list-none items-center justify-between gap-2 text-sm font-bold text-ink group-open:mb-3 sm:pointer-events-none sm:mb-3 sm:min-h-6 [&::-webkit-details-marker]:hidden">
           <span className="flex min-w-0 items-center gap-2">
             <SlidersHorizontal size={14} className="shrink-0" /> {t("Affiner les résultats")}
-            <span className="truncate font-normal normal-case tracking-normal text-ink-secondary sm:hidden">
+            <span className="truncate font-normal text-ink-secondary sm:hidden">
               {[filtres.legend, filtres.set, filtres.tournament && TOURNAMENT_FILTERS.find((tf) => tf.ctx === filtres.tournament)?.label, filtres.legales && t("Sans carte interdite")].filter(Boolean).join(" · ")}
             </span>
           </span>
@@ -507,23 +507,23 @@ export default async function DecksPage({ searchParams }: PageProps) {
           <DeckTournamentFilter options={TOURNAMENT_FILTERS.map((tf) => ({ valeur: tf.ctx, libelle: tf.label, pays: tf.countryCode }))} />
         </Suspense>
         <div className="flex w-full flex-wrap items-center gap-1.5 sm:ml-auto sm:w-auto">
-          <span className="text-xs text-ink-muted">{t("Tri")}</span>
+          <span className="text-sm text-ink-muted">{t("Tri")}</span>
           <Link
             href={hrefDecks({ sort: null })}
-            className={cn("inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors",
+            className={cn("inline-flex min-h-11 items-center gap-1 px-3 text-sm font-semibold transition-colors",
               !sortParam || sortParam === "placement" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
             )}
           ><Trophy size={12} aria-hidden="true" /> {t("Placement")}</Link>
           <Link
             href={hrefDecks({ sort: "recent" })}
-            className={cn("inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors",
+            className={cn("inline-flex min-h-11 items-center gap-1 px-3 text-sm font-semibold transition-colors",
               sortParam === "recent" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
             )}
           >{t("Récents")}</Link>
           <Link
             href={hrefDecks({ sort: "popular" })}
-            className={cn("inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors",
-              sortParam === "popular" ? "bg-red-500 text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
+            className={cn("inline-flex min-h-11 items-center gap-1 px-3 text-sm font-semibold transition-colors",
+              sortParam === "popular" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
             )}
           >
             <Heart size={12} aria-hidden="true" /> {t("Populaire")}
@@ -535,8 +535,8 @@ export default async function DecksPage({ searchParams }: PageProps) {
           {sessionUser && (
             <Link
               href={hrefDecks({ sort: "accessible" })}
-              className={cn("inline-flex min-h-11 items-center gap-1 rounded-full px-3 text-xs font-semibold transition-colors",
-                sortParam === "accessible" ? "bg-emerald-500 text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
+              className={cn("inline-flex min-h-11 items-center gap-1 px-3 text-sm font-semibold transition-colors",
+                sortParam === "accessible" ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-muted hover:text-ink"
               )}
             >
               <Hammer size={12} aria-hidden="true" /> {t("Jouables avec mes cartes")}
@@ -547,7 +547,7 @@ export default async function DecksPage({ searchParams }: PageProps) {
       </details>
 
 
-      <div className="mt-4 text-sm text-ink-muted">
+      <div className="mt-6 text-xl font-extrabold text-ink">
         {lotInitial.total} deck{lotInitial.total !== 1 ? "s" : ""}
         {legendFilter && <span>{" "}{t("pour")}{" "}<strong className="text-arcane">{legendFilter}</strong></span>}
         {cat && <span> &middot; {cat === "bestof" ? t("Best of") : cat === "all" ? t("Toutes les listes") : cat}</span>}
@@ -584,14 +584,15 @@ export default async function DecksPage({ searchParams }: PageProps) {
             return (
               <article key={deck.id} className="card-hover rounded-card border border-hairline overflow-hidden group relative">
                 <Link href={`/decks/${deck.slug}`} className="absolute inset-0 z-10" aria-label={`${t("Voir le deck")} ${displayLegendName(deck.legendName)}`} />
-                <div className="relative flex h-44 flex-col justify-end">
+                <div className="relative flex aspect-[16/11] flex-col justify-end">
                   {bannerUrl ? (
-                    <Image src={bannerUrl} alt={deck.legendName} fill className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+                    <Image src={bannerUrl} alt={deck.legendName} fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
                   ) : (
                     <div className="absolute inset-0 bg-surface-raised" />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
-                  <PastilleInterdite cartes={deck.interdites} className="absolute left-2 top-2 z-20 max-w-[55%]" />
+                  {deck.placement && <span className="pointer-events-none absolute left-4 top-3 z-20 text-3xl font-black leading-none text-ink [text-shadow:0_2px_10px_rgb(0_0_0/.6)]">{afficherPlacement(deck.placement, langue)}</span>}
+                  <PastilleInterdite cartes={deck.interdites} className={cn("absolute left-3 z-20 max-w-[55%]", deck.placement ? "top-14" : "top-3")} />
                   {(() => {
                     const cov = coverageByDeck.get(deck.id);
                     if (!cov) return null;
@@ -609,8 +610,8 @@ export default async function DecksPage({ searchParams }: PageProps) {
                     return (
                       <span
                         className={cn(
-                          "absolute right-2 top-2 z-20 rounded-full px-2 py-0.5 text-[11px] font-bold shadow",
-                          ok ? "bg-emerald-500/90 text-white" : "bg-canvas/85 text-amber-300 ring-1 ring-amber-400/40",
+                          "absolute bottom-4 right-3 z-20 px-2 py-0.5 text-xs font-bold",
+                          ok ? "bg-emerald-500 text-canvas" : "bg-canvas/85 text-ink ring-1 ring-hairline",
                         )}
                         title={ok ? t("Jouable avec votre collection") : `${t("Il vous manque")} ${cov.missing} ${t(cov.missing > 1 ? "cartes" : "carte")}`}
                       >
@@ -619,87 +620,29 @@ export default async function DecksPage({ searchParams }: PageProps) {
                     );
                   })()}
                   <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-                    <div className="flex items-end justify-between gap-2">
-                      <div className="min-w-0">
-                        {/* Le titre de la carte EST le nom de la Légende : il mène à sa
-                            page, le reste de la carte au deck. Il passe donc au-dessus de
-                            la nappe cliquable (z-10). C'est une soeur de cette nappe, pas
-                            un enfant : deux <a> imbriqués ne sont pas du HTML valide. */}
-                        <Link
-                          href={legendHref(deck.legendName)}
-                          className="relative z-20 line-clamp-2 block text-xl font-bold leading-tight text-ink drop-shadow-md hover:text-arcane-light"
-                          style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                        >
-                          {displayLegendName(deck.legendName)}
-                        </Link>
-                        {/* Halo sombre porté par le TEXTE, pas par un voile sur
-                            l'image : les dégradés des bannières ont été allégés
-                            exprès. Sans lui, « RQ Utrecht 2026 » en or disparaît
-                            sur les arts dorés (Sett, Azir). */}
-                        <div
-                          className="texte-sur-art mt-1 space-y-0.5 text-xs"
-                        >
-                          <div className="flex items-center gap-2">
-                            {/* Le tier du TOURNOI d'où vient le deck, calculé par
-                                `getTournamentTier` (S = Regional, A = le reste).
-                                Pas `deck.tournamentTier` : cette colonne dit la
-                                qualité du résultat du deck (S = top 3), n'est
-                                remplie que sur 193 decks, et afficher les deux
-                                donnerait deux pastilles « Tier » contradictoires. */}
-                            {deck.tournamentContext && (() => {
-                              const tier = getTournamentTier(deck.tournamentContext);
-                              return (
-                              <span
-                                // Classe littérale et pas `var(--color-tier-*)` en style
-                                // inline : avec `@theme inline`, Tailwind n'émet pas ces
-                                // variables, le fond du badge était donc transparent.
-                                // Les tokens sont réglés pour servir de texte sur fond
-                                // sombre, donc en remplissage le libellé passe en encre.
-                                className={cn(
-                                  "inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[11px] font-black uppercase leading-none tracking-wide text-canvas shadow-sm ring-1 ring-black/20",
-                                  TIER_BG[tier] ?? "bg-ink-muted",
-                                )}
-                                // Pas de halo ici : la pastille a un fond plein.
-                                // Hérité du conteneur, il bavait autour du texte
-                                // sombre posé sur l'or.
-                                style={{ textShadow: "none" }}
-                                title={`Tournoi tier ${tier}`}
-                              >
-                                Tier {tier}
-                              </span>
-                              );
-                            })()}
-                            {deck.tournamentContext && (() => {
-                              const cc = getTournamentCountryCode(deck.tournamentContext);
-                              return (
-                                // Blanc et pas or : l'or sur une armure dorée
-                                // (Azir, Sett) ne se lit pas. Le sens « tournoi »
-                                // reste porté par le drapeau et la pastille Best of.
-                                <span className="flex min-w-0 items-center gap-1 text-white/90">
-                                  {cc && <CountryBadge code={cc} />}
-                                  <span className="truncate">{deck.tournamentContext}</span>
-                                </span>
-                              );
-                            })()}
-                          </div>
-                          {(deck.placement || deck.playerName || deck.authorName) && (
-                            <div className="flex items-center gap-2">
-                              {deck.placement && <span className="shrink-0 font-semibold text-ink">{afficherPlacement(deck.placement, langue)}</span>}
-                              {(deck.playerName || deck.authorName) && <span className="truncate text-white/90">{t("par")} {deck.playerName || deck.authorName}</span>}
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                      <div className="relative z-20 flex shrink-0 items-center gap-1">
-                        <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
-                        <span className="text-[10px] font-semibold uppercase tracking-wide text-white/70">{deck.setTag}</span>
-                        {deck.featured && (
-                          <span className="rounded-full bg-corail/80 px-2 py-0.5 text-[10px] font-bold text-canvas">
-                            Best of
-                          </span>
-                        )}
-                      </div>
+                    {/* Maquette Nuit : le nom court de la Légende, le joueur en corail, le
+                        tournoi et sa date. Le nom entier reste dans l'infobulle. */}
+                    <div className="min-w-0 pr-24">
+                      {<Link
+                        href={legendHref(deck.legendName)}
+                        title={displayLegendName(deck.legendName)}
+                        // Le titre mène à la page de la Légende, au-dessus de la nappe
+                        // cliquable du deck (z-10) : deux <a> imbriqués ne sont pas du HTML valide.
+                        className="relative z-20 block truncate text-3xl font-black leading-tight text-ink drop-shadow-md hover:text-arcane-light"
+                      >
+                        {displayLegendName(deck.legendName).split(",")[0]}
+                      </Link>}
+                      {(deck.playerName || deck.authorName) && (
+                        <div className="texte-sur-art truncate text-[15px] font-semibold text-corail">{deck.playerName || deck.authorName}</div>
+                      )}
+                      {deck.tournamentContext && (
+                        <div className="texte-sur-art mt-0.5 truncate text-xs text-white/90">{tournoiEtDate(deck.tournamentContext)}</div>
+                      )}
                     </div>
+                  </div>
+                  <div className="absolute right-3 top-3 z-20 flex items-center gap-1">
+                    <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
+                    {deck.featured && <span className="bg-arcane px-2 py-0.5 text-[11px] font-bold text-canvas">Best of</span>}
                   </div>
                 </div>
               </article>

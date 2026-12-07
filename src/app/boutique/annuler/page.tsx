@@ -13,7 +13,7 @@ export default async function Annuler({ searchParams }: { searchParams: Promise<
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Annuler ma précommande</h1>
+      <h1 className="text-3xl font-bold text-ink">Annuler ma précommande</h1>
       {!commande && <p className="mt-4 text-ink-secondary">Ce lien n&apos;est pas valable. Réponds au mail reçu, je m&apos;en occupe.</p>}
       {commande && commande.status !== "PREORDER_PAID" && (
         <p className="mt-4 text-ink-secondary">Cette précommande ne peut plus être annulée en ligne (elle est déjà {commande.status === "REFUNDED" ? "remboursée" : "en préparation"}).</p>

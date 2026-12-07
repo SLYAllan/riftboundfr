@@ -31,7 +31,7 @@ export function ImportPiltover({ binderId }: { binderId?: string }) {
 
   return (
     <div className="rounded-lg border border-line bg-surface-raised/40 p-4">
-      <h2 className="mb-1 font-semibold">Importer depuis Piltover Archive</h2>
+      <h2 className="mb-1 text-xl font-semibold">Importer depuis Piltover Archive</h2>
       <p className="mb-3 text-sm text-ink-muted">{t("Exportez votre collection en CSV depuis Piltover Archive, puis déposez le fichier ici. Les quantités du fichier remplaceront celles du site.")}</p>
       <input
         type="file"

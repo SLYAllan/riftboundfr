@@ -3,13 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "@/components/lien";
-import { CountryBadge } from "@/components/country-badge";
 import { DeckLikeButton } from "@/components/deck-like-button";
 import { PastilleInterdite } from "@/components/pastille-interdite";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { afficherPlacement, parametresDecks, type DeckListe, type FiltresDecks, type LotDecks } from "@/lib/deck-listing-params";
-import { getTournamentCountryCode, getTournamentTier } from "@/lib/tournament-flags";
-import { cn, displayLegendName } from "@/lib/utils";
+import { cn, displayLegendName, tournoiEtDate } from "@/lib/utils";
 import { useLangue, useT } from "@/components/i18n-provider";
 
 const TIER_BG: Record<string, string> = {
@@ -24,36 +22,34 @@ function CarteDeck({ deck }: { deck: DeckListe }) {
   return (
     <article className="card-hover rounded-card border border-hairline overflow-hidden group relative">
       <Link href={`/decks/${deck.slug}`} className="absolute inset-0 z-10" aria-label={`Voir le deck ${displayLegendName(deck.legendName)}`} />
-      <div className="relative flex h-44 flex-col justify-end">
+      <div className="relative flex aspect-[16/11] flex-col justify-end">
         {bannerUrl ? (
-          <Image src={bannerUrl} alt="" fill className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+          <Image src={bannerUrl} alt="" fill style={{ objectPosition: cadrageBanniere(deck.legendName) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
         ) : <div className="absolute inset-0 bg-surface-raised" />}
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
-        <PastilleInterdite cartes={deck.interdites} className="absolute left-2 top-2 z-20 max-w-[55%]" />
+        {deck.placement && <span className="pointer-events-none absolute left-4 top-3 z-20 text-3xl font-black leading-none text-ink [text-shadow:0_2px_10px_rgb(0_0_0/.6)]">{afficherPlacement(deck.placement, langue)}</span>}
+        <PastilleInterdite cartes={deck.interdites} className={cn("absolute left-3 z-20 max-w-[55%]", deck.placement ? "top-14" : "top-3")} />
         {couverture && (
-          <span className={cn("absolute right-2 top-2 z-20 rounded-full px-2 py-0.5 text-[11px] font-bold shadow", complet ? "bg-emerald-500/90 text-white" : "bg-canvas/85 text-amber-300 ring-1 ring-amber-400/40")} title={complet ? "Jouable avec votre collection" : `Il vous manque ${couverture.missing} carte${couverture.missing > 1 ? "s" : ""}`}>
+          <span className={cn("absolute bottom-4 right-3 z-20 px-2 py-0.5 text-xs font-bold", complet ? "bg-emerald-500 text-canvas" : "bg-canvas/85 text-ink ring-1 ring-hairline")} title={complet ? "Jouable avec votre collection" : `Il vous manque ${couverture.missing} carte${couverture.missing > 1 ? "s" : ""}`}>
             {complet ? "✓ Complet" : `${couverture.owned}/${couverture.required}`}
           </span>
         )}
         <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-          <div className="flex items-end justify-between gap-2">
-            <div className="min-w-0">
-              <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{displayLegendName(deck.legendName)}</div>
-              <div className="texte-sur-art mt-2 space-y-1 text-xs">
-                <div className="flex items-center gap-2">
-                  {/* Même pastille que la première page de /decks : le tier du TOURNOI, pas `deck.tournamentTier` qui dit la qualité du résultat. Les deux rendus doivent montrer la même chose, sinon la pastille change au scroll. */}
-                  {deck.tournamentContext && <span className={cn("inline-flex shrink-0 items-center rounded px-1.5 py-0.5 text-[11px] font-black uppercase leading-none tracking-wide text-canvas shadow-sm ring-1 ring-black/20", TIER_BG[getTournamentTier(deck.tournamentContext)] ?? "bg-ink-muted")} style={{ textShadow: "none" }} title={`Tournoi tier ${getTournamentTier(deck.tournamentContext)}`}>Tier {getTournamentTier(deck.tournamentContext)}</span>}
-                  {deck.tournamentContext && <span className="flex min-w-0 items-center gap-1 text-white/90">{getTournamentCountryCode(deck.tournamentContext) && <CountryBadge code={getTournamentCountryCode(deck.tournamentContext)!} />}<span className="truncate">{deck.tournamentContext}</span></span>}
-                </div>
-                {(deck.placement || deck.playerName || deck.authorName) && <div className="flex items-center gap-2">{deck.placement && <span className="shrink-0 font-semibold text-ink">{afficherPlacement(deck.placement, langue)}</span>}{(deck.playerName || deck.authorName) && <span className="truncate text-white/90">par {deck.playerName || deck.authorName}</span>}</div>}
-              </div>
-            </div>
-            <div className="relative z-20 flex shrink-0 items-center gap-1">
-              <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
-              <span className="text-[10px] font-semibold uppercase tracking-wide text-white/70">{deck.setTag}</span>
-              {deck.featured && <span className="rounded-full bg-corail/80 px-2 py-0.5 text-[10px] font-bold text-canvas">Best of</span>}
-            </div>
+          {/* Maquette Nuit : le nom court de la Légende, le joueur en corail, le
+              tournoi et sa date. Le nom entier reste dans l'infobulle. */}
+          <div className="min-w-0 pr-24">
+            {<div title={displayLegendName(deck.legendName)} className="truncate text-3xl font-black leading-tight text-ink drop-shadow-md">{displayLegendName(deck.legendName).split(",")[0]}</div>}
+            {(deck.playerName || deck.authorName) && (
+              <div className="texte-sur-art truncate text-[15px] font-semibold text-corail">{deck.playerName || deck.authorName}</div>
+            )}
+            {deck.tournamentContext && (
+              <div className="texte-sur-art mt-0.5 truncate text-xs text-white/90">{tournoiEtDate(deck.tournamentContext)}</div>
+            )}
           </div>
+        </div>
+        <div className="absolute right-3 top-3 z-20 flex items-center gap-1">
+          <DeckLikeButton slug={deck.slug} initialLikes={deck.likes} compact />
+          {deck.featured && <span className="bg-arcane px-2 py-0.5 text-[11px] font-bold text-canvas">Best of</span>}
         </div>
       </div>
     </article>
@@ -109,7 +105,7 @@ export function DecksProgressifs({ initial, filtres }: { initial: LotDecks; filt
         {decks.map((deck) => <CarteDeck key={deck.id} deck={deck} />)}
       </div>
       <div ref={sentinelle} className="mt-6 flex min-h-11 flex-col items-center justify-center gap-2" aria-live="polite" aria-busy={chargement}>
-        {suivant !== null && <button type="button" onClick={() => void charger()} disabled={chargement} className="min-h-11 rounded-full bg-surface-raised px-5 py-2 text-sm font-semibold text-ink hover:bg-surface disabled:cursor-wait disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-arcane">{chargement ? t("Chargement…") : t("Charger plus de decks")}</button>}
+        {suivant !== null && <button type="button" onClick={() => void charger()} disabled={chargement} className="min-h-11 border border-hairline bg-transparent px-6 py-2 text-sm font-bold text-ink hover:border-arcane disabled:cursor-wait disabled:opacity-60 focus-visible:ring-2 focus-visible:ring-arcane">{chargement ? t("Chargement…") : t("Charger plus de decks")}</button>}
         {erreur && <p role="alert" className="text-sm text-red-400">{erreur}</p>}
         {suivant === null && <p className="text-sm text-ink-muted">{t("Tous les decks sont affichés.")}</p>}
       </div>

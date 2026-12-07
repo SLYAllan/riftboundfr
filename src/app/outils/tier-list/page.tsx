@@ -110,16 +110,16 @@ export default async function CreerTierListPage({ searchParams }: PageProps) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: t("Tier List"), href: "/tier-list" }, { name: t("Créer une tier list"), href: "/outils/tier-list" }]} className="mb-6" />
-      <h1 className="text-3xl font-bold sm:text-4xl" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+      <Breadcrumbs items={[{ name: t("Tier List"), href: "/tier-list" }, { name: t("Créer une tier list"), href: "/outils/tier-list" }]} className="mb-3" />
+      <h1 className="text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
         {t("Créer une tier list")}
       </h1>
-      <p className="mt-2 max-w-3xl text-ink-secondary">
+      <p className="mt-3 max-w-3xl text-ink-secondary">
         {t("Rangez les Légendes en S, A, B, C et D, puis partagez le lien : votre classement tient tout entier dedans.")}{" "}
-        <Link href="/tier-list" className="text-arcane hover:underline">{t("Voir la tier list du site")}</Link>
+        <Link href="/tier-list" className="font-semibold text-arcane hover:underline">{t("Voir la tier list du site")}</Link>
       </p>
       {legendes.length === 0 ? (
-        <p className="mt-8 rounded-lg border border-hairline bg-surface px-4 py-3 text-sm text-ink-secondary">
+        <p className="mt-8 border-l-[3px] border-arcane bg-surface px-4 py-3 text-sm text-ink-secondary">
           {t("La liste des Légendes n’a pas pu être chargée. Réessayez dans un instant.")}
         </p>
       ) : (

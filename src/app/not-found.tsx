@@ -7,13 +7,11 @@ export default async function NotFound() {
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
       <span
         className="text-7xl font-black text-arcane/30"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         404
       </span>
       <h1
         className="mt-2 text-2xl font-bold"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         {t("Page introuvable")}
       </h1>

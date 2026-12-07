@@ -169,32 +169,32 @@ export function CollectionDashboard({
 
   return (
     <div>
-      {/* En-tête : le rail des sets porte à la fois le total et la progression
-          set par set. La largeur d'un segment = la taille du set. */}
-      <header className="rounded-2xl border border-hairline bg-surface p-5 sm:p-7">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
-          <div>
-            <h1 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Ma collection</h1>
-            <p className="mt-1 text-sm text-ink-secondary">
-              <span className="font-semibold text-ink">{stats.distinct.toLocaleString("fr-FR")}</span>
-              {" "}cartes différentes sur {stats.total.toLocaleString("fr-FR")}
-              <span className="text-ink-muted"> · {stats.copies.toLocaleString("fr-FR")} exemplaires</span>
-            </p>
-          </div>
-          <div>
-            <div className="flex items-baseline gap-1">
-              <span className="font-display text-5xl font-extrabold leading-none tabular-nums text-arcane">
-                {pct.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
-              </span>
-              <span className="font-display text-2xl font-bold text-arcane/70">%</span>
-            </div>
-            <p className="mt-1 text-[11px] uppercase tracking-wider text-ink-muted">{t("des cartes du jeu")}</p>
-          </div>
+      {/* En-tête de la maquette Nuit : le titre et le total à gauche, la part du jeu à droite. */}
+      <header className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div>
+          <h1 className="text-[clamp(44px,6vw,72px)] font-black leading-[0.95] tracking-[-0.02em]">Ma collection</h1>
+          <p className="mt-3 text-base text-ink-secondary">
+            <span className="font-semibold text-ink">{stats.distinct.toLocaleString("fr-FR")}</span>
+            {" "}cartes différentes sur {stats.total.toLocaleString("fr-FR")}
+            <span className="text-ink-muted"> · {stats.copies.toLocaleString("fr-FR")} exemplaires</span>
+          </p>
         </div>
+        <div className="text-right">
+          <div className="flex items-baseline justify-end gap-1">
+            <span className="text-5xl font-black leading-none tabular-nums text-arcane">
+              {pct.toLocaleString("fr-FR", { maximumFractionDigits: 1 })}
+            </span>
+            <span className="text-2xl font-extrabold text-arcane/70">%</span>
+          </div>
+          <p className="mt-1 text-xs text-ink-muted">{t("des cartes du jeu")}</p>
+        </div>
+      </header>
 
-        {/* La largeur d'un segment suit la taille du set : un set de 300 cartes
-            pèse trois fois plus qu'un set de 100 dans la barre. */}
-        <div className="mt-6 flex flex-wrap gap-x-3 gap-y-4">
+      {/* Par set, en tuiles comme la maquette : nom, taille du set, jauge, cartes possédées. */}
+      <section className="mt-12" aria-labelledby="par-set">
+        <h2 id="par-set">{t("Par set")}</h2>
+        <p className="mt-2 text-sm text-ink-secondary">{t("Cartes possédées sur le total de chaque set.")}</p>
+        <ul className="mt-5 grid grid-cols-2 gap-1.5 sm:grid-cols-3 lg:grid-cols-6">
           {sets.map((s) => {
             const st = s.setIds.reduce(
               (acc, id) => {
@@ -206,27 +206,28 @@ export function CollectionDashboard({
             if (!st.total) st.total = s.cardCount;
             const p = st.total ? Math.round((st.owned / st.total) * 100) : 0;
             return (
-              <div key={s.key} className="min-w-[122px] flex-1" style={{ flexGrow: Math.max(1, st.total) }}>
-                <div className="flex items-baseline justify-between gap-1.5">
-                  <span className="truncate text-xs font-medium text-ink-secondary" title={s.name}>{s.name}</span>
-                  <span className="shrink-0 text-xs font-semibold tabular-nums text-arcane">{p}%</span>
+              <li key={s.key} className="bg-surface p-4">
+                <p className="truncate text-[15px] font-bold text-ink" title={s.name}>{s.name}</p>
+                <p className="text-xs text-ink-muted">{st.total} {t("cartes")}</p>
+                <div className="mt-3 h-1.5 bg-canvas">
+                  <div className="h-full bg-arcane transition-[width] duration-500" style={{ width: `${p}%` }} />
                 </div>
-                <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-canvas ring-1 ring-inset ring-hairline-strong">
-                  <div className="h-full rounded-full bg-arcane transition-[width] duration-500" style={{ width: `${p}%` }} />
-                </div>
-                <div className="mt-1 text-[11px] tabular-nums text-ink-muted">{st.owned}/{st.total}</div>
-              </div>
+                <p className="mt-2 flex justify-between text-xs tabular-nums text-ink-secondary">
+                  <span>{st.owned} / {st.total}</span>
+                  <span className="font-semibold text-arcane">{p}%</span>
+                </p>
+              </li>
             );
           })}
-        </div>
-      </header>
+        </ul>
+      </section>
 
       {/* Classeurs : chacun s'affiche comme une vraie page de classeur,
           9 pochettes avec tes cartes les plus rares dedans. */}
-      <section className="mt-10">
-        <div className="mb-4 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h2 className="shrink-0 font-display text-lg font-bold">{t("Tes classeurs")}</h2>
-          <span className="text-xs text-ink-muted">{t("Ouvrez un classeur pour parcourir et gérer vos cartes")}</span>
+      <section className="mt-14">
+        <div className="mb-5">
+          <h2>{t("Mes classeurs")}</h2>
+          <p className="mt-2 text-sm text-ink-secondary">{t("Ouvrez un classeur pour parcourir et gérer vos cartes")}</p>
         </div>
         {error && <p role="alert" className="mb-4 text-sm text-error-light">{error}</p>}
 
@@ -249,12 +250,12 @@ export function CollectionDashboard({
                 label={t("Nom du classeur")}
                 onSubmit={createBinder}
                 onCancel={() => setCreating(false)}
-                className="flex items-center justify-center rounded-2xl border border-dashed border-hairline-strong p-5"
+                className="flex items-center justify-center border border-dashed border-hairline-strong p-5"
               />
             ) : (
               <button
                 onClick={() => setCreating(true)}
-                className="flex min-h-[140px] flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-hairline-strong text-ink-muted transition-[color,border-color,scale] hover:border-arcane hover:text-arcane active:scale-[0.98]"
+                className="flex min-h-[140px] flex-col items-center justify-center gap-2 border border-dashed border-hairline-strong text-ink-muted transition-[color,border-color,scale] hover:border-arcane hover:text-arcane active:scale-[0.98]"
               >
                 <Plus size={22} />
                 <span className="text-sm font-semibold">{t("Nouveau classeur")}</span>
@@ -266,9 +267,9 @@ export function CollectionDashboard({
       </section>
 
       {/* Répartition : un seul panneau, trois colonnes. */}
-      <section className="mt-10">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <h2 className="font-display text-lg font-bold">{t("Répartition")}</h2>
+      <section className="mt-14">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+          <h2>{t("Répartition")}</h2>
           <div className="thin-scrollbar max-w-full overflow-x-auto">
             <div className="flex w-max rounded-lg border border-hairline bg-surface p-0.5">
               {[{ id: "all", name: t("Tout") }, ...binders.map((b) => ({ id: b.id, name: b.name }))].map((o) => (
@@ -286,7 +287,7 @@ export function CollectionDashboard({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 divide-y divide-hairline rounded-2xl border border-hairline bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
+        <div className="grid grid-cols-1 divide-y divide-hairline border border-hairline bg-surface md:grid-cols-3 md:divide-x md:divide-y-0">
           <Column title={t("Par rareté")}
             rows={[...stats.byRarity.entries()]
               .sort((a, b) => rarityRank(a[0]) - rarityRank(b[0]))
@@ -376,7 +377,7 @@ function BinderPage({ binder: b, cards, copied, onRename, onShare, onDelete }: {
   }, [menu]);
 
   return (
-    <div className="relative rounded-2xl border border-hairline bg-surface transition-colors hover:border-hairline-accent">
+    <div className="relative border border-hairline bg-surface transition-colors hover:border-hairline-accent">
       <Link href={`/collection/${b.id}`} className="flex flex-wrap gap-4 p-4" aria-label={`${t("Ouvrir le classeur")} ${b.name}`}>
         {/* Perforations de la reliure */}
         <div className="flex w-3 shrink-0 flex-col items-center justify-around py-2" aria-hidden="true">
@@ -406,7 +407,7 @@ function BinderPage({ binder: b, cards, copied, onRename, onShare, onDelete }: {
         <div className="flex min-w-[170px] flex-1 flex-col justify-center gap-1 pr-8">
           <div className="flex items-center gap-2">
             <span className="size-2.5 shrink-0 rounded-full" style={{ backgroundColor: b.color ?? "var(--color-arcane)" }} aria-hidden="true" />
-            <h3 className="min-w-0 truncate font-display text-lg font-bold" title={b.name}>{b.name}</h3>
+            <h3 className="min-w-0 truncate text-xl font-extrabold" title={b.name}>{b.name}</h3>
           </div>
 
           {empty ? (
@@ -522,7 +523,7 @@ function Column({ title, rows }: {
 }) {
   return (
     <div className="p-5">
-      <h3 className="mb-4 text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{title}</h3>
+      <h3 className="mb-4 text-sm font-semibold text-ink-muted">{title}</h3>
       <div className="space-y-2.5">
         {rows.map((r) => {
           const p = r.total ? (r.owned / r.total) * 100 : 0;
@@ -533,8 +534,8 @@ function Column({ title, rows }: {
                 <span className="min-w-0 flex-1 truncate text-ink-secondary">{r.label}</span>
                 <span className="shrink-0 tabular-nums text-ink-muted">{r.owned}/{r.total}</span>
               </div>
-              <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-canvas">
-                <div className="h-full rounded-full transition-[width] duration-500" style={{ width: `${p}%`, backgroundColor: r.color }} />
+              <div className="mt-1 h-1.5 overflow-hidden bg-canvas">
+                <div className="h-full transition-[width] duration-500" style={{ width: `${p}%`, backgroundColor: r.color }} />
               </div>
             </div>
           );

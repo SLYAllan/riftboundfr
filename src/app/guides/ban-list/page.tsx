@@ -133,7 +133,7 @@ function ListeErrata({ errata, cards, t }: { errata: ErrataEntry[]; cards: BanCa
       {errata.map((e) => {
         const card = bestEdition(cards, e.name);
         return (
-          <li key={e.name} className="flex flex-col gap-4 rounded-card border border-hairline bg-surface p-4 sm:flex-row">
+          <li key={e.name} className="flex flex-col gap-4 bg-surface p-4 sm:flex-row">
             {card?.imageUrl && (
               <Link href={`/cartes/${card.riftboundId}`} className="shrink-0 self-center sm:self-start">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -163,13 +163,12 @@ function ListeErrata({ errata, cards, t }: { errata: ErrataEntry[]; cards: BanCa
 export default async function BanListPage() {
   const t = await tr();
   const cards = await getBanCards();
-  const heading = { fontFamily: "var(--font-rubik), sans-serif" };
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Ban list", href: "/guides/ban-list" }]} />
 
-      <h1 className="mt-4 text-4xl font-bold" style={heading}>Ban list Riftbound</h1>
+      <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">Ban list Riftbound</h1>
       <p className="mt-3 text-ink-secondary">
         Vingt-deux cartes sont interdites en Standard, dont dix à partir du 23 novembre 2026.
         Si l&apos;une d&apos;elles traîne encore
@@ -177,7 +176,7 @@ export default async function BanListPage() {
         devant un arbitre. Elles restent jouables en draft et en scellé, et le{" "}
         <Link href="/deckbuilder" className="text-arcane hover:underline">deckbuilder</Link>{" "}{t("te prévient si tu en glisses une.")}</p>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>{t("23 novembre 2026")}</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">{t("23 novembre 2026")}</h2>
       <p className="mt-2 text-ink-secondary">{t("La plus grosse vague depuis la sortie du jeu : huit cartes et deux champs de bataille quittent le Standard et le 2v2. Riot l’a annoncé le 13 novembre, et l’interdiction prend effet le lundi 23. D’ici là, les dix cartes se jouent encore en tournoi.")}</p>
       <p className="mt-2 text-ink-secondary">{t("Trois decks sont visés, ceux qui ont tenu le Regional Championship d’Europe. Riven, le deck le plus joué à Stuttgart et trois des quatre premières places, perd son champion Riven, Broken Blade, Zhonya’s Hourglass, Stellacorn Herder et ses deux champs de bataille, Star Spring et Emperor’s Dais. Kennen, qui a gagné le tournoi, perd Nocturne, Horrifying et Rhasa the Sunderer. Kai’Sa perd Brynhir Thundersong. Dazzling Aurora part aussi : Riot ne veut plus des grosses menaces qu’elle va chercher gratuitement, Elder Dragon en tête. Baited Hook, peu jouée aujourd’hui, part par précaution : Riot la juge trop risquée avec les cartes des prochains sets.")}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-5 sm:justify-start">
@@ -195,7 +194,7 @@ export default async function BanListPage() {
         <a href="https://playriftbound.com/en-us/news/announcements/radiance-ban-list-updates-effective-november-23-2026/" target="_blank" rel="noopener noreferrer" className="text-arcane hover:underline">{t("lire l’annonce de Riot")}</a>
       </p>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>{t("18 septembre 2026")}</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">{t("18 septembre 2026")}</h2>
       <p className="mt-2 text-ink-secondary">{t("Deux cartes tombent avant le Regional Qualifier de Los Angeles. Stacked Deck quitte les listes Chaos, et c’est Kennen qui le sentira le plus : son moteur comptait dessus pour trier sa pioche. Ekko, Recurrent part avec le combo infini de Lux, rare en tournoi mais trop long à subir en face.")}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-5 sm:justify-start">
         {SEPTEMBRE.map((c) => (
@@ -207,7 +206,7 @@ export default async function BanListPage() {
         <a href="https://playriftbound.com/en-us/news/announcements/september-ban-list-updates-effective-september-18-2026/" target="_blank" rel="noopener noreferrer" className="text-arcane hover:underline">{t("lire l’annonce de Riot")}</a>
       </p>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>24 juillet 2026, patch Vendetta</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">24 juillet 2026, patch Vendetta</h2>
       <p className="mt-2 text-ink-secondary">{t("Trois cartes tombent, et ce sont surtout les deux champs de bataille qui vont se sentir. Aspirant’s Climb tournait dans près d’un deck de tournoi sur quatre, The Arena’s Greatest dans presque un sur cinq. Si tu joues de la rampe Corps ou de l’agression Fureur, il va falloir leur trouver un remplaçant avant ton prochain tournoi.")}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-5 sm:justify-start">
         {JUILLET.map((c) => (
@@ -215,7 +214,7 @@ export default async function BanListPage() {
         ))}
       </div>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>31 mars 2026</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">31 mars 2026</h2>
       <p className="mt-2 text-ink-secondary">{t("La première vague. Sept cartes, dont la moitié servait à alimenter Draven et les combos Miracle, qui écrasaient le format Spiritforged. Elles n’ont jamais été rendues depuis.")}</p>
       <div className="mt-5 flex flex-wrap justify-center gap-5 sm:justify-start">
         {MARS.map((n) => (
@@ -223,7 +222,7 @@ export default async function BanListPage() {
         ))}
       </div>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>{t("Erratas du 9 octobre 2026")}</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">{t("Erratas du 9 octobre 2026")}</h2>
       <p className="mt-2 text-ink-secondary">{t("Riot a corrigé le texte de quatre cartes de Radiance le 9 octobre, avant la sortie du set. Elles se jouent avec leur nouveau texte, et c’est celui que tu verras partout sur le site.")}</p>
       <ListeErrata errata={ERRATA_2026_10} cards={cards} t={t} />
       <p className="mt-3 text-sm text-ink-muted">
@@ -231,11 +230,11 @@ export default async function BanListPage() {
         <a href="https://playriftbound.com/en-us/news/announcements/radiance-errata-updates/" target="_blank" rel="noopener noreferrer" className="text-arcane hover:underline">{t("lire l’annonce de Riot")}</a>
       </p>
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>{t("Erratas du 23 juillet 2026")}</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">{t("Erratas du 23 juillet 2026")}</h2>
       <p className="mt-2 text-ink-secondary">{t("En plus des bans, huit cartes changent de texte avec la sortie de Vendetta. Rien n’est interdit ici : ces cartes se jouent avec leur nouveau texte, et c’est ce texte que tu verras partout sur le site.")}</p>
       <ListeErrata errata={ERRATA_2026_07} cards={cards} t={t} />
 
-      <h2 className="mt-10 text-2xl font-bold" style={heading}>{t("Pour aller plus loin")}</h2>
+      <h2 className="mt-12 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">{t("Pour aller plus loin")}</h2>
       <p className="mt-2 text-sm text-ink-secondary">
         Le même patch apporte quatre nouveaux mots-clés, l&apos;amplification, le Flux, brûler et
         passer. On les explique un par un dans le{" "}

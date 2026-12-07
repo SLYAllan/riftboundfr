@@ -159,7 +159,7 @@ export function CardRef({ name, href, children, className }: {
             style={{ aspectRatio: card.type === "Battlefield" ? "419 / 300" : "300 / 419" }}
           />
           <span className="block space-y-1.5 px-3 py-2.5">
-            <span className="block text-sm font-bold leading-tight text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <span className="block text-sm font-bold leading-tight text-ink">
               {card.name}
             </span>
             {banni && (

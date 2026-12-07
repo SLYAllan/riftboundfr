@@ -109,7 +109,7 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
             className="h-full w-full object-contain"
           />
         ) : (
-          <span className="flex h-full items-center justify-center text-4xl font-bold text-ink-disabled" style={{ fontFamily: "var(--font-rubik)" }} aria-hidden="true">
+          <span className="flex h-full items-center justify-center text-4xl font-bold text-ink-disabled" aria-hidden="true">
             {p.setCode}
           </span>
         )}
@@ -232,7 +232,7 @@ function Liste({ produits }: { produits: ProduitVitrine[] }) {
             {e.variant !== "NORMAL" && <Badge>{NOM_VARIANTE[e.variant]}</Badge>}
           </div>
           <div className="col-span-2 flex items-center justify-between gap-3 md:contents">
-            <span className="font-bold tabular-nums text-ink md:text-right" style={{ fontFamily: "var(--font-rubik)" }}>{e.price != null ? formatEuros(e.price) : ""}</span>
+            <span className="font-bold tabular-nums text-ink md:text-right">{e.price != null ? formatEuros(e.price) : ""}</span>
             <span className="whitespace-nowrap"><Stock n={e.dispo} precommande={e.isPreorder} /></span>
             <div className="w-56 md:w-auto"><BoutonExemplaire p={p} e={e} choixQuantite /></div>
           </div>
@@ -404,7 +404,7 @@ export function EnteteBoutique({ titre, intro, fil }: { titre: string; intro?: s
       <Breadcrumbs items={fil} />
       <header className="mt-4 flex flex-wrap items-start justify-between gap-4">
         <div className="max-w-2xl">
-          <h1 className="text-3xl font-bold text-ink sm:text-4xl" style={{ fontFamily: "var(--font-rubik)" }}>{titre}</h1>
+          <h1 className="text-3xl font-bold text-ink sm:text-4xl">{titre}</h1>
           {intro && <p className="mt-2 text-ink-secondary">{intro}</p>}
         </div>
         <div className="hidden md:block"><LienPanier /></div>

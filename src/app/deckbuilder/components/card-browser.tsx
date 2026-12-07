@@ -3,7 +3,7 @@
 import { useState, useMemo, useCallback } from "react";
 import { RotateCcw, Plus, SlidersHorizontal, Eye, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { DOMAIN_COLORS, DOMAIN_LABELS_FR } from "@/lib/domains";
+import { DOMAIN_COLORS, DOMAIN_ICONS, DOMAIN_LABELS_FR, TYPE_ICONS } from "@/lib/domains";
 import { CardDetailModal } from "./card-detail-modal";
 import { KeywordFilter } from "@/components/keyword-filter";
 import { SearchBar } from "./search-bar";
@@ -21,6 +21,8 @@ interface CardBrowserProps {
   hasLegend: boolean;
   activeTab: BuilderTab;
   legendFirstName: string | null;
+  /** Les onglets du constructeur, posés entre les filtres et les cartes (maquette du 6 décembre 2026). */
+  onglets?: React.ReactNode;
 }
 
 const DOMAIN_ORDER = ["Fury", "Calm", "Order", "Chaos", "Mind", "Body"];
@@ -49,7 +51,7 @@ function RangeSlider({
   return (
     <div className="flex-1 min-w-[100px]">
       <div className="flex items-center justify-between mb-0.5">
-        <span className="text-[10px] font-bold uppercase tracking-wider text-ink-muted">{label}</span>
+        <span className="text-[10px] font-bold text-ink-muted">{label}</span>
         <span className="text-[10px] text-ink-muted">{isDefault ? "Tous" : `${valueLow}-${valueHigh}${valueHigh === max ? "+" : ""}`}</span>
       </div>
       <div className="relative h-4 flex items-center">
@@ -123,7 +125,7 @@ function CardTile({
       </button>
 
       {inDeck > 0 && (
-        <span className="absolute -right-1 -top-1 z-10 flex h-5 w-5 items-center justify-center rounded-full bg-arcane text-[10px] font-bold text-canvas shadow-md">
+        <span className="absolute -right-1 -top-1 z-10 flex h-5 min-w-5 items-center justify-center bg-arcane px-1 text-[10px] font-bold text-canvas shadow-md">
           {inDeck}
         </span>
       )}
@@ -167,7 +169,55 @@ function CardTile({
   );
 }
 
-export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains, hasLegend, activeTab, legendFirstName }: CardBrowserProps) {
+const TYPES_FILTRE: { cle: string; label: string; icone: string | null }[] = [
+  { cle: "Unit", label: "Unité", icone: TYPE_ICONS.Unit },
+  { cle: "Spell", label: "Sort", icone: TYPE_ICONS.Spell },
+  { cle: "Gear", label: "Équipement", icone: TYPE_ICONS.Gear },
+  { cle: "Champion", label: "Champion", icone: TYPE_ICONS.Legend },
+  { cle: "Signature", label: "Signature", icone: null },
+];
+
+// Les gemmes de rareté réduites de la boutique (`public/img/boutique/`) : l'original de
+// `public/icons/` pèse jusqu'à 120 Ko pour une icône de 16 px.
+const RARETES_FILTRE = [
+  { cle: "Common", label: "Commune", icone: "/img/boutique/rarete-commune.webp" },
+  { cle: "Uncommon", label: "Peu commune", icone: "/img/boutique/rarete-peu-commune.webp" },
+  { cle: "Rare", label: "Rare", icone: "/img/boutique/rarete-rare.webp" },
+  { cle: "Epic", label: "Épique", icone: "/img/boutique/rarete-epique.webp" },
+];
+
+function basculer<T>(ensemble: Set<T>, v: T): Set<T> {
+  const n = new Set(ensemble);
+  if (n.has(v)) n.delete(v);
+  else n.add(v);
+  return n;
+}
+
+function LigneFiltre({ titre, children }: { titre: string; children: React.ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="w-full text-xs text-ink-muted sm:w-[76px] sm:shrink-0 sm:text-sm">{titre}</span>
+      {children}
+    </div>
+  );
+}
+
+function BoutonFiltre({ actif, onClick, children }: { actif: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-pressed={actif}
+      className={cn(
+        "inline-flex min-h-11 items-center gap-2 border px-3 text-sm transition-colors sm:min-h-9",
+        actif ? "border-arcane bg-surface-raised text-ink" : "border-hairline bg-surface text-ink-secondary hover:border-hairline-strong hover:text-ink",
+      )}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains, hasLegend, activeTab, legendFirstName, onglets }: CardBrowserProps) {
   const t = useT();
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedDomains, setSelectedDomains] = useState<Set<string>>(new Set());
@@ -190,6 +240,11 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
   // restent deplies, la place ne manque pas.
   const [filtresOuverts, setFiltresOuverts] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>("energy");
+  // Filtres de la maquette validée (6 décembre 2026) : type, rareté et coût s'ajoutent aux
+  // domaines. Le coût 8 vaut « 8 et plus ».
+  const [types, setTypes] = useState<Set<string>>(new Set());
+  const [raretes, setRaretes] = useState<Set<string>>(new Set());
+  const [couts, setCouts] = useState<Set<number>>(new Set());
   const [selectedKeyword, setSelectedKeyword] = useState("");
   const [detailCard, setDetailCard] = useState<CardData | null>(null);
 
@@ -259,6 +314,9 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
       }
 
       if (selectedDomains.size > 0 && !c.domains.some((d) => selectedDomains.has(d))) return false;
+      if (types.size > 0 && !(types.has(c.type) || (c.supertype != null && types.has(c.supertype)))) return false;
+      if (raretes.size > 0 && !raretes.has(c.rarity)) return false;
+      if (couts.size > 0 && (c.energy == null || !couts.has(Math.min(c.energy, 8)))) return false;
 
       if (activeTab !== "legend") {
         if (c.energy != null && (c.energy < energyLow || c.energy > energyHigh)) return false;
@@ -296,18 +354,18 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
     });
 
     return result;
-  }, [tabCards, parsed, selectedDomains, activeTab, sortBy, energyLow, energyHigh, powerLow, powerHigh, mightLow, mightHigh, hasLegend, legendDomains, legendFirstName]);
+  }, [tabCards, parsed, selectedDomains, types, raretes, couts, activeTab, sortBy, energyLow, energyHigh, powerLow, powerHigh, mightLow, mightHigh, hasLegend, legendDomains, legendFirstName]);
 
   const keywords = useMemo(() => listerMotsCles(filteredWithoutKeyword), [filteredWithoutKeyword]);
   const activeKeyword = keywords.some(({ value }) => value === selectedKeyword) ? selectedKeyword : "";
   const filtered = useMemo(() => filtrerParMotCle(filteredWithoutKeyword, activeKeyword), [filteredWithoutKeyword, activeKeyword]);
 
   const hasFilters =
-    selectedDomains.size > 0 || activeKeyword !== "" || searchQuery.trim() !== "" ||
+    selectedDomains.size > 0 || types.size > 0 || raretes.size > 0 || couts.size > 0 || activeKeyword !== "" || searchQuery.trim() !== "" ||
     energyLow > 0 || energyHigh < capE || powerLow > 0 || powerHigh < capP || mightLow > 0 || mightHigh < capM;
 
   function resetFilters() {
-    setSearchQuery(""); setSelectedDomains(new Set()); setSelectedKeyword("");
+    setSearchQuery(""); setSelectedDomains(new Set()); setSelectedKeyword(""); setTypes(new Set()); setRaretes(new Set()); setCouts(new Set());
     setEnergyLow(0); setEnergyHigh(capE);
     setPowerLow(0); setPowerHigh(capP); setMightLow(0); setMightHigh(capM);
   }
@@ -328,66 +386,99 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
         >
           <span className="flex items-center gap-2">
             <SlidersHorizontal size={14} /> {t("Filtres")}
-            {hasFilters && <span className="rounded-full bg-arcane px-1.5 text-[10px] text-canvas">!</span>}
+            {hasFilters && <span className="bg-arcane px-1.5 text-[10px] text-canvas">!</span>}
           </span>
           <ChevronDown size={14} className={cn("transition-transform", filtresOuverts && "rotate-180")} />
         </button>
 
-        <div className={cn("items-center gap-2 flex-wrap", filtresOuverts ? "flex" : "hidden sm:flex")}>
-          <div className="flex flex-wrap items-center gap-1.5">
+        <div className={cn("flex-col gap-2", filtresOuverts ? "flex" : "hidden sm:flex")}>
+          {activeTab === "main" && (
+            <LigneFiltre titre={t("Type")}>
+              {TYPES_FILTRE.map((ty) => (
+                <BoutonFiltre key={ty.cle} actif={types.has(ty.cle)} onClick={() => setTypes(basculer(types, ty.cle))}>
+                  {ty.icone && <img src={ty.icone} alt="" className="size-4" />}{t(ty.label)}
+                </BoutonFiltre>
+              ))}
+            </LigneFiltre>
+          )}
+          <LigneFiltre titre={t("Domaine")}>
             {DOMAIN_ORDER.map((d) => {
               const active = selectedDomains.has(d);
-              const color = DOMAIN_COLORS[d] ?? "#6b7280";
               const isLegendDomain = legendDomains.includes(d);
               return (
                 <button
                   key={d}
                   onClick={() => toggleDomain(d)}
                   aria-pressed={active}
-                  // Au repos, le texte coloré passait à 35 % d'opacité : 1,7 à 2,2:1,
-                  // illisible (axe). Le domaine se lit à sa pastille, le texte reste
-                  // neutre ; actif, texte coloré sur fond neutre, jamais sur sa teinte.
+                  aria-label={DOMAIN_LABELS_FR[d] ?? d}
+                  title={DOMAIN_LABELS_FR[d] ?? d}
+                  // Le logo du domaine, comme la maquette : grisé au repos, en couleur
+                  // une fois choisi. Les domaines de la Légende gardent un filet corail.
                   className={cn(
-                    "inline-flex items-center gap-1.5 min-h-11 sm:min-h-0 rounded-md border px-2.5 py-1 text-xs font-bold uppercase tracking-wide transition-colors",
-                    active
-                      ? "border-current bg-surface-raised shadow-sm"
-                      : isLegendDomain
-                        ? "border-transparent text-ink-secondary ring-1 ring-corail/30 hover:text-ink"
-                        : "border-transparent text-ink-muted hover:text-ink",
+                    "flex size-11 sm:size-9 items-center justify-center border transition-colors",
+                    active ? "border-arcane bg-surface-raised" : isLegendDomain ? "border-corail/40" : "border-hairline hover:border-hairline-strong",
                   )}
-                  style={active ? { color } : undefined}
                 >
-                  <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: color }} />
-                  {DOMAIN_LABELS_FR[d] ?? d}
+                  {DOMAIN_ICONS[d] ? (
+                    <img src={DOMAIN_ICONS[d]} alt="" className={cn("size-5 transition", active ? "" : "opacity-50 grayscale-[60%]")} />
+                  ) : (
+                    <span className="size-2.5 rounded-full" style={{ backgroundColor: DOMAIN_COLORS[d] ?? "#6b7280" }} />
+                  )}
                 </button>
               );
             })}
+          </LigneFiltre>
+          {activeTab === "main" && (
+            <LigneFiltre titre={t("Rareté")}>
+              {RARETES_FILTRE.map((r) => (
+                <BoutonFiltre key={r.cle} actif={raretes.has(r.cle)} onClick={() => setRaretes(basculer(raretes, r.cle))}>
+                  <img src={r.icone} alt="" className="size-4" />{t(r.label)}
+                </BoutonFiltre>
+              ))}
+            </LigneFiltre>
+          )}
+          {(activeTab === "main" || activeTab === "rune") && (
+            <LigneFiltre titre={t("Coût")}>
+              {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
+                <button
+                  key={n}
+                  onClick={() => setCouts(basculer(couts, n))}
+                  aria-pressed={couts.has(n)}
+                  aria-label={`${t("Coût")} ${n === 8 ? "8 et plus" : n}`}
+                  className={cn(
+                    "flex size-11 sm:size-9 items-center justify-center rounded-full border text-sm font-bold tabular-nums transition-colors",
+                    couts.has(n) ? "border-arcane bg-arcane text-canvas" : "border-hairline text-ink-secondary hover:border-arcane hover:text-ink",
+                  )}
+                >
+                  {n === 8 ? "8+" : n}
+                </button>
+              ))}
+            </LigneFiltre>
+          )}
+          <div className="flex flex-wrap items-center gap-2 sm:pl-[84px]">
+            <select aria-label={t("Trier les cartes")} className={selectClass} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}>
+              {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
+            </select>
+
+            <KeywordFilter options={keywords} value={activeKeyword} onChange={setSelectedKeyword} />
+
+            {showSliderToggle && (
+              <button
+                onClick={() => setShowSliders(!showSliders)}
+                aria-label={t("Filtres")}
+                aria-expanded={showSliders}
+                className={cn("min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 p-1.5 border transition-colors", showSliders ? "border-arcane text-arcane" : "border-hairline text-ink-muted hover:text-ink")}
+              >
+                <SlidersHorizontal size={14} />
+              </button>
+            )}
+
+            {hasFilters && (
+              <button onClick={resetFilters} className="flex min-h-11 items-center gap-1 text-xs text-ink-muted hover:text-ink sm:min-h-0">
+                <RotateCcw size={12} /> {t("Réinit.")}
+              </button>
+            )}
           </div>
-
-          <div className="h-5 w-px bg-hairline" />
-
-          <select aria-label={t("Trier les cartes")} className={selectClass} value={sortBy} onChange={(e) => setSortBy(e.target.value as SortKey)}>
-            {SORT_OPTIONS.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-          </select>
-
-          <KeywordFilter options={keywords} value={activeKeyword} onChange={setSelectedKeyword} />
-
-          {showSliderToggle && (
-            <button
-              onClick={() => setShowSliders(!showSliders)}
-              aria-label={t("Filtres")}
-              aria-expanded={showSliders}
-              className={cn("min-h-11 min-w-11 sm:min-h-8 sm:min-w-8 rounded-lg p-1.5 border transition-colors", showSliders ? "border-corail text-corail" : "border-hairline text-ink-muted hover:text-ink")}
-            >
-              <SlidersHorizontal size={14} />
-            </button>
-          )}
-
-          {hasFilters && (
-            <button onClick={resetFilters} className="flex min-h-11 items-center gap-1 text-xs text-ink-muted hover:text-ink sm:min-h-0">
-              <RotateCcw size={12} /> {t("Réinit.")}
-            </button>
-          )}
         </div>
 
         {showSliders && showSliderToggle && (
@@ -403,6 +494,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
         </div>
       </div>
 
+      {onglets}
       <div className="flex-1 overflow-y-auto thin-scrollbar p-3">
         {activeTab === "legend" && !hasLegend && !searchQuery && selectedDomains.size === 0 && (
           <div className="mb-3 rounded-lg bg-surface-raised border border-corail/20 p-2.5 text-center text-sm text-corail">

@@ -15,7 +15,7 @@ export default async function Commande({ params }: { params: Promise<{ id: strin
   if (!c) notFound();
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         Commande {c.invoiceNumber ?? c.id.slice(-8)}
       </h1>
       <OngletsBoutique actif="/admin/boutique/commandes" />

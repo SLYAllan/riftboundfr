@@ -74,7 +74,7 @@ function CardTooltip({ card }: { card: DecklistCard }) {
       <div className="p-3 space-y-2">
         {/* Aperçu au survol, pas une section du document : un titre ici polluait
             le plan de la page avec un h4 sous un h2. */}
-        <p className="text-lg font-bold leading-tight" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <p className="text-lg font-bold leading-tight">
           {card.name}
         </p>
         <div className="flex flex-wrap items-center gap-1.5">
@@ -114,7 +114,7 @@ function MobileCardModal({ card, onClose }: { card: DecklistCard; onClose: () =>
           <img src={card.artUrl} alt={card.name} className="w-full object-contain bg-canvas" />
         )}
         <div className="p-4 space-y-2.5">
-          <h4 id="mobile-card-title" className="text-xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h4 id="mobile-card-title" className="text-xl font-bold">
             {card.name}
           </h4>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -228,7 +228,7 @@ function ExportPanel({ cards, deckName, onClose }: { cards: DecklistCard[]; deck
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 backdrop-blur-sm p-4" onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="export-panel-title" tabIndex={-1} className="w-full max-w-lg rounded-card border border-hairline bg-surface" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
-          <h3 id="export-panel-title" className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h3 id="export-panel-title" className="text-lg font-bold">
             Exporter - {deckName}
           </h3>
           <button onClick={onClose} aria-label={t("Fermer")} className="flex min-h-11 min-w-11 items-center justify-center text-ink-muted hover:text-ink text-xl leading-none">&times;</button>
@@ -405,7 +405,7 @@ export function DecklistInteractive({
   const coteACote = pageDeck && Boolean(grouped.legend?.length && grouped.champion?.length);
 
   return (
-    <div className="rounded-card border border-hairline bg-surface-raised/50">
+    <div className={cn(!pageDeck && "rounded-card border border-hairline bg-surface-raised/50")}>
       {!compact && (
         <div className="border-b border-hairline p-4">
           <div className="flex items-center justify-between">
@@ -413,7 +413,7 @@ export function DecklistInteractive({
               {/* h2 et pas h3 : sur une page deck, ce bloc suit directement le h1
                   et sautait un niveau. Ailleurs (article, légende) il titre le
                   bloc decklist, donc il doit rester un titre. */}
-              <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <h2 className="text-lg font-semibold">
                 {deckName}
               </h2>
               <div className="mt-1 flex flex-wrap items-center gap-2 text-sm">
@@ -463,7 +463,7 @@ export function DecklistInteractive({
       )}
 
       {compact && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-hairline px-4 py-2">
+        <div className={cn("flex flex-wrap items-center justify-between gap-2 border-b border-hairline py-2", !pageDeck && "px-4")}>
           {/* Sans l'en-tête complet, les sections h3 suivaient directement le h1
               de la page deck (axe, heading-order). Titre pour les lecteurs d'écran
               seulement : la page porte déjà le nom du deck. */}
@@ -484,7 +484,8 @@ export function DecklistInteractive({
         </div>
       )}
 
-      <div className="p-4">
+      {/* Page deck : sans cadre, comme la maquette Nuit, la liste se pose sur le fond. */}
+      <div className={pageDeck ? "pt-5" : "p-4"}>
         {view === "stats" ? (
           <DeckSummary cards={cards} />
         ) : view === "grid" ? (
@@ -500,8 +501,8 @@ export function DecklistInteractive({
                       decklist de la page. Sur une page Légende qui en déplie trois, ça
                       faisait 18 h2 « Deck Principal » quasi identiques, qui noyaient les
                       deux seuls titres porteurs de sens. */}
-                  <h3 className="text-sm font-semibold text-ink-secondary" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                    {sectionLabels[section]} <span className="text-ink-muted font-normal">({total})</span>
+                  <h3 className="flex items-baseline gap-2 text-xl font-extrabold text-ink">
+                    {sectionLabels[section]} <span className="text-sm font-medium text-ink-muted">{total}</span>
                   </h3>
                   {/* En demi-largeur, moitié moins de colonnes : les cartes gardent la taille de celles du deck principal. */}
                   <div className={cn("mt-2 grid grid-cols-4 gap-2", enPaire ? "sm:grid-cols-3 md:grid-cols-4" : "sm:grid-cols-6 md:grid-cols-8")}>
@@ -525,8 +526,8 @@ export function DecklistInteractive({
                           <CardImage src={c.artUrl} alt={c.name} size="sm" />
                         )}
                         {c.quantity > 1 && (
-                          <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-arcane text-xs font-bold text-canvas">
-                            {c.quantity}
+                          <span className="absolute -right-1.5 -top-1.5 flex h-6 min-w-6 items-center justify-center border-2 border-canvas bg-arcane px-1 text-xs font-extrabold text-canvas">
+                            ×{c.quantity}
                           </span>
                         )}
                         <div className="mt-1 truncate text-xs text-ink-secondary group-hover:text-arcane">
@@ -553,7 +554,7 @@ export function DecklistInteractive({
               if (!sectionCards?.length) return null;
               return (
                 <div key={section}>
-                  <h3 className="text-sm font-semibold text-ink-secondary mb-2" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                  <h3 className="mb-2 text-lg font-extrabold text-ink">
                     {sectionLabels[section]}
                   </h3>
                   <div className="overflow-x-auto">

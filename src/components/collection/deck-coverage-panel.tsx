@@ -120,7 +120,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                   deck annoncé 141 € est ressorti à 201 € au panier. Le plancher, lui,
                   est vrai et vérifiable ; le présenter comme le prix était le mensonge. */}
               <div className="text-sm font-semibold text-ink-secondary">{t("À partir de")}</div>
-              <div className="mt-1 text-3xl font-bold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+              <div className="mt-1 text-3xl font-black text-corail">
                 {euros.format(prix.total)}
               </div>
               <p className="mt-1 text-xs text-ink-muted">
@@ -173,10 +173,10 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                     Calcul impossible. <button className="underline" onClick={() => setTentative((n) => n + 1)}>Réessayer</button>
                   </span>
                 ) : missing === 0 ? (
-                  <span className="text-sm font-medium text-emerald-400">Deck complet ✓</span>
+                  <span className="text-sm font-medium text-arcane">Deck complet ✓</span>
                 ) : missing != null ? (
                   <>
-                    <button onClick={() => setOpen(!open)} className="inline-flex min-h-6 items-center text-sm font-medium text-amber-400 hover:underline">
+                    <button onClick={() => setOpen(!open)} className="inline-flex min-h-6 items-center text-sm font-medium text-corail hover:underline">
                       Il vous manque {missing} carte{missing > 1 ? "s" : ""}
                       {resteAAcheter > 0 && <span className="text-ink-muted"> · à partir de {euros.format(resteAAcheter)}</span>}
                     </button>
@@ -213,7 +213,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                   const p = prixParNom.get(e.name);
                   return (
                     <li key={`${e.cardId}-${i}`} className="flex items-center gap-2 rounded px-1.5 py-1 transition-colors hover:bg-surface-raised">
-                      <span className="flex h-5 min-w-5 items-center justify-center rounded bg-amber-500 px-1 text-[11px] font-bold text-canvas">{e.missing}×</span>
+                      <span className="flex h-5 min-w-5 items-center justify-center rounded bg-corail px-1 text-[11px] font-bold text-canvas">{e.missing}×</span>
                       {/* La vue liste porte les liens carte par carte : c'est le seul
                           endroit qui reste pour acheter une carte seule. */}
                       {p?.lien ? (
@@ -254,7 +254,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                       might={e.might}
                       domains={e.domains}
                       note={
-                        <span className="font-semibold text-amber-400">
+                        <span className="font-semibold text-corail">
                           Il t&apos;en manque {e.missing}
                           {p && <span className="font-normal text-ink-muted"> · {euros.format(p.unitaire * e.missing)}</span>}
                         </span>
@@ -273,7 +273,7 @@ export function DeckCoveragePanel({ items, prix, lienAchat }: Props) {
                           ))}
                           {e.missing > 1 && (
                             <span
-                              className="absolute -top-1.5 flex h-6 min-w-6 items-center justify-center rounded-full bg-amber-500 px-1.5 text-xs font-bold text-canvas shadow"
+                              className="absolute -top-1.5 flex h-6 min-w-6 items-center justify-center bg-corail px-1.5 text-xs font-bold text-canvas"
                               style={{ left: (shown - 1) * OFFSET + W - 18, zIndex: shown + 1 }}
                             >
                               {e.missing}×

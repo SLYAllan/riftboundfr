@@ -201,7 +201,7 @@ export function BinderExplorer({
   return (
     <div className="mt-2">
       <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-        <h1 className="font-display text-2xl font-bold">{binder.name}</h1>
+        <h1 className="text-3xl font-black tracking-tight sm:text-4xl">{binder.name}</h1>
         <span className="text-sm text-ink-muted">{distinctOwned} cartes · {copies} exemplaires</span>
       </div>
 
@@ -352,7 +352,7 @@ function FilterPill({ label, value, onChange, children }: {
     // Sans plafond, « Riftbound Organized Play Promotional Cards » pousse la
     // pastille à 361px et fait défiler toute la page sur mobile.
     <div className={`relative flex h-11 max-w-full items-center gap-1.5 rounded-lg border bg-surface pl-2.5 pr-7 transition-colors hover:border-arcane/40 sm:h-9 ${active ? "border-arcane/50" : "border-hairline"}`}>
-      <span className="shrink-0 text-[10px] font-bold uppercase tracking-wide text-ink-muted">{label}</span>
+      <span className="shrink-0 text-xs font-bold text-ink-muted">{label}</span>
       <select value={value} onChange={onChange} aria-label={label} className="h-full min-w-0 max-w-[150px] cursor-pointer appearance-none bg-transparent text-sm text-ink">
         {children}
       </select>

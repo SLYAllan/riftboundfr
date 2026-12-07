@@ -532,7 +532,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
     <div className="mx-auto max-w-[1560px] px-4 py-8 sm:px-6 xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,480px)] xl:items-start xl:gap-8">
     <div className="min-w-0 space-y-6">
       <header>
-        <h1 className="text-balance text-3xl font-bold" style={{ fontFamily: "var(--font-rubik), \"Noto Sans TC\", sans-serif" }}>
+        <h1 className="text-balance text-3xl font-bold" style={{ fontFamily: "var(--font-grift), \"Noto Sans TC\", sans-serif" }}>
           {t("Overlay de stream")}
         </h1>
         <p className="mt-2 max-w-2xl text-pretty text-sm text-ink-secondary">
@@ -545,7 +545,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
           À retirer avec l'ancienne version. */}
       {avantBascule && (
         <section className="rounded-xl border border-arcane/30 bg-arcane/5 p-4">
-          <h2 className="font-semibold text-ink">{t("Nouvelle version de l’overlay le 1er décembre")}</h2>
+          <h2 className="text-xl font-semibold text-ink">{t("Nouvelle version de l’overlay le 1er décembre")}</h2>
           <p className="mt-1 max-w-3xl text-pretty text-sm text-ink-secondary">{t("Votre lien OBS ne change pas : le 1er décembre, il affichera la nouvelle version tout seul. D’ici là, collez ce lien d’aperçu dans une seconde source OBS pour préparer votre scène.")}</p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <button
@@ -644,7 +644,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
         <div className="space-y-4 border-t border-hairline p-4">
       <ChoixLangue t={t} />
       <section className="rounded-xl border border-arcane/30 bg-arcane/5 p-4">
-        <h2 className="font-semibold text-ink">{t("Première fois ? Trois étapes.")}</h2>
+        <h2 className="text-xl font-semibold text-ink">{t("Première fois ? Trois étapes.")}</h2>
         <ol className="mt-2 space-y-1.5 text-sm text-ink-secondary">
           <li><strong className="text-ink">1.</strong> {t("Copiez le lien ci-dessous.")}</li>
           <li>
@@ -866,7 +866,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       </details>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Joueurs et score")}</h2>
+        <h2 className="text-lg font-semibold">{t("Joueurs et score")}</h2>
         {/* Une liste qui n'a pas chargé se voit et se retente. Muette, elle laissait
             un menu vide sans dire pourquoi, en plein direct. */}
         {([
@@ -1024,7 +1024,7 @@ export function OverlayDashboard({ token, cleCompagnon, initial, avantBascule }:
       </section>
 
       <section className="space-y-3">
-        <h2 className="text-lg font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Match et chrono")}</h2>
+        <h2 className="text-lg font-semibold">{t("Match et chrono")}</h2>
         <div className="flex flex-wrap items-end gap-3 rounded-xl border border-hairline bg-surface p-4 text-sm">
           <label className="block">
             <span className="mb-1 block text-xs text-ink-muted">{t("Format")}</span>

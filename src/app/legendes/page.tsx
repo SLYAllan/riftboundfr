@@ -4,14 +4,16 @@ import type { Metadata } from "next";
 import Link from "@/components/lien";
 import Image from "next/image";
 import { Breadcrumbs } from "@/components/breadcrumbs";
-import { DOMAIN_COLORS, DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
-import { getBannerUrl } from "@/lib/banners";
+import { DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { legendsWithDecks } from "@/lib/legend-fiche";
 import { prisma } from "@/lib/prisma";
 import { displayLegendName } from "@/lib/utils";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 import { partsDuSet, type LigneParts } from "@/lib/parts-classement";
 import { SET_EN_COURS } from "@/lib/tournament-order";
+import { TIER_NUIT } from "@/components/tier-nuit";
+import { cn } from "@/lib/utils";
 
 // La liste dépend de la base (Légendes sans fiche) : rendu à la requête, comme les
 // autres pages qui lisent la DB, sinon le build Docker la fige à vide.
@@ -92,23 +94,28 @@ async function loadSummaries(): Promise<FicheSummary[]> {
 }
 
 // Un seul vocabulaire de classement sur tout le site : S/A/B/C/D, comme
-// /tier-list. Le mot « Tier » reste réservé au niveau des tournois. Les couleurs
-// sont celles des tokens --color-tier-* pour que le même rang ait la même tête
-// d'une page à l'autre.
-const TIER_GROUPS: { tier: number; label: string; note: string; color: string }[] = [
-  { tier: 1, label: "S", note: "Le haut du méta", color: "var(--color-tier-s)" },
-  { tier: 2, label: "A", note: "Solides et compétitives", color: "var(--color-tier-a)" },
-  { tier: 3, label: "B", note: "Peuvent obtenir des résultats avec une bonne maîtrise", color: "var(--color-tier-b)" },
-  { tier: 4, label: "C", note: "De niche ou en retrait", color: "var(--color-tier-c)" },
+// /tier-list. Le mot « Tier » reste réservé au niveau des tournois.
+const TIER_GROUPS: { tier: number; label: string; note: string }[] = [
+  // Titres de la maquette Nuit validée (6 décembre 2026).
+  { tier: 1, label: "S", note: "Les plus fortes" },
+  { tier: 2, label: "A", note: "Juste derrière" },
+  { tier: 3, label: "B", note: "Jouables" },
+  { tier: 4, label: "C", note: "En retrait" },
 ];
 
-function LegendCard({ fiche, part }: { fiche: FicheSummary; part?: LigneParts }) {
+// `large` : le rang S, en grandes tuiles. Une tuile large prend la bannière de la
+// Légende, cadrée sur le visage : la carte recadrée le coupait.
+function LegendCard({ fiche, part, large }: { fiche: FicheSummary; part?: LigneParts; large?: boolean }) {
   const name = displayLegendName(fiche.legendName);
+  // Maquette : le nom court en grand, le titre de la Légende dessous.
+  const [court, ...reste] = name.split(",");
+  const titre = reste.join(",").trim();
   const bannerUrl = getBannerUrl(fiche.legendName);
   return (
     <Link
       href={`/legendes/${fiche.slug}`}
-      className="group relative block overflow-hidden rounded-card border border-hairline bg-surface-raised transition hover:border-hairline-accent hover:shadow-xl hover:shadow-black/30"
+      title={fiche.archetype ? `${name} : ${fiche.archetype}` : name}
+      className="group relative block overflow-hidden border border-hairline bg-surface-raised transition-colors hover:border-arcane focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
     >
       {bannerUrl ? (
         <Image
@@ -117,45 +124,38 @@ function LegendCard({ fiche, part }: { fiche: FicheSummary; part?: LigneParts })
           width={640}
           height={280}
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          className="aspect-[4/3] w-full object-cover object-top transition-[filter] duration-200 group-hover:brightness-110 sm:aspect-[16/7]"
+          style={{ objectPosition: cadrageBanniere(fiche.legendName) }} className={cn(
+            "w-full object-cover transition-[filter] duration-200 group-hover:brightness-110",
+            large ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[3/4]",
+          )}
         />
       ) : (
-        <div className="aspect-[4/3] w-full bg-surface-raised sm:aspect-[16/7]" />
+        <div className={cn("w-full bg-surface-raised", large ? "aspect-[4/3] sm:aspect-[16/10]" : "aspect-[3/4]")} />
       )}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
-      <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-canvas via-canvas/45 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+      {fiche.domains.length > 0 && (
+        <div className="absolute right-2 top-2 flex gap-1">
+          {fiche.domains.map((d) => (
+            DOMAIN_ICONS[d] ? <img key={d} src={DOMAIN_ICONS[d]} alt={DOMAIN_LABELS_FR[d] ?? d} className="size-5 sm:size-6" /> : null
+          ))}
+        </div>
+      )}
+      <div className="absolute inset-x-0 bottom-0 p-3 transition-transform duration-150 motion-safe:group-hover:-translate-y-1 sm:p-4">
         {/* L'archétype va toujours SOUS le nom. En flex-wrap il passait à droite
             quand le nom était court (LeBlanc, Ahri) et dessous sinon (Diana) :
             d'une carte à l'autre, plus rien ne s'alignait. */}
-        <div
-          className="text-sm font-bold leading-tight text-white drop-shadow sm:text-base"
-          style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-        >
-          {name}
+        <div className={cn("font-black leading-none text-white [text-shadow:0_1px_2px_rgb(0_0_0/.9),0_3px_16px_rgb(0_0_0/.6)]", large ? "text-3xl sm:text-4xl" : "text-xl")}>
+          {court}
         </div>
-        {fiche.archetype && (
-          <div className="mt-0.5 line-clamp-1 text-[11px] text-white/70 max-sm:hidden">{fiche.archetype}</div>
-        )}
+        {titre && <div className="mt-1 truncate text-xs text-white/85">{titre}</div>}
         {/* Les joueurs classés du set en cours et leur part du champ : la même source
             que l'accueil et /meta (`parts-classement.ts`). Une Légende que personne n'a
             classée dans le set n'affiche rien. */}
         {part && (
-          <div className="mt-0.5 text-[11px] font-semibold tabular-nums text-white/85">
+          <div className="mt-1 text-xs font-semibold tabular-nums text-white/90">
             {part.joueurs.toLocaleString("fr-FR")} joueurs, {(part.part * 100).toLocaleString("fr-FR", { maximumFractionDigits: 1 })} %
           </div>
         )}
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          {fiche.domains.map((d) => (
-            <span
-              key={d}
-              className="inline-flex items-center gap-1 rounded bg-black/50 px-1.5 py-0.5 text-[10px] font-semibold text-white backdrop-blur-sm"
-            >
-              {DOMAIN_ICONS[d] && <img src={DOMAIN_ICONS[d]} alt={DOMAIN_LABELS_FR[d] ?? d} className="h-3 w-3" />}
-              {/* Sur téléphone la vignette fait 170 px : l'icône seule, le nom du domaine reste dans son `alt`. */}
-              <span className="max-sm:hidden">{DOMAIN_LABELS_FR[d] ?? d}</span>
-            </span>
-          ))}
-        </div>
       </div>
     </Link>
   );
@@ -175,32 +175,27 @@ export default async function LegendesIndexPage() {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: "Légendes", href: "/legendes" }]} className="mb-6" />
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+      <Breadcrumbs items={[{ name: "Légendes", href: "/legendes" }]} className="mb-3" />
+      <h1 className="text-4xl font-black leading-[1.02] tracking-tight sm:text-6xl">
         {t("Fiches Légendes")}
       </h1>
-      <p className="mt-2 text-lg text-ink-secondary">
+      <p className="mt-3 max-w-2xl text-lg text-ink-secondary">
         {t("Une fiche par Légende du jeu : archétype, decklists, plan de jeu, cartes clés, forces et faiblesses. Les Légendes sont classées par tier.")}
       </p>
 
       <div className="mt-10 space-y-12">
         {grouped.map((g) => (
           <section key={g.tier}>
-            <div className="flex items-center gap-3">
-              <span className="h-8 w-1.5 rounded-full" style={{ backgroundColor: g.color }} />
-              <div>
-                <h2
-                  className="text-2xl font-semibold"
-                  style={{ color: g.color, fontFamily: "var(--font-rubik), sans-serif" }}
-                >
-                  {g.label}
-                </h2>
-                <span className="text-xs text-ink-muted">{g.note}</span>
-              </div>
+            <div className="flex items-center gap-4">
+              <span aria-hidden="true" className={cn("flex size-10 items-center justify-center text-2xl font-black", TIER_NUIT[g.label]?.fond)}>
+                {g.label}
+              </span>
+              <h2 className="titre-bloc text-2xl font-black leading-tight text-ink"><span className="sr-only">{g.label} : </span>{t(g.note)}</h2>
+              <span className="text-sm text-ink-muted">{g.items.length} {t("Légendes")}</span>
             </div>
-            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <div className={cn("mt-4 grid gap-3", g.tier === 1 ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : "grid-cols-2 sm:grid-cols-3 lg:grid-cols-6")}>
               {g.items.map((f) => (
-                <LegendCard key={f.slug} fiche={f} part={parts.get(f.slug)} />
+                <LegendCard key={f.slug} fiche={f} part={parts.get(f.slug)} large={g.tier === 1} />
               ))}
             </div>
           </section>
@@ -208,10 +203,10 @@ export default async function LegendesIndexPage() {
 
         {untiered.length > 0 && (
           <section>
-            <h2 className="text-2xl font-semibold text-ink-secondary" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+            <h2 className="titre-bloc text-2xl font-black text-ink-secondary">
               {t("Autres Légendes")}
             </h2>
-            <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-3">
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
               {untiered.map((f) => (
                 <LegendCard key={f.slug} fiche={f} part={parts.get(f.slug)} />
               ))}

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "@/components/lien";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { cn } from "@/lib/utils";
 
 /**
@@ -32,14 +32,14 @@ export function CarteBanniere({
       <div className="relative flex h-44 flex-col justify-end">
         <Link href={href} className="absolute inset-0 z-10" aria-label={titre} />
         {banniere ? (
-          <Image src={banniere} alt="" fill className="object-cover object-[50%_22%] transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
+          <Image src={banniere} alt="" fill style={{ objectPosition: cadrageBanniere(legende) }} className="object-cover transition-[filter] duration-200 group-hover:brightness-110" sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" quality={75} />
         ) : (
           <div className="absolute inset-0 bg-surface-raised" />
         )}
         <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/30 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
         {haut && <div className="absolute left-2 right-2 top-2 z-20 flex flex-wrap items-start gap-1.5">{haut}</div>}
         <div className="relative p-4 transition-transform duration-150 motion-safe:group-hover:-translate-y-1">
-          <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <div className="line-clamp-2 text-xl font-bold leading-tight text-ink drop-shadow-md">
             {titre}
           </div>
           {children && <div className="texte-sur-art mt-2 space-y-1 text-xs text-white/90">{children}</div>}

@@ -79,6 +79,85 @@ export function getBannerUrl(legendName: string): string | null {
   return file ? `/bannieres/${file}.webp` : null;
 }
 
+/**
+ * Où est le visage dans chaque bannière (700x300), en % de la largeur et de la hauteur,
+ * relevé sur une grille au dixième le 7 décembre 2026, sur les fichiers de `public/bannieres`. Le même
+ * `50% 22%` pour toutes coupait les visages décentrés dans les tuiles étroites (Ornn,
+ * Garen, Kennen) : l'image y remplit la hauteur et seule la position horizontale décide.
+ * Une bannière neuve sans entrée retombe sur `50% 22%`.
+ */
+const VISAGES_BANNIERES: Record<string, [number, number]> = {
+  "Jhin": [53, 27],
+  "ahri": [63, 38],
+  "akali": [53, 45],
+  "ambessa": [66, 40],
+  "annie": [55, 40],
+  "azir": [55, 45],
+  "darius": [49, 45],
+  "diana": [53, 22],
+  "draven": [63, 45],
+  "ekko": [45, 40],
+  "evelynn": [53, 25],
+  "ezreal": [53, 35],
+  "fiora": [45, 35],
+  "garen": [27, 45],
+  "irelia": [40, 30],
+  "ivern": [55, 35],
+  "jarvaniv": [45, 25],
+  "jax": [66, 45],
+  "jayce": [48, 30],
+  "jinx": [49, 40],
+  "kaisa": [66, 40],
+  "kennen": [66, 40],
+  "khazix": [52, 35],
+  "ksante": [77, 22],
+  "leblanc": [39, 25],
+  "leesin": [50, 60],
+  "leona": [50, 40],
+  "lillia": [44, 40],
+  "lucian": [34, 30],
+  "lux": [53, 35],
+  "maitreyi_1": [49, 35],
+  "mel": [53, 35],
+  "missfortune": [53, 40],
+  "mordekaiser": [50, 30],
+  "nasus": [46, 40],
+  "orianna": [44, 30],
+  "ornn": [42, 25],
+  "poppy": [50, 30],
+  "pyke": [54, 40],
+  "reksai": [55, 40],
+  "renataglasc": [50, 25],
+  "renekton": [60, 35],
+  "rengar": [49, 40],
+  "riven": [50, 25],
+  "rumble": [44, 40],
+  "seraphine": [26, 30],
+  "sett": [43, 40],
+  "shen": [50, 30],
+  "sivir": [44, 35],
+  "teemo": [50, 45],
+  "vex": [50, 45],
+  "vi": [46, 30],
+  "viktor": [40, 40],
+  "volibear": [50, 40],
+  "yasuo": [50, 45],
+  "zed": [66, 30],
+  "ziggs": [55, 45],
+};
+
+/** `object-position` d'une bannière de Légende, centré sur son visage. */
+export function cadrageBanniere(legendName: string): string {
+  const fichier = getBannerUrl(legendName)?.replace("/bannieres/", "").replace(".webp", "");
+  const visage = fichier ? VISAGES_BANNIERES[fichier] : undefined;
+  if (!visage) return "50% 22%";
+  // Dans une tuile 3/4, la bannière (7/3) n'en montre qu'un tiers : `object-position`
+  // aligne le point p % de l'image sur le point p % de la tuile, si bien qu'un visage à
+  // 66 % tombait au bord. Amplifier l'écart au centre d'environ 1,5 le ramène au milieu.
+  const x = Math.min(100, Math.max(0, Math.round(50 + (visage[0] - 50) * 1.5)));
+  return `${x}% ${visage[1]}%`;
+}
+
 export const ICON_MAP: Record<string, string> = {
   irelia: "irelia",
   sivir: "sivir",

@@ -39,7 +39,7 @@ export default async function ServiceClient({ searchParams }: { searchParams: Pr
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "Service client", href: "/service-client" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Service client</h1>
+      <h1 className="mt-4 text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">Service client</h1>
       <p className={p}>
         Une question sur une commande, une carte ou un envoi ? Écris-nous avec ce formulaire, ou à{" "}
         <a href={`mailto:${v.email}`} className={lien}>{v.email}</a>. Avec ton numéro de commande, la réponse va plus vite.

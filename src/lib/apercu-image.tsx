@@ -16,7 +16,7 @@ import { allowSvgInSharp } from "./og-sharp";
 
 export const TAILLE_APERCU = { width: 1200, height: 630 };
 
-const FOND = "#121b1e";
+const FOND = "#0b2227";
 const SURFACE = "#182427";
 const ENCRE = "#eff6f7";
 const ENCRE_DOUCE = "#a7bfc4";

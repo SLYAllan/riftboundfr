@@ -13,13 +13,11 @@ export default function Error({
     <div className="mx-auto flex min-h-[60vh] max-w-md flex-col items-center justify-center px-4 text-center">
       <span
         className="text-7xl font-black text-red-500/30"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         500
       </span>
       <h1
         className="mt-2 text-2xl font-bold"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
       >
         {t("Erreur serveur")}
       </h1>

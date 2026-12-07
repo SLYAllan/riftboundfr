@@ -4,8 +4,13 @@ import { lireCodePromo, lireLignes, lirePointRelais } from "@/lib/boutique";
 import { chercherCode } from "@/lib/boutique-codes";
 import { boxtalActif } from "@/lib/boxtal";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
+import { rateLimit, tooMany } from "@/lib/rate-limit";
 
 export async function POST(req: NextRequest) {
+  // Chaque appel réserve le stock pour une session Stripe de 31 minutes, libérée au plus
+  // tard une heure après : sans limite, une boucle vidait la vitrine sans rien payer
+  // (audit du 6 décembre 2026). Six essais par dizaine de minutes suffisent à un acheteur.
+  if (!rateLimit(req, { bucket: "boutique-checkout", limit: 6, windowMs: 10 * 60_000 })) return tooMany("Trop de tentatives de paiement. Réessaie dans quelques minutes.");
   if (!(await boutiqueVisiblePourMoi())) return NextResponse.json({ error: "La boutique n'est pas encore ouverte." }, { status: 404 });
   const d = await req.json().catch(() => null);
   const lignes = lireLignes(d);

@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { EntetePage } from "@/components/entete-page";
 import Link from "@/components/lien";
 import Image from "next/image";
 import { prisma } from "@/lib/prisma";
@@ -65,24 +66,34 @@ export default async function ArticlesPage({
     },
   });
 
-  return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Actualités Riftbound")}</h1>
+  const filtre = (actif: boolean) =>
+    `inline-flex h-[42px] items-center px-4 text-sm transition-colors duration-150 ${actif ? "bg-arcane font-bold text-canvas" : "text-ink-secondary hover:text-ink"}`;
+  // Le premier article ouvre la page en grand, s'il a une image.
+  const une = articles[0]?.coverImage ? articles[0] : null;
+  const reste = une ? articles.slice(1) : articles;
+  const meta = (article: (typeof articles)[number]) => {
+    const cc = article.tournamentName ? getTournamentCountryCode(article.tournamentName) : null;
+    return (
+      <>
+        <b className="font-bold text-arcane">{t(categoryLabels[article.category] ?? article.category)}</b>
+        {cc && <CountryBadge code={cc} />}
+        {article.publishedAt && <span>{formatDate(article.publishedAt, locale)}</span>}
+      </>
+    );
+  };
 
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link
-          href="/articles"
-          className={`inline-flex min-h-11 items-center rounded-full px-3 py-1 text-sm font-medium transition-colors sm:min-h-0 ${!categoryValide ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-secondary hover:text-ink"}`}
-        >{t("Tous")}</Link>
-        {categories.map((cat) => (
-          <Link
-            key={cat}
-            href={`/articles?category=${cat}`}
-            className={`inline-flex min-h-11 items-center rounded-full px-3 py-1 text-sm font-medium transition-colors sm:min-h-0 ${categoryValide === cat ? "bg-arcane text-canvas" : "bg-surface-raised text-ink-secondary hover:text-ink"}`}
-          >
-            {t(categoryLabels[cat] ?? cat)}
-          </Link>
-        ))}
+  return (
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <div className="flex flex-wrap items-end justify-between gap-6">
+        <EntetePage fil={[{ name: "Articles", href: "/articles" }]} titre={t("Actualités Riftbound")} />
+        <nav aria-label={t("Catégorie")} className="flex flex-wrap border border-hairline [&>*+*]:border-l [&>*+*]:border-hairline">
+          <Link href="/articles" className={filtre(!categoryValide)}>{t("Tous")}</Link>
+          {categories.map((cat) => (
+            <Link key={cat} href={`/articles?category=${cat}`} className={filtre(categoryValide === cat)}>
+              {t(categoryLabels[cat] ?? cat)}
+            </Link>
+          ))}
+        </nav>
       </div>
 
       {articles.length === 0 ? (
@@ -91,47 +102,52 @@ export default async function ArticlesPage({
           {categoryValide && <Link href="/articles" className="mt-3 inline-block text-sm text-arcane hover:underline">{t("Voir tous les articles")}</Link>}
         </div>
       ) : (
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {articles.map((article, i) => {
-            const cc = article.tournamentName ? getTournamentCountryCode(article.tournamentName) : null;
-            // Sur téléphone, au-delà des trois derniers, une ligne (vignette, titre, date) :
-            // une grande carte par article faisait 14,6 écrans.
-            const ligne = i >= 3;
-            return (
-            <Link
-              key={article.id}
-              href={`/articles/${article.slug}`}
-              className={cn("card-hover rounded-card border border-hairline bg-surface overflow-hidden", ligne && "max-sm:flex max-sm:items-stretch")}
-            >
-              {article.coverImage && (
-                <div className={cn("relative aspect-video bg-surface-raised", ligne && "max-sm:aspect-auto max-sm:w-28 max-sm:shrink-0")}>
-                  <Image src={article.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top" />
-                </div>
-              )}
-              <div className={cn("p-5", ligne && "max-sm:min-w-0 max-sm:p-3")}>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-semibold uppercase tracking-wider text-violet-light">
-                    {t(categoryLabels[article.category] ?? article.category)}
-                  </span>
-                  {cc && <CountryBadge code={cc} />}
-                  {article.publishedAt && (
-                    <span className="text-xs text-ink-muted">{formatDate(article.publishedAt, locale)}</span>
-                  )}
-                </div>
-                {/* Deux lignes réservées : un titre court faisait remonter la
-                    description et les pastilles, et plus rien ne s'alignait
-                    d'une carte à l'autre. */}
-                <h2 className="mt-2 line-clamp-2 min-h-[3.5rem] text-lg font-semibold leading-snug" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-                  {t(article.title)}
-                </h2>
-                {article.excerpt && (
-                  <p className={cn("mt-2 line-clamp-2 text-sm text-ink-secondary", ligne && "max-sm:hidden")}>{t(article.excerpt)}</p>
-                )}
+        <>
+          {une && (
+            <Link href={`/articles/${une.slug}`} className="group relative mt-8 block aspect-[4/5] overflow-hidden outline outline-1 outline-hairline sm:aspect-[21/9]">
+              <Image src={une.coverImage!} alt="" fill priority sizes="(max-width: 1280px) 100vw, 1280px" className="object-cover object-top transition-[filter] duration-200 group-hover:brightness-110" />
+              {/* Seul dégradé permis : le voile sous un texte posé sur une illustration. */}
+              <div className="absolute inset-0 bg-gradient-to-t from-canvas/95 via-canvas/35 to-transparent transition-opacity duration-150 group-hover:opacity-55" />
+              <div className="texte-sur-art absolute inset-x-5 bottom-5 max-w-[860px] sm:inset-x-9 sm:bottom-8">
+                <p className="flex items-center gap-2.5 text-sm">{meta(une)}</p>
+                {/* En style, pas en classe : la règle des titres de globals.css, hors calque, passait devant la taille et le titre restait à 26 px. */}
+                <h2 className="mt-2.5 font-extrabold leading-[1.05] tracking-[-0.02em]" style={{ fontSize: "clamp(28px, 3.4vw, 46px)" }}>{t(une.title)}</h2>
+                {une.excerpt && <p className="mt-2.5 max-w-[60ch] text-[17px]">{t(une.excerpt)}</p>}
               </div>
             </Link>
-            );
-          })}
-        </div>
+          )}
+          <div className="mt-10 grid gap-x-7 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            {reste.map((article, i) => {
+              // Sur téléphone, au-delà des trois premiers, une ligne (vignette, titre, date) :
+              // une grande carte par article faisait 14,6 écrans.
+              const ligne = i >= 3;
+              return (
+                <Link
+                  key={article.id}
+                  href={`/articles/${article.slug}`}
+                  className={cn("group block", ligne && "max-sm:flex max-sm:items-stretch max-sm:gap-3")}
+                >
+                  {article.coverImage && (
+                    <div className={cn("relative aspect-[16/10] overflow-hidden bg-surface-raised", ligne && "max-sm:aspect-auto max-sm:w-28 max-sm:shrink-0")}>
+                      <Image src={article.coverImage} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className="object-cover object-top transition-[filter] duration-200 group-hover:brightness-110" />
+                    </div>
+                  )}
+                  <div className={cn(ligne && "max-sm:min-w-0")}>
+                    <p className="mt-3.5 flex items-center gap-2.5 text-[13px] text-ink-muted max-sm:mt-0">{meta(article)}</p>
+                    {/* Deux lignes réservées : un titre court faisait remonter la
+                        description, et plus rien ne s'alignait d'une carte à l'autre. */}
+                    <h2 className="mt-1.5 line-clamp-2 min-h-[2.9rem] text-xl font-extrabold leading-tight transition-colors duration-150 group-hover:text-arcane">
+                      {t(article.title)}
+                    </h2>
+                    {article.excerpt && (
+                      <p className={cn("mt-1.5 line-clamp-2 text-[14.5px] text-ink-secondary", ligne && "max-sm:hidden")}>{t(article.excerpt)}</p>
+                    )}
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </>
       )}
     </div>
   );

@@ -36,7 +36,7 @@ export default async function AdminBoutique({ searchParams }: { searchParams: Pr
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Boutique</h1>
+      <h1 className="text-3xl font-bold text-ink">Boutique</h1>
       <OngletsBoutique actif="/admin/boutique" />
       <PrixAValider geles={geles.map((g) => ({ ...g, pricePending: g.pricePending! }))} />
 

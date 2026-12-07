@@ -11,7 +11,7 @@ export default async function AdminEventsPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         Événements
       </h1>
 

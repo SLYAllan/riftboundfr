@@ -90,7 +90,7 @@ export function BestOfDeckBrowser({ entries }: { entries: BestOfEntry[] }) {
                 aria-expanded={isOpen}
               >
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-semibold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                  <div className="truncate font-semibold text-ink">
                     {displayLegendName(e.legendName)}
                   </div>
                   {(e.playerName || e.context) && (

@@ -61,8 +61,7 @@ export function CommunityDeckGuide({ shareCode, initialGuide, ownerId }: Props) 
     <div className="mt-12">
       <div className="flex items-center gap-3">
         <h2
-          className="text-2xl font-bold"
-          style={{ fontFamily: "var(--font-rubik), sans-serif" }}
+          className="text-3xl font-extrabold tracking-tight"
         >{t("Guide du deck")}</h2>
         {isOwner && !editing && (
           <button

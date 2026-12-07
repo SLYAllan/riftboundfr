@@ -6,7 +6,7 @@ export default async function NewArticlePage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         Nouvel article
       </h1>
       <BlockEditor />

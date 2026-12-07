@@ -31,7 +31,7 @@ export default async function EditArticlePage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         Modifier l&apos;article
       </h1>
       <BlockEditor article={articleData} />

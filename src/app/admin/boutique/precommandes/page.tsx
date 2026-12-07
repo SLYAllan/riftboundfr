@@ -20,7 +20,7 @@ export default async function Precommandes() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Précommandes</h1>
+      <h1 className="text-3xl font-bold text-ink">Précommandes</h1>
       <OngletsBoutique actif="/admin/boutique/precommandes" />
       <FormulaireOffrePrecommande initial={lireOffrePrecommande(r.preorderOffer)} />
       <p className="text-sm text-ink-muted">

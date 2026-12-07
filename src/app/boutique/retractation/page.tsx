@@ -32,7 +32,7 @@ export default async function Retractation({ searchParams }: { searchParams: Pro
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Renoncer au contrat</h1>
+      <h1 className="text-3xl font-bold text-ink">Renoncer au contrat</h1>
       <p className={p}>
         Tu as 14 jours à compter de la réception du colis pour te rétracter, sans avoir à te justifier. Les frais de retour
         sont à ta charge, et un produit scellé ouvert ne se reprend pas au prix payé :{" "}

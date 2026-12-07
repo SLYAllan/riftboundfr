@@ -143,7 +143,7 @@ export function ExportModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-canvas/80 backdrop-blur-sm p-4" onClick={onClose}>
       <div ref={dialogRef} role="dialog" aria-modal="true" aria-labelledby="export-modal-title" tabIndex={-1} className="w-full max-w-lg max-h-[85dvh] overflow-y-auto rounded-card border border-hairline bg-surface" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center justify-between border-b border-hairline px-5 py-4">
-          <h3 id="export-modal-title" className="text-lg font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+          <h3 id="export-modal-title" className="text-lg font-bold">
             Exporter - {deckTitle}
           </h3>
           <button onClick={onClose} aria-label="Fermer" className="text-ink-muted hover:text-ink"><X size={20} /></button>
@@ -206,7 +206,7 @@ export function ExportModal({
                     <button
                       onClick={handleUpdate}
                       disabled={isEmpty || publishing}
-                      className="w-full rounded-lg bg-violet-dark px-3 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-30 transition"
+                      className="w-full rounded-lg bg-arcane px-3 py-2 text-sm font-bold text-canvas hover:bg-arcane-light disabled:opacity-30 transition"
                     >
                       {publishing ? "Mise à jour..." : "Mettre à jour"}
                     </button>
@@ -248,7 +248,7 @@ export function ExportModal({
                     </div>
 
                     {validationIssues.length > 0 && (
-                      <p className="text-xs text-amber-400">{validationIssues[0]}</p>
+                      <p className="text-xs text-corail">{validationIssues[0]}</p>
                     )}
 
                     <div>
@@ -260,9 +260,9 @@ export function ExportModal({
                             type="button"
                             onClick={() => toggleTag(tag.value)}
                             className={cn(
-                              "rounded-full px-2.5 py-1 text-[11px] font-semibold transition-colors",
+                              "px-2.5 py-1 text-xs font-semibold transition-colors",
                               selectedTags.includes(tag.value)
-                                ? "bg-violet-dark text-white"
+                                ? "bg-arcane text-canvas"
                                 : "bg-surface-raised text-ink-muted hover:text-ink hover:bg-surface-raised/80 border border-hairline",
                             )}
                           >
@@ -298,7 +298,7 @@ export function ExportModal({
                       onClick={handlePublish}
                       data-suivi="publication_deck"
                       disabled={!canPublish}
-                      className="w-full rounded-lg bg-violet-dark px-3 py-2 text-sm font-semibold text-white hover:brightness-110 disabled:opacity-30 transition"
+                      className="w-full rounded-lg bg-arcane px-3 py-2 text-sm font-bold text-canvas hover:bg-arcane-light disabled:opacity-30 transition"
                     >
                       {publishing ? "Envoi…" : unlisted ? "Créer le lien" : "Publier le deck"}
                     </button>
@@ -309,8 +309,8 @@ export function ExportModal({
 
                     {publishedUrl && (
                       <div className="flex items-center gap-2">
-                        <input readOnly value={publishedUrl} className="flex-1 h-8 rounded-lg border border-hairline-strong bg-surface-raised px-3 text-xs text-violet-light font-mono" />
-                        <button onClick={() => copyToClipboard(publishedUrl!, "pub")} className="text-[10px] text-violet-light hover:underline">
+                        <input readOnly value={publishedUrl} className="flex-1 h-8 rounded-lg border border-hairline-strong bg-surface-raised px-3 text-xs text-arcane font-mono" />
+                        <button onClick={() => copyToClipboard(publishedUrl!, "pub")} className="text-[10px] text-arcane hover:underline">
                           {copied === "pub" ? "Copié !" : "Copier"}
                         </button>
                       </div>

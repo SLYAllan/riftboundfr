@@ -11,7 +11,7 @@ import type { Metadata } from "next";
 import Link from "@/components/lien";
 import { BoutonLien } from "@/components/bouton";
 import Image from "next/image";
-import { TrendingUp, Sparkles, AlertTriangle, Layers, Swords, Trophy, ChevronDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CardRef } from "@/components/card-ref";
@@ -22,16 +22,16 @@ import { DecklistInteractive } from "@/components/decklist-interactive";
 import { DeckCoveragePanel } from "@/components/collection/deck-coverage-panel";
 import { cartesDeck, chiffrerDeck, lienAchatDeck } from "@/lib/cardnexus";
 import { encodeDeckBase64 } from "@/lib/deck-codec";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { cartesInterdites, isBanned } from "@/lib/banned-cards";
 import { interdictionsCitees } from "@/lib/bans";
 import { PastilleInterdite } from "@/components/pastille-interdite";
 import { LigneDeck } from "@/components/ligne-deck";
 import { dateAnalyseFiche } from "@/lib/fiche-date";
-import { DOMAIN_COLORS, DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
+import { DOMAIN_LABELS_FR, DOMAIN_ICONS } from "@/lib/domains";
 import { legendFicheSlug, legendWithDecks } from "@/lib/legend-fiche";
 import { ecartEnPoints, partsDuSet } from "@/lib/parts-classement";
-import { TIER_BANNER } from "@/lib/tier-colors";
+import { TIER_NUIT } from "@/components/tier-nuit";
 import { etiquetteLocale } from "@/lib/i18n";
 import { BoutonSuivre } from "@/components/bouton-suivre";
 import { getUserFromSession } from "@/lib/session";
@@ -347,25 +347,19 @@ export async function generateMetadata({
 function Section({
   id,
   title,
-  icon,
   children,
 }: {
   id?: string;
   title: string;
-  icon?: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
     <section>
-      <h2
-        id={id}
-        className="flex scroll-mt-20 items-center gap-2 text-2xl font-semibold text-arcane"
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-      >
-        {icon}
+      {/* `titre-bloc` : sans lui, la règle globale des h2 ramène le titre à 24 px. */}
+      <h2 id={id} className="titre-bloc scroll-mt-20 text-3xl font-black leading-none tracking-tight text-ink sm:text-4xl">
         {title}
       </h2>
-      <div className="mt-3">{children}</div>
+      <div className="mt-4">{children}</div>
     </section>
   );
 }
@@ -435,7 +429,7 @@ function CardTile({
       width={landscape ? 300 : 214}
       height={landscape ? 214 : 300}
       sizes="(max-width: 640px) 45vw, 200px"
-      className="w-full rounded-game-card bg-surface-raised object-cover transition-transform duration-200 group-hover:scale-[1.03]"
+      className="game-card-hover w-full rounded-game-card bg-surface-raised object-cover"
       style={{ aspectRatio: landscape ? "419 / 300" : "300 / 419" }}
     />
   ) : null;
@@ -451,24 +445,24 @@ function CardTile({
           image
         ))}
       <div className="flex flex-wrap items-baseline gap-1.5">
-        <span className="text-sm font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <span className="text-sm font-bold">
           {label}
         </span>
         {banni && (
-          <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[11px] font-bold text-red-400">
+          <span className="bg-corail px-1.5 py-0.5 text-[11px] font-bold text-canvas">
             Bannie
           </span>
         )}
         {badge && (
-          <span className="rounded-full bg-surface-raised px-2 py-0.5 text-[10px] font-bold text-violet-light">
+          <span className="bg-surface-raised px-1.5 py-0.5 text-[10px] font-bold text-ink-secondary">
             {badge}
           </span>
         )}
       </div>
       {taux != null && (
         <div className="flex items-center gap-2">
-          <span className="h-1 flex-1 overflow-hidden rounded-full bg-surface-raised">
-            <span className="block h-full rounded-full bg-arcane" style={{ width: `${Math.min(100, taux)}%` }} />
+          <span className="h-1 flex-1 overflow-hidden bg-surface-raised">
+            <span className="block h-full bg-arcane" style={{ width: `${Math.min(100, taux)}%` }} />
           </span>
           <span className="shrink-0 text-xs font-semibold tabular-nums text-ink">{taux} %</span>
         </div>
@@ -488,18 +482,18 @@ function CardTile({
 function LigneTaux({ nom, part, sub, banni }: { nom: string; part: string | null; sub?: string | null; banni?: boolean }) {
   const taux = tauxDuRole(part && !part.includes("%") ? `${part} %` : part);
   return (
-    <div className="flex min-h-11 items-center gap-3 px-4 py-1.5 sm:min-h-9">
+    <div className="flex min-h-11 items-center gap-3 border-b border-hairline py-1.5 sm:min-h-9">
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-baseline gap-1.5 text-sm text-ink-secondary">
           <CardRef name={nom}>{nom}</CardRef>
-          {banni && <span className="rounded-full bg-red-500/15 px-2 py-0.5 text-[11px] font-bold text-red-400">Bannie</span>}
+          {banni && <span className="bg-corail px-1.5 py-0.5 text-[11px] font-bold text-canvas">Bannie</span>}
         </div>
         {sub && <div className="truncate text-xs text-ink-muted">{sub}</div>}
       </div>
       {taux != null && (
         <>
-          <span className="h-1.5 w-16 shrink-0 overflow-hidden rounded-full bg-surface-raised">
-            <span className="block h-full rounded-full bg-arcane" style={{ width: `${Math.min(100, taux)}%` }} />
+          <span className="h-1.5 w-16 shrink-0 overflow-hidden bg-surface-raised">
+            <span className="block h-full bg-arcane" style={{ width: `${Math.min(100, taux)}%` }} />
           </span>
           <span className="w-11 shrink-0 text-right text-sm font-semibold tabular-nums text-ink">{taux} %</span>
         </>
@@ -810,8 +804,8 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
     [guideProse, ...Object.values(fiche.gameplan ?? {}), ...(fiche.strengths ?? []), ...(fiche.weaknesses ?? [])].filter(Boolean).join(" "),
   );
   const avisInterdictions = interdictionsDuTexte.length > 0 && (
-    <p className="mb-4 max-w-3xl rounded-lg border border-red-500/30 bg-surface px-4 py-3 text-sm text-ink-secondary">
-      <strong className="text-red-400">{t("Écrit avant la ban list.")}</strong>
+    <p className="mb-4 max-w-3xl border-l-[3px] border-corail bg-surface px-4 py-3 text-sm text-ink-secondary">
+      <strong className="text-ink">{t("Écrit avant la ban list.")}</strong>
       {interdictionsDuTexte.map(({ date, cartes, aVenir }) => (
         <span key={date}>
           {" "}{new Intl.ListFormat(etiquetteLocale(langue), { type: "conjunction" }).format(cartes)}{" "}
@@ -897,41 +891,34 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
   if (tuiles.length > 0 && cr?.listesPubliees != null) tuiles.push({ valeur: cr.listesPubliees.toLocaleString(locale), libelle: t("listes publiées") });
 
   const lettreTier = fiche.tier ? (["S", "A", "B", "C", "D"][fiche.tier - 1] ?? null) : null;
+  // Le rang, au-dessus du nom : pastille aqua pleine et le mot, comme sur la maquette.
   const BlocTier = lettreTier ? (
-    <div className="hidden items-center gap-3 sm:flex">
-      <span
-        className={cn("flex h-14 w-14 items-center justify-center rounded-lg text-3xl font-black", TIER_BANNER[lettreTier]?.bg, TIER_BANNER[lettreTier]?.text)}
-        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-        aria-label={`Tier ${lettreTier}`}
-      >
+    <p className="flex items-center gap-3 text-ink-secondary">
+      <span className={cn("flex size-9 items-center justify-center text-xl font-black", TIER_NUIT[lettreTier]?.fond)} aria-hidden="true">
         {lettreTier}
       </span>
-    </div>
+      {tierLabel}
+    </p>
   ) : null;
   // Le palmarès de la fiche ne vaut que pour le set de ses chiffres.
   const palmares = setDesChiffres ? (cr?.bestPlacements ?? []).filter((r) => r.tournament) : [];
 
   const Badges = (
-    <div className="flex flex-wrap items-center gap-2 text-xs">
+    <div className="flex flex-wrap items-center gap-2 text-sm">
       {domains.map((d) => (
-        <span
-          key={d}
-          className="inline-flex items-center gap-1 rounded bg-surface-raised px-2 py-0.5 font-semibold"
-          style={{ color: DOMAIN_COLORS[d] ?? "#6b7280" }}
-        >
-          {DOMAIN_ICONS[d] && <img src={DOMAIN_ICONS[d]} alt="" className="h-3.5 w-3.5" />}
+        <span key={d} className="inline-flex items-center gap-1.5 font-semibold text-ink">
+          {DOMAIN_ICONS[d] && <img src={DOMAIN_ICONS[d]} alt="" className="size-6" />}
           {DOMAIN_LABELS_FR[d] ?? d}
         </span>
       ))}
-      {tierLabel && (
-        // Sur ordinateur, la lettre du tier est en grand à droite du bandeau.
-        <span className={cn("rounded bg-corail px-2 py-0.5 font-semibold text-canvas", lettreTier && "sm:hidden")}>{tierLabel}</span>
+      {tierLabel && !lettreTier && (
+        <span className="bg-arcane px-2 py-0.5 font-bold text-canvas">{tierLabel}</span>
       )}
       {fiche.set && (
-        <span className="rounded bg-violet-dark px-2 py-0.5 font-semibold text-white">{fiche.set}</span>
+        <span className="bg-surface-raised px-2 py-0.5 font-semibold text-ink">{fiche.set}</span>
       )}
       {fiche.difficulty && (
-        <span className="rounded bg-surface-raised px-2 py-0.5 text-ink-muted">
+        <span className="bg-surface-raised px-2 py-0.5 text-ink-muted">
           Difficulté : {fiche.difficulty}
         </span>
       )}
@@ -940,7 +927,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
         // détail : à Barcelone, 106 listes pour 2 127 joueurs, et ce sont ceux
         // qui performent qui publient.
         <span
-          className="rounded bg-surface-raised px-2 py-0.5 text-ink-muted"
+          className="bg-surface-raised px-2 py-0.5 text-ink-muted"
           title={`${presence.joueurs} joueurs classés sur ${presence.tournois} tournois du format, dont ${presence.coupe} dans les 10 % de tête`}
         >
           {presence.joueurs.toLocaleString("fr-FR")} joueurs en tournoi
@@ -974,94 +961,79 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
           { name: "Légendes", href: "/legendes" },
           { name, href: `/legendes/${slug}` },
         ]}
-        className="mb-6"
+        className="mb-3"
       />
 
-      {/* Bannière héro */}
-      {bannerUrl ? (
-        // La hauteur suit l'image (7:3) tant que le texte y tient, puis le texte :
-        // sous 600 px, l'image devenait plus basse que le bloc et le h1 sortait
-        // par le haut du bandeau, invisible. `overflow-clip` et non `hidden` :
-        // un bloc qui défile ne grandit plus avec son contenu malgré l'aspect-ratio.
-        // Sur ordinateur le bandeau passe à 16:5 : à 7:3 il prenait 528 px, plus de
-        // la moitié du premier écran, et les chiffres arrivaient au deuxième.
-        <header className="relative flex aspect-[7/3] flex-col justify-end overflow-clip rounded-card border border-hairline lg:aspect-[16/5]">
-          <Image
-            src={bannerUrl}
-            alt={`Bannière ${name}`}
-            width={700}
-            height={300}
-            priority
-            sizes="(max-width: 1024px) 100vw, 1232px"
-            className="absolute inset-0 h-full w-full object-cover object-[50%_22%]"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
-          <div className="relative flex flex-wrap items-end justify-between gap-4 p-4 pt-24 sm:p-6">
-            <div className="min-w-0">
-              <h1
-                className="text-3xl font-bold text-white drop-shadow sm:text-4xl"
-                style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-              >
-                Decks {name}
-              </h1>
-              {fiche.archetype && (
-                <p className="mt-1 max-w-2xl text-sm text-white/85 sm:text-base">{fiche.archetype}</p>
-              )}
-              <div className="mt-3">{Badges}</div>
-              <DatesFiche analyse={dateAnalyse} dernierDeck={dernierDeck} className="text-white/70" />
-              <div className="mt-3">{BoutonSuivreLegende}</div>
-            </div>
-            {BlocTier}
-          </div>
-        </header>
-      ) : (
-        <header className="flex flex-wrap items-end justify-between gap-4 rounded-card border border-hairline bg-surface p-5">
-          <div className="min-w-0">
-            <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
-              Decks {name}
-            </h1>
-            {fiche.archetype && <p className="mt-2 text-lg text-ink-secondary">{fiche.archetype}</p>}
-            <div className="mt-3">{Badges}</div>
-            <DatesFiche analyse={dateAnalyse} dernierDeck={dernierDeck} className="text-ink-muted" />
-            <div className="mt-3">{BoutonSuivreLegende}</div>
-          </div>
+      {/* Ouverture de la maquette Nuit : le nom court en très grand, le titre et les
+          domaines dessous, les chiffres en ligne, l'illustration à droite en bichromie
+          aqua. Le dégradé est le voile permis sous un texte posé sur une illustration.
+          Le h1 garde « Decks » devant le nom, lu par Google, caché à l'écran. */}
+      <header className="relative isolate -mx-4 flex min-h-[30rem] flex-col justify-end overflow-clip border-b border-hairline sm:-mx-6">
+        {bannerUrl && (
+          <>
+            <Image
+              src={bannerUrl}
+              alt={`Bannière ${name}`}
+              width={900}
+              height={420}
+              priority
+              sizes="(max-width: 1024px) 100vw, 860px"
+              style={{ objectPosition: cadrageBanniere(legendName) }} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover grayscale contrast-125 lg:w-2/3"
+            />
+            {/* La bichromie : l'image grise teintée d'aqua, comme les grandes
+                illustrations de l'accueil. */}
+            <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
+          </>
+        )}
+        <div className="flex flex-col items-start gap-4 px-4 pb-8 pt-40 sm:px-6 sm:pt-28">
           {BlocTier}
-        </header>
-      )}
-
-      {/* Les chiffres sortent du bandeau : ils y tenaient en une pastille de 12 px.
-          Les joueurs CLASSÉS, pas les listes publiées : à Barcelone, 106 listes pour
-          2 127 joueurs, et ce sont ceux qui performent qui publient. */}
-      {tuiles.length > 0 && (
-        <dl className="mt-4 grid grid-cols-2 overflow-hidden rounded-card border border-hairline bg-surface sm:grid-cols-3 lg:grid-cols-5">
-          {tuiles.map((c) => (
-            <div key={c.libelle} className="border-hairline px-5 py-4 max-lg:border-b lg:border-r lg:last:border-r-0">
-              <dd className="text-2xl font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{c.valeur}</dd>
-              <dt className="text-xs text-ink-muted">{c.libelle}</dt>
-              {c.ecart && <div className={cn("mt-0.5 text-xs font-semibold", c.ecart.bon ? "text-emerald-400" : "text-red-400")}>{c.ecart.texte}</div>}
-            </div>
-          ))}
-        </dl>
-      )}
+          <h1 className="min-w-0 max-w-full">
+            <span className="sr-only">Decks </span>
+            <span className="block text-[clamp(64px,13vw,170px)] font-black leading-[0.85] tracking-tight text-arcane">{name.split(",")[0]}</span>
+          </h1>
+          {name.includes(",") && <p className="text-2xl font-bold text-ink">{name.split(",").slice(1).join(",").trim()}</p>}
+          {fiche.archetype && <p className="max-w-2xl text-base text-ink-secondary">{fiche.archetype}</p>}
+          {Badges}
+          {tuiles.length > 0 && (
+            <dl className="mt-2 flex flex-wrap gap-x-8 gap-y-3">
+              {tuiles.slice(0, 4).map((c) => (
+                <div key={c.libelle} className="flex flex-col-reverse">
+                  <dd className="text-3xl font-black tabular-nums text-ink">{c.valeur}</dd>
+                  <dt className="text-xs text-ink-muted">{c.libelle}</dt>
+                </div>
+              ))}
+            </dl>
+          )}
+          <div className="mt-1 flex flex-wrap items-center gap-2">
+            <BoutonLien href={`/decks?legend=${encodeURIComponent(legendName)}`}>
+              {cr?.listesPubliees != null ? `${t("Voir les")} ${cr.listesPubliees.toLocaleString(locale)} ${t("listes")}` : t("Voir les listes")}
+            </BoutonLien>
+            {BoutonSuivreLegende}
+          </div>
+          <DatesFiche analyse={dateAnalyse} dernierDeck={dernierDeck} className="mt-0 text-ink-muted" />
+        </div>
+      </header>
 
       <nav aria-label={t("Sur cette page")} className="mt-4 flex flex-wrap gap-2">
         {sommaire.map(([ancre, libelle]) => (
           <a
             key={ancre}
             href={`#${ancre}`}
-            className="inline-flex min-h-11 items-center rounded-lg border border-hairline bg-surface px-3 text-sm text-ink-secondary transition-colors hover:border-hairline-strong hover:text-ink sm:min-h-8"
+            className="inline-flex min-h-11 items-center border border-hairline px-3 text-sm text-ink-secondary transition-colors hover:border-arcane hover:text-ink sm:min-h-9"
           >
             {libelle}
           </a>
         ))}
       </nav>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
-        <div className="min-w-0 space-y-12">
+      <div className="mt-12 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">
+        <div className="min-w-0 space-y-16">
           {/* Decklists, contenu principal. Six lignes avec leur prix là où une seule
               liste tenait dépliée ; les trois meilleures restent lisibles carte par
               carte juste dessous, repliées. */}
-          <Section id="meilleurs-decks" title={`Meilleurs decks ${name}`} icon={<Layers size={20} />}>
+          <Section id="meilleurs-decks" title={`Meilleurs decks ${name}`}>
             {deckCount > 0 && (
               <p className="mb-3 text-sm text-ink-secondary">
                 {`${deckCount.toLocaleString("fr-FR")} decklist${deckCount > 1 ? "s" : ""} ${name} relevée${deckCount > 1 ? "s" : ""} en tournoi. Les meilleures d'abord : celles d'après le dernier ban, puis le niveau du tournoi et le classement du joueur.`}
@@ -1078,12 +1050,12 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
               </p>
             )}
             {lignesDecks.length === 0 ? (
-              <p className="rounded-lg border border-hairline bg-surface p-4 text-sm text-ink-secondary">
+              <p className="border-l-[3px] border-arcane bg-surface p-4 text-sm text-ink-secondary">
                 {t("Pas encore de decklist classée pour cette Légende.")}
               </p>
             ) : (
               <>
-                <div className="divide-y divide-hairline rounded-card border border-hairline bg-surface">
+                <div className="divide-y divide-hairline border border-hairline bg-surface">
                   {lignesDecks.map(({ deck, prix, lienAchat, interdites }) => (
                     <LigneDeck
                       key={deck.id}
@@ -1100,7 +1072,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
 
                 {/* Les trois meilleures listes, carte par carte. Repliées : elles
                     poussaient le guide et le noyau à quatre écrans du haut. */}
-                <details className="group mt-3 rounded-card border border-hairline bg-surface">
+                <details className="group mt-3 border border-hairline bg-surface">
                   <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 px-4 py-2.5 text-sm font-semibold text-ink-secondary transition-colors hover:text-ink">
                     {decklists.length > 1 ? t("Les meilleures listes, carte par carte") : t("La meilleure liste, carte par carte")}
                     <ChevronDown size={16} className="shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
@@ -1109,15 +1081,15 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                     {decklists.map(({ deck, cards, deckbuilderCode }) => (
                       <div key={deck.id}>
                         <div className="flex flex-wrap items-center gap-2 px-1 pb-2 text-sm font-semibold">
-                          <span style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                          <span>
                             {nomDeDeck(deck, legendName) ?? deck.tournamentContext}
                           </span>
                           {deck.playerName && <span className="font-normal text-ink-muted">par {deck.playerName}</span>}
                           {deck.tournamentTier && (
-                            <span className="rounded bg-gold px-1.5 py-0.5 text-[10px] font-bold text-canvas">{deck.tournamentTier}</span>
+                            <span className="bg-gold px-1.5 py-0.5 text-[10px] font-bold text-canvas">{deck.tournamentTier}</span>
                           )}
                           {deck.placement && (
-                            <span className="rounded bg-surface-raised px-1.5 py-0.5 text-[10px] text-ink-secondary">
+                            <span className="bg-surface-raised px-1.5 py-0.5 text-[10px] text-ink-secondary">
                               {afficherPlacement(deck.placement, langue)}
                             </span>
                           )}
@@ -1144,7 +1116,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
 
           {/* Comment jouer : prose humaine recopiée des fiches-articles, avec aperçu au survol */}
           {guideProse && (
-            <Section id="comment-jouer" title={`Comment jouer ${name}`} icon={<Swords size={20} />}>
+            <Section id="comment-jouer" title={`Comment jouer ${name}`}>
               {avisInterdictions}
               <div className="max-w-3xl text-[15px] leading-7 text-ink-secondary">
                 <MarkdownRenderer content={guideProse} />
@@ -1158,14 +1130,10 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
           {(fiche.keyCards?.length ?? 0) > 0 &&
             (setDesChiffres ? (
               <section>
-                <h2
-                  id="noyau"
-                  className="flex scroll-mt-20 items-center gap-2 text-xl font-semibold text-arcane"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                >
-                  <TrendingUp size={18} /> {t("Noyau et cartes flex")}
+                <h2 id="noyau" className="titre-bloc scroll-mt-20 text-3xl font-black leading-none tracking-tight text-ink sm:text-4xl">
+                  {t("Noyau et cartes flex")}
                 </h2>
-                <p className="mt-1 text-sm text-ink-secondary">
+                <p className="mt-3 max-w-3xl text-sm text-ink-secondary">
                   {listesDuSet ? (
                     <>
                       {t("Compté sur")} {listesDuSet} {t("listes publiées en tournoi")} ({setDesChiffres}
@@ -1178,7 +1146,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                 </p>
                 {noyau.length > 0 && (
                   <>
-                    <h3 className="mt-5 text-sm font-semibold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                    <h3 className="mt-6 text-base font-bold text-ink">
                       {t("Noyau")} <span className="font-normal text-ink-muted">{t("dans au moins 9 listes sur 10")}</span>
                     </h3>
                     <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
@@ -1188,7 +1156,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                 )}
                 {flex.length > 0 && (
                   <>
-                    <h3 className="mt-6 text-sm font-semibold text-ink" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+                    <h3 className="mt-8 text-base font-bold text-ink">
                       {t("Cartes flex")}{" "}
                       <span className="font-normal text-ink-muted">{t("dans 3 à 9 listes sur 10, là où les listes diffèrent")}</span>
                     </h3>
@@ -1199,7 +1167,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                 )}
               </section>
             ) : (
-              <p className="rounded-lg border border-hairline bg-surface px-4 py-3 text-sm text-ink-secondary">
+              <p className="border-l-[3px] border-arcane bg-surface px-4 py-3 text-sm text-ink-secondary">
                 {t("Trop peu de listes de cette Légende dans le set en cours pour montrer ses cartes.")}
               </p>
             ))}
@@ -1207,23 +1175,14 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
           {((fiche.strengths?.length ?? 0) > 0 || (fiche.weaknesses?.length ?? 0) > 0) && (
             <section>
               {!guideProse && avisInterdictions}
-              <h2
-                id="forces-faiblesses"
-                className="scroll-mt-20 text-xl font-semibold text-arcane"
-                style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-              >
+              <h2 id="forces-faiblesses" className="titre-bloc scroll-mt-20 text-3xl font-black leading-none tracking-tight text-ink sm:text-4xl">
                 Forces &amp; faiblesses
               </h2>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2">
+              <div className="mt-5 grid gap-8 sm:grid-cols-2">
                 {(fiche.strengths?.length ?? 0) > 0 && (
-                  <div className="rounded-lg border border-hairline bg-surface p-4">
-                    <h3
-                      className="text-sm font-semibold text-emerald-500"
-                      style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                    >
-                      Forces
-                    </h3>
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-ink-secondary">
+                  <div>
+                    <h3 className="text-base font-bold text-arcane">Forces</h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-secondary marker:text-arcane">
                       {fiche.strengths!.map((s, i) => (
                         <li key={i}>{s}</li>
                       ))}
@@ -1231,14 +1190,9 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                   </div>
                 )}
                 {(fiche.weaknesses?.length ?? 0) > 0 && (
-                  <div className="rounded-lg border border-hairline bg-surface p-4">
-                    <h3
-                      className="flex items-center gap-1.5 text-sm font-semibold text-red-400"
-                      style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                    >
-                      <AlertTriangle size={15} /> Faiblesses
-                    </h3>
-                    <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-ink-secondary">
+                  <div>
+                    <h3 className="text-base font-bold text-corail">Faiblesses</h3>
+                    <ul className="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-relaxed text-ink-secondary marker:text-corail">
                       {fiche.weaknesses!.map((w, i) => (
                         <li key={i}>{w}</li>
                       ))}
@@ -1251,11 +1205,11 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
 
           {/* Palmarès : les meilleures places relevées par la fiche, sur son set. */}
           {palmares.length > 0 && (
-            <Section id="palmares" title={t("Palmarès")} icon={<Trophy size={20} />}>
-              <ul className="divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-surface">
+            <Section id="palmares" title={t("Palmarès")}>
+              <ul className="divide-y divide-hairline border border-hairline bg-surface">
                 {palmares.map((r, i) => (
                   <li key={i} className="flex items-center gap-4 px-4 py-2.5 text-sm">
-                    <span className="w-9 shrink-0 font-bold tabular-nums text-ink">{r.placement ? afficherPlacement(r.placement, langue) : ""}</span>
+                    <span className="w-9 shrink-0 text-lg font-black tabular-nums text-arcane">{r.placement ? afficherPlacement(r.placement, langue) : ""}</span>
                     <span className="min-w-0 flex-1 text-ink-secondary">
                       {r.player && <strong className="text-ink">{r.player}</strong>}
                       {r.player && r.tournament ? ", " : ""}
@@ -1272,25 +1226,22 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
               calculé (niveau de tournoi, puis classement). Placées après les cartes clés :
               une longue liste de liens entre le guide et le reste coupait la lecture. */}
           {otherDecks.length > 0 && (
-            <Section id="autres-listes" title={`Autres listes ${name} en tournoi`} icon={<Layers size={20} />}>
-              <ul className="divide-y divide-hairline overflow-hidden rounded-card border border-hairline bg-surface">
+            <Section id="autres-listes" title={`Autres listes ${name} en tournoi`}>
+              <ul className="divide-y divide-hairline border border-hairline bg-surface">
                 {otherDecks.map((deck) => (
                   <li key={deck.id}>
                     <Link
                       href={`/decks/${deck.slug}`}
                       className="flex flex-wrap items-center gap-x-2 gap-y-1 px-4 py-2.5 text-sm hover:bg-surface-raised"
                     >
-                      <span
-                        className="font-semibold text-arcane"
-                        style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                      >
+                      <span className="font-semibold text-arcane">
                         {nomDeDeck(deck, legendName) ?? deck.tournamentContext}
                       </span>
                       {deck.playerName && (
                         <span className="text-ink-muted">par {deck.playerName}</span>
                       )}
                       {deck.placement && (
-                        <span className="rounded bg-surface-raised px-1.5 py-0.5 text-[10px] text-ink-secondary">
+                        <span className="bg-surface-raised px-1.5 py-0.5 text-[10px] text-ink-secondary">
                           {afficherPlacement(deck.placement, langue)}
                         </span>
                       )}
@@ -1334,13 +1285,8 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                 phrase en dessous dit ce que ça change en partie. Sans carte en base,
                 l'encart se réduit à l'explication. */}
             {(carteLegende || fiche.legendAbility) && (
-              <section className="rounded-card border border-hairline bg-surface p-4">
-                <h2
-                  className="titre-bloc flex items-center gap-2 text-sm font-semibold text-arcane"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                >
-                  <Sparkles size={16} /> {t("Capacité de la Légende")}
-                </h2>
+              <section className="border-l-[3px] border-arcane bg-surface p-4">
+                <h2 className="titre-bloc text-xl font-black text-ink">{t("Capacité de la Légende")}</h2>
                 <div className="mt-3 flex gap-3">
                   {carteLegende?.imageUrl && (
                     <Link href={`/cartes/${carteLegende.riftboundId}`} className="shrink-0 self-start">
@@ -1350,7 +1296,7 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
                         width={214}
                         height={300}
                         sizes="96px"
-                        className="w-24 rounded-game-card bg-surface-raised transition-transform duration-200 hover:scale-[1.03]"
+                        className="game-card-hover w-24 rounded-game-card bg-surface-raised"
                         style={{ aspectRatio: "300 / 419" }}
                       />
                     </Link>
@@ -1373,15 +1319,11 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
 
             {/* Même règle que les cartes : rien d'un ancien set. */}
             {setDesChiffres && fiche.champions && Object.keys(fiche.champions).length > 0 && (
-              <section className="rounded-card border border-hairline bg-surface">
-                <h2
-                  id="champions"
-                  className="titre-bloc scroll-mt-20 border-b border-hairline px-4 py-3 text-sm font-semibold text-ink"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                >
+              <section>
+                <h2 id="champions" className="titre-bloc scroll-mt-20 border-b border-hairline pb-3 text-xl font-black text-ink">
                   {t("Champions joués")}
                 </h2>
-                <div className="py-1">
+                <div>
                   {Object.entries(fiche.champions).map(([champName, info]) => (
                     <LigneTaux key={champName} nom={champName} part={info?.usage ?? null} sub={info?.role ?? null} banni={isBanned(cardArt[champName]?.name ?? champName)} />
                   ))}
@@ -1390,15 +1332,11 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
             )}
 
             {setDesChiffres && (fiche.topBattlefields?.length ?? 0) > 0 && (
-              <section className="rounded-card border border-hairline bg-surface">
-                <h2
-                  id="champs-de-bataille"
-                  className="titre-bloc scroll-mt-20 border-b border-hairline px-4 py-3 text-sm font-semibold text-ink"
-                  style={{ fontFamily: "var(--font-rubik), sans-serif" }}
-                >
+              <section>
+                <h2 id="champs-de-bataille" className="titre-bloc scroll-mt-20 border-b border-hairline pb-3 text-xl font-black text-ink">
                   {t("Champs de bataille fréquents")}
                 </h2>
-                <div className="py-1">
+                <div>
                   {fiche.topBattlefields!.map((bf) => {
                     const nom = nomTerrain(bf);
                     // Le nom de la base d'abord : `isBanned` compare à l'exact, et le
@@ -1413,11 +1351,11 @@ export default async function LegendePage({ params }: { params: Promise<{ slug: 
 
             {/* La liste de tête, à acheter sans quitter la fiche. */}
             {lignesDecks[0]?.lienAchat && lignesDecks[0].prix > 0 && (
-              <div className="rounded-card border border-hairline bg-surface p-4">
+              <div className="border border-hairline bg-surface p-4">
                 <div className="text-xs text-ink-muted">
                   {lignesDecks[0].deck.playerName ? `${t("La liste de")} ${lignesDecks[0].deck.playerName}, ` : ""}{t("À partir de").toLowerCase()}
                 </div>
-                <div className="text-xl font-bold leading-tight text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{euros.format(lignesDecks[0].prix)}</div>
+                <div className="text-3xl font-black leading-tight text-ink">{euros.format(lignesDecks[0].prix)}</div>
                 <BoutonLien href={lignesDecks[0].lienAchat} target="_blank" rel="sponsored nofollow noopener" variante="achat" className="mt-3 w-full">{t("Acheter ce deck")}</BoutonLien>
               </div>
             )}

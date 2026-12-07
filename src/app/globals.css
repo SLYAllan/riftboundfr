@@ -46,14 +46,14 @@ body[data-police="grift"] {
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Canvas & Surfaces. Gris d'eau profonde, teinte 218 en OKLCH, mêmes
-     luminosités que les anciens gris violacés : les contrastes mesurés ailleurs
-     dans ce fichier tiennent toujours. DA du 2 décembre 2026, autour de l'aqua. */
-  --color-canvas: #121b1e;
-  --color-surface: #182427;
-  --color-surface-raised: #1f2e32;
-  --color-surface-overlay: #293a3f;
-  --color-surface-glass: rgba(18, 27, 30, 0.85);
+  /* Canvas & Surfaces : les bleus nuit des maquettes validées le 6 décembre 2026
+     (abysse, fosse, nuit-base.css). Le gris d'eau d'avant faisait paraître tout le
+     site différent des maquettes, même page par page conforme. */
+  --color-canvas: #0b2227;
+  --color-surface: #0f2d34;
+  --color-surface-raised: #153b43;
+  --color-surface-overlay: #1b4851;
+  --color-surface-glass: rgba(11, 34, 39, 0.85);
 
   /* Couleur principale : Pantone Aqua Splash (#85CED1), choix d'Allan du
      2 décembre 2026. Le nom « arcane » reste : 500 classes le portent. Claire
@@ -83,16 +83,16 @@ body[data-police="grift"] {
   --color-violet-light: #a78bfa;
   --color-violet-dark: #7c3aed;
 
-  /* Tiers. Les valeurs servent de texte sur surface-raised (#1f2e32) : la
+  /* Tiers. Les valeurs servent de texte sur surface-raised (#153b43) : la
      luminosité est réglée pour tenir 4,5:1, teinte et saturation inchangées. */
   /* Teintes des bandeaux de tier (S rouge, A orange, B jaune, C turquoise), en
      version claire pour tenir 4,5:1 en texte. Le rouge voulait dire S sur les
      bandeaux et A en texte. Choix d'Allan du 12 novembre 2026 (E6). */
-  --color-tier-s: #f87171;
+  --color-tier-s: #fb8585;
   --color-tier-a: #fb923c;
   --color-tier-b: #fde047;
   --color-tier-c: #2dd4bf;
-  --color-tier-d: #949aa6;
+  --color-tier-d: #a3a9b4;
   --color-tier-s-bg: rgba(248, 113, 113, 0.08);
   --color-tier-a-bg: rgba(251, 146, 60, 0.08);
   --color-tier-b-bg: rgba(253, 224, 71, 0.08);
@@ -110,14 +110,14 @@ body[data-police="grift"] {
   /* Ink (Text). ink-muted porte des dates, des compteurs et des libellés à 10-12px :
      il lui faut 4,5:1 sur le fond le plus clair où il apparaît (surface-raised).
      ink-disabled ne sert qu'aux contrôles réellement inactifs. */
-  --color-ink: #eff6f7;
-  --color-ink-secondary: #9eb8be;
+  --color-ink: #e3f4f4;
+  --color-ink-secondary: #93b9bd;
   --color-ink-muted: #89a4ab;
   --color-ink-disabled: #455d63;
 
   /* Hairline (Borders) */
-  --color-hairline: rgba(158, 184, 190, 0.1);
-  --color-hairline-strong: rgba(158, 184, 190, 0.2);
+  --color-hairline: rgba(147, 185, 189, 0.16);
+  --color-hairline-strong: rgba(147, 185, 189, 0.26);
   --color-hairline-accent: rgba(133, 206, 209, 0.3);
   /* Bordure des CHAMPS de saisie. hairline et hairline-strong tiennent 1,2 et
      1,4:1 : sur un fond sombre on ne voyait pas où finissait le champ. Celle-ci
@@ -134,12 +134,14 @@ body[data-police="grift"] {
   --color-error-light: #ff6b6b;
   --color-info: #85ced1;
 
-  /* Radii */
-  --radius-card: 12px;
+  /* Radii. Refonte « Nuit » (validée par Allan le 6 décembre 2026) : angles droits
+     partout, seules les pastilles rondes (rounded-full) le restent. Avant :
+     --radius-card 12px, --radius-feature 24px, --radius 0.625rem. */
+  --radius-card: 0px;
   /* Angles droits sur l'art de carte : choix d'Allan. Un seul point à changer,
      les 10 usages de rounded-game-card suivent. */
   --radius-game-card: 0px;
-  --radius-feature: 24px;
+  --radius-feature: 0px;
 
   /* Spacing */
   --spacing-section: 64px;
@@ -220,24 +222,24 @@ body[data-police="grift"] {
 }
 
 .dark, :root {
-  --radius: 0.625rem;
-  --background: #121b1e;
-  --foreground: #eff6f7;
-  --card: #182427;
-  --card-foreground: #eff6f7;
-  --popover: #1f2e32;
-  --popover-foreground: #eff6f7;
+  --radius: 0px;
+  --background: #0b2227;
+  --foreground: #e3f4f4;
+  --card: #0f2d34;
+  --card-foreground: #e3f4f4;
+  --popover: #153b43;
+  --popover-foreground: #e3f4f4;
   --primary: #85ced1;
-  --primary-foreground: #121b1e;
-  --secondary: #1f2e32;
-  --secondary-foreground: #eff6f7;
-  --muted: #293a3f;
+  --primary-foreground: #0b2227;
+  --secondary: #153b43;
+  --secondary-foreground: #e3f4f4;
+  --muted: #1b4851;
   --muted-foreground: #89a4ab;
-  --accent: #1f2e32;
-  --accent-foreground: #eff6f7;
+  --accent: #153b43;
+  --accent-foreground: #e3f4f4;
   --destructive: #ef4444;
-  --border: rgba(158, 184, 190, 0.12);
-  --input: rgba(158, 184, 190, 0.18);
+  --border: rgba(147, 185, 189, 0.16);
+  --input: rgba(147, 185, 189, 0.26);
   --ring: #85ced1;
 }
 
@@ -315,24 +317,26 @@ main[data-gabarit="site"] .text-center > p {
   margin-inline: auto;
 }
 
-/* Une échelle de titres : les titres de section faisaient 14, 16, 18, 20 ou 24 px,
-   en 600 ou en 700, bleus (la couleur des liens) dans les guides et les fiches,
-   dorés en sous-titre. Section 24 px gras, sous-titre 18 px demi-gras, tous blancs.
-   Choix d'Allan du 12 novembre 2026 (E5, réglage 3). Hors @layer : la règle passe
-   devant les `text-sm`, `text-arcane` posés titre par titre. `titre-bloc` marque le
-   titre d'une colonne ou d'une carte (accueil, liste des tournois) : à 24 px, il se
-   coupait sur deux lignes ou dépassait le titre de section au-dessus de lui. */
-main[data-gabarit="site"] h2:not(.sr-only):not(.titre-bloc) {
-  font-size: 1.5rem;
-  line-height: 2rem;
-  font-weight: 700;
-  color: var(--color-ink);
-}
-main[data-gabarit="site"] h3 {
-  font-size: 1.125rem;
-  line-height: 1.75rem;
-  font-weight: 600;
-  color: var(--color-ink);
+/* Échelle des titres des maquettes Nuit (nuit-base.css, validées le 6 décembre 2026) :
+   section de 30 à 46 px en 800, sous-titre 19 px en 700. Dans le calque de base, pour
+   qu'une taille posée sur un titre garde la main. L'ancienne règle du 12 novembre
+   (E5), hors calque, ramenait tous les h2 à 24 px, tailles écrites comprises : aucune
+   page ne pouvait avoir les titres de sa maquette. `titre-bloc` marque le titre d'une
+   colonne ou d'une carte, qui garde sa taille. */
+@layer base {
+  main[data-gabarit="site"] h2:not(.sr-only):not(.titre-bloc) {
+    font-size: clamp(30px, 3.6vw, 46px);
+    line-height: 1.05;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--color-ink);
+  }
+  main[data-gabarit="site"] h3 {
+    font-size: 19px;
+    line-height: 1.22;
+    font-weight: 700;
+    color: var(--color-ink);
+  }
 }
 
 /* Le texte courant était petit : 40 des 72 paragraphes longs à 14 px, et 804

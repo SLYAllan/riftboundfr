@@ -25,7 +25,7 @@ import { getTournamentCountryCode } from "@/lib/tournament-flags";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 import { cn, displayLegendName, formatDate } from "@/lib/utils";
 
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
+
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 /** Sous ce nombre de listes, une part en pourcentage ne dit rien. */
 const LISTES_MIN = 10;
@@ -101,7 +101,7 @@ const nomCourt = (legende: string) => displayLegendName(legende).split(",")[0];
 
 function Titre({ icone, children }: { icone: React.ReactNode; children: React.ReactNode }) {
   return (
-    <h2 className="flex items-center gap-2 text-2xl font-semibold text-arcane" style={rubik}>
+    <h2 className="flex items-center gap-2 text-[clamp(24px,2.6vw,32px)] font-extrabold tracking-[-0.02em]">
       {icone}
       {children}
     </h2>
@@ -132,21 +132,21 @@ export default async function ApresBanPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Après le ban", href: "/guides/apres-ban" }]} />
 
       <div className="mt-4 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{`Ban du ${jour}`}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={rubik}>{titrePage(ban.effet).replace(" :", " :")}</h1>
+        <p className="text-sm font-bold text-arcane">{`Ban du ${jour}`}</p>
+        <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">{titrePage(ban.effet).replace(" :", " :")}</h1>
         <p className="mt-3 text-ink-secondary">
           {`Le ${jour}, ${ban.cartes.length} cartes quittent le Standard. Voici, Légende par Légende, la part des listes de tournoi ${SET_EN_COURS} qui en jouent au moins une, puis les listes qui gagnent sans elles. La page se met à jour à chaque tournoi relevé.`}
         </p>
       </div>
 
-      <dl className="mt-6 grid grid-cols-2 overflow-hidden rounded-card border border-hairline bg-surface lg:grid-cols-4">
+      <dl className="mt-6 grid grid-cols-2 overflow-hidden bg-surface lg:grid-cols-4">
         {tuiles.map((c) => (
           <div key={c.libelle} className="border-hairline px-5 py-4 max-lg:border-b lg:border-r lg:last:border-r-0">
-            <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{c.valeur}</dd>
+            <dd className="text-2xl font-bold tabular-nums text-ink">{c.valeur}</dd>
             <dt className="text-xs text-ink-muted">{c.libelle}</dt>
           </div>
         ))}
@@ -170,7 +170,7 @@ export default async function ApresBanPage() {
                   />
                 </Link>
               ) : (
-                <span className="flex aspect-[5/7] items-center justify-center rounded-lg border border-hairline bg-surface p-2 text-center text-xs text-ink-muted">{c.nom}</span>
+                <span className="flex aspect-[5/7] items-center justify-center bg-surface p-2 text-center text-xs text-ink-muted">{c.nom}</span>
               )}
               <div className="mt-1 truncate text-xs text-ink-secondary">{c.nom}</div>
             </li>
@@ -186,7 +186,7 @@ export default async function ApresBanPage() {
         <Titre icone={<Trophy size={20} aria-hidden="true" />}>{t("Les listes qui gagnent depuis le ban")}</Titre>
         {tournois.length === 0 ? (
           <div className="mt-4 rounded-card border border-dashed border-hairline-strong bg-surface p-6 text-center">
-            <p className="font-semibold text-ink" style={rubik}>{`Premier tournoi attendu après le ${jour}`}</p>
+            <p className="font-semibold text-ink">{`Premier tournoi attendu après le ${jour}`}</p>
             <p className="mx-auto mt-1 max-w-[60ch] text-sm text-ink-secondary">
               {t("Les huit premières listes de chaque tournoi joué sans les cartes retirées s'afficheront ici dès qu'il sera relevé, avec leur prix.")}
             </p>
@@ -206,7 +206,7 @@ export default async function ApresBanPage() {
               const pays = getTournamentCountryCode(tournoi.nom);
               return (
                 <div key={tournoi.nom} className="mt-8">
-                  <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold" style={rubik}>
+                  <h3 className="flex flex-wrap items-center gap-2 text-lg font-semibold">
                     {pays && <CountryBadge code={pays} />}
                     {tournoi.nom}
                   </h3>
@@ -231,7 +231,7 @@ export default async function ApresBanPage() {
                           pied={
                             l.prix > 0 ? (
                               <>
-                                <span className="mr-auto text-lg font-bold tabular-nums text-corail" style={rubik}>{euros.format(l.prix)}</span>
+                                <span className="mr-auto text-lg font-bold tabular-nums text-corail">{euros.format(l.prix)}</span>
                                 {l.lienAchat && (
                                   <a href={l.lienAchat} target="_blank" rel="sponsored nofollow noopener" aria-label={`${t("Acheter ce deck")} : ${displayLegendName(l.legende)}`} className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-corail px-3 text-sm font-bold text-canvas transition-colors hover:bg-corail-light sm:min-h-9">
                                     <ShoppingCart size={15} aria-hidden="true" />
@@ -271,7 +271,7 @@ export default async function ApresBanPage() {
             {"."}
           </p>
         )}
-        <div className="mt-4 overflow-hidden rounded-card border border-hairline bg-surface">
+        <div className="mt-4 overflow-hidden bg-surface">
           <div className="hidden grid-cols-[minmax(0,1.4fr)_5rem_minmax(0,1fr)_minmax(0,1fr)] gap-4 border-b border-hairline px-4 py-2 text-xs font-semibold text-ink-muted sm:grid">
             <span>{t("Légende")}</span>
             <span className="text-right">{t("Listes")}</span>
@@ -306,8 +306,8 @@ export default async function ApresBanPage() {
         </div>
       </section>
 
-      <div className="mt-12 rounded-card border border-hairline bg-surface p-5">
-        <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
+      <div className="mt-12 bg-surface p-5">
+        <h2 className="text-lg font-semibold">{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Un budget serré ? Les")}{" "}
           <Link href="/guides/decks-pas-chers" className="text-arcane hover:underline">{t("decks pas chers qui gagnent en tournoi")}</Link>{" "}

@@ -316,7 +316,7 @@ export default async function Fiche({ params, searchParams }: Props) {
           <div>
             {p.isPreorder && <Badge ton="or">Précommande</Badge>}
             {p.deckSlug && <Badge>Deck monté</Badge>}
-            <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl" style={{ fontFamily: "var(--font-rubik)" }}>{p.titre}</h1>
+            <h1 className="mt-2 text-3xl font-bold text-ink sm:text-4xl">{p.titre}</h1>
             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1 text-sm text-ink-secondary">
               {(carte?.setName || p.setCode) && <span>{carte?.setName ?? p.setCode}</span>}
               {p.numero && <span className="tabular-nums">N° {p.numero}</span>}
@@ -438,7 +438,7 @@ export default async function Fiche({ params, searchParams }: Props) {
 
       {exemplaireVendable && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-hairline bg-surface p-3 md:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>
-          <span className="shrink-0 text-lg font-bold tabular-nums text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+          <span className="shrink-0 text-lg font-bold tabular-nums text-ink">
             {exemplaireVendable.price != null ? formatEuros(exemplaireVendable.price) : ""}
           </span>
           <div className="min-w-0 flex-1">

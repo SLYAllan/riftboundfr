@@ -3,7 +3,7 @@ import Link from "@/components/lien";
 import { BoutonLien } from "@/components/bouton";
 import { Hammer, AlertTriangle } from "lucide-react";
 import { CardRef } from "@/components/card-ref";
-import { Breadcrumbs } from "@/components/breadcrumbs";
+import { EntetePage, BasculeGuides, GuideCorps, H2_NUIT } from "@/components/entete-page";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 
 const metadata: Metadata = {
@@ -61,26 +61,38 @@ const mistakes = [
   { name: "Oublier la Réserve en Bo3", fix: "En match en 3 manches, la Réserve vous permet d'adapter votre deck entre les manches. Préparez des réponses aux stratégies adverses." },
 ];
 
+const SECTIONS = [
+  { id: "structure", titre: "Quelle est la structure d’un deck Riftbound ?" },
+  { id: "courbe", titre: "Comment optimiser sa courbe d’énergie ?" },
+  { id: "runes", titre: "Comment répartir ses runes entre Énergie et Puissance ?" },
+  { id: "synergies", titre: "Quelles sont les meilleures synergies de domaines ?" },
+  { id: "conquete", titre: "Comment gagner avec la Conquête et les champs de bataille ?" },
+  { id: "polyvalentes", titre: "Quelles sont les cartes polyvalentes à connaître ?" },
+  { id: "mulligan", titre: "Comment réussir son mulligan ?" },
+  { id: "legendes", titre: "Quelles légendes sont fortes en ce moment ?" },
+  { id: "erreurs", titre: "Quelles erreurs éviter en deckbuilding ?" },
+];
+
 export default async function GuideDeckbuildingPage() {
   const t = await tr();
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Construire son deck", href: "/guides/deckbuilding" }]} className="mb-6" />
-      <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Construire son deck Riftbound")}</h1>
-      <p className="mt-2 text-lg text-ink-secondary">{t("Vous avez compris les règles de base et vous voulez construire votre propre deck ? Ce guide vous montre les bons ratios, la courbe d’énergie idéale et les erreurs à éviter.")}</p>
+    <div className="mx-auto max-w-7xl px-4 pb-8 sm:px-6">
+      <EntetePage fil={[{ name: "Guides", href: "/guides" }, { name: "Construire son deck", href: "/guides/deckbuilding" }]} titre={t("Construire son deck Riftbound")} chapo={<>{t("Vous avez compris les règles de base et vous voulez construire votre propre deck ? Ce guide vous montre les bons ratios, la courbe d’énergie idéale et les erreurs à éviter.")}</>} />
+      <BasculeGuides courant="/guides/deckbuilding" t={t} />
 
-      <div className="mt-10 space-y-12">
+      <GuideCorps courant="/guides/deckbuilding" sections={SECTIONS} t={t}>
+      <div className="space-y-12">
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelle est la structure d’un deck Riftbound ?")}</h2>
+        <section id="structure" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Quelle est la structure d’un deck Riftbound ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Un deck Riftbound contient au minimum")}{" "}<strong>40 cartes</strong>{" "}{t("dans le deck principal (rester à 40 est recommandé),")}{" "}<strong>12 Runes</strong>, <strong>{t("3 champs de bataille")}</strong>{t(", plus une")}{" "}<strong>{t("Légende")}</strong>{" "}{t("et un")}{" "}<strong>Champion</strong>{" "}{t("(1 copie désignée, jusqu’à 3 copies dans le deck + jusqu’à 3 cartes Signature). La Réserve compte")}{" "}<strong>10 cartes</strong>{" "}{t("depuis Vendetta et permet d’adapter votre deck entre les manches en Bo3.")}</p>
-          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
+          <div className="mt-3 border-l-[3px] border-arcane bg-surface-raised p-3 text-sm text-arcane">
             <strong>{t("Règle des 3 copies :")}</strong>{" "}{t("si une carte mérite d’être incluse, jouez-en 3 copies. Si elle est situationnelle, jouez-en 1 ou 2.")}</div>
           <div className="mt-4 space-y-2">
             {ratios.map((r) => (
-              <div key={t(r.label)} className="flex flex-col gap-1 rounded-lg border border-hairline bg-surface p-4 sm:flex-row sm:items-center sm:gap-4">
+              <div key={t(r.label)} className="flex flex-col gap-1 bg-surface p-4 sm:flex-row sm:items-center sm:gap-4">
                 <div className="flex items-center gap-3 sm:min-w-[200px]">
-                  <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(r.label)}</span>
+                  <span className="font-semibold">{t(r.label)}</span>
                   <span className="text-sm text-arcane">{r.range}</span>
                   <span className="text-xs text-ink-muted">({r.pct})</span>
                 </div>
@@ -90,18 +102,18 @@ export default async function GuideDeckbuildingPage() {
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment optimiser sa courbe d’énergie ?")}</h2>
+        <section id="courbe" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Comment optimiser sa courbe d’énergie ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("La courbe d’énergie détermine quand vous pouvez jouer vos cartes. Visez une courbe centrée autour de 3-4 énergie. Trop de cartes chères = vulnérable en début de partie. Trop de cartes pas chères = manque de puissance en milieu de partie.")}</p>
           <div className="mt-4 space-y-2">
             {curveGuide.map((c) => (
-              <div key={c.range} className="flex gap-3 rounded-lg border border-hairline bg-surface p-3">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg text-sm font-bold text-canvas" style={{ backgroundColor: c.color }}>
+              <div key={c.range} className="flex gap-3 bg-surface p-3">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center text-sm font-bold text-canvas" style={{ backgroundColor: c.color }}>
                   {c.range.split(" ")[0]}
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{c.range}</span>
+                    <span className="font-semibold">{c.range}</span>
                     <span className="text-xs text-arcane">{c.count}</span>
                   </div>
                   <p className="mt-0.5 text-xs text-ink-secondary">{c.role}</p>
@@ -109,34 +121,34 @@ export default async function GuideDeckbuildingPage() {
               </div>
             ))}
           </div>
-          <div className="mt-3 rounded-lg bg-surface-raised p-3 text-xs text-ink-muted">{t("Rappel : vous recevez 2 Runes par tour (3 au Tour 1 si second joueur). Tour 1 = 2-3 énergie, Tour 2 = 4-5, Tour 3 = 6-7.")}</div>
+          <div className="mt-3 bg-surface-raised p-3 text-xs text-ink-muted">{t("Rappel : vous recevez 2 Runes par tour (3 au Tour 1 si second joueur). Tour 1 = 2-3 énergie, Tour 2 = 4-5, Tour 3 = 6-7.")}</div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment répartir ses runes entre Énergie et Puissance ?")}</h2>
+        <section id="runes" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Comment répartir ses runes entre Énergie et Puissance ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Vos 12 Runes génèrent soit de l’")}<strong>{t("Énergie")}</strong>{" "}{t("(Épuiser - la rune reste disponible) soit de la")}{" "}<strong>Puissance</strong>{" "}{t("(Recycler - la rune va sous le deck de runes). L’Énergie est votre mana pour jouer des cartes, la Puissance amplifie les effets de certaines cartes.")}</p>
           <div className="mt-4 space-y-2">
             {runeStrategies.map((r) => (
-              <div key={t(r.name)} className="rounded-lg border border-hairline bg-surface p-4">
+              <div key={t(r.name)} className="bg-surface p-4">
                 <div className="flex items-center gap-3">
-                  <span className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(r.name)}</span>
-                  <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs font-semibold text-corail">{t(r.split)}</span>
+                  <span className="font-semibold">{t(r.name)}</span>
+                  <span className="rounded-full bg-surface-raised px-2 py-0.5 text-xs font-semibold text-arcane">{t(r.split)}</span>
                 </div>
                 <p className="mt-1 text-sm text-ink-secondary">{t(r.desc)}</p>
               </div>
             ))}
           </div>
-          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
+          <div className="mt-3 border-l-[3px] border-arcane bg-surface-raised p-3 text-sm text-arcane">
             <strong>Important :</strong>{" "}{t("Le pool de Runes se vide 2 fois par tour. Planifiez vos dépenses entre la phase de Pioche et la fin de tour.")}</div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelles sont les meilleures synergies de domaines ?")}</h2>
+        <section id="synergies" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Quelles sont les meilleures synergies de domaines ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Chaque Légende a 2 domaines qui déterminent quelles Runes et cartes vous pouvez jouer. Se concentrer sur un seul domaine peut déclencher des bonus d’Allégeance cumulatifs. Voici les combinaisons les plus courantes.")}</p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
             {domainSynergies.map((s) => (
-              <div key={t(s.combo)} className="rounded-lg border border-hairline bg-surface p-4">
-                <h3 className="font-semibold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(s.combo)}</h3>
+              <div key={t(s.combo)} className="bg-surface p-4">
+                <h3 className="font-semibold">{t(s.combo)}</h3>
                 <span className="text-xs font-semibold text-arcane">{t(s.style)}</span>
                 <p className="mt-1 text-xs text-ink-secondary">{t(s.desc)}</p>
                 <p className="mt-1 text-xs text-ink-muted">Légendes : {t(s.ex)}</p>
@@ -145,12 +157,12 @@ export default async function GuideDeckbuildingPage() {
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment gagner avec la Conquête et les champs de bataille ?")}</h2>
+        <section id="conquete" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Comment gagner avec la Conquête et les champs de bataille ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Rappel : le premier à")}{" "}<strong>8 points</strong>{" "}{t("gagne. Il y a deux grandes approches pour y arriver.")}</p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
-            <div className="rounded-lg border border-hairline bg-surface p-4">
-              <h3 className="font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie agressive")}</h3>
+            <div className="bg-surface p-4">
+              <h3 className="font-bold text-ink">{t("Stratégie agressive")}</h3>
               <ul className="mt-2 space-y-1.5 text-xs text-ink-secondary">
                 <li>{t("• Unités rapides qui arrivent prêtes à agir (Accélération)")}</li>
                 <li>{t("• Sorts pas chers pour éliminer les bloqueurs (")}<CardRef name="Defy">Defy</CardRef>, <CardRef name="Charm">Charm</CardRef>)</li>
@@ -158,8 +170,8 @@ export default async function GuideDeckbuildingPage() {
                 <li>• Domaines typiques : Furie, Corps</li>
               </ul>
             </div>
-            <div className="rounded-lg border border-hairline bg-surface p-4">
-              <h3 className="font-semibold text-corail" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Stratégie contrôle")}</h3>
+            <div className="bg-surface p-4">
+              <h3 className="font-bold text-ink">{t("Stratégie contrôle")}</h3>
               <ul className="mt-2 space-y-1.5 text-xs text-ink-secondary">
                 <li>{t("• Grosses unités résistantes avec Bouclier et Tank pour tenir les positions")}</li>
                 <li>{t("• Surprenez l’adversaire avec des renforts (Embuscade)")}</li>
@@ -170,53 +182,53 @@ export default async function GuideDeckbuildingPage() {
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelles sont les cartes polyvalentes à connaître ?")}</h2>
+        <section id="polyvalentes" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Quelles sont les cartes polyvalentes à connaître ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">{t("Quelques cartes que vous verrez souvent - elles sont fortes dans beaucoup de decks différents.")}</p>
           <div className="mt-4 grid gap-2 sm:grid-cols-2">
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink-secondary">
+            <div className="bg-surface p-3 text-sm text-ink-secondary">
               <CardRef name="Ferrous Forerunner">Ferrous Forerunner</CardRef>{" "}{t("- Unité 6 énergie. Menace de milieu de partie solide et polyvalente.")}</div>
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink-secondary">
+            <div className="bg-surface p-3 text-sm text-ink-secondary">
               <CardRef name="Defy">Defy</CardRef>{" "}{t("- Sort 1 énergie. Retrait universel bas coût, jouable dans presque tous les decks.")}</div>
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink-secondary">
+            <div className="bg-surface p-3 text-sm text-ink-secondary">
               <CardRef name="Guardian Angel">Guardian Angel</CardRef>{" "}{t("- Équipement 2 énergie. Protection essentielle pour vos unités clés.")}</div>
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink-secondary">
+            <div className="bg-surface p-3 text-sm text-ink-secondary">
               <CardRef name="Noxus Hopeful">Noxus Hopeful</CardRef>{" "}{t("- Unité 4 énergie. Pilier solide du milieu de courbe.")}</div>
-            <div className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink-secondary">
+            <div className="bg-surface p-3 text-sm text-ink-secondary">
               <CardRef name="Discipline">Discipline</CardRef>{" "}{t("- Sort 2 énergie. Buff de combat polyvalent qui transforme les échanges en votre faveur.")}</div>
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Comment réussir son mulligan ?")}</h2>
-          <div className="mt-4 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink-secondary">
+        <section id="mulligan" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Comment réussir son mulligan ?")}</h2>
+          <div className="mt-4 bg-surface p-4 text-sm text-ink-secondary">
             <p>{t("Vous commencez avec")}{" "}<strong>4 cartes</strong>{t(". Vous pouvez remettre jusqu’à")}{" "}<strong>2 cartes</strong>{" "}{t("de votre main, piocher autant de nouvelles cartes, puis recycler les cartes mises de côté sous votre deck.")}</p>
             <ul className="mt-3 space-y-1.5 text-xs">
-              <li><span className="text-corail">&#x2022;</span> <strong>Gardez :</strong>{" "}{t("1-2 unités jouables Tour 1-2, 1 sort de retrait ou buff de combat")}</li>
-              <li><span className="text-corail">&#x2022;</span> <strong>Renvoyez :</strong>{" "}{t("les cartes 6+ énergie, les doublons de finisseurs, les équipements sans unités pour les porter")}</li>
-              <li><span className="text-corail">&#x2022;</span> <strong>{t("Adaptez au match-up :")}</strong>{" "}{t("contre l’agression, gardez vos retraits bas coût. Contre le contrôle, gardez vos menaces de milieu de partie")}</li>
+              <li><span className="text-arcane">&#x2022;</span> <strong>Gardez :</strong>{" "}{t("1-2 unités jouables Tour 1-2, 1 sort de retrait ou buff de combat")}</li>
+              <li><span className="text-arcane">&#x2022;</span> <strong>Renvoyez :</strong>{" "}{t("les cartes 6+ énergie, les doublons de finisseurs, les équipements sans unités pour les porter")}</li>
+              <li><span className="text-arcane">&#x2022;</span> <strong>{t("Adaptez au match-up :")}</strong>{" "}{t("contre l’agression, gardez vos retraits bas coût. Contre le contrôle, gardez vos menaces de milieu de partie")}</li>
             </ul>
           </div>
         </section>
 
-        <section>
-          <h2 className="text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t("Quelles légendes sont fortes en ce moment ?")}</h2>
+        <section id="legendes" className="scroll-mt-5">
+          <h2 className={H2_NUIT}>{t("Quelles légendes sont fortes en ce moment ?")}</h2>
           <p className="mt-2 text-sm text-ink-secondary">
             {t("Pour apprendre, partez d’une liste qui a déjà obtenu des résultats. Consultez la tier list du format actuel, copiez le core du deck, puis changez les slots flexibles après quelques parties.")}
           </p>
-          <div className="mt-3 rounded-lg border-2 border-corail/20 bg-corail-glow p-3 text-sm text-corail">
+          <div className="mt-3 border-l-[3px] border-arcane bg-surface-raised p-3 text-sm text-arcane">
             <strong>Astuce :</strong>{" "}{t("une légende peu jouée mais qui gagne souvent (comme")}{" "}<strong>Annie</strong> ou{" "}
             <strong>Sett</strong>{t(") est souvent un meilleur choix qu’une légende très populaire qui ne convertit pas. Le détail set par set est dans le")}{" "}<Link href="/tier-list" className="inline-flex min-h-6 items-center underline">{t("tier list")}</Link>.
           </div>
         </section>
 
-        <section>
-          <h2 className="flex items-center gap-2 text-2xl font-semibold text-arcane" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+        <section id="erreurs" className="scroll-mt-5">
+          <h2 className={`flex items-center gap-2 ${H2_NUIT}`}>
             <AlertTriangle size={20} />{" "}{t("Quelles erreurs éviter en deckbuilding ?")}</h2>
           <div className="mt-4 space-y-2">
             {mistakes.map((m) => (
-              <div key={t(m.name)} className="rounded-lg border border-hairline bg-surface p-3">
-                <h3 className="text-sm font-semibold text-danger" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>{t(m.name)}</h3>
+              <div key={t(m.name)} className="bg-surface p-3">
+                <h3 className="text-sm font-semibold text-danger">{t(m.name)}</h3>
                 <p className="mt-0.5 text-xs text-ink-secondary">{m.fix}</p>
               </div>
             ))}
@@ -224,12 +236,13 @@ export default async function GuideDeckbuildingPage() {
         </section>
 
         <div className="flex flex-wrap gap-3">
-          <Link href="/deckbuilder" className="inline-flex items-center gap-2 rounded-lg bg-surface-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-inset ring-hairline-strong hover:bg-hairline-strong">
+          <Link href="/deckbuilder" className="inline-flex items-center gap-2 bg-surface-raised px-4 py-2 text-sm font-semibold text-ink ring-1 ring-inset ring-hairline-strong hover:bg-hairline-strong">
             <Hammer size={16} />{" "}{t("Créer un deck")}</Link>
           <BoutonLien href="/decks">{t("Voir des decks de tournoi")}</BoutonLien>
-          <Link href="/guides/debuter" className="inline-flex items-center gap-2 rounded-lg border border-hairline px-4 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("Guide du débutant")}</Link>
+          <Link href="/guides/debuter" className="inline-flex items-center gap-2 border border-hairline px-4 py-2 text-sm font-semibold text-ink hover:bg-surface">{t("Guide du débutant")}</Link>
         </div>
       </div>
+      </GuideCorps>
     </div>
   );
 }

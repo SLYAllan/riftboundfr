@@ -21,7 +21,7 @@ export default async function PageArticle({ params }: { params: Promise<{ id: st
   });
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         {article ? article.title : "Nouvel article"}
       </h1>
       <OngletsBoutique actif="/admin/boutique" />

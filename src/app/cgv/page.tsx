@@ -51,7 +51,7 @@ export default async function Cgv() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
       <Breadcrumbs items={[{ name: "CGV", href: "/cgv" }]} />
-      <h1 className="mt-4 text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Conditions générales de vente</h1>
+      <h1 className="mt-4 text-[clamp(40px,5vw,64px)] font-black leading-[0.95] tracking-[-0.02em] text-ink">Conditions générales de vente</h1>
       <p className={p}>Version du 3 décembre 2026.</p>
 
       <h2 className={h2}>1. Le vendeur</h2>

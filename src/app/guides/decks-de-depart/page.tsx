@@ -11,7 +11,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import { CarteBanniere } from "@/components/carte-banniere";
 import { DecklistInteractive } from "@/components/decklist-interactive";
 import { LigneDeck } from "@/components/ligne-deck";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { findCard } from "@/lib/card-printing";
 import { chiffrerDeck, lienAchatDeck, type Carte } from "@/lib/cardnexus";
 import { encodeDeckBase64 } from "@/lib/deck-codec";
@@ -27,7 +27,7 @@ import { displayLegendName, formatDate } from "@/lib/utils";
 import type { DecklistCard, DeckSection } from "@/types";
 import releve from "../../../../data/decks-de-depart.json";
 
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
+
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
 const decks = releve.decks as DeckDeDepart[];
 
@@ -127,12 +127,12 @@ export default async function DecksDeDepartPage() {
   const { decks: calcules, introuvables } = await donnees();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Decks de départ", href: "/guides/decks-de-depart" }]} />
 
       <div className="mt-4 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Decks préconstruits")}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={rubik}>{t("Decks préconstruits Riftbound : listes et cartes à ajouter").replace(" :", " :")}</h1>
+        <p className="text-sm font-bold text-arcane">{t("Decks préconstruits")}</p>
+        <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">{t("Decks préconstruits Riftbound : listes et cartes à ajouter").replace(" :", " :")}</h1>
         <p className="mt-3 text-ink-secondary">
           {`Huit decks prêts à jouer, vendus par paire (Showdown Decks) ou à l'unité (Champion Decks). Pour chacun : son contenu carte par carte, et ce qu'il faut acheter pour jouer une liste de la même Légende qui a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS}.`}
         </p>
@@ -173,14 +173,14 @@ export default async function DecksDeDepartPage() {
           const banniere = getBannerUrl(deck.legende.name);
           return (
             <section key={deck.legende.riftboundId} id={ancre(deck)} className="scroll-mt-20">
-              <header className="relative flex min-h-40 flex-col justify-end overflow-clip rounded-card border border-hairline bg-surface sm:min-h-48">
+              <header className="relative flex min-h-40 flex-col justify-end overflow-clip bg-surface sm:min-h-48">
                 {banniere && (
-                  <Image src={banniere} alt="" fill sizes="(max-width: 1024px) 100vw, 1232px" className="object-cover object-[50%_22%]" />
+                  <Image src={banniere} alt="" fill sizes="(max-width: 1024px) 100vw, 1232px" style={{ objectPosition: cadrageBanniere(deck.legende.name) }} className="object-cover" />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/10" />
                 <div className="relative flex flex-wrap items-end justify-between gap-3 p-4 sm:p-6">
                   <div className="min-w-0">
-                    <h2 className="text-2xl font-bold text-white drop-shadow sm:text-3xl" style={rubik}>{nom}</h2>
+                    <h2 className="text-2xl font-bold text-white drop-shadow sm:text-3xl">{nom}</h2>
                     <div className="mt-2 flex flex-wrap items-center gap-2">
                       <Domaines deck={deck} />
                       <span className="rounded bg-violet-dark px-2 py-0.5 text-xs font-semibold text-white">{`${deck.produit} · ${deck.set}`}</span>
@@ -194,7 +194,7 @@ export default async function DecksDeDepartPage() {
 
               <div className="mt-6 grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem]">
                 <div className="min-w-0">
-                  <h3 className="flex items-center gap-2 text-xl font-semibold text-arcane" style={rubik}>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-ink">
                     <Layers size={18} aria-hidden="true" />
                     {t("Dans la boîte")}
                   </h3>
@@ -222,23 +222,23 @@ export default async function DecksDeDepartPage() {
                 </div>
 
                 <aside className="space-y-3 max-lg:order-first">
-                  <h3 className="flex items-center gap-2 text-xl font-semibold text-arcane" style={rubik}>
+                  <h3 className="flex items-center gap-2 text-xl font-bold text-ink">
                     <Trophy size={18} aria-hidden="true" />
                     {t("Pour jouer en tournoi")}
                   </h3>
                   {montee ? (
                     <>
-                      <dl className="grid grid-cols-2 overflow-hidden rounded-card border border-hairline bg-surface">
+                      <dl className="grid grid-cols-2 overflow-hidden bg-surface">
                         <div className="border-r border-hairline px-4 py-3">
-                          <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{montee.nombre}</dd>
+                          <dd className="text-2xl font-bold tabular-nums text-ink">{montee.nombre}</dd>
                           <dt className="text-xs text-ink-muted">{t("cartes à ajouter, réserve comprise")}</dt>
                         </div>
                         <div className="px-4 py-3">
-                          <dd className="text-2xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(montee.prix)}</dd>
+                          <dd className="text-2xl font-bold tabular-nums text-corail">{euros.format(montee.prix)}</dd>
                           <dt className="text-xs text-ink-muted">{t("chez CardNexus")}</dt>
                         </div>
                       </dl>
-                      <div className="rounded-card border border-hairline bg-surface">
+                      <div className="bg-surface">
                         <LigneDeck
                           slug={montee.slug}
                           placement={montee.placement}
@@ -259,7 +259,7 @@ export default async function DecksDeDepartPage() {
                           {t("Acheter les cartes qui manquent")}
                         </a>
                       )}
-                      <details className="group rounded-card border border-hairline bg-surface">
+                      <details className="group bg-surface">
                         <summary className="flex min-h-11 cursor-pointer items-center justify-between px-4 text-sm font-semibold text-ink-secondary hover:text-ink">
                           {t("Le détail des cartes à acheter")}
                         </summary>
@@ -276,7 +276,7 @@ export default async function DecksDeDepartPage() {
                       </details>
                     </>
                   ) : (
-                    <p className="rounded-card border border-hairline bg-surface p-4 text-sm text-ink-secondary">
+                    <p className="bg-surface p-4 text-sm text-ink-secondary">
                       {`Aucune liste de cette Légende n'a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS} sans carte interdite, avec un prix pour chaque carte. Ses résultats sont sur sa `}
                       <Link href={legendHref(deck.legende.name)} className="text-arcane hover:underline">{t("fiche")}</Link>.
                     </p>
@@ -292,8 +292,8 @@ export default async function DecksDeDepartPage() {
         <p className="mt-10 text-sm text-ink-muted">{`Cartes absentes de la base, donc absentes des listes : ${introuvables.join(", ")}.`}</p>
       )}
 
-      <div className="mt-16 rounded-card border border-hairline bg-surface p-5">
-        <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
+      <div className="mt-16 bg-surface p-5">
+        <h2 className="text-lg font-semibold">{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Les règles de base sont dans le guide pour")}{" "}
           <Link href="/guides/debuter" className="text-arcane hover:underline">{t("débuter")}</Link>.{" "}

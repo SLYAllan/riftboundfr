@@ -35,7 +35,7 @@ export default async function Livraison() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>Livraison</h1>
+      <h1 className="text-3xl font-bold text-ink">Livraison</h1>
       <OngletsBoutique actif="/admin/boutique/livraison" />
       {rejets > 0 && (
         <p role="alert" className="text-sm text-ink">

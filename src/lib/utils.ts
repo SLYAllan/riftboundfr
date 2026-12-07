@@ -1,6 +1,17 @@
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
 
+/**
+ * « Riftbound Showdown Budapest (2026-11-28) » devient « Riftbound Showdown Budapest,
+ * 28 nov. » : la tuile de deck de la maquette Nuit écrit le tournoi et sa date ainsi.
+ */
+export function tournoiEtDate(contexte: string): string {
+  const m = contexte.match(/^(.*?)\s*\((\d{4})-(\d{2})-(\d{2})\)$/);
+  if (!m) return contexte;
+  const date = new Date(Date.UTC(Number(m[2]), Number(m[3]) - 1, Number(m[4])));
+  return `${m[1]}, ${date.toLocaleDateString("fr-FR", { day: "numeric", month: "short", timeZone: "UTC" })}`;
+}
+
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }

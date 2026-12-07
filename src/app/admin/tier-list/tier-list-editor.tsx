@@ -330,7 +330,6 @@ export function TierListEditor({ initialTierLists, allLegends, idAliases = {} }:
                       TIER_BANNER[tier]?.bg,
                       TIER_BANNER[tier]?.text,
                     )}
-                    style={{ fontFamily: "var(--font-rubik)" }}
                   >
                     {tier}
                   </div>

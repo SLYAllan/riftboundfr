@@ -41,7 +41,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
   if (!c) {
     return (
       <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h1 className={titre} style={{ fontFamily: "var(--font-rubik)" }}>Suivre ma commande</h1>
+        <h1 className={titre}>Suivre ma commande</h1>
         <p className="mt-4 max-w-xl text-ink-secondary">
           {id
             ? "Ce lien n'est pas valable. Retrouve ta commande avec le numéro écrit dans le mail de confirmation."
@@ -59,7 +59,7 @@ export default async function SuiviCommande({ searchParams }: { searchParams: Pr
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
       <p className="text-sm text-ink-muted">Commande {numeroCommande}, passée le {c.createdAt.toLocaleDateString("fr-FR")}</p>
-      <h1 className={`mt-1 ${titre}`} style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className={`mt-1 ${titre}`}>
         {STATUT[c.status]}
         {c.status === "SHIPPED" && c.shippedAt && <span className="text-ink-secondary"> le {c.shippedAt.toLocaleDateString("fr-FR")}</span>}
       </h1>

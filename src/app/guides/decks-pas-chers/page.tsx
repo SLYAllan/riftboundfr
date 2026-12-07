@@ -19,7 +19,7 @@ import { getTournamentCountryCode } from "@/lib/tournament-flags";
 import { SET_EN_COURS } from "@/lib/tournament-order";
 import { cn, displayLegendName, formatDate } from "@/lib/utils";
 
-const rubik = { fontFamily: "var(--font-rubik), sans-serif" };
+
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR", maximumFractionDigits: 0 });
 
 // Seule page bâtie sur le prix d'un deck entier : demande d'Allan du 19 novembre
@@ -75,12 +75,12 @@ export default async function DecksPasChersPage() {
     : [];
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-7xl px-4 pb-8 pt-8 sm:px-6">
       <Breadcrumbs items={[{ name: "Guides", href: "/guides" }, { name: "Decks pas chers", href: "/guides/decks-pas-chers" }]} />
 
       <div className="mt-4 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-arcane">{t("Petit budget")}</p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl" style={rubik}>{t("Decks Riftbound pas chers qui gagnent en tournoi")}</h1>
+        <p className="text-sm font-bold text-arcane">{t("Petit budget")}</p>
+        <h1 className="mt-3 text-[clamp(38px,5vw,62px)] font-black leading-[1.02] tracking-[-0.02em]">{t("Decks Riftbound pas chers qui gagnent en tournoi")}</h1>
         <p className="mt-3 text-ink-secondary">
           {`Pour chaque Légende, la liste la moins chère qui a fini dans les ${RANG_MAX_PAS_CHER} premiers d'un tournoi ${SET_EN_COURS}, sans aucune carte interdite. Les listes jouées depuis le dernier ban passent d'abord ; une Légende qui n'en a pas encore garde sa liste d'avant, signalée. Le prix compte la réserve et prend, pour chaque carte, l'impression la moins chère chez CardNexus. La page se met à jour seule, à chaque tournoi et à chaque relevé de prix.`}
         </p>
@@ -88,10 +88,10 @@ export default async function DecksPasChersPage() {
       </div>
 
       {tuiles.length > 0 && (
-        <dl className="mt-6 grid grid-cols-2 overflow-hidden rounded-card border border-hairline bg-surface lg:grid-cols-4">
+        <dl className="mt-6 grid grid-cols-2 overflow-hidden bg-surface lg:grid-cols-4">
           {tuiles.map((c) => (
             <div key={c.libelle} className="border-hairline px-5 py-4 max-lg:border-b lg:border-r lg:last:border-r-0">
-              <dd className="text-2xl font-bold tabular-nums text-ink" style={rubik}>{c.valeur}</dd>
+              <dd className="text-2xl font-bold tabular-nums text-ink">{c.valeur}</dd>
               <dt className="text-xs text-ink-muted">{c.libelle}</dt>
             </div>
           ))}
@@ -99,7 +99,7 @@ export default async function DecksPasChersPage() {
       )}
 
       {decks.length === 0 ? (
-        <p className="mt-6 max-w-[75ch] rounded-card border border-hairline bg-surface p-4 text-ink-secondary">
+        <p className="mt-6 max-w-[75ch] bg-surface p-4 text-ink-secondary">
           {t("Aucune liste n'a de prix complet pour l'instant. Reviens après le prochain relevé.")}
         </p>
       ) : (
@@ -124,7 +124,7 @@ export default async function DecksPasChersPage() {
                   <>
                     <div className="mr-auto">
                       <div className="text-[11px] text-ink-muted">{t("Le deck complet")}</div>
-                      <div className="text-xl font-bold tabular-nums text-corail" style={rubik}>{euros.format(d.prix)}</div>
+                      <div className="text-xl font-bold tabular-nums text-corail">{euros.format(d.prix)}</div>
                     </div>
                     {/* Les deux boutons restent côte à côte : sur téléphone, « Acheter »
                         passait seul à la ligne, loin de « Voir le deck ». */}
@@ -166,8 +166,8 @@ export default async function DecksPasChersPage() {
         {t("Une Légende manque quand aucune de ses listes du top 16 n'a de prix pour toutes ses cartes : un total incomplet serait un faux prix bas.")}
       </p>
 
-      <div className="mt-12 rounded-card border border-hairline bg-surface p-5">
-        <h2 className="text-lg font-semibold" style={rubik}>{t("Pour aller plus loin")}</h2>
+      <div className="mt-12 bg-surface p-5">
+        <h2 className="text-lg font-semibold">{t("Pour aller plus loin")}</h2>
         <p className="mt-2 max-w-[75ch] text-sm text-ink-secondary">
           {t("Ce que le dernier ban change à chaque Légende est sur la page")}{" "}
           <Link href="/guides/apres-ban" className="text-arcane hover:underline">{t("après le ban")}</Link>.{" "}

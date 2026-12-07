@@ -1,6 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
-import { getBannerUrl } from "@/lib/banners";
+import { getBannerUrl, cadrageBanniere } from "@/lib/banners";
 import { interdictionsParDate } from "@/lib/bans";
 import { BoutonLien } from "@/components/bouton";
 import { tr, langueCourante } from "@/lib/i18n-server";
@@ -12,7 +12,6 @@ import { etiquetteLocale } from "@/lib/i18n";
 // seconde est restée sur l'ancien titre nu.
 
 const euros = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" });
-const RUBIK = { fontFamily: "var(--font-rubik), sans-serif" };
 
 export type MorceauLigne = { cle: string; contenu: ReactNode };
 
@@ -23,49 +22,56 @@ export function EnTeteDeck({ legendName, titre, ligne, chiffres, children }: {
   chiffres: [string, string][];
   children?: ReactNode;
 }) {
-  // L'illustration de la Légende en fond d'en-tête, et quatre chiffres lisibles d'un
-  // coup d'œil : ils n'existaient que dans la vue « statistiques » de la liste.
+  // Ouverture de la maquette Nuit, la même que la fiche Légende : le nom court de la
+  // Légende en très grand, l'illustration à droite en bichromie aqua, les chiffres en
+  // ligne. Le titre complet du deck reste dans le h1 pour Google et les lecteurs
+  // d'écran ; le dégradé est le voile permis sous un texte posé sur une illustration.
   const banniere = getBannerUrl(legendName);
+  const nomCourt = legendName.split(",")[0].trim();
   return (
-    <header className="relative mt-6 overflow-clip rounded-card border border-hairline bg-surface">
+    <header className="relative isolate -mx-4 mt-4 overflow-clip border-b border-hairline px-4 pb-7 pt-16 sm:-mx-6 sm:px-6 sm:pt-20">
       {banniere && (
-        <Image
-          src={banniere}
-          alt=""
-          width={700}
-          height={300}
-          priority
-          sizes="(max-width: 1024px) 100vw, 820px"
-          className="absolute inset-y-0 right-0 h-full w-full object-cover opacity-45 sm:w-2/3 [mask-image:linear-gradient(to_left,black_25%,transparent)]"
-        />
+        <>
+          <Image
+            src={banniere}
+            alt=""
+            width={900}
+            height={420}
+            priority
+            sizes="(max-width: 1024px) 100vw, 860px"
+            style={{ objectPosition: cadrageBanniere(legendName) }} className="absolute inset-y-0 right-0 -z-20 h-full w-full object-cover grayscale contrast-125 lg:w-2/3"
+          />
+          <div className="absolute inset-y-0 right-0 -z-10 w-full bg-arcane/55 mix-blend-multiply lg:w-2/3" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-r from-canvas via-canvas/80 to-transparent lg:via-canvas/30" />
+          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-canvas via-transparent to-transparent" />
+        </>
       )}
-      <div className="relative flex flex-col gap-5 p-5 sm:p-7 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0">
-          <h1 className="text-3xl font-bold leading-tight sm:text-4xl" style={RUBIK}>{titre}</h1>
-          {/* Texte courant et pas flex : en flex, un morceau trop long partait seul à
-              la ligne avec son point devant, isolé. */}
-          <p className="mt-2 text-sm leading-7 text-ink-muted">
-            {ligne.map(({ cle, contenu }, i) => (
-              <span key={cle}>
-                {i > 0 && <span aria-hidden="true" className="mx-2">&middot;</span>}
-                {contenu}
-              </span>
-            ))}
-          </p>
-          {children}
-        </div>
-        {/* Pas de bouton d'achat dans l'en-tête (Allan, 18 novembre) : il
-            répétait celui de la colonne, juste à côté sur ordinateur, et la barre
-            du bas sur téléphone. */}
-      </div>
-      <dl className="relative grid grid-cols-2 border-t border-hairline sm:grid-cols-4">
+      <h1 className="text-[clamp(56px,10vw,128px)] font-black leading-[0.9] tracking-[-0.03em] text-arcane">
+        {nomCourt}
+        <span className="sr-only"> : {titre}</span>
+      </h1>
+      {/* Texte courant et pas flex : en flex, un morceau trop long partait seul à
+          la ligne avec son point devant, isolé. */}
+      <p className="mt-4 max-w-3xl text-base leading-7 text-ink-secondary">
+        {ligne.map(({ cle, contenu }, i) => (
+          <span key={cle}>
+            {i > 0 && <span aria-hidden="true" className="mx-2">&middot;</span>}
+            {contenu}
+          </span>
+        ))}
+      </p>
+      <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-2">
         {chiffres.map(([valeur, libelle]) => (
-          <div key={libelle} className="border-hairline px-5 py-3 sm:border-r sm:last:border-r-0">
-            <dd className="text-xl font-bold tabular-nums text-ink" style={RUBIK}>{valeur}</dd>
-            <dt className="text-xs text-ink-muted">{libelle}</dt>
+          <div key={libelle} className="flex items-baseline gap-1.5">
+            <dd className="text-lg font-extrabold tabular-nums text-ink">{valeur}</dd>
+            <dt className="text-sm text-ink-secondary">{libelle}</dt>
           </div>
         ))}
       </dl>
+      {children}
+      {/* Pas de bouton d'achat dans l'en-tête (Allan, 18 novembre) : il répétait
+          celui de la colonne, juste à côté sur ordinateur, et la barre du bas sur
+          téléphone. */}
     </header>
   );
 }
@@ -101,10 +107,10 @@ export async function EncartAchat({ total, lien }: { total: number; lien: string
   if (!lien || total <= 0) return null;
   const t = await tr();
   return (
-    <div className="hidden rounded-card border border-hairline bg-surface p-4 lg:block">
-      <div className="text-xs text-ink-muted">{t("À partir de")}</div>
-      <div className="text-xl font-bold leading-tight text-arcane" style={RUBIK}>{euros.format(total)}</div>
-      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat" className="mt-3 w-full">{t("Acheter ce deck")}</BoutonLien>
+    <div className="hidden border border-hairline bg-surface p-5 lg:block">
+      <div className="text-sm text-ink-muted">{t("À partir de")}</div>
+      <div className="mt-1 text-4xl font-black leading-none tabular-nums text-corail">{euros.format(total)}</div>
+      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat" className="mt-4 w-full"><span aria-hidden="true" className="logo-cardnexus size-5" />{t("Acheter ce deck")}</BoutonLien>
     </div>
   );
 }
@@ -117,9 +123,9 @@ export async function BarreAchat({ total, lien }: { total: number; lien: string 
     <div className="fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 border-t border-hairline bg-surface-glass px-4 py-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur lg:hidden">
       <div>
         <div className="text-xs text-ink-muted">{t("À partir de")}</div>
-        <div className="text-lg font-bold leading-tight text-arcane" style={RUBIK}>{euros.format(total)}</div>
+        <div className="text-lg font-black leading-tight tabular-nums text-corail">{euros.format(total)}</div>
       </div>
-      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat">{t("Acheter ce deck")}</BoutonLien>
+      <BoutonLien href={lien} target="_blank" rel="sponsored nofollow noopener" variante="achat"><span aria-hidden="true" className="logo-cardnexus size-5" />{t("Acheter ce deck")}</BoutonLien>
     </div>
   );
 }

@@ -224,6 +224,8 @@ export const ZH: Record<string, string> = {
   "Overlay": "Overlay",
   "Boutique": "商店",
   "Cartes": "卡牌",
+  "Se connecter": "登入",
+  "Se connecter avec Discord": "使用 Discord 登入",
   "Deckbuilder": "牌組編輯器",
   "Ma collection": "我的收藏",
   "Chercher une règle": "查詢規則",

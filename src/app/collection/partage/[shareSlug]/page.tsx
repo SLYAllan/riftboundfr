@@ -37,7 +37,7 @@ export default async function SharedBinderPage({ params }: { params: Promise<{ s
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
-      <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-rajdhani), sans-serif" }}>{binder.name}</h1>
+      <h1 className="text-4xl font-black tracking-tight sm:text-5xl">{binder.name}</h1>
       <p className="mb-6 mt-1 text-sm text-ink-muted">
         Classeur partagé par {binder.user.username} · {items.length} cartes · {copies} exemplaires
       </p>
@@ -55,7 +55,7 @@ export default async function SharedBinderPage({ params }: { params: Promise<{ s
               <div className="relative overflow-hidden rounded-game-card">
                 <CardImage src={it.card.imageUrl} alt={it.card.name} size="sm" />
                 {it.quantity > 1 && (
-                  <span className="absolute right-1 top-1 flex h-6 min-w-6 items-center justify-center rounded-full bg-arcane px-1.5 text-xs font-bold text-canvas shadow">×{it.quantity}</span>
+                  <span className="absolute right-1 top-1 flex h-6 min-w-6 items-center justify-center bg-arcane px-1.5 text-xs font-extrabold text-canvas">×{it.quantity}</span>
                 )}
               </div>
               <div className="mt-0.5 truncate text-center text-[10px] text-ink-muted" title={it.card.name}>{it.card.name}</div>

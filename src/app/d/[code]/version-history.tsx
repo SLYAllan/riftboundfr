@@ -77,7 +77,7 @@ function CourbeDelta({ courbe }: { courbe: ResumeVersion["courbe"] }) {
 
   return (
     <div className="mt-2.5">
-      <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">
+      <div className="text-[11px] font-semibold text-ink-muted">
         {t("Courbe")}
       </div>
       <div className="mt-1 flex items-end gap-1 overflow-x-auto pb-0.5">
@@ -111,7 +111,7 @@ function Colonne({ titre, ton, lignes }: { titre: string; ton: "plus" | "moins";
   if (lignes.length === 0) return null;
   return (
     <div>
-      <div className="text-[11px] font-semibold uppercase tracking-wider text-ink-muted">{titre}</div>
+      <div className="text-[11px] font-semibold text-ink-muted">{titre}</div>
       <ul className="mt-1 space-y-1">
         {lignes.map((c) => {
           const delta = Math.abs(c.apres - c.avant);
@@ -187,7 +187,7 @@ export function VersionHistory({ currentVersion, history, shareCode, estAuteur }
         <span className="flex items-center gap-2">
           <History size={15} className="text-ink-muted" aria-hidden="true" />
           <span className="text-sm font-semibold text-ink">{t("Historique des versions")}</span>
-          <span className="rounded-full bg-surface-raised px-1.5 text-xs tabular-nums text-ink-muted">{history.length}</span>
+          <span className="bg-surface-raised px-1.5 text-xs tabular-nums text-ink-muted">{history.length}</span>
         </span>
         <ChevronDown size={15} className={cn("text-ink-muted transition-transform", open && "rotate-180")} aria-hidden="true" />
       </button>

@@ -3,6 +3,7 @@ export const dynamic = "force-dynamic";
 import type { Metadata } from "next";
 import { decodeDeck } from "@/lib/deck-codec";
 import { DeckCompare } from "./deck-compare";
+import { Breadcrumbs } from "@/components/breadcrumbs";
 import type { DecklistCard, DeckSection } from "@/types";
 import { resolveDeckCards, deckIdentifiers } from "@/lib/deck-cards";
 import { findCard } from "@/lib/card-printing";
@@ -72,7 +73,8 @@ export default async function ComparePage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
-      <h1 className="text-3xl font-bold" style={{ fontFamily: "var(--font-rubik), sans-serif" }}>
+      <Breadcrumbs items={[{ name: "Decks", href: "/decks" }, { name: "Comparaison de decks", href: "/decks/compare" }]} />
+      <h1 className="mb-8 mt-3 text-4xl font-black leading-[1.02] tracking-tight sm:text-5xl lg:text-6xl">
         {t("Comparaison de decks")}
       </h1>
       <DeckCompare

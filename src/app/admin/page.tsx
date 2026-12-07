@@ -67,7 +67,7 @@ export default async function AdminDashboard() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-ink" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h1 className="text-3xl font-bold text-ink">
         Dashboard
       </h1>
 
@@ -203,7 +203,7 @@ export default async function AdminDashboard() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="p-5 rounded-xl bg-surface border border-hairline">
-      <h2 className="text-lg font-bold text-ink mb-3" style={{ fontFamily: "var(--font-rubik)" }}>
+      <h2 className="text-lg font-bold text-ink mb-3">
         {title}
       </h2>
       {children}
