@@ -62,6 +62,18 @@ export function lireEuros(saisie: string): number | null {
   return Math.round(Number(texte) * 100);
 }
 
+/**
+ * Un poids saisi en grammes : « 3 », « 3,5 », « 3.5 », « 1 000 », « 120 g ». Arrondi au gramme
+ * supérieur : un colis sous-pesé partirait dans une tranche trop basse. « 1.000 » est refusé,
+ * il peut vouloir dire 1 g comme 1 000 g. Vide : null ; illisible : NaN.
+ */
+export function lireGrammes(saisie: string): number | null {
+  const texte = saisie.replace(/\s|g$/gi, "");
+  if (texte === "") return null;
+  if (!/^\d+([.,]\d{1,2})?$/.test(texte)) return NaN;
+  return Math.ceil(Number(texte.replace(",", ".")));
+}
+
 // ─── Stock ─────────────────────────────────────────────────────────────────────
 
 export interface ArticleStock {

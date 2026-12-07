@@ -3,7 +3,7 @@ import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -542,4 +542,12 @@ describe("paysLivrable", () => {
   it.each(["FR", "BE", "CH", "GB", "XK"])("accepte %s", (c) => expect(paysLivrable(c)).toBe(true));
   // UK s'affichait « Royaume-Uni » alors que Stripe attend GB : chaque paiement échouait.
   it.each(["UK", "FX", "AN", "EU", "EZ", "UN", "ZZ", "QO", "XA", "AA", "fr", "FRA", ""])("refuse %s", (c) => expect(paysLivrable(c)).toBe(false));
+});
+
+// « 3.5 » g d'emballage répondait « emballage illisible » : le point et la virgule passent,
+// arrondis au gramme supérieur pour ne jamais sous-peser un colis (7 décembre 2026).
+describe("lireGrammes", () => {
+  it.each([["3", 3], ["3,5", 4], ["3.5", 4], ["0.2", 1], ["1 000", 1000], ["120 g", 120]])("lit %s", (saisie, g) => expect(lireGrammes(saisie)).toBe(g));
+  it("vide : null", () => expect(lireGrammes("  ")).toBeNull());
+  it.each(["1.000", "abc", "-3", "3,555"])("refuse %s", (saisie) => expect(lireGrammes(saisie)).toBeNaN());
 });

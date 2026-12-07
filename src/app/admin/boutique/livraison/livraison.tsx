@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { RESEAUX_RELAIS, formatEuros, lireEuros, lireTarifs, simulerLivraison, type TarifLivraison } from "@/lib/boutique";
+import { RESEAUX_RELAIS, formatEuros, lireEuros, lireGrammes, lireTarifs, simulerLivraison, type TarifLivraison } from "@/lib/boutique";
 import { BOUTON, BOUTON_FORT, CHAMP, ChampUnite, appel } from "../ui";
 
 export interface GrilleLaPoste {
@@ -36,16 +36,18 @@ function versSaisie(t: TarifLivraison): ModeSaisi {
 function lireSaisie(m: ModeSaisi): { tarif: TarifLivraison } | { erreur: string } {
   const nom = m.label || "un mode sans nom";
   if (!m.id.trim() || !m.label.trim()) return { erreur: `${nom} : nom et identifiant sont obligatoires.` };
-  const emballagePoids = lireEntier(m.emballagePoids);
+  const emballagePoids = lireGrammes(m.emballagePoids);
   const emballageCout = m.emballageCout.trim() ? lireEuros(m.emballageCout) : 0;
-  if (Number.isNaN(emballagePoids) || emballageCout == null) return { erreur: `${nom} : emballage illisible.` };
+  // Deux messages : « emballage illisible » ne disait pas lequel des deux champs refusait.
+  if (Number.isNaN(emballagePoids)) return { erreur: `${nom} : poids de l'emballage illisible, en grammes (3 ou 3,5).` };
+  if (emballageCout == null) return { erreur: `${nom} : coût de l'emballage illisible, en euros (0,40 ou 0.40).` };
   const tranches = [];
   for (const x of m.tranches) {
-    const jusqua = lireEntier(x.jusqua);
+    const jusqua = lireGrammes(x.jusqua);
     const amount = lireEuros(x.prix);
     const cout = x.cout.trim() ? lireEuros(x.cout) : null;
     if (jusqua == null || Number.isNaN(jusqua) || jusqua < 1 || amount == null || (x.cout.trim() && cout == null)) {
-      return { erreur: `${nom} : une tranche est illisible (poids en grammes, prix en euros).` };
+      return { erreur: `${nom} : une tranche est illisible (poids en grammes, 1000 et non 1.000 ; prix en euros).` };
     }
     tranches.push({ jusqua, amount, cout });
   }
@@ -86,8 +88,8 @@ export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
     const lus = modes.map(lireSaisie);
     const erreur = lus.find((x) => "erreur" in x);
     if (erreur && "erreur" in erreur) return setMessage(erreur.erreur);
-    const carte = lireEntier(poidsCarte);
-    if (Number.isNaN(carte) || carte === 0) return setMessage("Poids d'une carte illisible (en grammes).");
+    const carte = lireGrammes(poidsCarte);
+    if (Number.isNaN(carte) || carte === 0) return setMessage("Poids d'une carte illisible, en grammes (4 ou 4,5).");
     const offert = seuilOffert.trim() ? lireEuros(seuilOffert) : null;
     if (seuilOffert.trim() && offert == null) return setMessage("Seuil de livraison offerte illisible.");
     const tarifs = lus.map((x) => ("tarif" in x ? x.tarif : null)).filter((x): x is TarifLivraison => x != null);
@@ -103,8 +105,8 @@ export function FormulaireLivraison({ initial, grilles, releveLe, boxtal }: {
   // Le calcul suit la saisie en cours, même pas encore enregistrée.
   const tarifsSaisis = modes.map(lireSaisie).flatMap((x) => ("tarif" in x ? [x.tarif] : []));
   const nbCartes = lireEntier(simu.cartes);
-  const scelle = lireEntier(simu.scelle);
-  const carte = lireEntier(poidsCarte);
+  const scelle = lireGrammes(simu.scelle);
+  const carte = lireGrammes(poidsCarte);
   const sousTotal = lireEuros(simu.sousTotal);
   const offert = seuilOffert.trim() ? lireEuros(seuilOffert) : null;
   const poidsArticles =
