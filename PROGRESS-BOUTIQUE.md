@@ -17,6 +17,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 26 | Voile des tuiles des rayons moins marqué | **Fait** |
 | 27 | Le point et la virgule dans les poids de livraison | **Fait** (`lireGrammes`), message qui dit quel champ |
 | 28 | Les prix pro de La Poste | **Fait** : grille « Lettre suivie, tarif pro » (2026, 2027), proposée d'office. **À vérifier par toi** : le canal d'achat qui donne ce prix (compte pro, achat en ligne), que la page ne précise pas ; acheté au guichet, l'envoi coûte 0,23 € de plus jusqu'à 20 g. Colissimo, domicile et point de retrait : mêmes prix au tarif pro, relevé le 7 décembre sur laposte.fr/professionnel/tarifs-postaux-colis |
+| 30 | Le point relais sur la facture | **Fait** : sous la ligne de livraison, coupé s'il est long (`facture.ts`). Vérifié sur une facture d'essai lue par pypdf et rendue en image |
 | 29 | Refaire le tutoriel Boxtal | **Fait** : « Points relais avec Boxtal : le brancher, pas à pas », plus bas |
 | 24 | Tuiles des rayons sans vieilles Légendes | **Fait** (piste A de la page d'essai `essais-design-decembre/page-rayons.html`) : éventail de surnumérotées du set en cours pour les cartes ; photo du scellé et de la précommande les plus récents, fondue sur le fond Nuit |
 | 22 | Les runes hors de « Nouveautés » et « Cartes à l'unité » sur l'accueil de la boutique | **Fait** : elles restent dans le rayon Cartes et la recherche |
@@ -153,8 +154,8 @@ Livraison de l'admin (« Mondial Relay, Offre Start ») : le calcul des frais pe
 comparer, sans rien proposer aux acheteurs.
 
 **Ce qui est déjà construit** : la carte des points relais dans le panier (le composant
-carte de Boxtal), le point choisi gardé avec la commande (fiche commande de l'admin et mail de
-confirmation ; pas sur la facture), la politique de sécurité qui n'ouvre la carte que sur le panier, et les CGV et la page
+carte de Boxtal), le point choisi gardé avec la commande (fiche commande de l'admin, mail de
+confirmation et facture), la politique de sécurité qui n'ouvre la carte que sur le panier, et les CGV et la page
 Livraison qui citent le réseau choisi. Il ne manque que tes deux clés. Sans elles, aucun mode
 en point relais n'est proposé, et l'admin le dit (« Clés Boxtal absentes »).
 

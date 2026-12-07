@@ -1,5 +1,5 @@
 import { PDFDocument, StandardFonts, rgb } from "pdf-lib";
-import { formatEuros } from "@/lib/boutique";
+import { formatEuros, lignePointRelais, lirePointRelais } from "@/lib/boutique";
 import { vendeur as identiteVendeur } from "@/lib/vendeur";
 
 /**
@@ -25,6 +25,8 @@ export interface CommandeFacture {
   discountAmount?: number;
   discountCode?: string | null;
   items: { titleSnapshot: string; unitPrice: number; quantity: number }[];
+  /** Le point relais choisi dans le panier (`Order.relayPoint`), s'il y en a un. */
+  relayPoint?: unknown;
 }
 
 /** Les lignes d'une adresse Stripe (`line1`, `postal_code`…), dans l'ordre d'une enveloppe. */
@@ -59,6 +61,19 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   let y = 800;
   const ecrire = (texte: string, x: number, taille = 10, police = normal) => {
     page.drawText(winAnsi(texte), { x, y, size: taille, font: police, color: rgb(0.1, 0.1, 0.1) });
+  };
+  // Un nom de relais et sa rue peuvent dépasser la largeur de la page : coupés aux espaces.
+  const couper = (texte: string, largeur: number, taille: number) => {
+    const lignes: string[] = [];
+    let ligne = "";
+    for (const mot of winAnsi(texte).split(" ")) {
+      const essai = ligne ? `${ligne} ${mot}` : mot;
+      if (ligne && normal.widthOfTextAtSize(essai, taille) > largeur) {
+        lignes.push(ligne);
+        ligne = mot;
+      } else ligne = essai;
+    }
+    return ligne ? [...lignes, ligne] : lignes;
   };
   const aDroite = (texte: string, xDroit: number, taille = 10, police = normal) => {
     const t = winAnsi(texte);
@@ -101,6 +116,15 @@ export async function facturePdf(c: CommandeFacture): Promise<Uint8Array> {
   }
   ecrire(`Livraison : ${c.shippingMethod || "non précisée"}`, 50);
   aDroite(formatEuros(c.shippingCost), 545);
+  // Le colis part au point relais, pas à l'adresse de facturation écrite plus haut : sans
+  // cette ligne, la facture taisait où il était livré (demande d'Allan, 7 décembre 2026).
+  const point = lirePointRelais(c.relayPoint);
+  if (point) {
+    for (const ligne of couper(`Point relais : ${lignePointRelais(point)}`, 480, 9)) {
+      y -= 12;
+      ecrire(ligne, 50, 9);
+    }
+  }
   y -= 8;
   page.drawLine({ start: { x: 330, y }, end: { x: 545, y }, thickness: 0.5 });
   y -= 16;
