@@ -34,7 +34,7 @@ export default async function AdminEventsPage() {
                 <td className="px-4 py-3 text-sm text-ink-secondary">{formatDate(event.date)}</td>
                 <td className="px-4 py-3 text-sm text-ink-secondary">{event.location ?? "En ligne"}</td>
                 <td className="px-4 py-3">
-                  <span className={`text-xs px-2 py-1 rounded-full ${event.published ? "bg-success/10 text-success" : "bg-surface-overlay text-ink-muted"}`}>
+                  <span className={`text-xs px-2 py-1 rounded-full ${event.published ? "bg-success font-bold text-canvas" : "bg-surface-overlay text-ink-muted"}`}>
                     {event.published ? "Publie" : "Brouillon"}
                   </span>
                 </td>

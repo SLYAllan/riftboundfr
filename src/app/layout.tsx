@@ -214,7 +214,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <CollectionProvider>
             <Navbar chemin={chemin} boutique={boutique} />
             <main id="contenu" data-gabarit={gabarit} className="flex-1">{children}</main>
-            <Footer boutique={boutique} />
+            {/* L'admin a sa barre latérale et pas de pied de page, comme sa maquette ; la barre du haut s'y cache déjà. */}
+            {!chemin.startsWith("/admin") && <Footer boutique={boutique} />}
           </CollectionProvider>
           <CookieBanner />
         </FournisseurLangue>

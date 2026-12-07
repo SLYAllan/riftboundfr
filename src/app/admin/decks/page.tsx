@@ -118,7 +118,7 @@ export default async function AdminDecksPage({ searchParams }: Props) {
                   <td className="px-4 py-3 text-sm text-ink-secondary">{deck.views}</td>
                   <td className="px-4 py-3 text-sm text-ink-secondary">{deck.likes}</td>
                   <td className="px-4 py-3">
-                    <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${deck.isPublic ? "bg-success/10 text-success" : "bg-surface-overlay text-ink-muted"}`}>
+                    <span className={`text-xs px-2 py-0.5 whitespace-nowrap ${deck.isPublic ? "bg-success font-bold text-canvas" : "bg-surface-overlay text-ink-muted"}`}>
                       {deck.isPublic ? "Public" : "Privé"}
                     </span>
                   </td>
@@ -213,11 +213,11 @@ export default async function AdminDecksPage({ searchParams }: Props) {
                   <td className="px-4 py-3 text-sm text-ink-secondary">{cardTotal}</td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1.5">
-                      <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${deck.published ? "bg-success/10 text-success" : "bg-surface-overlay text-ink-muted"}`}>
+                      <span className={`text-xs px-2 py-0.5 whitespace-nowrap ${deck.published ? "bg-success font-bold text-canvas" : "bg-surface-overlay text-ink-muted"}`}>
                         {deck.published ? "Publié" : "Brouillon"}
                       </span>
                       {deck.featured && (
-                        <span className="text-xs px-2 py-1 rounded-full whitespace-nowrap bg-corail/10 text-corail">
+                        <span className="text-xs px-2 py-0.5 whitespace-nowrap bg-corail/10 text-corail">
                           Vedette
                         </span>
                       )}
@@ -327,7 +327,7 @@ export default async function AdminDecksPage({ searchParams }: Props) {
                 <td className="px-4 py-3 text-sm text-ink-secondary">{deck.placement ?? "-"}</td>
                 <td className="px-4 py-3 text-sm text-ink-secondary">{cardTotal}</td>
                 <td className="px-4 py-3">
-                  <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${deck.published ? "bg-success/10 text-success" : "bg-surface-overlay text-ink-muted"}`}>
+                  <span className={`text-xs px-2 py-0.5 whitespace-nowrap ${deck.published ? "bg-success font-bold text-canvas" : "bg-surface-overlay text-ink-muted"}`}>
                     {deck.published ? "Publié" : "Brouillon"}
                   </span>
                 </td>

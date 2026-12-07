@@ -57,34 +57,32 @@ export default async function AdminDashboard() {
   const stats = [
     { label: "Cartes", value: cardCount, href: null },
     { label: "Articles", value: articleCount, href: "/admin/articles" },
-    { label: "Decks tournois", value: deckCount, href: "/admin/decks" },
-    { label: "Decks communautaires", value: communityDeckCount, href: null },
+    { label: "Decks de tournoi", value: deckCount, href: "/admin/decks" },
+    { label: "Decks de la communauté", value: communityDeckCount, href: null },
     { label: "Utilisateurs", value: userCount, href: null },
     { label: "Commentaires", value: commentCount, href: null },
     { label: "Événements", value: eventCount, href: "/admin/events" },
-    { label: "Tier Lists", value: tierListCount, href: "/admin/tier-list" },
+    { label: "Tier lists", value: tierListCount, href: "/admin/tier-list" },
   ];
 
   return (
     <div className="space-y-8">
-      <h1 className="text-3xl font-bold text-ink">
-        Dashboard
-      </h1>
+      <h1 className="text-[clamp(32px,4vw,46px)] font-black leading-none tracking-[-0.02em] text-ink">Tableau de bord</h1>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {stats.map((stat) => {
           const inner = (
             <>
-              <p className="text-3xl font-bold text-arcane">{stat.value.toLocaleString("fr-FR")}</p>
+              <p className="text-3xl font-black tabular-nums text-ink">{stat.value.toLocaleString("fr-FR")}</p>
               <p className="text-sm text-ink-secondary mt-1">{stat.label}</p>
             </>
           );
           return stat.href ? (
-            <Link key={stat.label} href={stat.href} className="p-5 rounded-xl bg-surface border border-hairline hover:border-arcane/30 transition-colors">
+            <Link key={stat.label} href={stat.href} className="p-5 bg-surface border border-hairline hover:border-arcane/50 transition-colors">
               {inner}
             </Link>
           ) : (
-            <div key={stat.label} className="p-5 rounded-xl bg-surface border border-hairline">
+            <div key={stat.label} className="p-5 bg-surface border border-hairline">
               {inner}
             </div>
           );
@@ -111,7 +109,7 @@ export default async function AdminDashboard() {
           )}
         </Section>
 
-        <Section title="Derniers decks tournois">
+        <Section title="Derniers decks de tournoi">
           {recentDecks.length === 0 ? (
             <p className="text-sm text-ink-muted">Aucun deck</p>
           ) : (
@@ -130,7 +128,7 @@ export default async function AdminDashboard() {
           )}
         </Section>
 
-        <Section title="Decks communautaires récents">
+        <Section title="Decks de la communauté récents">
           {recentCommunityDecks.length === 0 ? (
             <p className="text-sm text-ink-muted">Aucun deck</p>
           ) : (
@@ -179,14 +177,15 @@ export default async function AdminDashboard() {
         {tournamentStats.length === 0 ? (
           <p className="text-sm text-ink-muted">Aucun tournoi</p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          // Un tableau en deux colonnes, comme la maquette : le nombre de listes se lit aligné à droite.
+          <ul className="grid gap-x-8 sm:grid-cols-2">
             {tournamentStats.map((t) => (
-              <div key={t.tournamentContext} className="flex items-center justify-between gap-2 rounded-lg bg-surface-raised px-3 py-2 text-sm">
-                <span className="text-ink truncate">{t.tournamentContext}</span>
-                <span className="shrink-0 font-semibold text-arcane">{t._count.id}</span>
-              </div>
+              <li key={t.tournamentContext} className="flex items-center justify-between gap-2 border-b border-hairline py-2 text-sm">
+                <span className="truncate text-ink">{t.tournamentContext}</span>
+                <span className="shrink-0 tabular-nums text-ink-secondary">{t._count.id}</span>
+              </li>
             ))}
-          </div>
+          </ul>
         )}
       </Section>
 
@@ -202,7 +201,7 @@ export default async function AdminDashboard() {
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="p-5 rounded-xl bg-surface border border-hairline">
+    <div className="p-5 bg-surface border border-hairline">
       <h2 className="text-lg font-bold text-ink mb-3">
         {title}
       </h2>

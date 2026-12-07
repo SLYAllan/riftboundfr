@@ -1,7 +1,7 @@
 /**
  * Les rangs S à D en Nuit : une seule teinte, l'aqua, qui pâlit du S au D. Les pages
  * tier list, méta, Légendes et « créer une tier list » les partagent. `TIER_BANNER`
- * (rouge, orange, jaune) reste à l'accueil et à l'admin, qui n'ont pas changé.
+ * (rouge, orange, jaune) ne reste qu'à l'accueil ; l'admin a suivi sa maquette le 7 décembre 2026.
  * `fond` porte une lettre sombre : le texte clair ne passerait pas sur l'aqua.
  */
 export const TIER_NUIT: Record<string, { fond: string; lettre: string }> = {
