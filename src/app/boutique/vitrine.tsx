@@ -412,13 +412,6 @@ export function EnteteBoutique({ titre, intro, fil }: { titre: string; intro?: s
   );
 }
 
-export function MentionAffiliation() {
-  return (
-    <p className="text-sm text-ink-muted">
-      Vendu par UwUTCG. Certains liens sont affiliés : Riftbound France touche une commission, sans surcoût pour toi.
-    </p>
-  );
-}
 
 export function NavRayons({ actif, comptes }: { actif: Rayon | null; comptes: Record<Rayon, number> }) {
   return (
@@ -525,7 +518,6 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
                 Pas trouvé ?{" "}
                 <a href={lienBoutique(f.q || undefined)} target="_blank" rel="sponsored noopener" className="font-semibold text-arcane underline">Chercher sur CardNexus</a>
               </p>
-              <MentionAffiliation />
             </div>
           </section>
         </div>

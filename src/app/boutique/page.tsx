@@ -10,7 +10,7 @@ import Image from "next/image";
 import { cadrageBanniere, getBannerUrl } from "@/lib/banners";
 import { BanniereVitrine } from "./banniere";
 import { BarrePanierMobile } from "./boutons";
-import { EnteteBoutique, Grille, MentionAffiliation, RAYONS, Recherche, Stock, jsonLdProduits } from "./vitrine";
+import { EnteteBoutique, Grille, RAYONS, Recherche, Stock, jsonLdProduits } from "./vitrine";
 
 const metadata: Metadata = {
   title: { absolute: "Boutique Riftbound : cartes à l'unité, scellé, précommandes - Riftbound France" },
@@ -157,9 +157,6 @@ export default async function Boutique() {
       <Section titre="Cartes à l'unité" lien="/boutique/cartes" produits={cartes} />
       <Section titre="Pépites" lien="/boutique/cartes?variante=ALT_ART,OVERNUMBERED,SIGNED" produits={pepites} />
 
-      <div className="mt-14 border-t border-hairline pt-6">
-        <MentionAffiliation />
-      </div>
       <BarrePanierMobile />
     </div>
   );

@@ -8,7 +8,7 @@ import { lienAchatDeck, lienBoutique } from "@/lib/cardnexus";
 import { ETATS, ETAT_DECK_DEFAUT, NOM_ETAT, NOM_LANGUE, repartirDeck, type CarteDeck, type Etat } from "@/lib/boutique";
 import { offresDuDeck } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
-import { EnteteBoutique, MentionAffiliation } from "../vitrine";
+import { EnteteBoutique } from "../vitrine";
 import { AjoutDeck } from "./ajout-deck";
 
 export const metadata: Metadata = { title: { absolute: "Acheter un deck - Boutique Riftbound France" }, robots: { index: false } };
@@ -139,7 +139,6 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
         )}
       </section>
 
-      <div className="mt-12 border-t border-hairline pt-6"><MentionAffiliation /></div>
     </div>
   );
 }

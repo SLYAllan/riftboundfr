@@ -13,7 +13,7 @@ import {
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
-import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, MentionAffiliation, RAYONS, Stock, texteAlt } from "../vitrine";
+import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, RAYONS, Stock, texteAlt } from "../vitrine";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
 
@@ -433,7 +433,6 @@ export default async function Fiche({ params, searchParams }: Props) {
         </section>
       )}
 
-      <div className="mt-14 border-t border-hairline pt-6"><MentionAffiliation /></div>
 
       {exemplaireVendable && (
         <div className="fixed inset-x-0 bottom-0 z-30 flex items-center gap-3 border-t border-hairline bg-surface p-3 md:hidden" style={{ paddingBottom: "max(0.75rem, env(safe-area-inset-bottom))" }}>

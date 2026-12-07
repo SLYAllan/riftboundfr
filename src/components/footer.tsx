@@ -1,7 +1,6 @@
 import Link from "@/components/lien";
 import Image from "next/image";
 import { tr } from "@/lib/i18n-server";
-import { NOM_COMMERCIAL, vendeur } from "@/lib/vendeur";
 
 type LienPied = { href: string; label: string; boutique?: true };
 
@@ -50,7 +49,6 @@ function LigneLiens({ liens, t, fin }: { liens: LienPied[]; t: (s: string) => st
 export async function Footer({ boutique = false }: { boutique?: boolean }) {
   const t = await tr();
   const garder = (l: LienPied) => boutique || !l.boutique;
-  const v = boutique ? vendeur() : null;
 
   return (
     <footer data-chrome="site" className="border-t border-hairline bg-surface">
@@ -62,11 +60,6 @@ export async function Footer({ boutique = false }: { boutique?: boolean }) {
           // Boutique ouverte, le contact passe par le service client ; fermée, il reste le mail du site.
           fin={boutique ? undefined : <a href="mailto:contact@riftboundfrance.fr" className="hover:text-ink transition-colors">Contact</a>}
         />
-        {v?.nom && v.siret && (
-          <p className="pb-1.5 text-[11px] text-ink-muted">
-            {t("Boutique")} {NOM_COMMERCIAL} · {v.nom}{v.forme ? `, ${v.forme}` : ""} · SIRET {v.siret}
-          </p>
-        )}
 
         <div className="flex flex-col sm:flex-row sm:items-center gap-3 border-t border-hairline py-3">
           <div className="flex items-center gap-3">
