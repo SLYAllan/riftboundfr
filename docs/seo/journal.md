@@ -5,6 +5,21 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-09 · hors passe, le bandeau des cookies redemande l'accord à tous
+
+Le suivi des paniers de la boutique (commit 2d9f89939) passe par l'accord du bandeau. Son
+texte parle désormais du panier, et la clé du choix a changé (`cookie-consent-2`) : un accord
+donné avant ne couvrait pas cet usage. **Au Deploy, chaque visiteur revoit le bandeau**, et
+Google Analytics ne compte rien de lui tant qu'il n'a pas recliqué « Accepter », clics
+CardNexus compris.
+
+**À lire avec ça** : les visites et les `clic_cardnexus` de GA4 vont tomber d'un coup au
+Deploy, puis remonter peu à peu. Ce ne sera pas une baisse de trafic. Search Console et les
+ventes Impact ne sont pas touchés. Date du Deploy : **manque**, à écrire ici quand Allan le
+lance. Ne juger aucune page sur GA4 pendant les deux semaines qui suivent.
+
+---
+
 ## 2026-12-08 · semaine 4, pas de changement
 
 **Fait**
