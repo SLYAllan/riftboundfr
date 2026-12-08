@@ -392,15 +392,22 @@ export function Scanner() {
             {erreurCamera ? (
               <p className="absolute inset-x-6 top-1/3 text-center text-ink">{erreurCamera}</p>
             ) : (
-              <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+              // Le cadre se mesure sur la zone de la caméra, pas sur l'écran : à 62dvh, sur
+              // un 375 x 548 avec un message affiché, il faisait 340 px de haut pour 308 de
+              // place, et le code sortait de la vidéo. 3,5rem laissent une ligne sous le cadre.
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center [container-type:size]">
                 {mode === "carte" ? (
                   <div
                     ref={gabarit}
                     className="relative rounded-xl border-2 border-arcane shadow-[0_0_0_200vmax_rgba(0,0,0,0.55)]"
-                    style={{ width: `min(78vw, calc(62dvh * ${RATIO_CARTE}))`, aspectRatio: `${RATIO_CARTE}` }}
+                    style={{ width: `min(78cqw, calc((100cqh - 3.5rem) * ${RATIO_CARTE}))`, aspectRatio: `${RATIO_CARTE}` }}
                   >
+                    {/* L'OCR lit la vidéo elle-même : ce texte posé sur le cadre ne le gêne pas. */}
+                    <span className="absolute inset-x-[3%] top-[3%] rounded-md bg-black/70 px-2 py-1 text-center text-xs text-ink">
+                      Champ de bataille : tourne-le pour remplir le cadre
+                    </span>
                     <span className="absolute bottom-[1%] left-[1%] h-[8.5%] w-[57%] rounded border border-dashed border-corail" aria-hidden="true" />
-                    <span className="absolute -bottom-8 left-0 right-0 text-center text-xs text-ink">Le code en bas à gauche dans le cadre doré</span>
+                    <span className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap text-xs text-ink">Le code en bas à gauche, dans le pointillé</span>
                   </div>
                 ) : (
                   <div className="h-32 w-[80vw] rounded-xl border-2 border-arcane shadow-[0_0_0_200vmax_rgba(0,0,0,0.55)]">
