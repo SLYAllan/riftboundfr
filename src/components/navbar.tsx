@@ -12,26 +12,41 @@ import { useLangue, useT } from "@/components/i18n-provider";
 import { PREFIXE_EN, sansPrefixe } from "@/lib/i18n";
 
 
-const mainLinks = [
-  { href: "/tier-list", label: "Tier List" },
-  { href: "/meta", label: "Méta" },
-  { href: "/legendes", label: "Légendes" },
+type Lien = { href: string; label: string };
+type Groupe = { label: string; liens: Lien[] };
+
+// Onze entrées ne tenaient plus (41 px de marge à 1024 px, boutique fermée). Rangées le
+// 8 décembre 2026 sur les pages vues GA4 de 28 jours : Decks 34 %, Légendes 28 %,
+// Cartes 19 %, Guides 4 % restent en vue ; Tier List, Méta et Articles (moins de 2 %
+// chacun) passent dans Compétition. Tournois et Overlay restent dehors : choix d'Allan.
+const barre: (Lien | Groupe)[] = [
   { href: "/decks", label: "Decks" },
+  { href: "/legendes", label: "Légendes" },
   { href: "/cartes", label: "Cartes" },
-  { href: "/tournois", label: "Tournois" },
   { href: "/guides", label: "Guides" },
-  { href: "/articles", label: "Articles" },
+  { href: "/tournois", label: "Tournois" },
+  {
+    label: "Compétition",
+    liens: [
+      { href: "/tier-list", label: "Tier List" },
+      { href: "/meta", label: "Méta" },
+      { href: "/articles", label: "Articles" },
+    ],
+  },
+  {
+    label: "Outils",
+    liens: [
+      { href: "/deckbuilder", label: "Deckbuilder" },
+      { href: "/collection", label: "Ma collection" },
+      { href: "/outils/regles", label: "Chercher une règle" },
+      { href: "/outils/tier-list", label: "Créer une tier list" },
+    ],
+  },
   { href: "/profil/overlay", label: "Overlay" },
   { href: "/boutique", label: "Boutique" },
 ];
 
-// Cartes est passé dans la barre, comme la maquette Nuit validée le 6 décembre 2026.
-const outilsLinks = [
-  { href: "/deckbuilder", label: "Deckbuilder" },
-  { href: "/collection", label: "Ma collection" },
-  { href: "/outils/regles", label: "Chercher une règle" },
-  { href: "/outils/tier-list", label: "Créer une tier list" },
-];
+const estGroupe = (e: Lien | Groupe): e is Groupe => "liens" in e;
 
 // Fond neutre sous un texte coloré : un `bg-arcane/5` sous `text-arcane` mettait
 // la teinte des deux côtés, ce que la charte du site interdit.
@@ -48,7 +63,8 @@ const lienBarre = (actif: boolean) =>
  * tout ce que le serveur a rendu, y compris les métadonnées et le `lang` de la
  * page. Un lien brut est ici plus sûr qu'un composant Link.
  */
-function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?: boolean }) {
+/** `autreSeulement` : un seul bouton, vers l'autre langue. Les deux côte à côte prenaient 100 px de la barre. */
+function SelecteurLangue({ chemin, compact = false, autreSeulement = false }: { chemin: string; compact?: boolean; autreSeulement?: boolean }) {
   const langue = useLangue();
   const nu = chemin === "/" ? "" : chemin;
   return (
@@ -60,7 +76,7 @@ function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?
         // et « GB » ne veut pas dire « English » pour tout le monde.
         { code: "fr", drapeau: "fr", nom: "Français", href: nu || "/" },
         { code: "en", drapeau: "gb", nom: "English", href: `${PREFIXE_EN}${nu}` },
-      ] as const).map((l) => (
+      ] as const).filter((l) => !autreSeulement || l.code !== langue).map((l) => (
         <a
           key={l.code}
           href={l.href}
@@ -89,44 +105,109 @@ function SelecteurLangue({ chemin, compact = false }: { chemin: string; compact?
   );
 }
 
+const lienMenu = (actif: boolean) =>
+  cn(
+    "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
+    actif ? navigationActive : "text-ink hover:bg-surface-raised",
+  );
+
+/** Un menu de la barre du bureau : se ferme au clic dehors, sur Échap (le focus revient au bouton) et quand le focus le quitte. */
+function MenuBarre({ groupe, pathname }: { groupe: Groupe; pathname: string }) {
+  const t = useT();
+  const [ouvert, setOuvert] = useState(false);
+  const boite = useRef<HTMLDivElement>(null);
+  const bouton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!ouvert) return;
+    const clic = (e: MouseEvent) => {
+      if (boite.current && !boite.current.contains(e.target as Node)) setOuvert(false);
+    };
+    const touche = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOuvert(false);
+      bouton.current?.focus();
+    };
+    document.addEventListener("mousedown", clic);
+    document.addEventListener("keydown", touche);
+    return () => {
+      document.removeEventListener("mousedown", clic);
+      document.removeEventListener("keydown", touche);
+    };
+  }, [ouvert]);
+
+  return (
+    <div
+      ref={boite}
+      className="relative"
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) setOuvert(false);
+      }}
+    >
+      <button
+        ref={bouton}
+        onClick={() => setOuvert(!ouvert)}
+        aria-expanded={ouvert}
+        className={cn(lienBarre(groupe.liens.some((l) => pathname.startsWith(l.href))), "gap-1")}
+      >
+        {t(groupe.label)}
+        <ChevronDown size={14} className={cn("transition-transform", ouvert && "rotate-180")} />
+      </button>
+      {ouvert && (
+        <div className="menu-deroulant absolute left-0 top-full mt-1 w-48 origin-top-left rounded-xl border border-hairline bg-surface p-1 shadow-xl">
+          {groupe.liens.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              onClick={() => setOuvert(false)}
+              aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+              className={lienMenu(pathname.startsWith(link.href))}
+            >
+              {t(link.label)}
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; boutique?: boolean }) {
   // Boutique fermée, son lien n'existe pas pour le public (réglage de l'admin).
-  const liensPrincipaux = boutique ? mainLinks : mainLinks.filter((l) => l.href !== "/boutique");
+  const entrees = boutique ? barre : barre.filter((e) => estGroupe(e) || e.href !== "/boutique");
   const pathname = sansPrefixe(usePathname());
   const t = useT();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [outilsOpen, setOutilsOpen] = useState(false);
-  const outilsRef = useRef<HTMLDivElement>(null);
-  const outilsBoutonRef = useRef<HTMLButtonElement>(null);
   const boutonMobileRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    const handler = (e: MouseEvent) => {
-      if (outilsRef.current && !outilsRef.current.contains(e.target as Node)) setOutilsOpen(false);
-    };
+    if (!mobileOpen) return;
     const keyHandler = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        if (outilsOpen) {
-          setOutilsOpen(false);
-          outilsBoutonRef.current?.focus();
-        }
-        if (mobileOpen) {
-          setMobileOpen(false);
-          boutonMobileRef.current?.focus();
-        }
-      }
+      if (e.key !== "Escape") return;
+      setMobileOpen(false);
+      boutonMobileRef.current?.focus();
     };
-    document.addEventListener("mousedown", handler);
     document.addEventListener("keydown", keyHandler);
-    return () => {
-      document.removeEventListener("mousedown", handler);
-      document.removeEventListener("keydown", keyHandler);
-    };
-  }, [mobileOpen, outilsOpen]);
+    return () => document.removeEventListener("keydown", keyHandler);
+  }, [mobileOpen]);
 
   if (pathname.startsWith("/admin")) return null;
 
-  const isOutilsActive = outilsLinks.some((l) => pathname.startsWith(l.href));
+  const liensMobile = (liens: Lien[]) => (
+    <div className="grid grid-cols-2 gap-1">
+      {liens.map((link) => (
+        <Link
+          key={link.href}
+          href={link.href}
+          onClick={() => setMobileOpen(false)}
+          aria-current={pathname.startsWith(link.href) ? "page" : undefined}
+          className={lienMenu(pathname.startsWith(link.href))}
+        >
+          {t(link.label)}
+        </Link>
+      ))}
+    </div>
+  );
 
   return (
     <header data-chrome="site" className="sticky top-0 z-50 glass">
@@ -142,52 +223,18 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
             donc qu'à partir de 1024 px, le menu déroulant prend le relais en dessous. */}
         {/* Serré jusqu'à xl : la boutique ouverte ajoute un lien, et à 1024 px la barre en 15 px débordait. */}
         <div className="hidden flex-1 items-center gap-2.5 lg:flex xl:gap-5">
-          {liensPrincipaux.map((link) => (
-            <Link key={link.href} href={link.href} aria-current={pathname.startsWith(link.href) ? "page" : undefined} className={lienBarre(pathname.startsWith(link.href))}>
-              {t(link.label)}
-            </Link>
-          ))}
-          {/* Outils dropdown */}
-          <div
-            ref={outilsRef}
-            className="relative"
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget)) setOutilsOpen(false);
-            }}
-          >
-            <button
-              ref={outilsBoutonRef}
-              onClick={() => setOutilsOpen(!outilsOpen)}
-              aria-expanded={outilsOpen}
-              className={cn(lienBarre(isOutilsActive), "gap-1")}
-            >
-              {t("Outils")}
-              <ChevronDown size={14} className={cn("transition-transform", outilsOpen && "rotate-180")} />
-            </button>
-            {outilsOpen && (
-              <div className="menu-deroulant absolute left-0 top-full mt-1 w-44 origin-top-left rounded-xl border border-hairline bg-surface p-1 shadow-xl">
-                {outilsLinks.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => setOutilsOpen(false)}
-                    aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-                    className={cn(
-                      "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                      pathname.startsWith(link.href)
-                        ? navigationActive
-                        : "text-ink hover:bg-surface-raised"
-                    )}
-                  >
-                    {t(link.label)}
-                  </Link>
-                ))}
-              </div>
-            )}
-          </div>
+          {entrees.map((e) =>
+            estGroupe(e) ? (
+              <MenuBarre key={e.label} groupe={e} pathname={pathname} />
+            ) : (
+              <Link key={e.href} href={e.href} aria-current={pathname.startsWith(e.href) ? "page" : undefined} className={lienBarre(pathname.startsWith(e.href))}>
+                {t(e.label)}
+              </Link>
+            ),
+          )}
 
           <div className="ml-auto flex items-center gap-2">
-            <SelecteurLangue chemin={chemin} />
+            <SelecteurLangue chemin={chemin} autreSeulement />
             <Notifications />
             <UserMenu />
           </div>
@@ -216,40 +263,14 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
 
       {mobileOpen && (
         <nav id="mobile-menu" aria-label={t("Menu de navigation")} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline px-4 py-4 lg:hidden glass">
-          <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t("Outils")}</p>
-          <div className="grid grid-cols-2 gap-1">
-            {outilsLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-                className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                  pathname.startsWith(link.href) ? navigationActive : "text-ink hover:bg-surface-raised"
-                )}
-              >
-                {t(link.label)}
-              </Link>
-            ))}
-          </div>
-          <div className="my-2 border-t border-hairline" />
-          <div className="grid grid-cols-2 gap-1">
-            {liensPrincipaux.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileOpen(false)}
-                aria-current={pathname.startsWith(link.href) ? "page" : undefined}
-                className={cn(
-                  "flex min-h-11 items-center rounded-lg px-3 text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane",
-                  pathname.startsWith(link.href) ? navigationActive : "text-ink hover:bg-surface-raised"
-                )}
-              >
-                {t(link.label)}
-              </Link>
-            ))}
-          </div>
+          {/* Mêmes groupes que la barre du bureau : les liens directs d'abord, puis chaque menu sous son titre. */}
+          {liensMobile(entrees.filter((e): e is Lien => !estGroupe(e)))}
+          {entrees.filter(estGroupe).map((g) => (
+            <div key={g.label} className="mt-2 border-t border-hairline pt-2">
+              <p className="px-3 pb-1 text-xs font-semibold uppercase tracking-wider text-ink-muted">{t(g.label)}</p>
+              {liensMobile(g.liens)}
+            </div>
+          ))}
           <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-hairline pt-3 px-3">
             <UserMenu />
             <SelecteurLangue chemin={chemin} compact />
