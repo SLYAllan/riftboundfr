@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/breadcrumbs";
 import Link from "@/components/lien";
 import { metaTraduite } from "@/lib/i18n-server";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
+import { JOURS_GARDE_PANIER } from "@/lib/boutique";
 import { ChangerChoixCookies } from "./changer-choix";
 
 const metadata: Metadata = {
@@ -19,7 +20,8 @@ const lien = "text-arcane underline";
 const CONTACT = "contact@riftboundfrance.fr";
 
 // Chaque phrase décrit ce que fait le code (5 décembre 2026) : analytics.tsx pour la
-// mesure d'audience, api/auth/discord pour le compte, api/auth/profile pour l'effacement.
+// mesure d'audience, lib/panier.ts et api/boutique/panier/suivi pour le panier (8 décembre),
+// api/auth/discord pour le compte, api/auth/profile pour l'effacement.
 // Un changement de ces fichiers oblige à relire cette page.
 export default async function Confidentialite() {
   const boutique = await boutiqueVisiblePourMoi();
@@ -36,8 +38,11 @@ export default async function Confidentialite() {
       <h2 className={h2}>Mesure d&apos;audience</h2>
       <p className={p}>
         Si tu l&apos;acceptes dans le bandeau, Google Analytics compte les visites et les clics (par exemple sur un lien
-        d&apos;achat) pour savoir quelles pages servent. Si tu refuses, rien n&apos;est chargé. Ton choix reste sur ton
-        appareil ; tu peux le changer ici :
+        d&apos;achat) pour savoir quelles pages servent. Le contenu de ton panier de la boutique (les articles et leur
+        nombre) est aussi gardé sur notre serveur, sous un numéro tiré au hasard, sans ton nom, pour savoir ce qui
+        intéresse. Il est effacé quand tu vides ton panier, quand tu paies, quand tu retires ton accord, et au plus tard{" "}
+        {JOURS_GARDE_PANIER} jours après ton dernier changement. Si tu refuses, rien n&apos;est chargé ni envoyé. Ton choix
+        reste sur ton appareil ; tu peux le changer ici :
       </p>
       <div className="mt-4"><ChangerChoixCookies /></div>
 
@@ -56,7 +61,7 @@ export default async function Confidentialite() {
       <h2 className={h2}>Ce qui reste sur ton appareil</h2>
       <ul className={ul}>
         <li>Un cookie de connexion, si tu te connectes : 30 jours.</li>
-        <li>Ton choix sur la mesure d&apos;audience, tes brouillons du deckbuilder{boutique ? " et ton panier" : ""}, gardés par ton navigateur.</li>
+        <li>Ton choix sur la mesure d&apos;audience, tes brouillons du deckbuilder{boutique ? " et ton panier (avec son numéro, si tu as accepté la mesure d’audience)" : ""}, gardés par ton navigateur.</li>
       </ul>
 
       {boutique && (

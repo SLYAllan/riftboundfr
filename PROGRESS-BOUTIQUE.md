@@ -17,7 +17,7 @@ première mise en page), puis « drapeaux et logos Riftbound ».
 | 34 | Vérifier les prix foil (communes, etc.) | **Fait** : la règle tient (normale = prix Standard, foil = prix Foil, jamais la foil au prix de la normale). **Bug corrigé** : rares et épiques n'existent qu'en Foil sur CardNexus, rangées « normales » au scan elles restaient sans prix (voir ligne 36). Le prix reste sur le plancher CardNexus (une commune foil sort à 0,05 €) : sans importance pour toi |
 | 35 | « Je monte celui-là » sur les prébuilds, avec l'image du deck | **Fait** (`monterDeck`, `boutique-stock.ts`) : retire du stock à l'unité les cartes trouvées, crée le deck monté en brouillon sans prix (image de `/api/decklist-image` faute de photo, affichée dans le formulaire). La note privée liste les exemplaires pris, pour les remettre à la main si le deck se défait, et les cartes à acheter. Essayé en local le 8 décembre : 16 cartes retirées, brouillon créé, deck recompté à 12/65, base d'essai remise en état |
 | 36 | La foil corrigée toute seule « quand besoin » | **Fait** (`varianteReelle`) : le relevé CardNexus note les cartes imprimées seulement en foil (champ `finishes` du catalogue, 742 sur 1 443). Elles passent en foil au scan, à l'import CSV et au recalcul des prix de chaque matin, sauf le canal Cardmarket. Recoupé avec la base : aucune commune ni peu commune, toutes les rares, épiques et showcases sauf Proving Grounds. Fichier de prix refait le 8 décembre. **Demande la clé `CARDNEXUS_API_KEY` dans Coolify** : sans elle, le serveur garde le fichier du dépôt |
-| 37 | Voir les paniers du site, aussi ceux en attente | **En attente de ta réponse** : le panier vit dans le navigateur du visiteur, le serveur ne le voit qu'au clic sur « Payer » (commande « En attente de paiement », cachée par défaut dans Commandes) |
+| 37 | Voir les paniers du site, aussi ceux en attente | **Fait**, ton choix : aussi les paniers jamais passés au paiement. Onglet « Paniers » : paniers en cours chiffrés au prix du jour, articles les plus mis au panier, paiements commencés pas finis (30 jours). Le navigateur envoie son panier (`envoyerPanierSuivi`, `/api/boutique/panier/suivi`) sous un numéro tiré au hasard, seulement après « Accepter » dans le bandeau ; effacé au vidage, au paiement, au refus, ou 30 jours après (`JOURS_GARDE_PANIER`). Le bandeau parle du panier et sa clé a changé (`cookie-consent-2`) : tout le monde reverra le bandeau une fois. Page Confidentialité mise à jour. **Demande la table `ShopCart`** (fin de `prisma/boutique.sql`) ; sans elle le site marche, l'onglet dit qu'elle manque. Essayé en local le 8 décembre : accepter, ajouter, vider, refuser |
 | 38 | Scanner une carte et en ajouter X, plutôt que scanner toute la pile | **Fait** : la quantité de l'écran de confirmation se tape au clavier (1 à 999), les boutons − et + restent. Essayé en local le 8 décembre : un scan de Blind Fury, 40 tapé, « Ajouté : 40 × Blind Fury », rangée en FOIL toute seule (ligne 36) |
 
 ## Demandes du 7 décembre 2026
@@ -107,6 +107,10 @@ laissé tel quel : la table `WishlistItem` (absente du schéma), `CollectionItem
 qui accepte encore le vide, et le défaut de `updatedAt` sur `Binder`, `CollectionItem` et
 `OverlayState`. Ne pas lancer `prisma db push` sur la production : il supprimerait
 `WishlistItem`.
+
+**SQL à passer en production (8 décembre)** : le dernier bloc de `prisma/boutique.sql`,
+« Paniers des visiteurs » (une table `ShopCart` et son index, rejouable). Sans lui, le site
+démarre et vend, seul l'onglet Paniers dit que la table manque.
 
 Pour avoir le jeton de l'extension :
 1. ~~passer `prisma/boutique.sql` en production~~ : fait le 6 décembre ;

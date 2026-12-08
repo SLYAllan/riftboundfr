@@ -287,3 +287,14 @@ ALTER TABLE "ShopSettings" ADD COLUMN IF NOT EXISTS "banner" JSONB;
 
 -- Rayon Accessoires (7 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "ShopListing" ADD COLUMN IF NOT EXISTS "accessory" BOOLEAN NOT NULL DEFAULT false;
+
+-- Paniers des visiteurs, pour l'onglet Paniers (8 decembre 2026) : ajout seul, rejouable.
+CREATE TABLE IF NOT EXISTS "ShopCart" (
+    "id" TEXT NOT NULL,
+    "lines" JSONB NOT NULL,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updatedAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ShopCart_pkey" PRIMARY KEY ("id")
+);
+CREATE INDEX IF NOT EXISTS "ShopCart_updatedAt_idx" ON "ShopCart"("updatedAt");

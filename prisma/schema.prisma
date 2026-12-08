@@ -688,6 +688,19 @@ model ExternalSale {
   processedAt DateTime    @default(now())
 }
 
+/// Le panier d'un visiteur qui a accepté la mesure d'audience, pour l'onglet « Paniers » de
+/// l'admin (8 décembre 2026). `id` est tiré au hasard par son navigateur : aucun nom, aucune
+/// adresse. Effacé dès qu'il est vidé (paiement compris), ou 30 jours après sa dernière
+/// modification. Absente de TABLES_ATTENDUES : le site démarre sans elle.
+model ShopCart {
+  id        String   @id
+  lines     Json
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
+}
+
 // Idempotence du webhook Stripe : un événement déjà traité est ignoré.
 model StripeEvent {
   id          String   @id

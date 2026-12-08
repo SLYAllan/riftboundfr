@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, prebuildsDuStock, brouillonDeckMonte, formatEuros, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, prebuildsDuStock, brouillonDeckMonte, formatEuros, lirePanierSuivi, resumerPaniers, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -316,5 +316,30 @@ describe("validerArticle et les accessoires", () => {
     expect(carte.ok && carte.article.accessory).toBe(false);
     const sans = validerArticle(base);
     expect(sans.ok && sans.article.accessory).toBe(false);
+  });
+});
+
+describe("paniers suivis", () => {
+  const id = "3f2b8c1e-9a4d-4e6f-8b2a-1c3d5e7f9a0b";
+  it("ne garde qu'un identifiant tiré au hasard et des lignes lisibles", () => {
+    expect(lirePanierSuivi({ id, lignes: [{ listingId: "cmx1", quantity: 2 }] })).toEqual({ id, lignes: [{ listingId: "cmx1", quantity: 2 }] });
+    expect(lirePanierSuivi({ id, lignes: [] })).toEqual({ id, lignes: [] });
+    expect(lirePanierSuivi({ id: "allan@example.fr", lignes: [] })).toBeNull();
+    expect(lirePanierSuivi({ id, lignes: [{ listingId: "cmx1", quantity: 0 }] })).toBeNull();
+    expect(lirePanierSuivi({ id, lignes: [{ listingId: "<script>", quantity: 1 }] })).toBeNull();
+  });
+
+  it("chiffre chaque panier au prix du jour et range les articles les plus mis au panier", () => {
+    const articles = new Map([["a", { title: "Jinx", price: 500, dispo: 1 }], ["b", { title: "Display", price: 9000, dispo: 0 }]]);
+    const r = resumerPaniers(
+      [
+        { id: "p1", majLe: new Date(0), lignes: [{ listingId: "a", quantity: 2 }, { listingId: "retire", quantity: 1 }] },
+        { id: "p2", majLe: new Date(0), lignes: [{ listingId: "a", quantity: 1 }, { listingId: "b", quantity: 1 }] },
+      ],
+      articles,
+    );
+    expect(r.paniers.map((p) => [p.id, p.exemplaires, p.total])).toEqual([["p1", 3, 1000], ["p2", 2, 9500]]);
+    expect(r.paniers[0].lignes[1].article).toBeNull();
+    expect(r.populaires.map((x) => [x.listingId, x.paniers, x.exemplaires])).toEqual([["a", 2, 3], ["retire", 1, 1], ["b", 1, 1]]);
   });
 });

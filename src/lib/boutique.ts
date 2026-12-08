@@ -313,6 +313,54 @@ export function lireLignes(d: unknown): LignePanier[] | null {
   return lignes.map((l) => ({ listingId: l.listingId, quantity: l.quantity }));
 }
 
+/**
+ * Le panier qu'un navigateur envoie pour l'onglet « Paniers » de l'admin (demande d'Allan,
+ * 8 décembre 2026). L'identifiant est tiré au hasard par le navigateur (`crypto.randomUUID`) :
+ * rien d'autre ne relie le panier à une personne. Une liste vide dit « efface-le ».
+ */
+export function lirePanierSuivi(d: unknown): { id: string; lignes: LignePanier[] } | null {
+  const id = (d as { id?: unknown })?.id;
+  const lignes = lireLignes(d);
+  if (typeof id !== "string" || !/^[0-9a-f-]{36}$/.test(id) || !lignes) return null;
+  if (!lignes.every((l) => /^[A-Za-z0-9_-]{1,40}$/.test(l.listingId) && l.quantity >= 1 && l.quantity <= 999)) return null;
+  return { id, lignes };
+}
+
+/** Un panier suivi sans changement depuis ces jours-là s'efface : durée écrite sur /confidentialite. */
+export const JOURS_GARDE_PANIER = 30;
+
+export function limiteGardePanier(maintenant = Date.now()): Date {
+  return new Date(maintenant - JOURS_GARDE_PANIER * 86_400_000);
+}
+
+/** Les paniers suivis, chiffrés au prix du jour, et les articles qui y reviennent le plus. */
+export function resumerPaniers(
+  paniers: { id: string; lignes: LignePanier[]; majLe: Date }[],
+  articles: Map<string, { title: string; price: number | null; dispo: number }>,
+) {
+  const lus = paniers.map((p) => {
+    const lignes = p.lignes.map((l) => ({ ...l, article: articles.get(l.listingId) ?? null }));
+    return {
+      id: p.id,
+      majLe: p.majLe,
+      lignes,
+      exemplaires: lignes.reduce((s, l) => s + l.quantity, 0),
+      total: lignes.reduce((s, l) => s + (l.article?.price ?? 0) * l.quantity, 0),
+    };
+  });
+  const parArticle = new Map<string, { listingId: string; title: string | null; paniers: number; exemplaires: number }>();
+  for (const p of lus) {
+    for (const l of p.lignes) {
+      const a = parArticle.get(l.listingId) ?? { listingId: l.listingId, title: l.article?.title ?? null, paniers: 0, exemplaires: 0 };
+      parArticle.set(l.listingId, { ...a, paniers: a.paniers + 1, exemplaires: a.exemplaires + l.quantity });
+    }
+  }
+  return {
+    paniers: lus,
+    populaires: [...parArticle.values()].sort((a, b) => b.paniers - a.paniers || b.exemplaires - a.exemplaires),
+  };
+}
+
 // ─── Vitrine : produits, filtres, recherche ────────────────────────────────────
 
 /** Un exemplaire en vente : une ligne de ShopListing vue depuis la vitrine. */
