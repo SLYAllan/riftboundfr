@@ -26,7 +26,7 @@ const CHAMP = "h-9 rounded-lg border border-hairline-field bg-surface px-2 text-
  * partenaire, et racheter son propre stock par son lien affilié irait contre les règles
  * d'Impact. Le prix des manquantes suffit à chiffrer le prébuild.
  */
-export default async function Prebuilds({ searchParams }: { searchParams: Promise<{ etat?: string; manque?: string }> }) {
+export default async function Prebuilds({ searchParams }: { searchParams: Promise<{ etat?: string; manque?: string; erreur?: string }> }) {
   await verifyAdmin();
   const p = await searchParams;
   const etatMin: Etat = (ETATS as readonly string[]).includes(p.etat ?? "") ? (p.etat as Etat) : ETAT_DECK_DEFAUT;
@@ -53,9 +53,11 @@ export default async function Prebuilds({ searchParams }: { searchParams: Promis
         moins chère d&apos;abord. Les runes d&apos;une couleur comptent toutes ensemble.
       </p>
       <p className="max-w-3xl text-sm text-ink">
-        Chaque deck est comparé seul à tout le stock : deux decks « complets » peuvent demander les mêmes cartes, et
-        rien n&apos;est mis de côté. Une carte prise pour un prébuild reste en vente à l&apos;unité tant que tu ne la retires pas.
+        Chaque deck est comparé seul à tout le stock : deux decks « complets » peuvent demander les mêmes cartes. Quand tu
+        montes un deck, « Je monte celui-là » retire ses cartes du stock à l&apos;unité, et les autres decks se recomptent sans elles.
       </p>
+
+      {p.erreur && <p role="alert" className="text-error">{p.erreur}</p>}
 
       {offres === null && <p role="alert" className="text-error">Le stock n&apos;a pas pu être lu : la liste ci-dessous serait fausse.</p>}
 
@@ -111,6 +113,21 @@ export default async function Prebuilds({ searchParams }: { searchParams: Promis
                   <ul className="mt-2 columns-1 gap-6 text-ink-secondary sm:columns-2">
                     {r.manquantes.map((c) => <li key={c.cardId}>{c.quantity} × {c.name}</li>)}
                   </ul>
+                </details>
+              )}
+              {r.total > r.manque && (
+                <details className="text-sm">
+                  <summary className="cursor-pointer font-semibold text-arcane">Je monte celui-là</summary>
+                  <form method="post" action="/api/admin/boutique/prebuilds" className="mt-2 flex flex-wrap items-center gap-3">
+                    <input type="hidden" name="slug" value={d.slug} />
+                    <input type="hidden" name="etat" value={etatMin} />
+                    <input type="hidden" name="manque" value={String(manqueMax)} />
+                    <p className="max-w-xl text-ink-secondary">
+                      Retire du stock à l&apos;unité les {r.total - r.manque} cartes trouvées, et crée le deck monté en brouillon avec
+                      l&apos;image du deck. Tu fixes ensuite son prix et son poids, puis tu le mets en vente.
+                    </p>
+                    <button className="h-9 rounded-lg bg-arcane px-3 font-semibold text-canvas">Retirer les cartes et créer le brouillon</button>
+                  </form>
                 </details>
               )}
             </li>

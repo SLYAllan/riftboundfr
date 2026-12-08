@@ -4,8 +4,14 @@ import { isAdmin } from "@/lib/auth";
 import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { chargerPrix, type FichierPrix } from "@/lib/cardnexus";
+import { ErreurBoutique, erreurDeckMonte } from "@/lib/boutique-serveur";
+import { offresDuDeck } from "@/lib/boutique-vitrine";
+import { afficherPlacement } from "@/lib/deck-listing-params";
+import { listesClassees } from "@/lib/listes-classees-serveur";
+import { SET_EN_COURS } from "@/lib/tournament-order";
+import { displayLegendName, formatDate } from "@/lib/utils";
 import {
-  cleFusion, cleNomCardmarket, decisionPrix, slugCardmarket, prixCardnexusExemplaire, prixDepuisCardnexus, varianteReelle, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
+  cleFusion, cleNomCardmarket, brouillonDeckMonte, decisionPrix, prebuildsDuStock, slugCardmarket, prixCardnexusExemplaire, prixDepuisCardnexus, varianteReelle, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
 } from "@/lib/boutique";
 
 /**
@@ -368,6 +374,46 @@ export async function synchroniserVentes(ventes: VenteCardmarket[]) {
     bilan.decomptees++;
   }
   return bilan;
+}
+
+// ─── Prébuilds ─────────────────────────────────────────────────────────────────
+
+/**
+ * « Je monte celui-là » (demande d'Allan, 8 décembre 2026) : les cartes du deck quittent le
+ * stock à l'unité, et le deck devient un deck monté en brouillon, sans prix : c'est Allan qui
+ * le fixe. L'image est celle de `/api/decklist-image`, que la vitrine prend faute de photo.
+ * Le partage est refait ici, comme sur la page Prébuilds : le stock a pu bouger depuis.
+ */
+export async function monterDeck(slug: string, etatMin: Etat): Promise<string> {
+  const deckFaux = await erreurDeckMonte(slug);
+  if (deckFaux) throw new ErreurBoutique(deckFaux);
+  const [listes, offres] = await Promise.all([listesClassees(SET_EN_COURS), offresDuDeck(null, { forcerVenteDirecte: true })]);
+  if (!offres) throw new ErreurBoutique("Le stock n'a pas pu être lu : rien n'a été retiré.");
+  const liste = listes.find((l) => l.slug === slug);
+  if (!liste) throw new ErreurBoutique(`Le deck /decks/${slug} n'est pas une liste de tournoi ${SET_EN_COURS}.`);
+  const [r] = prebuildsDuStock([liste], offres, etatMin);
+  if (r.enStock.length === 0) throw new ErreurBoutique("Aucune carte de ce deck en stock : rien à monter.");
+  const { language, notes } = brouillonDeckMonte(r, formatDate(new Date()));
+  // Le titre est public : sans la date, que le nom du tournoi porte entre parenthèses.
+  const tournoi = liste.tournoi.replace(/ \(\d{4}-\d{2}-\d{2}\)$/, "");
+  const qui = [`${afficherPlacement(liste.placement, "fr")} ${tournoi}`, liste.joueur].filter(Boolean).join(", ");
+  return prisma.$transaction(async (tx) => {
+    for (const l of r.enStock) {
+      // La condition dans la requête : une vente passée entre-temps fait tout annuler.
+      const n = await tx.$executeRaw`
+        UPDATE "ShopListing" SET "quantity" = "quantity" - ${l.quantite},
+          "status" = CASE WHEN "quantity" - ${l.quantite} <= 0 AND status = 'AVAILABLE' THEN 'SOLD_OUT'::"ShopListingStatus" ELSE status END
+        WHERE id = ${l.offre.id} AND "quantity" - "reservedQuantity" >= ${l.quantite}`;
+      if (n !== 1) throw new ErreurBoutique(`Le stock de ${l.offre.name} a changé : recharge la page, rien n'a été retiré.`);
+    }
+    const deck = await tx.shopListing.create({
+      data: {
+        type: "SEALED", title: `Deck monté ${displayLegendName(liste.legende)} (${qui})`, deckSlug: slug,
+        language, quantity: 1, channel: "DIRECT", status: "DRAFT", notes,
+      },
+    });
+    return deck.id;
+  });
 }
 
 // ─── Prix automatique ──────────────────────────────────────────────────────────

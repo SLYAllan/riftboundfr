@@ -325,6 +325,13 @@ export function FormulaireArticle({ initial, candidats }: { initial: Initial | n
         "Deck monté : fin de l'adresse du deck sur le site (/decks/…), sinon vide. La fiche montrera sa liste.",
         <input className={CHAMP} value={f.deckSlug} onChange={maj("deckSlug")} placeholder="viktor-herald-of-the-arcane-top-8-rq-singapour" />,
       )}
+      {f.type === "SEALED" && /^[a-z0-9-]+$/.test(f.deckSlug) && f.images.length === 0 && (
+        <div className="space-y-1 text-sm text-ink-muted">
+          <p>Sans photo, la fiche et la vitrine montrent l&apos;image du deck :</p>
+          {/* eslint-disable-next-line @next/next/no-img-element -- image rendue par notre route, pas d'optimisation à attendre */}
+          <img src={`/api/decklist-image?slug=${f.deckSlug}&format=apercu`} alt="" width={600} height={315} className="rounded-lg border border-hairline" loading="lazy" />
+        </div>
+      )}
       <ProduitsComplementaires
         candidats={candidats}
         choisis={f.complementIds}
