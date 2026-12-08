@@ -33,9 +33,25 @@ const REGLAGES_DEFAUT: Reglages = { langue: "FR", etat: "NM", canal: "DIRECT", e
 // 2 codes sur 5 et perdait le « a » des alt-art ; serrée et seuillée sur les
 // pixels clairs (le texte est blanc), elle lit le suffixe.
 const RATIO_CARTE = 744 / 1039;
-const ESSAIS: { zone: { x: number; y: number; l: number; h: number }; seuil: number | null }[] = [
+type Zone = { x: number; y: number; l: number; h: number };
+
+// Un champ de bataille est imprimé en paysage : il entre dans le gabarit tourné
+// d'un quart de tour, dans un sens ou dans l'autre. Son code tient à 3,5-19 % de
+// la longueur et 93-95 % de la hauteur de la carte (mesuré le 8 décembre 2026 sur
+// les images officielles des six sets). `quart` = 1 : carte tournée vers la
+// droite, le code tombe en haut à gauche du gabarit ; -1 : en bas à droite.
+const CODE_PAYSAGE: Zone = { x: 0.02, y: 0.91, l: 0.3, h: 0.065 };
+function zoneTournee(z: Zone, quart: 1 | -1): Zone {
+  return quart === 1
+    ? { x: 1 - z.y - z.h, y: z.x, l: z.h, h: z.l }
+    : { x: z.y, y: 1 - z.x - z.l, l: z.h, h: z.l };
+}
+
+const ESSAIS: { zone: Zone; seuil: number | null; quart?: 1 | -1 }[] = [
   { zone: { x: 0.02, y: 0.94, l: 0.48, h: 0.055 }, seuil: 185 },
   { zone: { x: 0.02, y: 0.93, l: 0.5, h: 0.07 }, seuil: 150 },
+  { zone: zoneTournee(CODE_PAYSAGE, 1), seuil: 185, quart: 1 },
+  { zone: zoneTournee(CODE_PAYSAGE, -1), seuil: 185, quart: -1 },
   { zone: { x: 0, y: 0.86, l: 1, h: 0.14 }, seuil: null },
 ];
 
@@ -58,9 +74,10 @@ function vibrer() {
 /**
  * Recadre une zone de la vidéo (coordonnées relatives au gabarit) et l'agrandit
  * pour l'OCR. Avec un seuil, seuls les pixels plus clairs restent, en noir sur
- * blanc : le fond de l'illustration disparaît.
+ * blanc : le fond de l'illustration disparaît. Avec un quart, la zone est remise
+ * droite : l'OCR ne lit qu'une ligne horizontale.
  */
-function capturerZone(video: HTMLVideoElement, gabarit: DOMRect, zone: { x: number; y: number; l: number; h: number }, agrandir = 1, seuil: number | null = null): HTMLCanvasElement {
+function capturerZone(video: HTMLVideoElement, gabarit: DOMRect, zone: Zone, agrandir = 1, seuil: number | null = null, quart?: 1 | -1): HTMLCanvasElement {
   const conteneur = video.getBoundingClientRect();
   const echelle = Math.max(conteneur.width / video.videoWidth, conteneur.height / video.videoHeight);
   const decalX = (conteneur.width - video.videoWidth * echelle) / 2;
@@ -83,7 +100,15 @@ function capturerZone(video: HTMLVideoElement, gabarit: DOMRect, zone: { x: numb
     }
     ctx.putImageData(img, 0, 0);
   }
-  return c;
+  if (!quart) return c;
+  const droite = document.createElement("canvas");
+  droite.width = c.height;
+  droite.height = c.width;
+  const d = droite.getContext("2d")!;
+  d.translate(droite.width / 2, droite.height / 2);
+  d.rotate((-quart * Math.PI) / 2);
+  d.drawImage(c, -c.width / 2, -c.height / 2);
+  return droite;
 }
 
 export function Scanner() {
@@ -167,7 +192,10 @@ export function Scanner() {
     if (!seul) return null;
     const numero = `${seul.numero}${seul.suffixe}`;
     const set = code?.set ?? "";
-    const r = await api<Carte[]>(`/api/boutique/cartes?numero=${encodeURIComponent(numero)}&total=${seul.total}${set ? `&set=${set}` : ""}`);
+    const url = `/api/boutique/cartes?numero=${encodeURIComponent(numero)}&total=${seul.total}`;
+    let r = await api<Carte[]>(set ? `${url}&set=${set}` : url);
+    // L'OCR écorche parfois l'extension (« SED » pour SFD) : le total suffit alors à la retrouver.
+    if (set && r.ok && r.data.length === 0) r = await api<Carte[]>(url);
     if (!r.ok || r.data.length === 0) return null;
     return {
       carte: r.data[0],
@@ -188,8 +216,8 @@ export function Scanner() {
       const worker = await lecteurOcr();
       // Du plus précis au plus large : si la carte n'était pas tout à fait dans
       // le gabarit, la dernière zone prend toute la bande du bas.
-      for (const { zone, seuil } of ESSAIS) {
-        const image = capturerZone(v, g, zone, 3, seuil);
+      for (const { zone, seuil, quart } of ESSAIS) {
+        const image = capturerZone(v, g, zone, 3, seuil, quart);
         const { data } = await worker.recognize(image);
         const p = await chercherParCode(data.text);
         if (p) {
