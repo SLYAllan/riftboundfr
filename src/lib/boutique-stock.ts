@@ -3,9 +3,9 @@ import { cookies } from "next/headers";
 import { isAdmin } from "@/lib/auth";
 import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
-import type { FichierPrix } from "@/lib/cardnexus";
+import { chargerPrix, type FichierPrix } from "@/lib/cardnexus";
 import {
-  cleFusion, cleNomCardmarket, decisionPrix, slugCardmarket, prixCardnexusExemplaire, prixDepuisCardnexus, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
+  cleFusion, cleNomCardmarket, decisionPrix, slugCardmarket, prixCardnexusExemplaire, prixDepuisCardnexus, varianteReelle, type Canal, type Etat, type Langue, type LigneCardmarket, type LigneInventaire, type Variante, type VenteCardmarket,
 } from "@/lib/boutique";
 
 /**
@@ -224,6 +224,7 @@ export async function ajouterAuLot(
 // ─── Import CSV de l'admin ─────────────────────────────────────────────────────
 
 export async function importerInventaire(lignes: LigneInventaire[]) {
+  const prix = chargerPrix();
   const refus: string[] = [];
   let crees = 0;
   for (const [i, l] of lignes.entries()) {
@@ -244,7 +245,7 @@ export async function importerInventaire(lignes: LigneInventaire[]) {
         setCode: carte?.set ?? (l.extension || null),
         language: l.langue,
         condition: l.etat ?? "NM",
-        variant: l.variante,
+        variant: varianteReelle(l.variante, carte ? prix?.cards[carte.riftboundId] : undefined),
         price: l.prix,
         quantity: l.quantite,
         channel: l.canal,
@@ -377,6 +378,17 @@ export async function synchroniserVentes(ventes: VenteCardmarket[]) {
  * `pricePending` qu'Allan le valide depuis l'admin.
  */
 export async function recalculerPrix(prix: FichierPrix) {
+  // D'abord la finition : une carte imprimée seulement en foil se range en foil
+  // (`varianteReelle`), puis prend le prix foil. Pas le canal Cardmarket : son import
+  // retrouve un article par sa variante, et en aurait créé un second.
+  // ponytail: une normale passée en foil peut doubler une foil déjà en stock ; les deux
+  // lignes se vendent, la fusion attendra un cas réel.
+  const normales = await prisma.shopListing.findMany({
+    where: { type: "SINGLE", variant: "NORMAL", channel: { not: "CARDMARKET" }, status: { not: "ARCHIVED" }, cardId: { not: null } },
+    select: { id: true, card: { select: { riftboundId: true } } },
+  });
+  const enFoil = normales.filter((a) => varianteReelle("NORMAL", prix.cards[a.card!.riftboundId]) === "FOIL").map((a) => a.id);
+  if (enFoil.length) await prisma.shopListing.updateMany({ where: { id: { in: enFoil } }, data: { variant: "FOIL" } });
   const articles = await prisma.shopListing.findMany({
     // Pas le canal CardNexus (choix d'Allan, 3 décembre 2026) : on y vendrait 20 % sous
     // le prix de CardNexus, sur CardNexus même.
@@ -405,7 +417,7 @@ export async function recalculerPrix(prix: FichierPrix) {
       if (decision === "appliquer") modifies++;
     }
   }
-  return { modifies, geles, sansPrix, releve: prix.fetchedAt };
+  return { modifies, geles, passeesEnFoil: enFoil.length, sansPrix, releve: prix.fetchedAt };
 }
 
 /** Allan tranche un prix gelé : l'appliquer, ou garder le sien et couper le calcul. */

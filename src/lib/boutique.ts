@@ -1341,11 +1341,8 @@ export function prixDepuisCardnexus(eur: number): number {
  * Le prix CardNexus (euros) qui vaut pour un exemplaire. Une carte normale prend le
  * prix « Standard », une foil le prix « Foil » : le relevé ne garde sinon que la
  * finition la moins chère, et une foil partait au prix de la normale. Une signée
- * n'a pas de prix de marché : elle reste à la main.
- *
- * Les rares et les épiques n'existent qu'en Foil sur CardNexus (sauf Proving Grounds et decks de départ) :
- * rangées « normales » au scan, elles n'avaient jamais de prix. Une normale sans prix
- * Standard prend donc le prix Foil ; l'inverse reste refusé, il vendait une foil trop bas.
+ * n'a pas de prix de marché : elle reste à la main. Une carte qui n'existe qu'en foil
+ * passe d'abord par `varianteReelle`.
  */
 export function prixCardnexusExemplaire(
   p: { eur: number; finition: string; finitions?: Record<string, number> } | undefined,
@@ -1354,10 +1351,17 @@ export function prixCardnexusExemplaire(
   if (!p || variante === "SIGNED") return null;
   const voulue = variante === "NORMAL" ? "Standard" : variante === "FOIL" ? "Foil" : null;
   if (!voulue) return p.eur;
-  const prixDe = (f: string) => p.finitions?.[f] ?? (p.finition === f ? p.eur : null);
-  // ponytail: une normale dont seul le prix Standard manque (annonces absentes) prendrait le
-  // prix Foil, trop haut ; `decisionPrix` gèle un gros écart sur un prix déjà posé.
-  return prixDe(voulue) ?? (voulue === "Standard" ? prixDe("Foil") : null);
+  return p.finitions?.[voulue] ?? (p.finition === voulue ? p.eur : null);
+}
+
+/**
+ * Une carte imprimée seulement en foil (rares, épiques, promos) est une foil, même rangée
+ * « normale » au scan : sinon elle n'avait pas de prix, et sa fiche disait « Normale »
+ * (demande d'Allan, 8 décembre 2026). Sans relevé du catalogue, rien ne change : on ne
+ * devine pas la finition sur la rareté, une commune promo n'existe aussi qu'en foil.
+ */
+export function varianteReelle(variante: Variante, p: { foilSeule?: boolean } | undefined): Variante {
+  return variante === "NORMAL" && p?.foilSeule ? "FOIL" : variante;
 }
 
 /** Que faire du prix calculé : l'appliquer, le geler pour validation, ou rien. */

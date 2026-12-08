@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
-import { CANAUX, ETATS, LANGUES, VARIANTES, type Canal, type Etat, type Langue, type Variante } from "@/lib/boutique";
+import { CANAUX, ETATS, LANGUES, VARIANTES, varianteReelle, type Canal, type Etat, type Langue, type Variante } from "@/lib/boutique";
 import { ajouterAuLot, autoriseScan } from "@/lib/boutique-stock";
+import { chargerPrix } from "@/lib/cardnexus";
 
 const dans = <T extends string>(v: unknown, liste: readonly T[]): v is T => typeof v === "string" && (liste as readonly string[]).includes(v);
 
@@ -39,7 +40,7 @@ export async function POST(req: NextRequest) {
     if (!carte) return NextResponse.json({ error: "Carte introuvable en base" }, { status: 404 });
     const article = await ajouterAuLot(d.batchId, {
       type: "SINGLE", cardId: carte.id, ean: null, title: carte.name, setCode: carte.set, language: d.language,
-      condition: d.condition, variant: variante, channel: d.channel, price: prix, quantity: quantite,
+      condition: d.condition, variant: varianteReelle(variante, chargerPrix()?.cards[carte.riftboundId]), channel: d.channel, price: prix, quantity: quantite,
       images: carte.imageUrl ? [carte.imageUrl] : [],
     });
     return NextResponse.json({ article }, { status: 201 });

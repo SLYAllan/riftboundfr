@@ -4,7 +4,7 @@ import {
   effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation, quantitePerimee,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
-  prixDepuisCardnexus, prixCardnexusExemplaire, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
+  prixDepuisCardnexus, prixCardnexusExemplaire, varianteReelle, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
 const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
@@ -406,11 +406,23 @@ describe("prix automatique", () => {
     expect(prixCardnexusExemplaire(p, "FOIL")).toBe(4);
   });
 
-  // Relevé CardNexus du 8 décembre 2026 : Blind Fury (rare) et Ekko, Revolutionary (épique)
-  // n'existent qu'en Foil. Rangées « normales » au scan, elles restaient sans prix.
-  it("une carte qui n'existe qu'en foil prend son prix foil, même rangée normale", () => {
-    expect(prixCardnexusExemplaire({ eur: 1.5, finition: "Foil", finitions: { Foil: 1.5 } }, "NORMAL")).toBe(1.5);
-    expect(prixCardnexusExemplaire({ eur: 1.5, finition: "Foil" }, "NORMAL")).toBe(1.5);
+  // Catalogue CardNexus du 8 décembre 2026 : Blind Fury (rare) n'existe qu'en Foil. Rangée
+  // « normale » au scan, elle restait sans prix et sa fiche disait « Normale ».
+  it("une carte imprimée seulement en foil devient une foil, et prend son prix foil", () => {
+    const p = { eur: 0.05, finition: "Foil", finitions: { Foil: 0.05 }, foilSeule: true };
+    const v = varianteReelle("NORMAL", p);
+    expect(v).toBe("FOIL");
+    expect(prixCardnexusExemplaire(p, v)).toBe(0.05);
+    expect(varianteReelle("ALT_ART", p)).toBe("ALT_ART");
+  });
+
+  // « Bomb » existe en normale sans aucun prix normal : déduire la finition des prix en
+  // aurait fait une foil.
+  it("une normale sans prix normal reste normale et sans prix", () => {
+    const p = { eur: 0.1, finition: "Foil", finitions: { Foil: 0.1 }, foilSeule: false };
+    expect(varianteReelle("NORMAL", p)).toBe("NORMAL");
+    expect(prixCardnexusExemplaire(p, "NORMAL")).toBeNull();
+    expect(varianteReelle("NORMAL", {})).toBe("NORMAL");
   });
 
   it("une foil ne prend jamais le prix de la normale", () => {

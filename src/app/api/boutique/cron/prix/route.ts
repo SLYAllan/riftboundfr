@@ -13,6 +13,6 @@ export async function POST(req: NextRequest) {
   if (avertissement) console.warn(`[boutique] prix : ${avertissement}`);
   if (!prix) return NextResponse.json({ error: avertissement ?? "Aucun relevé de prix" }, { status: 503 });
   const bilan = await recalculerPrix(prix);
-  console.log(`[boutique] prix : ${bilan.modifies} modifié(s), ${bilan.geles} gelé(s), ${bilan.sansPrix.length} sans prix CardNexus.`);
+  console.log(`[boutique] prix : ${bilan.modifies} modifié(s), ${bilan.geles} gelé(s), ${bilan.passeesEnFoil} passée(s) en foil, ${bilan.sansPrix.length} sans prix CardNexus.`);
   return NextResponse.json({ ...bilan, avertissement });
 }

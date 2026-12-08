@@ -125,6 +125,12 @@ export interface PrixCarte {
   finition: string;
   /** Le prix de chaque finition (Standard, Foil) : la boutique vend une finition précise. */
   finitions?: Record<string, number>;
+  /**
+   * La carte n'est imprimée qu'en foil (champ `finishes` du catalogue) : rares, épiques,
+   * promos. Lu sur le catalogue, pas sur les prix : « Bomb » existe en normale sans aucun
+   * prix normal (relevé du 8 décembre 2026).
+   */
+  foilSeule?: boolean;
 }
 
 /** Le prix de chaque finition, selon la même règle que `prixRetenu`. */

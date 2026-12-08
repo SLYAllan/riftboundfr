@@ -13,7 +13,7 @@ interface Gele {
   pricePending: number;
 }
 
-type Bilan = { modifies: number; geles: number; sansPrix: string[]; releve: string; avertissement: string | null };
+type Bilan = { modifies: number; geles: number; passeesEnFoil: number; sansPrix: string[]; releve: string; avertissement: string | null };
 
 export function PrixAValider({ geles }: { geles: Gele[] }) {
   const router = useRouter();
@@ -29,6 +29,7 @@ export function PrixAValider({ geles }: { geles: Gele[] }) {
     setMessage(
       [
         `${b.modifies} prix mis à jour, ${b.geles} gelé(s) à valider (relevé du ${new Date(b.releve).toLocaleString("fr-FR")}).`,
+        b.passeesEnFoil ? `${b.passeesEnFoil} carte(s) rangée(s) en foil : elles n'existent qu'en foil.` : "",
         b.sansPrix.length ? `Sans prix CardNexus pour cette finition : ${b.sansPrix.join(", ")}.` : "",
         b.avertissement ?? "",
       ].filter(Boolean).join(" "),
