@@ -7,6 +7,14 @@ GitHub le 3 décembre 2026. Rien n'est fusionné dans `main`, rien n'est en prod
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
 première mise en page), puis « drapeaux et logos Riftbound ».
 
+## Demandes du 8 décembre 2026
+
+| # | Demande | État |
+|---|---|---|
+| 31 | Le lien de scan renvoie vers 0.0.0.0 | **Fait** : la redirection de `/api/scan/session` prend `urlSite()`, pas l'origine de la requête (Next la bâtit sur `HOSTNAME=0.0.0.0` du conteneur) |
+| 32 | Les champs de bataille au scan | **Fait** : deux lectures de plus, carte tournée d'un quart dans les deux sens (24 sur 24 sur les images officielles) ; consigne en haut du cadre ; cadre mesuré sur la zone de la caméra (il dépassait sur un petit écran avec un message) |
+| 33 | Un onglet des decks montables avec le stock, pour les prébuilds | **Fait** : onglet « Prébuilds » (`prebuildsDuStock`). Listes du set en cours d'après le ban, stock en vente directe avec un prix, carte comptée à son nom (toute impression, la moins chère d'abord). Pas de lien d'achat des manquantes : les liens CardNexus sont affiliés, et racheter son stock par son propre lien irait contre Impact ; leur prix CardNexus s'affiche. **À trancher par toi** : chaque deck est comparé seul au stock, deux « complets » peuvent demander les mêmes cartes |
+
 ## Demandes du 7 décembre 2026
 
 | # | Demande | État |

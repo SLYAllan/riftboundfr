@@ -7,6 +7,8 @@
  * navigateur, et `cardnexus.ts` lit le disque.
  */
 
+import { normalizeCardName } from "./card-printing";
+
 export const TYPES = ["SEALED", "SINGLE"] as const;
 export const LANGUES = ["FR", "EN", "CN"] as const;
 export const ETATS = ["MT", "NM", "EX", "GD", "LP", "PL"] as const;
@@ -723,6 +725,39 @@ export function repartirDeck(cartes: CarteDeck[], offres: OffreDeck[], etatMin: 
     if (reste > 0) manquantes.push({ ...c, quantity: reste });
   }
   return { enStock, manquantes };
+}
+
+/**
+ * Les decks qu'on peut monter avec le stock, pour les prébuilds de l'admin. Une carte compte
+ * à son NOM, quelle que soit l'impression, la moins chère d'abord (choix d'Allan, 8 décembre
+ * 2026) : sinon une réimpression ou une alt-art en stock passait pour manquante. Les complets
+ * d'abord, puis par cartes manquantes ; à égalité, l'ordre reçu.
+ */
+export function prebuildsDuStock<D extends { cartes: { riftboundId: string; name: string; quantity: number }[] }>(
+  decks: D[],
+  offres: OffreDeck[],
+  etatMin: Etat,
+) {
+  const parNom = <T extends { name: string }>(x: T) => ({ ...x, cardId: `nom:${normalizeCardName(x.name)}` });
+  // Chaque deck ne regarde que le stock de ses cartes : filtrer tout le stock carte par carte
+  // coûtait des millions de comparaisons sur un millier de listes.
+  const stock = new Map<string, OffreDeck[]>();
+  for (const o of offres.map(parNom)) stock.set(cleDeck(o), [...(stock.get(cleDeck(o)) ?? []), o]);
+  return decks
+    .map((deck) => {
+      const cartes = deck.cartes.map(parNom);
+      const utiles = [...new Set(cartes.map(cleDeck))].flatMap((k) => stock.get(k) ?? []);
+      const { enStock, manquantes } = repartirDeck(cartes, utiles, etatMin);
+      return {
+        deck,
+        enStock,
+        manquantes,
+        total: cartes.reduce((s, c) => s + c.quantity, 0),
+        manque: manquantes.reduce((s, c) => s + c.quantity, 0),
+        valeur: enStock.reduce((s, l) => s + l.offre.price * l.quantite, 0),
+      };
+    })
+    .sort((a, b) => a.manque - b.manque);
 }
 
 /**

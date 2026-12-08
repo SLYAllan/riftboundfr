@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, prebuildsDuStock, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -128,6 +128,40 @@ const produits = grouperProduits([
   { cardId: "c2", type: "SINGLE", titre: "Kai'Sa, Survivor", setCode: "VEN", exemplaire: ex({ id: "c", variant: "FOIL", price: 900 }) },
   { cardId: null, type: "SEALED", titre: "Display", setCode: "VEN", exemplaire: ex({ id: "d", price: 12000, dispo: 0, action: { genre: "epuise" } }) },
 ]);
+
+describe("prebuildsDuStock", () => {
+  const offre = (p: object) => ({ id: "o", cardId: "c1", name: "Jinx, Loose Cannon", condition: "NM" as const, language: "FR" as const, variant: "NORMAL" as const, price: 100, dispo: 1, maxPerOrder: null, ...p });
+  const deck = (slug: string, cartes: { riftboundId: string; name: string; quantity: number }[]) => ({ slug, cartes });
+
+  it("compte une carte à son nom, toute impression, la moins chère d'abord", () => {
+    const [r] = prebuildsDuStock(
+      [deck("jinx", [{ riftboundId: "ogn-001-298", name: "Jinx, Loose Cannon", quantity: 3 }])],
+      [offre({ id: "normale", cardId: "ogn-001", price: 500, dispo: 5 }), offre({ id: "alt", cardId: "ogn-001a", price: 300, dispo: 2 })],
+      "EX",
+    );
+    expect(r.manque).toBe(0);
+    expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["alt", 2], ["normale", 1]]);
+    expect(r.valeur).toBe(1100);
+  });
+
+  it("range les complets d'abord, garde l'ordre reçu à égalité, et rend les manquantes pour CardNexus", () => {
+    const r = prebuildsDuStock(
+      [
+        deck("incomplet", [
+          { riftboundId: "ogn-001-298", name: "Jinx, Loose Cannon", quantity: 1 },
+          { riftboundId: "ogn-002-298", name: "Absente", quantity: 2 },
+        ]),
+        deck("complet-1", [{ riftboundId: "ogn-001-298", name: "Jinx, Loose Cannon", quantity: 1 }, { riftboundId: "rad-r01", name: "Fury Rune", quantity: 4 }]),
+        deck("complet-2", [{ riftboundId: "ogn-001-298", name: "Jinx, Loose Cannon", quantity: 1 }]),
+      ],
+      [offre({ dispo: 9 }), offre({ id: "abimee", cardId: "x", name: "Absente", condition: "PL", dispo: 9 }), offre({ id: "rune", cardId: "ogn-fury", name: "Fury Rune", dispo: 999 })],
+      "EX",
+    );
+    expect(r.map((x) => [x.deck.slug, x.manque])).toEqual([["complet-1", 0], ["complet-2", 0], ["incomplet", 2]]);
+    expect(r[2].manquantes).toEqual([expect.objectContaining({ riftboundId: "ogn-002-298", name: "Absente", quantity: 2 })]);
+    expect(r[2].total).toBe(3);
+  });
+});
 
 describe("finition", () => {
   const fiche = grouperProduits([

@@ -130,13 +130,26 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
  * Les exemplaires vendus ici des cartes d'un deck. Ne lit que ces cartes, pas toute
  * la vitrine : la page d'un deck est parmi les plus vues du site.
  */
-export async function offresDuDeck(cardIds: string[]): Promise<(OffreDeck & { image: string | null })[] | null> {
-  const r = await safeQuery(() => reglages(), null, "réglages boutique");
-  if (!r) return null;
+/**
+ * `cardIds` null : tout le stock de cartes, pour les prébuilds de l'admin. `forcerVenteDirecte` :
+ * l'admin prépare ses prébuilds même quand la vente directe est coupée au public.
+ */
+export async function offresDuDeck(
+  cardIds: string[] | null,
+  { forcerVenteDirecte = false } = {},
+): Promise<(OffreDeck & { image: string | null })[] | null> {
+  const lus = await safeQuery(() => reglages(), null, "réglages boutique");
+  if (!lus) return null;
+  const r = forcerVenteDirecte ? { ...lus, directSalesEnabled: true } : lus;
   const articles = await safeQuery(
     () => prisma.shopListing.findMany({
       // Les runes de toutes les extensions : `repartirDeck` les range à leur couleur.
-      where: { OR: [{ cardId: { in: cardIds } }, { card: { type: "Rune" } }], type: "SINGLE", isPreorder: false, status: { in: ["AVAILABLE", "SOLD_OUT"] } },
+      where: {
+        ...(cardIds ? { OR: [{ cardId: { in: cardIds } }, { card: { type: "Rune" } }] } : { cardId: { not: null } }),
+        type: "SINGLE",
+        isPreorder: false,
+        status: { in: ["AVAILABLE", "SOLD_OUT"] },
+      },
       include: { card: { select: { imageUrl: true, name: true } } },
     }),
     null,
