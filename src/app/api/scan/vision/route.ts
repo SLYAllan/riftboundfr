@@ -48,7 +48,7 @@ export async function POST(req: NextRequest) {
           { type: "image", source: { type: "base64", media_type: "image/jpeg", data: image } },
           {
             type: "text",
-            text: "Photo d'une carte du jeu Riftbound. Lis le code imprimé en bas à gauche, de la forme « VEN • 110/166 • EN » : extension, numéro (avec un éventuel « a » ou « * »), langue. Lis aussi le nom de la carte. Laisse vide ce que tu ne lis pas avec certitude.",
+            text: "Photo d'une carte du jeu Riftbound. Lis le code imprimé en bas à gauche, de la forme « VEN • 110/166 • EN » : extension, numéro (avec un éventuel « a » ou « * »), langue. Lis aussi le nom de la carte. Un champ de bataille est imprimé en paysage : sur la photo, il peut être tourné d'un quart de tour, et son code est alors le long d'un bord vertical. Laisse vide ce que tu ne lis pas avec certitude.",
           },
         ],
       }],
