@@ -5,6 +5,53 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-08 · semaine 4, pas de changement
+
+**Fait**
+- Relevés du 8 décembre ajoutés dans `etat.json` : Search Console sur deux fenêtres de
+  14 jours (9 au 22 novembre, 23 novembre au 6 décembre, de part et d'autre du ban),
+  inspection d'URL des trois pages guides neuves, clics d'achat et vues GA4 par page,
+  DataForSEO (inchangé, 66 requêtes, volumes du 12 novembre), SERP mobile de « deck vex
+  riftbound ».
+
+**La demande d'indexation du 5 décembre a pris.** `/guides/decks-pas-chers` et
+`/guides/decks-de-depart` sont « Submitted and indexed » (inspection du 8 décembre ;
+la première explorée le 5). Trop tôt pour leurs impressions : à lire à la passe suivante.
+
+**Le site perd des clics, pas des ventes.** 5 660 puis 4 450 clics. La baisse tient à
+`/en` (2 482 puis 1 534), et dans `/en` à la ban list : après le pic de l'annonce du
+13 novembre, « riftbound banlist » passe de 3 037 à 444 impressions, « riftbound ban
+list » de 3 783 à 436, et les deux tombent de la 6e et 8e place vers la 30e. Les fiches
+Légende montent (1 639 puis 1 743 clics). **`clic_cardnexus` : 129 puis 148**, porté par
+les pages de deck (64 puis 92) ; les fiches Légende remontent (43 puis 51).
+
+**`/guides/apres-ban`, trois semaines après sa mise en ligne** : 6 clics et 116
+impressions sur la seconde fenêtre, 26 vues, aucun clic d'achat. La demande sur « tier
+list post ban » reste faible (11 impressions pour la meilleure requête, en anglais). La
+page ne nuit à rien ; elle ne rapporte pas. Pas de travail dessus.
+
+**Candidate examinée : `/legendes/vex-gloomist`.** La page qui fait le plus de clics
+d'achat du site (8), 226 clics Search Console, 4,5e en moyenne ; 3,8e sur « deck vex
+riftbound » (19 clics sur 104 impressions). Vex est la Légende la plus jouée depuis le
+ban et passe en S le 7 décembre. Vérifiée en Googlebot : 200, `index, follow`,
+canonical sur elle-même. Les six listes avec prix et « Acheter ce deck » arrivent en tête
+de page (en fin de HTML, rendues en flux). La SERP mobile de « deck vex riftbound »
+(DataForSEO, 8 décembre) est faite de boutiques qui vendent le deck de champion Vex
+préconstruit ; la fiche y répond déjà par une phrase sous son titre, qui mène à la liste
+du deck préconstruit et aux cartes à ajouter (`/guides/decks-de-depart#vex`).
+
+**Recommandation : aucun changement cette semaine.** La fiche Vex passe les quatre
+contrôles et marche ; rien dans les relevés ne donne une raison forte d'y toucher.
+Les deux pages guides viennent d'être indexées : les juger d'abord.
+
+**À la passe suivante** (à partir du 19 décembre) : impressions et clics de
+`/guides/decks-pas-chers` et `/guides/decks-de-depart` ; la fiche Vex comparée à son
+relevé du 8 décembre ; la place de « riftbound banlist » sur `/en/guides/ban-list`.
+
+**Attend :** rien.
+
+---
+
 ## 2026-12-05 · demande d'indexation faite
 
 Allan a demandé l'indexation de `/guides/decks-pas-chers` et `/guides/decks-de-depart`

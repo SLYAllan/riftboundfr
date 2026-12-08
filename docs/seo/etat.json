@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-05",
+  "maj": "2026-12-08",
   "note": "Point de départ, AVANT tout changement. Ne pas écraser : ajouter un relevé daté dans `releves`.",
   "releves": [
     {
@@ -2142,6 +2142,139 @@
           "page": "/en/guides/jouer-en-ligne"
         }
       ]
+    },
+    {
+      "date": "2026-12-08",
+      "source": "Search Console, sc-domain:riftboundfrance.fr, web, tous pays",
+      "note": "Deux fenêtres de 14 jours de part et d'autre du ban du 23 novembre. La baisse de /en vient de la ban list : moins de recherches après le pic de l'annonce, et « riftbound banlist » / « riftbound ban list » passent de la 6e et 8e place à la 30e environ.",
+      "avant": {
+        "periode": {
+          "start": "2026-11-09",
+          "end": "2026-11-22"
+        },
+        "totaux": {
+          "clicks": 5660,
+          "impressions": 70835
+        },
+        "familles": {
+          "/legendes/[x]": {
+            "clics": 1639,
+            "impressions": 16226,
+            "position": 4.2
+          },
+          "/en*": {
+            "clics": 2482,
+            "impressions": 35889,
+            "position": 6.8
+          },
+          "/decks/[x]": {
+            "clics": 164,
+            "impressions": 3148,
+            "position": 7.6
+          },
+          "/guides/ban-list": {
+            "clics": 268,
+            "impressions": 1441,
+            "position": 4.6
+          },
+          "/guides/apres-ban": {
+            "clics": 6,
+            "impressions": 35,
+            "position": 4.7
+          }
+        }
+      },
+      "apres": {
+        "periode": {
+          "start": "2026-11-23",
+          "end": "2026-12-06"
+        },
+        "totaux": {
+          "clicks": 4450,
+          "impressions": 62580
+        },
+        "familles": {
+          "/legendes/[x]": {
+            "clics": 1743,
+            "impressions": 19827,
+            "position": 4.9
+          },
+          "/en*": {
+            "clics": 1534,
+            "impressions": 25536,
+            "position": 10.4
+          },
+          "/decks/[x]": {
+            "clics": 169,
+            "impressions": 3034,
+            "position": 14.7
+          },
+          "/guides/ban-list": {
+            "clics": 123,
+            "impressions": 618,
+            "position": 6.5
+          },
+          "/guides/apres-ban": {
+            "clics": 6,
+            "impressions": 116,
+            "position": 5.8
+          }
+        }
+      },
+      "inspection": {
+        "/guides/decks-pas-chers": "Submitted and indexed, exploré le 2026-12-05",
+        "/guides/decks-de-depart": "Submitted and indexed",
+        "/guides/apres-ban": "Submitted and indexed"
+      },
+      "page_suivie": {
+        "/legendes/vex-gloomist": {
+          "clics": 226,
+          "impressions": 1434,
+          "position": 4.5,
+          "deck vex riftbound": {
+            "clics": 19,
+            "impressions": 104,
+            "position": 3.8
+          }
+        }
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "source": "GA4, propriété 539561452, API Data (eventName, pagePath), visiteurs qui acceptent les cookies",
+      "clic_cardnexus": {
+        "2026-11-09/2026-11-22": {
+          "site": 129,
+          "/decks/[x]": 64,
+          "/legendes/[x]": 43,
+          "/cartes/[x]": 19,
+          "/cartes": 2,
+          "/d/[x]": 1,
+          "/guides/*": 0
+        },
+        "2026-11-23/2026-12-06": {
+          "site": 148,
+          "/decks/[x]": 92,
+          "/legendes/[x]": 51,
+          "/cartes/[x]": 4,
+          "/d/[x]": 1,
+          "/guides/*": 0,
+          "/legendes/vex-gloomist": 8
+        }
+      },
+      "vues_guides_2026_11_23_12_06": {
+        "/guides/ban-list": 242,
+        "/guides/decks-de-depart": 49,
+        "/guides/apres-ban": 26,
+        "/guides/decks-pas-chers": 17
+      }
+    },
+    {
+      "date": "2026-12-08",
+      "source": "DataForSEO Labs, ranked_keywords, Google France, langue fr (estimations, volumes du 12 novembre)",
+      "requetes_classees": 66,
+      "note": "Inchangé depuis le 5 décembre.",
+      "serp_mobile_deck_vex_riftbound": "Boutiques qui vendent le deck de champion Vex préconstruit aux places 1, 2, 4, 5, 7 à 11 ; résumé IA en 3e place ; riftboundfrance.fr absent du relevé (Search Console : 3,8e en moyenne)."
     }
   ],
   "search_console": {
