@@ -72,16 +72,37 @@ function vibrer() {
 }
 
 /**
- * Recadre une zone de la vidéo (coordonnées relatives au gabarit) et l'agrandit
+ * L'image de la vidéo à l'instant du déclic, et la place de la vidéo à l'écran. Toutes les
+ * lectures partent d'elle : relire la vidéo en direct à chaque essai prenait des images
+ * prises jusqu'à plusieurs secondes après le clic (chargement de l'OCR, cinq lectures), quand
+ * l'iPhone avait changé d'objectif ou de mise au point, et la photo envoyée à l'IA ne
+ * montrait plus la carte visée (8 décembre 2026).
+ */
+function figer(video: HTMLVideoElement): { image: HTMLCanvasElement; cadre: DOMRect } {
+  const image = document.createElement("canvas");
+  image.width = video.videoWidth;
+  image.height = video.videoHeight;
+  image.getContext("2d")!.drawImage(video, 0, 0);
+  return { image, cadre: video.getBoundingClientRect() };
+}
+
+/**
+ * Recadre une zone de l'image figée (coordonnées relatives au gabarit) et l'agrandit
  * pour l'OCR. Avec un seuil, seuls les pixels plus clairs restent, en noir sur
  * blanc : le fond de l'illustration disparaît. Avec un quart, la zone est remise
  * droite : l'OCR ne lit qu'une ligne horizontale.
  */
-function capturerZone(video: HTMLVideoElement, gabarit: DOMRect, zone: Zone, agrandir = 1, seuil: number | null = null, quart?: 1 | -1): HTMLCanvasElement {
-  const conteneur = video.getBoundingClientRect();
-  const echelle = Math.max(conteneur.width / video.videoWidth, conteneur.height / video.videoHeight);
-  const decalX = (conteneur.width - video.videoWidth * echelle) / 2;
-  const decalY = (conteneur.height - video.videoHeight * echelle) / 2;
+function capturerZone(
+  { image, cadre: conteneur }: ReturnType<typeof figer>,
+  gabarit: DOMRect,
+  zone: Zone,
+  agrandir = 1,
+  seuil: number | null = null,
+  quart?: 1 | -1,
+): HTMLCanvasElement {
+  const echelle = Math.max(conteneur.width / image.width, conteneur.height / image.height);
+  const decalX = (conteneur.width - image.width * echelle) / 2;
+  const decalY = (conteneur.height - image.height * echelle) / 2;
   const sx = (gabarit.left - conteneur.left + gabarit.width * zone.x - decalX) / echelle;
   const sy = (gabarit.top - conteneur.top + gabarit.height * zone.y - decalY) / echelle;
   const sl = (gabarit.width * zone.l) / echelle;
@@ -90,7 +111,7 @@ function capturerZone(video: HTMLVideoElement, gabarit: DOMRect, zone: Zone, agr
   c.width = Math.round(sl * agrandir);
   c.height = Math.round(sh * agrandir);
   const ctx = c.getContext("2d", { willReadFrequently: seuil != null })!;
-  ctx.drawImage(video, sx, sy, sl, sh, 0, 0, c.width, c.height);
+  ctx.drawImage(image, sx, sy, sl, sh, 0, 0, c.width, c.height);
   if (seuil != null && c.width && c.height) {
     const img = ctx.getImageData(0, 0, c.width, c.height);
     const p = img.data;
@@ -210,6 +231,9 @@ export function Scanner() {
     const v = video.current;
     const g = gabarit.current?.getBoundingClientRect();
     if (!v || !g || !v.videoWidth) return;
+    const photo = figer(v);
+    // L'écran garde l'image lue pendant la lecture, au lieu d'une vidéo qui a déjà bougé.
+    v.pause();
     setLecture(true);
     setMessage(null);
     try {
@@ -217,7 +241,7 @@ export function Scanner() {
       // Du plus précis au plus large : si la carte n'était pas tout à fait dans
       // le gabarit, la dernière zone prend toute la bande du bas.
       for (const { zone, seuil, quart } of ESSAIS) {
-        const image = capturerZone(v, g, zone, 3, seuil, quart);
+        const image = capturerZone(photo, g, zone, 3, seuil, quart);
         const { data } = await worker.recognize(image);
         const p = await chercherParCode(data.text);
         if (p) {
@@ -227,11 +251,13 @@ export function Scanner() {
           return;
         }
       }
-      setDerniere(capturerZone(v, g, { x: 0, y: 0, l: 1, h: 1 }, 1).toDataURL("image/jpeg", 0.85));
+      setDerniere(capturerZone(photo, g, { x: 0, y: 0, l: 1, h: 1 }, 1).toDataURL("image/jpeg", 0.85));
       setMessage("Code non lu. Essaie l'IA ou cherche la carte par son nom.");
       setEcran("recherche");
     } catch (e) {
       setMessage(`Lecture impossible : ${e instanceof Error ? e.message : "erreur inconnue"}`);
+      // On reste sur la visée : la vidéo repart. Les deux autres issues changent d'écran.
+      v.play().catch((err) => console.warn("[scan] la vidéo ne repart pas :", err));
     } finally {
       setLecture(false);
     }
