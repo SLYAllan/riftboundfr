@@ -2,6 +2,7 @@
 
 import { RotateCcw } from "lucide-react";
 import { Bouton } from "@/components/bouton";
+import { CLE_CONSENTEMENT } from "@/lib/suivi-clics";
 
 /** Retirer son accord doit être aussi simple que le donner : sans choix enregistré, le bandeau revient. */
 export function ChangerChoixCookies() {
@@ -10,7 +11,7 @@ export function ChangerChoixCookies() {
       variante="contour"
       icone={<RotateCcw />}
       onClick={() => {
-        localStorage.removeItem("cookie-consent");
+        localStorage.removeItem(CLE_CONSENTEMENT);
         location.reload();
       }}
     >

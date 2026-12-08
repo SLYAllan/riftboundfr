@@ -6,19 +6,14 @@ import { usePathname } from "next/navigation";
 import { useT } from "@/components/i18n-provider";
 import { Bouton } from "@/components/bouton";
 import { Check, X } from "lucide-react";
-import { CHEMINS_PRIVES, evenementClic, pagePrivee } from "@/lib/suivi-clics";
+import { CHEMINS_PRIVES, CLE_CONSENTEMENT, consentement, evenementClic, pagePrivee } from "@/lib/suivi-clics";
+import { envoyerPanierSuivi, lirePanier, oublierPanierSuivi } from "@/lib/panier";
 
 // Measurement ID hardcoded as the default (a GA4 ID is a public, client-side
 // value, not a secret). NEXT_PUBLIC_GA_ID can still override it if needed.
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-J8D0P8V55Q";
 
-function getConsent(): boolean | null {
-  if (typeof window === "undefined") return null;
-  const v = localStorage.getItem("cookie-consent");
-  if (v === "accepted") return true;
-  if (v === "refused") return false;
-  return null;
-}
+const getConsent = consentement;
 
 export function Analytics() {
   const [consent, setConsent] = useState<boolean | null>(null);
@@ -92,8 +87,9 @@ export function CookieBanner() {
   if (!visible) return null;
 
   const accept = () => {
-    localStorage.setItem("cookie-consent", "accepted");
+    localStorage.setItem(CLE_CONSENTEMENT, "accepted");
     setVisible(false);
+    envoyerPanierSuivi(lirePanier());
     if (GA_ID && typeof window !== "undefined") {
       const s = document.createElement("script");
       s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -108,8 +104,9 @@ export function CookieBanner() {
   };
 
   const refuse = () => {
-    localStorage.setItem("cookie-consent", "refused");
+    localStorage.setItem(CLE_CONSENTEMENT, "refused");
     setVisible(false);
+    oublierPanierSuivi();
   };
 
   return (
@@ -117,7 +114,7 @@ export function CookieBanner() {
     // 90 des 92 pages balayées par axe (règle « region »).
     <section data-chrome="cookies" aria-label={t("Cookies")} className="fixed bottom-0 inset-x-0 z-50 p-4">
       <div className="mx-auto max-w-2xl rounded-card border border-hairline bg-surface p-4 shadow-xl backdrop-blur-sm">
-        <p className="text-sm text-ink-secondary">{t("Ce site utilise des cookies pour analyser le trafic et améliorer votre expérience. Aucune donnée personnelle n’est partagée avec des tiers.")}</p>
+        <p className="text-sm text-ink-secondary">{t("Ce site utilise des cookies pour analyser le trafic, et garde le contenu de votre panier de la boutique, sans votre nom, pour savoir ce qui intéresse. Aucune donnée personnelle n’est partagée avec des tiers.")}</p>
         <div className="mt-3 flex items-center gap-3">
           <Bouton onClick={accept} icone={<Check />}>
             {t("Accepter")}

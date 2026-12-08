@@ -70,3 +70,17 @@ export const CHEMINS_PRIVES = /^\/(?:en\/|zh\/)?boutique\/(?:commande|annuler|re
 export function pagePrivee(chemin: string): boolean {
   return CHEMINS_PRIVES.test(chemin);
 }
+
+/**
+ * Le choix du bandeau des cookies, gardé par le navigateur. La clé change quand le bandeau
+ * demande l'accord pour un nouvel usage : le 8 décembre 2026, le panier de la boutique s'est
+ * ajouté à la mesure d'audience, et un accord donné avant ne le couvrait pas. Changer la clé
+ * repose la question à tout le monde.
+ */
+export const CLE_CONSENTEMENT = "cookie-consent-2";
+
+export function consentement(): boolean | null {
+  if (typeof window === "undefined") return null;
+  const v = localStorage.getItem(CLE_CONSENTEMENT);
+  return v === "accepted" ? true : v === "refused" ? false : null;
+}

@@ -47,6 +47,7 @@ export async function appel<T>(url: string, init?: RequestInit): Promise<{ ok: t
 const ONGLETS = [
   { href: "/admin/boutique", label: "Articles" },
   { href: "/admin/boutique/commandes", label: "Commandes" },
+  { href: "/admin/boutique/paniers", label: "Paniers" },
   { href: "/admin/boutique/precommandes", label: "Précommandes" },
   { href: "/admin/boutique/prebuilds", label: "Prébuilds" },
   { href: "/admin/boutique/livraison", label: "Livraison" },
