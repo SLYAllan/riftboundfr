@@ -492,7 +492,11 @@ function Confirmation({ p, reglages, onAnnuler, onValider }: {
   // L'OCR propose, Allan tranche : les autres impressions du même numéro restent à un geste.
   const [carte, setCarte] = useState<Carte | null>(p.carte);
   const variante = carte ? varianteDeCarte(carte.riftboundId) : "NORMAL";
-  const [quantite, setQuantite] = useState(1);
+  // Du texte, pour qu'on puisse effacer le chiffre avant d'en taper un autre : une carte
+  // scannée une fois vaut une pile entière (demande d'Allan, 8 décembre 2026).
+  const [quantite, setQuantite] = useState("1");
+  const nombre = Number(quantite);
+  const quantiteOk = Number.isInteger(nombre) && nombre >= 1 && nombre <= 999;
   const [etat, setEtat] = useState<Etat>(reglages.etat);
   const [langue, setLangue] = useState<Langue>(p.langue);
   const [foil, setFoil] = useState(false);
@@ -539,11 +543,18 @@ function Confirmation({ p, reglages, onAnnuler, onValider }: {
           </>
         )}
         <div className="flex items-center justify-between">
-          <span className="text-ink-secondary">Quantité</span>
+          <label htmlFor="quantite-scan" className="text-ink-secondary">Quantité</label>
           <div className="flex items-center gap-2">
-            <button onClick={() => setQuantite((q) => Math.max(1, q - 1))} aria-label="Un de moins" className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-ink"><Minus className="h-6 w-6" /></button>
-            <span className="w-10 text-center text-2xl font-bold tabular-nums text-ink">{quantite}</span>
-            <button onClick={() => setQuantite((q) => q + 1)} aria-label="Un de plus" className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-ink"><Plus className="h-6 w-6" /></button>
+            <button onClick={() => setQuantite((q) => String(Math.max(1, (Number(q) || 1) - 1)))} aria-label="Un de moins" className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-ink"><Minus className="h-6 w-6" /></button>
+            <input
+              id="quantite-scan"
+              inputMode="numeric"
+              value={quantite}
+              onChange={(e) => setQuantite(e.target.value.replace(/\D/g, "").slice(0, 3))}
+              onFocus={(e) => e.target.select()}
+              className="h-14 w-20 rounded-xl border border-hairline-field bg-surface text-center text-2xl font-bold tabular-nums text-ink"
+            />
+            <button onClick={() => setQuantite((q) => String(Math.min(999, (Number(q) || 0) + 1)))} aria-label="Un de plus" className="flex h-14 w-14 items-center justify-center rounded-xl bg-surface text-ink"><Plus className="h-6 w-6" /></button>
           </div>
         </div>
         {!p.scelle && (
@@ -577,8 +588,8 @@ function Confirmation({ p, reglages, onAnnuler, onValider }: {
       <div className="mt-6 grid grid-cols-[1fr_2fr] gap-2">
         <button onClick={onAnnuler} className="h-14 rounded-xl bg-surface font-semibold text-ink">Annuler</button>
         <button
-          onClick={() => onValider({ carte, quantite, etat, langue, foil, prix, titre, setCode })}
-          disabled={!!p.scelle && !titre.trim()}
+          onClick={() => onValider({ carte, quantite: nombre, etat, langue, foil, prix, titre, setCode })}
+          disabled={!quantiteOk || (!!p.scelle && !titre.trim())}
           className="flex h-14 items-center justify-center gap-2 rounded-xl bg-arcane text-lg font-semibold text-canvas disabled:opacity-40"
         >
           <Check className="h-5 w-5" aria-hidden="true" /> Valider
