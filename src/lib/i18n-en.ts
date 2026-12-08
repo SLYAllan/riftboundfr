@@ -83,6 +83,7 @@ export const EN: Record<string, string> = {
   "listes": "lists",
   "Mes decks": "My decks",
   Outils: "Tools",
+  Compétition: "Competition",
   Cartes: "Cards",
   Légendes: "Legends",
   "Populaire": "Popular",

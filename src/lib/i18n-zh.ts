@@ -212,6 +212,7 @@ export const ZH: Record<string, string> = {
   "Garder le résultat": "保留結果",
   "Aller au contenu": "跳至內容",
   "Outils": "工具",
+  "Compétition": "競技",
   "Ouvrir le menu": "開啟選單",
   "Fermer le menu": "關閉選單",
   "Menu de navigation": "導覽選單",
