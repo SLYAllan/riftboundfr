@@ -1342,6 +1342,10 @@ export function prixDepuisCardnexus(eur: number): number {
  * prix « Standard », une foil le prix « Foil » : le relevé ne garde sinon que la
  * finition la moins chère, et une foil partait au prix de la normale. Une signée
  * n'a pas de prix de marché : elle reste à la main.
+ *
+ * Les rares et les épiques n'existent qu'en Foil sur CardNexus (sauf Proving Grounds et decks de départ) :
+ * rangées « normales » au scan, elles n'avaient jamais de prix. Une normale sans prix
+ * Standard prend donc le prix Foil ; l'inverse reste refusé, il vendait une foil trop bas.
  */
 export function prixCardnexusExemplaire(
   p: { eur: number; finition: string; finitions?: Record<string, number> } | undefined,
@@ -1350,7 +1354,10 @@ export function prixCardnexusExemplaire(
   if (!p || variante === "SIGNED") return null;
   const voulue = variante === "NORMAL" ? "Standard" : variante === "FOIL" ? "Foil" : null;
   if (!voulue) return p.eur;
-  return p.finitions?.[voulue] ?? (p.finition === voulue ? p.eur : null);
+  const prixDe = (f: string) => p.finitions?.[f] ?? (p.finition === f ? p.eur : null);
+  // ponytail: une normale dont seul le prix Standard manque (annonces absentes) prendrait le
+  // prix Foil, trop haut ; `decisionPrix` gèle un gros écart sur un prix déjà posé.
+  return prixDe(voulue) ?? (voulue === "Standard" ? prixDe("Foil") : null);
 }
 
 /** Que faire du prix calculé : l'appliquer, le geler pour validation, ou rien. */
