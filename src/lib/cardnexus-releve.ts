@@ -25,6 +25,7 @@ interface Produit {
   printNumber: string;
   expansion: { code: string };
   pricesByFinish?: Record<string, BlocPrix>;
+  finishes?: string[];
 }
 
 /** Le catalogue Riftbound entier, 200 par appel. 1400 cartes = 8 requêtes. */
@@ -107,6 +108,7 @@ export async function releverPrix(cle: string): Promise<Releve> {
     cards[c.riftboundId] = {
       eur: px.eur, productId: p.id, nom: p.name, source: px.source, finition: px.finition,
       finitions: prixParFinition(p.pricesByFinish),
+      ...(p.finishes ? { foilSeule: p.finishes.includes("Foil") && !p.finishes.includes("Standard") } : {}),
     };
   }
 
