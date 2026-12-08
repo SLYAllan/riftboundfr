@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   grouperProduits, prixMin, stockProduit, lireFiltres, filtrerProduits, compterFacette, trierProduits, correspond,
-  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, prebuildsDuStock, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
+  slugProduit, cleDuSlug, tarifsPourPanier, verifierPanier, repartirDeck, prebuildsDuStock, brouillonDeckMonte, formatEuros, couvertureDeck, couleurRune, texteStock, enRupture, rayonArticle, validerArticle, COUVERTURE_MIN_DECK, etatAuMoins, lireNumeroSeul, varianteDeCarte, lireLignesCardmarket, lireVentesCardmarket, slugCardmarket, cleNomCardmarket, finitionsProduit, exemplairesDeFinition, type Exemplaire, type ArticlePanier,
 } from "./boutique";
 
 describe("lignes de l'extension Cardmarket", () => {
@@ -160,6 +160,24 @@ describe("prebuildsDuStock", () => {
     expect(r.map((x) => [x.deck.slug, x.manque])).toEqual([["complet-1", 0], ["complet-2", 0], ["incomplet", 2]]);
     expect(r[2].manquantes).toEqual([expect.objectContaining({ riftboundId: "ogn-002-298", name: "Absente", quantity: 2 })]);
     expect(r[2].total).toBe(3);
+  });
+
+  it("le brouillon monté garde la langue de la majorité et la liste des exemplaires pris", () => {
+    const [r] = prebuildsDuStock(
+      [deck("jinx", [{ riftboundId: "ogn-001-298", name: "Jinx, Loose Cannon", quantity: 3 }, { riftboundId: "ogn-002-298", name: "Absente", quantity: 2 }])],
+      [offre({ id: "fr", price: 100, dispo: 1 }), offre({ id: "en", language: "EN", condition: "EX", variant: "FOIL", price: 200, dispo: 2 })],
+      "EX",
+    );
+    const b = brouillonDeckMonte(r, "8 décembre 2026");
+    expect(b.language).toBe("EN");
+    expect(b.notes.split("\n")).toEqual([
+      "Monté depuis Prébuilds le 8 décembre 2026.",
+      `Pris au stock à l'unité (${formatEuros(500)} au prix boutique) :`,
+      "1 × Jinx, Loose Cannon (NM, Français, Normale)",
+      "2 × Jinx, Loose Cannon (EX, Anglais, Foil)",
+      "À acheter (2) :",
+      "2 × Absente",
+    ]);
   });
 });
 

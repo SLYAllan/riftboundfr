@@ -761,6 +761,29 @@ export function prebuildsDuStock<D extends { cartes: { riftboundId: string; name
 }
 
 /**
+ * Le brouillon d'un prébuild monté : la langue de la majorité des cartes prises, et une note
+ * privée qui dit quels exemplaires ont quitté le stock à l'unité (pour les y remettre à la
+ * main si le deck se défait) et ce qui reste à acheter.
+ */
+export function brouillonDeckMonte(
+  r: { enStock: { offre: OffreDeck; quantite: number }[]; manquantes: { name: string; quantity: number }[]; valeur: number },
+  jour: string,
+): { language: Langue; notes: string } {
+  const parLangue = new Map<Langue, number>();
+  for (const l of r.enStock) parLangue.set(l.offre.language, (parLangue.get(l.offre.language) ?? 0) + l.quantite);
+  const manque = r.manquantes.reduce((s, c) => s + c.quantity, 0);
+  return {
+    language: [...parLangue].sort((a, b) => b[1] - a[1])[0]?.[0] ?? "FR",
+    notes: [
+      `Monté depuis Prébuilds le ${jour}.`,
+      `Pris au stock à l'unité (${formatEuros(r.valeur)} au prix boutique) :`,
+      ...r.enStock.map((l) => `${l.quantite} × ${l.offre.name} (${l.offre.condition ?? "sans état"}, ${NOM_LANGUE[l.offre.language]}, ${NOM_VARIANTE[l.offre.variant]})`),
+      ...(manque ? [`À acheter (${manque}) :`, ...r.manquantes.map((c) => `${c.quantity} × ${c.name}`)] : []),
+    ].join("\n"),
+  };
+}
+
+/**
  * Ce qu'affiche le stock d'un article. L'urgence (« Plus que 2 ») ne vaut que pour le scellé
  * et les accessoires : une carte à l'unité a souvent un ou deux exemplaires, la pastille y
  * était partout (demande d'Allan, 7 décembre 2026). Null : une précommande sans limite.
