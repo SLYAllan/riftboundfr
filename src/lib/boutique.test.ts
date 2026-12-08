@@ -389,13 +389,15 @@ describe("prix automatique", () => {
     expect(prixDepuisCardnexus(10)).toBe(800);
   });
 
-  it("sous 5 €, arrondi aux 5 centimes", () => {
+  it("sous 5 €, arrondi aux 10 centimes", () => {
     expect(prixDepuisCardnexus(1.23)).toBe(100); // 0,984 € → 1,00 €
     expect(prixDepuisCardnexus(3.1)).toBe(250); // 2,48 € → 2,50 €
-    expect(prixDepuisCardnexus(0.3)).toBe(25); // 0,24 € → 0,25 €, ni 0 ni 0,50 €
+    expect(prixDepuisCardnexus(0.3)).toBe(20); // 0,24 € → 0,20 €, ni 0 ni 0,50 €
+    expect(prixDepuisCardnexus(0.1)).toBe(10); // 0,08 € → 0,10 €
   });
 
-  it("jamais sous 0,05 €", () => {
+  it("jamais sous 0,05 €, même quand l'arrondi tombe à 0", () => {
+    expect(prixDepuisCardnexus(0.05)).toBe(5); // 0,04 € → 0 → 0,05 €
     expect(prixDepuisCardnexus(0.02)).toBe(5);
     expect(prixDepuisCardnexus(0)).toBe(5);
   });
