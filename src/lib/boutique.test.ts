@@ -406,6 +406,17 @@ describe("prix automatique", () => {
     expect(prixCardnexusExemplaire(p, "FOIL")).toBe(4);
   });
 
+  // Relevé CardNexus du 8 décembre 2026 : Blind Fury (rare) et Ekko, Revolutionary (épique)
+  // n'existent qu'en Foil. Rangées « normales » au scan, elles restaient sans prix.
+  it("une carte qui n'existe qu'en foil prend son prix foil, même rangée normale", () => {
+    expect(prixCardnexusExemplaire({ eur: 1.5, finition: "Foil", finitions: { Foil: 1.5 } }, "NORMAL")).toBe(1.5);
+    expect(prixCardnexusExemplaire({ eur: 1.5, finition: "Foil" }, "NORMAL")).toBe(1.5);
+  });
+
+  it("une foil ne prend jamais le prix de la normale", () => {
+    expect(prixCardnexusExemplaire({ eur: 0.01, finition: "Standard", finitions: { Standard: 0.01 } }, "FOIL")).toBeNull();
+  });
+
   it("sans détail des finitions, la finition retenue doit être la bonne", () => {
     expect(prixCardnexusExemplaire({ eur: 0.5, finition: "Standard" }, "FOIL")).toBeNull();
     expect(prixCardnexusExemplaire({ eur: 2, finition: "Foil" }, "FOIL")).toBe(2);
