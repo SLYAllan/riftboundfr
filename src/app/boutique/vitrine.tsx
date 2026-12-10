@@ -540,3 +540,36 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
     </div>
   );
 }
+
+// Relevés à la main sur les profils d'Allan, jamais recopiés avis par avis : afficher
+// des avis choisis oblige (art. L. 111-7-2) à dire leur date et leur contrôle, et n'en
+// montrer que les bons tromperait. La note et le lien vers le profil se vérifient.
+// ponytail: chiffres figés, à relever à la main.
+const AVIS_PLATEFORMES = [
+  { plateforme: "Cardmarket", note: "5/5", detail: "751 ventes, 100 % d'avis excellents", url: "https://www.cardmarket.com/fr/Pokemon/Users/UwUTCG" },
+  { plateforme: "Vinted", note: "5/5", detail: "71 évaluations", url: "https://www.vinted.fr/member/251691495?tab=feedback" },
+  { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives, 179 avis", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
+];
+const AVIS_RELEVES_LE = "10 décembre 2026";
+
+export function AvisAcheteurs() {
+  return (
+    <>
+      <ul className="grid gap-4 sm:grid-cols-3">
+        {AVIS_PLATEFORMES.map((a) => (
+          <li key={a.plateforme} className="border border-hairline bg-surface p-5">
+            <p className="text-sm text-ink-secondary">{a.plateforme}</p>
+            <p className="mt-1 text-3xl font-semibold tabular-nums text-ink">{a.note}</p>
+            <p className="text-sm text-ink-secondary">{a.detail}</p>
+            <a href={a.url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">
+              Voir les avis sur {a.plateforme}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-[13px] text-ink-secondary">
+        Notes relevées le {AVIS_RELEVES_LE} sur nos profils vendeur. Les avis vivent sur chaque plateforme, sans tri de notre part.
+      </p>
+    </>
+  );
+}

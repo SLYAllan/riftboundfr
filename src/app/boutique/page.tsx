@@ -34,40 +34,6 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
   );
 }
 
-// Relevés à la main sur les profils d'Allan, jamais recopiés avis par avis : afficher
-// des avis choisis oblige (art. L. 111-7-2) à dire leur date et leur contrôle, et n'en
-// montrer que les bons tromperait. La note et le lien vers le profil se vérifient.
-// ponytail: chiffres figés, à relever à la main.
-const AVIS_PLATEFORMES = [
-  { plateforme: "Cardmarket", note: "100 %", detail: "d'évaluations excellentes sur 751 ventes", url: "https://www.cardmarket.com/fr/Pokemon/Users/UwUTCG" },
-  { plateforme: "Vinted", note: "5/5", detail: "71 évaluations", url: "https://www.vinted.fr/member/251691495?tab=feedback" },
-  { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives, 179 avis", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
-];
-const AVIS_RELEVES_LE = "10 décembre 2026";
-
-function AvisAcheteurs() {
-  return (
-    <section className="mt-14" aria-labelledby="section-avis">
-      <h2 id="section-avis" className="mb-5">Nos acheteurs ailleurs</h2>
-      <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {AVIS_PLATEFORMES.map((a) => (
-          <li key={a.plateforme} className="border border-hairline bg-surface p-5">
-            <p className="text-sm text-ink-secondary">{a.plateforme}</p>
-            <p className="mt-1 text-3xl font-semibold tabular-nums text-ink">{a.note}</p>
-            <p className="text-sm text-ink-secondary">{a.detail}</p>
-            <a href={a.url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">
-              Voir les avis sur {a.plateforme}
-            </a>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-3 text-[13px] text-ink-secondary">
-        Notes relevées le {AVIS_RELEVES_LE} sur nos profils vendeur. Les avis vivent sur chaque plateforme, sans tri de notre part.
-      </p>
-    </section>
-  );
-}
-
 // Les rayons en tuiles (choix d'Allan du 7 décembre 2026, page d'essai) : les vieilles
 // bannières de Légendes, en 700 px, étaient floues. Cartes : l'éventail du set en cours ;
 // scellé, accessoires et précommandes : la photo du produit le plus récent, faite avec le gabarit
@@ -219,7 +185,16 @@ export default async function Boutique() {
       <Section titre="Cartes à l'unité" lien="/boutique/cartes" produits={cartes} />
       <Section titre="Pépites" lien="/boutique/cartes?variante=ALT_ART,OVERNUMBERED,SIGNED" produits={pepites} />
 
-      <AvisAcheteurs />
+      <section className="mt-14 flex flex-col gap-6 border border-hairline bg-surface p-6 sm:flex-row sm:items-center" aria-labelledby="section-vendeur">
+        <Image src="/img/boutique/uwutcg.webp" alt="Logo UwUTCG" width={120} height={109} className="shrink-0" />
+        <div>
+          <h2 id="section-vendeur">Vendu par UwUTCG</h2>
+          <p className="mt-2 max-w-2xl text-ink-secondary">
+            Plus de 750 ventes sur Cardmarket, noté 5/5 sur Vinted et 97,8 % d&apos;avis positifs sur eBay.
+          </p>
+          <Link href="/boutique/uwutcg" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">Qui est UwUTCG</Link>
+        </div>
+      </section>
 
       <BarrePanierMobile />
     </div>
