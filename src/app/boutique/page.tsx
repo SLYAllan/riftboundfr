@@ -37,8 +37,9 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
 // Relevés à la main sur les profils d'Allan, jamais recopiés avis par avis : afficher
 // des avis choisis oblige (art. L. 111-7-2) à dire leur date et leur contrôle, et n'en
 // montrer que les bons tromperait. La note et le lien vers le profil se vérifient.
-// ponytail: chiffres figés, à relever à la main ; Cardmarket ajouté quand Allan l'aura relevé.
+// ponytail: chiffres figés, à relever à la main.
 const AVIS_PLATEFORMES = [
+  { plateforme: "Cardmarket", note: "100 %", detail: "d'évaluations excellentes sur 751 ventes", url: "https://www.cardmarket.com/fr/Pokemon/Users/UwUTCG" },
   { plateforme: "Vinted", note: "5/5", detail: "71 évaluations", url: "https://www.vinted.fr/member/251691495?tab=feedback" },
   { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives sur 12 mois", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
 ];
