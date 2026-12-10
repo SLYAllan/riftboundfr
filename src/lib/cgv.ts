@@ -103,6 +103,7 @@ export function contenuCgv({ v, delai, relais }: ContexteCgv): BlocCgv[] {
       ],
     },
     t("Ces 48 heures permettent d’ouvrir à temps une réclamation auprès de La Poste. Les dépasser ne t’enlève aucun droit : la rétractation, les garanties légales et la responsabilité du vendeur pendant le transport restent entières."),
+    t("Un article abîmé pendant le transport revient au vendeur, qui paie le retour, puis il est remplacé s’il est encore disponible, ou remboursé frais de port compris, une fois l’article reçu et vérifié. Chaque commande est photographiée avant l’envoi. Pour un colis que le suivi dit livré et que tu n’as pas reçu, le vendeur ouvre une enquête auprès du transporteur ; il renvoie l’article ou te rembourse quand elle conclut que le colis ne t’a pas été remis."),
 
     titre("9. Droit de rétractation"),
     t("Tu as 14 jours à compter de la réception du colis (du dernier, si la commande arrive en plusieurs fois) pour te rétracter, sans avoir à te justifier."),

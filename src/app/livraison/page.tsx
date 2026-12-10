@@ -106,15 +106,23 @@ export default async function Livraison() {
       <ul className={ul}>
         <li>Regarde l’état du colis avant de l’ouvrir. S’il est abîmé ou ouvert et qu’on te fait signer, écris des réserves précises.</li>
         <li>Vérifie le film ou le scellé avant d’ouvrir un produit : un produit scellé ouvert n’est pas remboursé.</li>
-        <li>En cas de problème, écris à {mail} dans les 48 heures avec des photos du colis, de l’étiquette et du contenu. Passé ce délai, tes droits restent les mêmes.</li>
+        <li>En cas de problème, écris à {mail} dans les 48 heures avec des photos du colis, de l’étiquette et du contenu. Sans photos, nous ne pouvons rien constater.</li>
       </ul>
 
       <h2 className={h2}>Colis perdu ou abîmé</h2>
       <p className={p}>
-        Le colis voyage aux risques du vendeur jusqu’à ce que tu l’aies entre les mains. Si le suivi n’avance plus, ou
-        annonce une livraison que tu n’as pas reçue, écris-nous : nous ouvrons une réclamation auprès de La Poste. Pour un
-        colis perdu ou un article abîmé pendant le transport, nous le renvoyons à nos frais s’il est encore disponible, ou
-        nous te remboursons, frais de port compris. S’il faut nous retourner l’article abîmé, le retour est à notre charge.
+        Le colis voyage aux risques du vendeur jusqu’à ce que tu l’aies entre les mains. Chaque commande est photographiée
+        avant de partir.
+      </p>
+      <p className={p}>
+        <strong>Article abîmé :</strong> envoie-nous tes photos, puis renvoie-nous l’article, à nos frais. Nous le
+        remplaçons s’il est encore disponible, ou te remboursons frais de port compris, une fois l’article revenu et
+        vérifié.
+      </p>
+      <p className={p}>
+        <strong>Colis perdu :</strong> si le suivi n’avance plus, ou annonce une livraison que tu n’as pas reçue,
+        écris-nous. Nous ouvrons une enquête auprès de La Poste, et nous renvoyons l’article ou te remboursons quand elle
+        conclut que le colis ne t’a pas été remis.
       </p>
     </div>
   );

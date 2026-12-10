@@ -79,9 +79,9 @@ export default async function ServiceClient({ searchParams }: { searchParams: Pr
 
       <h3 className={h3}>Mon colis est abîmé ou n&apos;arrive pas</h3>
       <p className={p}>
-        Écris-nous dans les 48 heures avec des photos du colis, de l&apos;étiquette et du contenu (passé ce délai, tes droits
-        restent les mêmes). Le colis voyage à nos risques jusqu&apos;à ce que tu l&apos;aies en main : nous renvoyons
-        l&apos;article ou te remboursons, frais de port compris. Voir la page <Link href="/livraison" className={lien}>Livraison</Link>.
+        Écris-nous dans les 48 heures avec des photos du colis, de l&apos;étiquette et du contenu. Un article abîmé nous
+        revient d&apos;abord, à nos frais : nous le remplaçons ou te remboursons, frais de port compris, une fois
+        l&apos;article vérifié. Pour un colis perdu, nous ouvrons une enquête auprès de La Poste. Voir la page <Link href="/livraison" className={lien}>Livraison</Link>.
       </p>
 
       <h3 className={h3}>Le paiement est-il sûr ?</h3>
