@@ -105,7 +105,7 @@ export default async function Livraison() {
       <h2 className={h2}>À la réception</h2>
       <ul className={ul}>
         <li>Regarde l’état du colis avant de l’ouvrir. S’il est abîmé ou ouvert et qu’on te fait signer, écris des réserves précises.</li>
-        <li>Vérifie le film ou le scellé avant d’ouvrir un produit : un produit scellé ouvert ne se reprend pas au prix payé.</li>
+        <li>Vérifie le film ou le scellé avant d’ouvrir un produit : un produit scellé ouvert n’est pas remboursé.</li>
         <li>En cas de problème, écris à {mail} dans les 48 heures avec des photos du colis, de l’étiquette et du contenu. Passé ce délai, tes droits restent les mêmes.</li>
       </ul>
 

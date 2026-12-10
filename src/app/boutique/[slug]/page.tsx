@@ -347,7 +347,7 @@ export default async function Fiche({ params, searchParams }: Props) {
                 ],
               },
               scelle
-                ? { titre: "Retours", lignes: [<>Un produit scellé ouvert ne se reprend pas au prix payé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></>] }
+                ? { titre: "Retours", lignes: [<>Un produit scellé ouvert n’est pas remboursé. <Link href="/cgv" className="text-arcane underline">Conditions</Link></>] }
                 : {
                     titre: "État",
                     lignes: [

@@ -35,7 +35,7 @@ export default async function Retractation({ searchParams }: { searchParams: Pro
       <h1 className="text-3xl font-bold text-ink">Renoncer au contrat</h1>
       <p className={p}>
         Tu as 14 jours à compter de la réception du colis pour te rétracter, sans avoir à te justifier. Les frais de retour
-        sont à ta charge, et un produit scellé ouvert ne se reprend pas au prix payé :{" "}
+        sont à ta charge, et un produit scellé ouvert n’est pas remboursé :{" "}
         <Link href="/cgv" className="text-arcane underline">conditions de vente</Link>, section 9.
       </p>
 

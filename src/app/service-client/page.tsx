@@ -73,7 +73,7 @@ export default async function ServiceClient({ searchParams }: { searchParams: Pr
       <p className={p}>
         Tu as 14 jours à compter de la réception pour te rétracter, sans te justifier, depuis la page{" "}
         <Link href="/boutique/retractation" className={lien}>Renoncer au contrat</Link>. Les frais de retour sont à ta charge,
-        et un produit scellé ouvert ne se reprend pas au prix payé. Le détail est dans les{" "}
+        et un produit scellé ouvert n’est pas remboursé. Le détail est dans les{" "}
         <Link href="/cgv" className={lien}>conditions de vente</Link>.
       </p>
 

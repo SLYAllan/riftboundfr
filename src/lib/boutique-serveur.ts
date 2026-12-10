@@ -772,7 +772,7 @@ export async function declarerRetractation(
       texte,
       "",
       `Renvoie les articles au plus tard 14 jours après cette déclaration, ${v.adresse.length ? `à : ${v.adresse.join(", ")}` : "à l'adresse écrite dans les conditions de vente"}.`,
-      "Les frais de retour sont à ta charge. Un produit scellé ouvert ne se reprend pas au prix payé.",
+      "Les frais de retour sont à ta charge. Un produit scellé ouvert n’est pas remboursé.",
       `Conditions de vente : ${urlSite()}/cgv`,
       "",
       "UwUTCG",

@@ -9,7 +9,7 @@ import { aCompleter, NOM_COMMERCIAL, type VendeurComplet } from "./vendeur";
  * Balises : `**gras**` et `[mots](adresse)` (`texte-balise.ts`).
  */
 
-export const VERSION_CGV = "7 décembre 2026";
+export const VERSION_CGV = "10 décembre 2026";
 
 export type BlocCgv =
   | { genre: "titre" | "sous-titre" | "texte"; texte: string }
@@ -115,7 +115,7 @@ export function contenuCgv({ v, delai, relais }: ContexteCgv): BlocCgv[] {
       ton: "alerte",
       titre: "Produits scellés : ouvre-les seulement si tu les gardes",
       paragraphes: [
-        "Ouvrir un booster, un display, un deck ou un coffret, ou abîmer son film, son blister ou son scellé, va au-delà de la manipulation nécessaire pour connaître le produit. Tu gardes ton droit de rétractation, mais le remboursement est réduit de la perte de valeur, qui peut aller jusqu’à la totalité du prix (art. L. 221-23 du code de la consommation). Un produit ouvert ne se reprend donc pas au prix payé. La même règle vaut pour une carte à l’unité renvoyée dans un état moins bon qu’à la réception.",
+        "Ouvrir un booster, un display, un deck ou un coffret, ou abîmer son film, son blister ou son scellé, va au-delà de la manipulation nécessaire pour connaître le produit. Tu gardes ton droit de rétractation, mais le remboursement est réduit de la perte de valeur (art. L. 221-23 du code de la consommation). Pour un produit scellé, cette perte est totale : un produit scellé ouvert n’est pas remboursé. La même règle vaut pour une carte à l’unité renvoyée dans un état moins bon qu’à la réception. Les garanties légales de l’article 10 restent dues pour un produit défectueux.",
       ],
     },
     sous("Remboursement"),
