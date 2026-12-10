@@ -41,7 +41,7 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
 const AVIS_PLATEFORMES = [
   { plateforme: "Cardmarket", note: "100 %", detail: "d'évaluations excellentes sur 751 ventes", url: "https://www.cardmarket.com/fr/Pokemon/Users/UwUTCG" },
   { plateforme: "Vinted", note: "5/5", detail: "71 évaluations", url: "https://www.vinted.fr/member/251691495?tab=feedback" },
-  { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives sur 12 mois", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
+  { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives, 179 avis", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
 ];
 const AVIS_RELEVES_LE = "10 décembre 2026";
 
