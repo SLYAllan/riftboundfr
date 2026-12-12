@@ -262,7 +262,7 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
       </nav>
 
       {mobileOpen && (
-        <nav id="mobile-menu" aria-label={t("Menu de navigation")} className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-hairline px-4 py-4 lg:hidden glass">
+        <nav id="mobile-menu" aria-label={t("Menu de navigation")} className="max-h-[calc(100dvh-5rem)] overflow-y-auto border-t border-hairline px-4 py-4 lg:hidden glass">
           {/* Mêmes groupes que la barre du bureau : les liens directs d'abord, puis chaque menu sous son titre. */}
           {liensMobile(entrees.filter((e): e is Lien => !estGroupe(e)))}
           {entrees.filter(estGroupe).map((g) => (
@@ -271,9 +271,14 @@ export function Navbar({ chemin = "/", boutique = false }: { chemin?: string; bo
               {liensMobile(g.liens)}
             </div>
           ))}
-          <div className="mt-2 flex flex-wrap items-center gap-3 border-t border-hairline pt-3 px-3">
-            <UserMenu />
-            <SelecteurLangue chemin={chemin} compact />
+          {/* Les liens du compte s'alignent sur ceux du menu : sans marge propre ici, ils
+              ont déjà la leur. La barre fait 76 px (Nuit) : avec 4rem, le bas du
+              panneau passait 10 px sous l'écran et coupait le sélecteur de langue. */}
+          <div className="mt-2 border-t border-hairline pt-3">
+            <UserMenu enLigne />
+            <div className="mt-2 px-3">
+              <SelecteurLangue chemin={chemin} compact />
+            </div>
           </div>
         </nav>
       )}

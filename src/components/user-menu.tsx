@@ -15,7 +15,13 @@ interface UserData {
   role: string;
 }
 
-export function UserMenu() {
+/**
+ * `enLigne` : dans le panneau mobile, les liens du compte s'affichent à plat. Le menu
+ * déroulant s'ouvrait sous l'avatar, au bas d'un panneau qui défile : à 375 px, « Mon
+ * profil » tombait à 721 px, sous le bord visible du panneau (626 px), hors d'atteinte
+ * (mesuré le 12 décembre 2026).
+ */
+export function UserMenu({ enLigne = false }: { enLigne?: boolean } = {}) {
   const t = useT();
   const [user, setUser] = useState<UserData | null>(null);
   const [open, setOpen] = useState(false);
@@ -122,6 +128,71 @@ export function UserMenu() {
     );
   }
 
+  const avatar = (
+    <DiscordAvatar
+      src={user.avatarUrl}
+      alt=""
+      size={28}
+      className="h-7 w-7 rounded-full object-cover"
+      fallback={
+        <div className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-raised">
+          <UserIcon size={14} className="text-ink-muted" />
+        </div>
+      }
+    />
+  );
+
+  const liens = (
+    <>
+      {user.role === "admin" && (
+        <Link
+          href="/admin"
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-corail transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
+        >
+          <Shield size={14} />
+          {t("Administration")}
+        </Link>
+      )}
+      <Link
+        href="/profil"
+        onClick={() => setOpen(false)}
+        className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-ink-secondary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
+      >
+        <UserIcon size={14} />
+        {t("Mon profil")}
+      </Link>
+      <button
+        onClick={logout}
+        disabled={logoutLoading}
+        className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-ink-secondary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
+      >
+        <LogOut size={14} />
+        {logoutLoading ? t("Déconnexion...") : t("Déconnexion")}
+      </button>
+      {logoutError && (
+        <p role="alert" className="px-3 py-2 text-xs text-error-light">
+          {t("La déconnexion a échoué. Réessayez.")}
+        </p>
+      )}
+    </>
+  );
+
+  if (enLigne) {
+    return (
+      <div className="w-full">
+        <div className="flex items-center gap-3 px-3 py-2">
+          {avatar}
+          <div className="min-w-0">
+            <p className="truncate text-sm font-medium text-ink">{user.username}</p>
+            {user.discordName && <p className="truncate text-xs text-ink-muted">@{user.discordName}</p>}
+          </div>
+        </div>
+        {liens}
+      </div>
+    );
+  }
+
   return (
     <div
       ref={ref}
@@ -137,63 +208,20 @@ export function UserMenu() {
         aria-label={t("Menu utilisateur")}
         className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
       >
-        <DiscordAvatar
-          src={user.avatarUrl}
-          alt=""
-          size={28}
-          className="h-7 w-7 rounded-full object-cover"
-          fallback={
-            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-surface-raised">
-              <UserIcon size={14} className="text-ink-muted" />
-            </div>
-          }
-        />
+        {avatar}
         <span className="hidden text-sm font-medium text-ink sm:block">{user.username}</span>
       </button>
 
-      {/* `right-0` seul convient à la barre du haut, où le bouton touche le bord
-          droit. Dans le menu mobile il est à GAUCHE d'une rangée : le panneau de
-          192 px partait alors 120 px hors de l'écran, illisible et incliquable.
-          Le menu mobile n'existe qu'en dessous de `lg`, d'où la bascule. */}
+      {/* Barre du bureau seulement : le panneau mobile passe `enLigne`. */}
       {open && (
-        <div className="menu-deroulant absolute left-0 top-full mt-2 w-48 origin-top-left rounded-xl border border-hairline bg-surface p-1 shadow-xl lg:left-auto lg:right-0 lg:origin-top-right">
+        <div className="menu-deroulant absolute right-0 top-full mt-2 w-48 origin-top-right rounded-xl border border-hairline bg-surface p-1 shadow-xl">
           <div className="px-3 py-2 border-b border-hairline mb-1">
             <p className="text-sm font-medium text-ink truncate">{user.username}</p>
             {user.discordName && (
               <p className="text-xs text-ink-muted truncate">@{user.discordName}</p>
             )}
           </div>
-          {user.role === "admin" && (
-            <Link
-              href="/admin"
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-corail transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
-            >
-              <Shield size={14} />
-              {t("Administration")}
-            </Link>
-          )}
-          <Link
-            href="/profil"
-            onClick={() => setOpen(false)}
-            className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-ink-secondary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
-          >
-            <UserIcon size={14} />
-            {t("Mon profil")}
-          </Link>
-          <button
-            onClick={logout}
-            disabled={logoutLoading}
-            className="flex min-h-11 w-full items-center gap-2 rounded-lg px-3 text-sm text-ink-secondary transition-colors hover:bg-surface-raised focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-arcane"
-          >
-            <LogOut size={14} />
-            {logoutLoading ? t("Déconnexion...") : t("Déconnexion")}
-          </button>
-          {logoutError && (
-            <p role="alert" className="px-3 py-2 text-xs text-error-light">
-              {t("La déconnexion a échoué. Réessayez.")}
-            </p>
-          )}
+          {liens}
         </div>
       )}
     </div>
