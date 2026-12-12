@@ -10,6 +10,28 @@ function Message({ texte }: { texte: string | null }) {
   return texte ? <p role="status" className="rounded-lg bg-surface-raised px-3 py-2 text-sm text-ink">{texte}</p> : null;
 }
 
+/** Copie un texte (l'adresse pour l'étiquette du colis) et dit si la copie a marché. */
+export function BoutonCopier({ texte, libelle }: { texte: string; libelle: string }) {
+  const [etat, setEtat] = useState<"" | "copie" | "echec">("");
+  return (
+    <button
+      type="button"
+      className={BOUTON}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(texte);
+          setEtat("copie");
+        } catch {
+          // Presse-papiers refusé (page hors https, permission) : on le dit, le texte reste à l'écran.
+          setEtat("echec");
+        }
+      }}
+    >
+      {etat === "copie" ? "Copiée" : etat === "echec" ? "Copie refusée, sélectionne le texte" : libelle}
+    </button>
+  );
+}
+
 export function ActionsCommande({ id, statut, reste }: { id: string; statut: string; reste: number }) {
   const router = useRouter();
   const [suivi, setSuivi] = useState("");
