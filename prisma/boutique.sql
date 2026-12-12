@@ -298,3 +298,6 @@ CREATE TABLE IF NOT EXISTS "ShopCart" (
     CONSTRAINT "ShopCart_pkey" PRIMARY KEY ("id")
 );
 CREATE INDEX IF NOT EXISTS "ShopCart_updatedAt_idx" ON "ShopCart"("updatedAt");
+
+-- Telephone de l'acheteur, obligatoire au paiement (12 decembre 2026) : ajout seul, rejouable.
+ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "phone" TEXT NOT NULL DEFAULT '';

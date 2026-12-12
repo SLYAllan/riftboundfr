@@ -42,6 +42,7 @@ export default async function Commande({ params }: { params: Promise<{ id: strin
         <div className="text-sm">
           <p className="font-semibold text-ink">{c.name}</p>
           <p className="text-ink-secondary">{c.email}</p>
+          {c.phone && <p className="text-ink-secondary tabular-nums">{c.phone}</p>}
           {lignesAdresse(c.shippingAddress).map((l) => <p key={l} className="text-ink-secondary">{l}</p>)}
           <p className="mt-1 text-ink-muted">{c.shippingMethod}</p>
           {(() => {

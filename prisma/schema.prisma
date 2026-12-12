@@ -556,6 +556,8 @@ model Order {
   loyaltyCode           String?
   // Cadeau de l'offre de précommande à glisser dans le colis.
   gift                  String?
+  /// Demandé par Stripe au paiement : le transporteur s'en sert pour prévenir de la livraison.
+  phone                 String      @default("")
   shippingCost          Int         @default(0)
   subtotal              Int
   total                 Int         @default(0)

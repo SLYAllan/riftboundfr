@@ -9,7 +9,7 @@ import { aCompleter, NOM_COMMERCIAL, type VendeurComplet } from "./vendeur";
  * Balises : `**gras**` et `[mots](adresse)` (`texte-balise.ts`).
  */
 
-export const VERSION_CGV = "7 décembre 2026";
+export const VERSION_CGV = "12 décembre 2026";
 
 export type BlocCgv =
   | { genre: "titre" | "sous-titre" | "texte"; texte: string }
@@ -129,7 +129,7 @@ export function contenuCgv({ v, delai, relais }: ContexteCgv): BlocCgv[] {
     t(`En cas de problème, écris d’abord au vendeur à ${mail}. Si ta réclamation écrite n’aboutit pas, tu peux recourir gratuitement, dans l’année qui la suit, au médiateur de la consommation : ${v.mediateur.length ? v.mediateur.join(", ") : aCompleter("nom, site et adresse du médiateur")}.`),
 
     titre("12. Données personnelles"),
-    t("Le vendeur est responsable des données de ta commande : nom, adresse mail, adresse de livraison, articles achetés et montants. Elles servent à encaisser, expédier, répondre à tes demandes et tenir la comptabilité. Elles vont à ceux qui en ont besoin pour cela : Stripe (paiement, avec un traitement possible hors de l’Union européenne), La Poste (livraison), Hetzner (hébergement) et le service qui envoie les mails."),
+    t("Le vendeur est responsable des données de ta commande : nom, adresse mail, numéro de téléphone, adresse de livraison, articles achetés et montants. Elles servent à encaisser, expédier, répondre à tes demandes et tenir la comptabilité ; le numéro de téléphone sert au transporteur, qui te prévient de la livraison. Elles vont à ceux qui en ont besoin pour cela : Stripe (paiement, avec un traitement possible hors de l’Union européenne), La Poste (livraison), Hetzner (hébergement) et le service qui envoie les mails."),
     t("Les commandes et les factures sont gardées 10 ans, la durée imposée aux pièces comptables. L’adresse laissée pour être prévenu d’un retour en stock ne sert qu’à ce message. Ton panier reste enregistré sur ton appareil."),
     t(`Tu peux demander à consulter, corriger, effacer ou recevoir tes données, ou à en limiter l’usage, et tu peux t’y opposer, en écrivant à ${mail}. Certaines doivent être gardées malgré une demande d’effacement, comme les factures. Tu peux aussi saisir la CNIL (cnil.fr).`),
 

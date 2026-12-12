@@ -189,6 +189,9 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
       ...(retenue === "code" && code ? { discounts: [{ promotion_code: code.id }] } : {}),
       ...(retenue === "offre" ? { discounts: [{ coupon: await couponOffre(etatOffre!.reduction) }] } : {}),
       payment_intent_data: { metadata: { orderId: commande.id } },
+      // Obligatoire chez Stripe une fois activé : le transporteur prévient l'acheteur par
+      // SMS, et un colis en point relais sans numéro attend sans qu'il le sache.
+      phone_number_collection: { enabled: true },
       shipping_address_collection: {
         allowed_countries: r.allowedCountries as Stripe.Checkout.SessionCreateParams.ShippingAddressCollection.AllowedCountry[],
       },
@@ -295,6 +298,7 @@ async function encaisser(session: Stripe.Checkout.Session, tx: Prisma.Transactio
     data: {
       invoiceNumber: numeroFacture(compteur.invoiceCounter),
       email: session.customer_details?.email ?? "",
+      phone: session.customer_details?.phone ?? "",
       name: livraison?.name ?? session.customer_details?.name ?? "",
       shippingAddress: (livraison?.address ?? session.customer_details?.address ?? undefined) as Prisma.InputJsonValue | undefined,
       shippingMethod: choisi.nom,
