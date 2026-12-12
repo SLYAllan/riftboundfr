@@ -73,15 +73,15 @@ export default async function ServiceClient({ searchParams }: { searchParams: Pr
       <p className={p}>
         Tu as 14 jours à compter de la réception pour te rétracter, sans te justifier, depuis la page{" "}
         <Link href="/boutique/retractation" className={lien}>Renoncer au contrat</Link>. Les frais de retour sont à ta charge,
-        et un produit scellé ouvert ne se reprend pas au prix payé. Le détail est dans les{" "}
+        et un produit scellé ouvert n’est pas remboursé. Le détail est dans les{" "}
         <Link href="/cgv" className={lien}>conditions de vente</Link>.
       </p>
 
       <h3 className={h3}>Mon colis est abîmé ou n&apos;arrive pas</h3>
       <p className={p}>
-        Écris-nous dans les 48 heures avec des photos du colis, de l&apos;étiquette et du contenu (passé ce délai, tes droits
-        restent les mêmes). Le colis voyage à nos risques jusqu&apos;à ce que tu l&apos;aies en main : nous renvoyons
-        l&apos;article ou te remboursons, frais de port compris. Voir la page <Link href="/livraison" className={lien}>Livraison</Link>.
+        Écris-nous dans les 48 heures avec des photos du colis, de l&apos;étiquette et du contenu. Un article abîmé nous
+        revient d&apos;abord, à nos frais : nous le remplaçons ou te remboursons, frais de port compris, une fois
+        l&apos;article vérifié. Pour un colis perdu, nous ouvrons une enquête auprès de La Poste. Voir la page <Link href="/livraison" className={lien}>Livraison</Link>.
       </p>
 
       <h3 className={h3}>Le paiement est-il sûr ?</h3>

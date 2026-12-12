@@ -103,6 +103,7 @@ export function contenuCgv({ v, delai, relais }: ContexteCgv): BlocCgv[] {
       ],
     },
     t("Ces 48 heures permettent d’ouvrir à temps une réclamation auprès de La Poste. Les dépasser ne t’enlève aucun droit : la rétractation, les garanties légales et la responsabilité du vendeur pendant le transport restent entières."),
+    t("Un article abîmé pendant le transport revient au vendeur, qui paie le retour, puis il est remplacé s’il est encore disponible, ou remboursé frais de port compris, une fois l’article reçu et vérifié. Chaque commande est photographiée avant l’envoi. Pour un colis que le suivi dit livré et que tu n’as pas reçu, le vendeur ouvre une enquête auprès du transporteur ; il renvoie l’article ou te rembourse quand elle conclut que le colis ne t’a pas été remis."),
 
     titre("9. Droit de rétractation"),
     t("Tu as 14 jours à compter de la réception du colis (du dernier, si la commande arrive en plusieurs fois) pour te rétracter, sans avoir à te justifier."),
@@ -115,7 +116,7 @@ export function contenuCgv({ v, delai, relais }: ContexteCgv): BlocCgv[] {
       ton: "alerte",
       titre: "Produits scellés : ouvre-les seulement si tu les gardes",
       paragraphes: [
-        "Ouvrir un booster, un display, un deck ou un coffret, ou abîmer son film, son blister ou son scellé, va au-delà de la manipulation nécessaire pour connaître le produit. Tu gardes ton droit de rétractation, mais le remboursement est réduit de la perte de valeur, qui peut aller jusqu’à la totalité du prix (art. L. 221-23 du code de la consommation). Un produit ouvert ne se reprend donc pas au prix payé. La même règle vaut pour une carte à l’unité renvoyée dans un état moins bon qu’à la réception.",
+        "Ouvrir un booster, un display, un deck ou un coffret, ou abîmer son film, son blister ou son scellé, va au-delà de la manipulation nécessaire pour connaître le produit. Tu gardes ton droit de rétractation, mais le remboursement est réduit de la perte de valeur (art. L. 221-23 du code de la consommation). Pour un produit scellé, cette perte est totale : un produit scellé ouvert n’est pas remboursé. La même règle vaut pour une carte à l’unité renvoyée dans un état moins bon qu’à la réception. Les garanties légales de l’article 10 restent dues pour un produit défectueux.",
       ],
     },
     sous("Remboursement"),

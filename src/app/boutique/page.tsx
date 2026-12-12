@@ -185,6 +185,17 @@ export default async function Boutique() {
       <Section titre="Cartes à l'unité" lien="/boutique/cartes" produits={cartes} />
       <Section titre="Pépites" lien="/boutique/cartes?variante=ALT_ART,OVERNUMBERED,SIGNED" produits={pepites} />
 
+      <section className="mt-14 flex flex-col gap-6 border border-hairline bg-surface p-6 sm:flex-row sm:items-center" aria-labelledby="section-vendeur">
+        <Image src="/img/boutique/uwutcg.webp" alt="Logo UwUTCG" width={120} height={109} className="shrink-0" />
+        <div>
+          <h2 id="section-vendeur">Vendu par UwUTCG</h2>
+          <p className="mt-2 max-w-2xl text-ink-secondary">
+            Plus de 750 ventes sur Cardmarket, noté 5/5 sur Vinted et 97,8 % d&apos;avis positifs sur eBay.
+          </p>
+          <Link href="/boutique/uwutcg" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">Qui est UwUTCG</Link>
+        </div>
+      </section>
+
       <BarrePanierMobile />
     </div>
   );
