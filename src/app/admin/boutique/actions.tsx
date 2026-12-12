@@ -18,11 +18,11 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
   const [message, setMessage] = useState<string | null>(null);
   const [occupe, setOccupe] = useState(false);
 
-  async function agir(corps: object, ok: string) {
+  async function agir(corps: object, ok: string | ((d: Record<string, unknown>) => string)) {
     setOccupe(true);
-    const r = await appel(`/api/admin/boutique/commandes/${id}`, { method: "POST", body: JSON.stringify(corps) });
+    const r = await appel<Record<string, unknown>>(`/api/admin/boutique/commandes/${id}`, { method: "POST", body: JSON.stringify(corps) });
     setOccupe(false);
-    setMessage(r.ok ? ok : r.erreur);
+    setMessage(r.ok ? (typeof ok === "string" ? ok : ok(r.data)) : r.erreur);
     if (r.ok) router.refresh();
   }
 
@@ -36,7 +36,10 @@ export function ActionsCommande({ id, statut, reste }: { id: string; statut: str
           <label className="flex flex-col gap-1 text-sm text-ink-muted">Numéro de suivi
             <input className={CHAMP} value={suivi} onChange={(e) => setSuivi(e.target.value)} />
           </label>
-          <button className={BOUTON_FORT} disabled={occupe} onClick={() => agir({ action: "expedier", suivi }, "Marquée expédiée, mail envoyé.")}>
+          <button className={BOUTON_FORT} disabled={occupe} onClick={() => agir({ action: "expedier", suivi }, (d) =>
+            d.mailParti === true
+              ? "Marquée expédiée, mail de suivi envoyé."
+              : `Marquée expédiée, mais le mail de suivi n'est PAS parti${d.email ? ` : écris à ${d.email} avec le numéro de suivi` : " : la commande n'a pas d'adresse mail"}.`)}>
             Expédiée
           </button>
         </div>

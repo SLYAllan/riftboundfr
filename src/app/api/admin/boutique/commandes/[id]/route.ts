@@ -10,11 +10,11 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ id:
   const d = await req.json().catch(() => null);
   try {
     if (d?.action === "expedier") {
-      const ok = await expedier(id, typeof d.suivi === "string" ? d.suivi.trim() : "");
-      if (!ok) return NextResponse.json({ error: "Seule une commande payée ou prête part en expédition." }, { status: 409 });
+      const envoi = await expedier(id, typeof d.suivi === "string" ? d.suivi.trim() : "");
+      if (!envoi) return NextResponse.json({ error: "Seule une commande payée ou prête part en expédition." }, { status: 409 });
       // Le colis est parti quoi qu'il arrive au code de fidélité : son échec part au journal.
       await envoyerCodeFidelite(id).catch((cause) => console.error(`[boutique] fidélité de ${id} :`, cause));
-      return NextResponse.json({ expediee: true });
+      return NextResponse.json({ expediee: true, mailParti: envoi.mailParti, email: envoi.email });
     }
     if (d?.action === "rembourser") {
       const montant = d.montant == null || d.montant === "" ? null : Number(d.montant);

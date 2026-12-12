@@ -466,32 +466,36 @@ export function cleCommandeValide(orderId: string, cle: string): boolean {
   return recue.length === attendue.length && crypto.timingSafeEqual(recue, attendue);
 }
 
-export async function expedier(orderId: string, suivi: string): Promise<boolean> {
+/**
+ * Passe la commande en expédiée et prévient l'acheteur. `null` : elle n'était pas à
+ * expédier. Sinon, si le mail est parti : l'admin le dit, au lieu d'annoncer « mail
+ * envoyé » sans le savoir (première commande, 12 décembre 2026).
+ */
+export async function expedier(orderId: string, suivi: string): Promise<{ mailParti: boolean; email: string } | null> {
   const n = await prisma.order.updateMany({
     where: { id: orderId, status: { in: ["PAID", "READY_TO_SHIP"] } },
     data: { status: "SHIPPED", trackingNumber: suivi || null, shippedAt: new Date() },
   });
-  if (n.count === 0) return false;
+  if (n.count === 0) return null;
   const c = await commandeAvecItems(orderId);
-  if (c?.email) {
-    await envoyerSansBloquer({
-      a: c.email,
-      sujet: `Ta commande ${c.invoiceNumber} est partie`,
-      texte: [
-        `Bonjour ${c.name},`,
-        "",
-        "Ta commande vient de partir.",
-        suivi ? `Numéro de suivi : ${suivi}` : "",
-        `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
-        `Renoncer au contrat ici : ${urlSite()}${cheminRetractation(c.id)}`,
-        "",
-        recapitulatif(c),
-        "",
-        "UwUTCG",
-      ].join("\n"),
-    });
-  }
-  return true;
+  if (!c?.email) return { mailParti: false, email: "" };
+  const mailParti = await envoyerSansBloquer({
+    a: c.email,
+    sujet: `Ta commande ${c.invoiceNumber} est partie`,
+    texte: [
+      `Bonjour ${c.name},`,
+      "",
+      "Ta commande vient de partir.",
+      suivi ? `Numéro de suivi : ${suivi}` : "",
+      `Suivre ta commande : ${urlSite()}${cheminSuivi(c.id)}`,
+      `Renoncer au contrat ici : ${urlSite()}${cheminRetractation(c.id)}`,
+      "",
+      recapitulatif(c),
+      "",
+      "UwUTCG",
+    ].join("\n"),
+  });
+  return { mailParti, email: c.email };
 }
 
 /**
