@@ -26,37 +26,37 @@
     },
     {
       "name": "Gentle Gemdragon",
-      "role": "Cœur du deck, Dragon de mid game, 91 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, Dragon de mid game, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sky Splitter",
-      "role": "Cœur du deck, Removal et board control, 91 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, Removal et board control, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Falling Star",
-      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 93 % des listes, 1 exemplaire",
       "noyau": true
     },
     {
       "name": "Portable Portal",
-      "role": "Standard, 82 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Bilgewater Tracker",
-      "role": "Standard, 73 % des listes, 2,5 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Herald of Scales",
-      "role": "Standard, Dragon d'early game, 73 % des listes, 2 exemplaires",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Challenge",
-      "role": "Standard, 73 % des listes, 1 exemplaire",
+      "role": "Standard, 79 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Bilgewater Tracker",
+      "role": "Standard, 71 % des listes, 2,5 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Herald of Scales",
+      "role": "Standard, Dragon d'early game, 71 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -65,33 +65,33 @@
       "noyau": false
     },
     {
-      "name": "Mobilize",
-      "role": "Standard, Ramp essentiel, 64 % des listes, 3 exemplaires",
+      "name": "Dragonsoul Sage",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Standard, Disruption, 64 % des listes, 1 exemplaire",
+      "role": "Souple, Disruption, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Dragonsoul Sage",
-      "role": "Souple, 55 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Dune Drake",
-      "role": "Souple, 45 % des listes, 3 exemplaires",
+      "name": "Mobilize",
+      "role": "Souple, Ramp essentiel, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Souple, 45 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Punch First",
-      "role": "Souple, 45 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Dune Drake",
+      "role": "Souple, 36 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -106,15 +106,19 @@
       "role": "Seul champion du build, 1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "91 %",
+      "usage": "86 %",
+      "role": "3 exemplaires en moyenne"
+    },
+    "Poppy, Paragon": {
+      "usage": "36 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Sigil of the Storm (91 %)",
-    "Dragon Roost (73 %)",
-    "Black Market (45 %)",
-    "Forgotten Monument (45 %)"
+    "Sigil of the Storm (93 %)",
+    "Dragon Roost (71 %)",
+    "Forgotten Monument (50 %)",
+    "Black Market (36 %)"
   ],
   "strengths": [
     "Kadregrin the Infernal, Elder Dragon et Seraphic Wyvern dans toutes les listes",
@@ -126,17 +130,22 @@
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 11,
+    "joueursClasses": 14,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "9.1 %",
-    "tournois": 6,
-    "listesPubliees": 11,
+    "conversion": "7.1 %",
+    "tournois": 8,
+    "listesPubliees": 14,
     "bestPlacements": [
       {
         "placement": "9th",
         "player": "华蓝-KOD_N1úBro",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "16th",
+        "player": "沈阳哇谷.羊眼球",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
       },
       {
         "placement": "18th",
@@ -152,18 +161,13 @@
         "placement": "37th",
         "player": "PLRI-地上的月影",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "44th",
-        "player": "木头是一条狗@猫岛卡牌",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 11 joueurs classés, 6 tournois, dont 11 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 14 joueurs classés, 8 tournois, dont 14 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

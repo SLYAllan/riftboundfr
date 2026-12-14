@@ -29,108 +29,108 @@
       "noyau": true
     },
     {
-      "name": "Rampage",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Skystrike Squadron",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Concert Poster",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Rampage",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Trifarian Captain",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "role": "Standard, 86 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Pit Rookie",
-      "role": "Standard, 70 % des listes, 3 exemplaires",
+      "role": "Standard, 69 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "First Mate",
-      "role": "Souple, 45 % des listes, 2 exemplaires",
+      "role": "Souple, 44 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Souple, 39 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Irresistible Faefolk",
-      "role": "Souple, 36 % des listes, 3 exemplaires",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Overloaded Traveler",
-      "role": "Souple, 36 % des listes, 2,5 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Sabotage",
-      "role": "Souple, 36 % des listes, 1,5 exemplaire",
+      "role": "Souple, 39 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Hold 'Em",
-      "role": "Souple, 33 % des listes, 2 exemplaires",
+      "role": "Souple, 36 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Ruin Runner",
-      "role": "Souple, 30 % des listes, 1,5 exemplaire",
+      "name": "Irresistible Faefolk",
+      "role": "Souple, 33 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sabotage",
+      "role": "Souple, 33 % des listes, 1,5 exemplaire",
       "noyau": false
     }
   ],
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "champions": {
-    "Rengar, Trophy Hunter": {
-      "usage": "91 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Jarvan IV, Martial Paragon": {
-      "usage": "91 %",
+      "usage": "92 %",
       "role": "1 exemplaire en moyenne"
     },
+    "Rengar, Trophy Hunter": {
+      "usage": "89 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Vi, Peacekeeper": {
-      "usage": "79 %",
+      "usage": "78 %",
       "role": "2 exemplaires en moyenne"
     },
     "Nidalee, Cat Form": {
-      "usage": "70 %",
+      "usage": "69 %",
       "role": "2 exemplaires en moyenne"
     },
     "Lucian, Merciless": {
-      "usage": "52 %",
+      "usage": "50 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Monastery of Hirana (79 %)",
-    "Hunters' Circle (76 %)",
+    "Monastery of Hirana (78 %)",
+    "Hunters' Circle (72 %)",
     "Sunken Temple (39 %)",
     "Ornn's Forge (36 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 33,
+    "joueursClasses": 36,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 8,
-    "listesPubliees": 33,
+    "tournois": 10,
+    "listesPubliees": 36,
     "bestPlacements": [
       {
         "placement": "18th",
         "player": "氐",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
+      },
+      {
+        "placement": "46th",
+        "player": "wuxx1",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
       },
       {
         "placement": "55th",
@@ -143,18 +143,13 @@
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
-        "placement": "75th",
-        "player": "Rodrich Rebollos",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "79th",
-        "player": "东方树叶",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+        "placement": "65th",
+        "player": "彤",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 33 joueurs classés, 8 tournois, dont 33 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 36 joueurs classés, 10 tournois, dont 36 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Équipements posés sur les champs de bataille, bonus de combat",
   "legendAbility": "Quand vous jouez un équipement qui se pose sur un champ de bataille, vous pouvez épuiser Jarvan IV et payer une Puissance pour déplacer une de vos unités sur ce champ de bataille.",
   "gameplan": {

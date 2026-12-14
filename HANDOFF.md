@@ -1,5 +1,33 @@
 # HANDOFF — état des lieux
 
+## 14 décembre 2026 — hexgate 352 à 355, 358, 360 (annexes de Qingdao, City Challenge du 12)
+
+**En local et sur `main`, pas en prod ni déployé.** Seed prod (600 listes, puis les
+sept tier lists) à lancer sur le oui d'Allan : prod à 38 085 decks au `--etat` du 14,
+38 685 attendus après.
+
+**Relevé hexgate** (`/api/tournaments?season=all`, 240 tournois, dernier 361). Entrent :
+les épreuves annexes A, B et C du Regional Open de Qingdao (352 à 354, 6 décembre, 121,
+124 et 104 joueurs, nommées dans `NOMS_PARTICULIERS` de `parse-hexgate.mts`) et les City
+Challenge de Shanghai (355, 128), Shenzhen (358, 128) et Guangzhou (360, 106) du
+12 décembre. 625 classés, 600 listes converties, 25 au Champion ambigu écartées, aucun
+Champion sans titre neuf. Restent dehors : Pékin (356, 88), Hefei (357, 64), Zibo
+(359, 66), Baltimore (361, 64, topdeck) et Convergence V (351, en ligne, **règle des
+tournois en ligne toujours à trancher par Allan**). Pas de best-of : ce ne sont pas des
+Regional Open.
+
+Validateur : 37 199 vérifiées, 0 MISMATCH. Seed local : 600 créées (38 639 decks).
+`maj:stats` sortie 0, relancé après les tier lists : « les cinq tier lists collent aux
+chiffres ». Tier list d'après le ban sur 14 tournois et 3 322 joueurs : Sett (p = 0,039)
+et Master Yi, Wuju Bladesman (p = 0,037) passent en S, Rengar (14,8 %) descend en B.
+Globale : chiffres recalés, lettres inchangées. `META-KNOWLEDGE` v25,
+`DECKBUILDING-RULES` v24 (32 cores d'après le ban, Ezreal entre).
+
+**Pas fait** :
+- La prose des 41 fiches Radiance que liste l'étape 7 (`prose-ecarts.mts`), déjà en
+  attente depuis Qingdao : nombres de joueurs et parts de cartes à reprendre à la main.
+- Le seed prod et le Deploy.
+
 ## 7 décembre 2026 — hexgate 350 (Regional Open S5 de Qingdao)
 
 **Seedé en prod le 7 décembre**, pas déployé : 1 048 listes, 42 best-of, les sept tier

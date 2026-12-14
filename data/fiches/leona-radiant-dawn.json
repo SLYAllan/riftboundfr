@@ -129,13 +129,18 @@
     "24 listes seulement sur les 8 919 du set Vendetta : la Légende n'est presque plus jouée en tournoi."
   ],
   "competitiveResults": {
-    "joueursClasses": 1,
+    "joueursClasses": 2,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 1,
+    "tournois": 2,
     "listesPubliees": 0,
     "bestPlacements": [
+      {
+        "placement": "123th",
+        "player": "洛也存在焦虑",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
       {
         "placement": "396th",
         "player": "Kiss Dániel",
@@ -146,7 +151,7 @@
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 1 joueurs classés, 1 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 2 joueurs classés, 2 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

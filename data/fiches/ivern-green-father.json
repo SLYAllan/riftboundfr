@@ -18,53 +18,53 @@
       "noyau": true
     },
     {
-      "name": "Mutated Mouser",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "name": "Trusty Ramhound",
+      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Trusty Ramhound",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "name": "Mutated Mouser",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Back Off",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Raucous Anthem",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Daisy!",
-      "role": "Standard, 85 % des listes, 1 exemplaire",
+      "role": "Standard, 81 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Discipline",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Frisky Hunter",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Emperor's Divide",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Ultrasoft Poro",
-      "role": "Standard, 73 % des listes, 3 exemplaires",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -74,22 +74,22 @@
     },
     {
       "name": "Hunting Dog",
-      "role": "Standard, 64 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Astral Heron",
-      "role": "Souple, 58 % des listes, 2 exemplaires",
+      "role": "Standard, 65 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hunker Down",
-      "role": "Souple, 55 % des listes, 3 exemplaires",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Astral Heron",
+      "role": "Souple, 51 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hunting Blind",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "role": "Souple, 51 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -97,56 +97,56 @@
   "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Ivern, Nurturer": {
-      "usage": "85 %",
+      "usage": "81 %",
       "role": "1 exemplaire en moyenne"
     },
     "Blitzcrank, Impassive": {
-      "usage": "39 %",
+      "usage": "43 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (76 %)",
-    "Vilemaw's Lair (70 %)",
-    "Vaults of Helia (61 %)",
-    "Forbidding Waste (58 %)"
+    "Rockfall Path (73 %)",
+    "Vilemaw's Lair (65 %)",
+    "Vaults of Helia (62 %)",
+    "Forbidding Waste (54 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 37,
+    "joueursClasses": 41,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 6,
-    "listesPubliees": 33,
+    "tournois": 9,
+    "listesPubliees": 37,
     "bestPlacements": [
+      {
+        "placement": "21th",
+        "player": "XXT.FG.NANA",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
+      {
+        "placement": "31th",
+        "player": "Flash",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
       {
         "placement": "36th",
         "player": "&铁头-纯新手",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
+        "placement": "47th",
+        "player": "兔子宝贝",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
+      {
         "placement": "79th",
         "player": "电气-羊笑捧腹哈哈笑",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "96th",
-        "player": "楓◎凱",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "127th",
-        "player": "Richard Nagy",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "139th",
-        "player": "Khyng yee",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 37 joueurs classés, 6 tournois, dont 33 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 41 joueurs classés, 9 tournois, dont 37 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Quatre familles d'animaux et unités défensives",
   "legendAbility": "Quand vous conquérez ou tenez un champ de bataille, vous pouvez épuiser Ivern pour le remplacer par un jeton de champ de bataille Brush.",
   "gameplan": {

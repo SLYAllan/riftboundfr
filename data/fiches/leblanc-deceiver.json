@@ -17,34 +17,24 @@
   },
   "keyCards": [
     {
+      "name": "Soaring Scout",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
       "name": "Watchful Sentry",
       "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Soaring Scout",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Mirror Image",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Sacrifice",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Glasc Mixologist",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
-      "noyau": false
+      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "noyau": true
     },
     {
       "name": "Deathgrip",
@@ -52,8 +42,13 @@
       "noyau": false
     },
     {
-      "name": "Ruined Rex",
-      "role": "Standard, 78 % des listes, 3 exemplaires",
+      "name": "Glasc Mixologist",
+      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Thousand-Tailed Watcher",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -62,18 +57,23 @@
       "noyau": false
     },
     {
-      "name": "Honest Broker",
-      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "name": "Ruined Rex",
+      "role": "Standard, 77 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Black Rose Dignitary",
+      "name": "Honest Broker",
       "role": "Standard, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
+      "name": "Black Rose Dignitary",
+      "role": "Standard, 70 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
       "name": "Rift Herald",
-      "role": "Souple, 55 % des listes, 3 exemplaires",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -83,7 +83,12 @@
     },
     {
       "name": "Salvage",
-      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "role": "Souple, 34 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Seal of Unity",
+      "role": "Souple, 31 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -97,13 +102,18 @@
     "La Légende demande de défausser une carte à chaque copie"
   ],
   "competitiveResults": {
-    "joueursClasses": 104,
-    "coupe10": 14,
+    "joueursClasses": 124,
+    "coupe10": 16,
     "titres": 0,
-    "conversion": "13.5 %",
-    "tournois": 8,
-    "listesPubliees": 104,
+    "conversion": "12.9 %",
+    "tournois": 13,
+    "listesPubliees": 124,
     "bestPlacements": [
+      {
+        "placement": "5th",
+        "player": "KB-结",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
       {
         "placement": "7th",
         "player": "友友@呆鹿",
@@ -115,19 +125,14 @@
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
+        "placement": "10th",
+        "player": "Gambit-Stiuk",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
+      {
         "placement": "11th",
         "player": "聪",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "12th",
-        "player": "猫岛巡礼.Dryus",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "15th",
-        "player": "MtyAlley Angelo",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
@@ -152,32 +157,32 @@
   },
   "champions": {
     "Vi, Peacekeeper": {
-      "usage": "88 %",
+      "usage": "86 %",
       "role": "2 exemplaires en moyenne"
     },
     "Karthus, Eternal": {
-      "usage": "82 %",
+      "usage": "81 %",
       "role": "3 exemplaires en moyenne"
     },
     "LeBlanc, Fragmented": {
-      "usage": "80 %",
-      "role": "1 exemplaire en moyenne"
-    },
-    "Kennen, Keeper of Balance": {
-      "usage": "36 %",
+      "usage": "79 %",
       "role": "1 exemplaire en moyenne"
     },
     "Mordekaiser, Dominating": {
-      "usage": "34 %",
+      "usage": "37 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Kennen, Keeper of Balance": {
+      "usage": "35 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Windswept Hillock (94 %)",
-    "Dusk Rose Lab (79 %)",
-    "Forbidding Waste (41 %)"
+    "Windswept Hillock (92 %)",
+    "Dusk Rose Lab (80 %)",
+    "Forbidding Waste (43 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 104 joueurs classés, 8 tournois, dont 104 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 124 joueurs classés, 13 tournois, dont 124 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

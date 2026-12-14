@@ -27,98 +27,102 @@
   "beginnerFriendly": false,
   "keyCards": [
     {
-      "name": "Star-Crossed",
-      "role": "Standard, 83 % des listes, 1 exemplaire",
+      "name": "Perfect Execution",
+      "role": "Standard, 82 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
-      "name": "Perfect Execution",
-      "role": "Standard, 80 % des listes, 1 exemplaire",
+      "name": "Star-Crossed",
+      "role": "Standard, 82 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 77 % des listes, 3 exemplaires",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Bedeviling Stranger",
-      "role": "Standard, 73 % des listes, 2 exemplaires",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Ride The Wind",
-      "role": "Standard, 73 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Switcheroo",
-      "role": "Standard, 73 % des listes, 1,5 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Traveling Merchant",
-      "role": "Standard, 70 % des listes, 3 exemplaires",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Up from the Deep",
-      "role": "Standard, 70 % des listes, 2 exemplaires",
+      "role": "Standard, 74 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Switcheroo",
+      "role": "Standard, 74 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Traveling Merchant",
+      "role": "Standard, 71 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Runeblade Anvil",
-      "role": "Standard, 67 % des listes, 2,5 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Gust",
-      "role": "Standard, 63 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Falling Star",
-      "role": "Standard, 63 % des listes, 2 exemplaires",
+      "role": "Standard, 65 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Baron Nashor",
+      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Gust",
+      "role": "Standard, 62 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Zed, Without a Sound": {
-      "usage": "87 %",
+      "usage": "85 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "77 %",
+      "usage": "76 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kai'Sa, Survivor": {
-      "usage": "50 %",
+      "usage": "47 %",
       "role": "2 exemplaires en moyenne"
     },
     "Fizz, Trickster": {
-      "usage": "40 %",
+      "usage": "38 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Zaun Warrens (80 %)",
-    "Forbidding Waste (50 %)",
-    "Minefield (43 %)",
-    "Rockfall Path (30 %)"
+    "Zaun Warrens (79 %)",
+    "Forbidding Waste (47 %)",
+    "Minefield (44 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 31,
-    "coupe10": 4,
+    "joueursClasses": 35,
+    "coupe10": 5,
     "titres": 0,
-    "conversion": "12.9 %",
-    "tournois": 5,
-    "listesPubliees": 30,
+    "conversion": "14.3 %",
+    "tournois": 8,
+    "listesPubliees": 34,
     "bestPlacements": [
+      {
+        "placement": "8th",
+        "player": "纸传.王富贵",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
+      },
       {
         "placement": "27th",
         "player": "TDG PoroSnax",
@@ -138,15 +142,10 @@
         "placement": "55th",
         "player": "LineKa·Yake",
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
-      },
-      {
-        "placement": "97th",
-        "player": "AFakeCat",
-        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 31 joueurs classés, 5 tournois, dont 30 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 35 joueurs classés, 8 tournois, dont 34 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

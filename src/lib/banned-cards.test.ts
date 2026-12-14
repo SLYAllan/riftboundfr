@@ -66,10 +66,12 @@ describe("cartes bannies dans les fiches Légendes", () => {
     //
     // Le 1er décembre, avec Budapest complété et Hangzhou, Ekko et K'Sante passent
     // dix listes depuis le ban : leurs fiches sont recomptées et en sortent.
+    //
+    // Le 14 décembre, avec les annexes de Qingdao et les City Challenge du 12, Ahri
+    // passe dix listes depuis le ban : Zhonya's Hourglass quitte sa fiche.
     const bannies = cartesDesFiches().filter((c) => isBanned(c.nom));
     const fiches = [...new Set(bannies.map((c) => c.fiche))].sort();
     expect(fiches).toEqual([
-      "ahri-nine-tailed-fox.json",
       "draven-glorious-executioner.json",
       "garen-might-of-demacia.json",
       "jinx-loose-cannon.json",

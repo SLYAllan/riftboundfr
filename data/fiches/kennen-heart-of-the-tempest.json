@@ -31,17 +31,22 @@
   "keyCards": [
     {
       "name": "Lightning Rush",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Gust",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Star-Crossed",
-      "role": "Standard, 77 % des listes, 2 exemplaires",
+      "role": "Standard, 80 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ride The Wind",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -50,18 +55,18 @@
       "noyau": false
     },
     {
-      "name": "Ride The Wind",
-      "role": "Standard, 70 % des listes, 2 exemplaires",
+      "name": "Bedeviling Stranger",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Tideturner",
-      "role": "Standard, 66 % des listes, 1 exemplaire",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Bedeviling Stranger",
-      "role": "Standard, 64 % des listes, 2 exemplaires",
+      "name": "Traveling Merchant",
+      "role": "Standard, 61 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -70,57 +75,56 @@
       "noyau": false
     },
     {
-      "name": "Reckless Innovator",
-      "role": "Souple, 55 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Traveling Merchant",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "name": "Seal of Discord",
+      "role": "Souple, 58 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Tail-Cloaked Matriarch",
-      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "role": "Souple, 57 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Tornado Warrior",
-      "role": "Souple, 51 % des listes, 3 exemplaires",
+      "role": "Souple, 55 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Seal of Discord",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
+      "name": "Reckless Innovator",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Fizz, Trickster": {
-      "usage": "92 %",
+      "usage": "91 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kennen, Storm of Shuriken": {
-      "usage": "76 %",
+      "usage": "77 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "42 %",
+      "usage": "48 %",
+      "role": "2 exemplaires en moyenne"
+    },
+    "Ezreal, Prodigy": {
+      "usage": "30 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Zaun Warrens (74 %)",
-    "Minefield (53 %)",
-    "Ruined Monastery (39 %)"
+    "Zaun Warrens (78 %)",
+    "Minefield (59 %)",
+    "Ruined Monastery (38 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 76,
-    "coupe10": 14,
+    "joueursClasses": 105,
+    "coupe10": 18,
     "titres": 1,
-    "conversion": "18.4 %",
-    "tournois": 7,
-    "listesPubliees": 74,
+    "conversion": "17.1 %",
+    "tournois": 12,
+    "listesPubliees": 102,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -128,28 +132,28 @@
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
+        "placement": "2nd",
+        "player": "血战浆糊丶",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
+      {
         "placement": "3rd",
         "player": "Lorenzo Dyogi",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "4th",
-        "player": "不凡.lerriuqs",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+        "placement": "3rd",
+        "player": "ARBD-加州旅馆",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
       },
       {
-        "placement": "6th",
-        "player": "JGM.杭州寡妇矛",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "12th",
-        "player": "Nathan B",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+        "placement": "3rd",
+        "player": "老朱",
+        "tournament": "S5 Shanghai City Challenge (2026-12-12)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 76 joueurs classés, 7 tournois, dont 74 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 105 joueurs classés, 12 tournois, dont 102 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

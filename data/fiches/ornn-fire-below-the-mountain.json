@@ -33,43 +33,43 @@
     },
     {
       "name": "Patched Porobot",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Seal of Focus",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Poro Snax",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Guardian Angel",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Pit Crew",
-      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Scuttle Crab",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Clockwork Keeper",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sterak's Gage",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
+    },
+    {
+      "name": "Clockwork Keeper",
+      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
       "name": "Charm",
@@ -78,7 +78,7 @@
     },
     {
       "name": "Mask of Foresight",
-      "role": "Standard, 78 % des listes, 1 exemplaire",
+      "role": "Standard, 80 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -87,18 +87,13 @@
       "noyau": false
     },
     {
-      "name": "Cloth Armor",
-      "role": "Standard, 72 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
       "name": "Twilight Shroud",
-      "role": "Standard, 67 % des listes, 1 exemplaire",
+      "role": "Standard, 70 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Not So Fast",
-      "role": "Souple, 31 % des listes, 1 exemplaire",
+      "name": "Cloth Armor",
+      "role": "Standard, 67 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -109,9 +104,9 @@
     }
   },
   "topBattlefields": [
-    "Ornn's Forge (94 %)",
-    "Veiled Temple (83 %)",
-    "Seat of Power (81 %)"
+    "Ornn's Forge (91 %)",
+    "Veiled Temple (85 %)",
+    "Seat of Power (80 %)"
   ],
   "strengths": [
     "A gagné le Showdown de Budapest",
@@ -124,17 +119,22 @@
     "Le retrait d'équipement fait s'effondrer le deck entier"
   ],
   "competitiveResults": {
-    "joueursClasses": 39,
-    "coupe10": 4,
+    "joueursClasses": 49,
+    "coupe10": 5,
     "titres": 1,
-    "conversion": "10.3 %",
-    "tournois": 8,
-    "listesPubliees": 36,
+    "conversion": "10.2 %",
+    "tournois": 13,
+    "listesPubliees": 46,
     "bestPlacements": [
       {
         "placement": "1st",
         "player": "PoW Kapi",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "10th",
+        "player": "集换社pro.浩气长存",
+        "tournament": "S5 Shanghai City Challenge (2026-12-12)"
       },
       {
         "placement": "20th",
@@ -147,21 +147,16 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "46th",
-        "player": "Arne Huschenbeth",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "47th",
-        "player": "韩百万",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+        "placement": "25th",
+        "player": "SD.尘冠西",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 39 joueurs classés, 8 tournois, dont 36 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 49 joueurs classés, 13 tournois, dont 46 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

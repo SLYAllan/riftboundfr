@@ -25,7 +25,7 @@
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -35,17 +35,17 @@
     },
     {
       "name": "Boots of Swiftness",
-      "role": "Cœur du deck, 93 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Switcheroo",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 89 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Bedeviling Stranger",
-      "role": "Standard, 87 % des listes, 2 exemplaires",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -55,7 +55,7 @@
     },
     {
       "name": "Gust",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
+      "role": "Standard, 83 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -65,22 +65,17 @@
     },
     {
       "name": "Reckless Innovator",
-      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "role": "Souple, 56 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Momentary Companion",
-      "role": "Souple, 43 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
       "name": "Ember Monk",
-      "role": "Souple, 37 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Ruin Runner",
-      "role": "Souple, 32 % des listes, 1 exemplaire",
+      "role": "Souple, 38 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -95,11 +90,11 @@
       "usage": "99 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Vex, Apathetic": {
-      "usage": "98 %",
+    "Rengar, Trophy Hunter": {
+      "usage": "99 %",
       "role": "3 exemplaires en moyenne"
     },
-    "Rengar, Trophy Hunter": {
+    "Vex, Apathetic": {
       "usage": "98 %",
       "role": "3 exemplaires en moyenne"
     },
@@ -107,27 +102,27 @@
       "usage": "82 %",
       "role": "2 exemplaires en moyenne"
     },
-    "Fizz, Trickster": {
+    "Ezreal, Prodigy": {
       "usage": "48 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Ezreal, Prodigy": {
-      "usage": "47 %",
+    "Fizz, Trickster": {
+      "usage": "46 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Bandle Scouts' Academy (98 %)",
-    "Packed Amphitheater (75 %)",
-    "Startipped Peak (64 %)"
+    "Packed Amphitheater (78 %)",
+    "Startipped Peak (62 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 126,
-    "coupe10": 16,
+    "joueursClasses": 146,
+    "coupe10": 17,
     "titres": 1,
-    "conversion": "12.7 %",
-    "tournois": 7,
-    "listesPubliees": 123,
+    "conversion": "11.6 %",
+    "tournois": 12,
+    "listesPubliees": 143,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -156,7 +151,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 126 joueurs classés, 7 tournois, dont 123 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 146 joueurs classés, 12 tournois, dont 143 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Cartes cachées et pioche",
   "legendAbility": "Une fois par tour, quand vous jouez une carte depuis face cachée, piochez une carte. Si ce n'est pas votre tour, défaussez-en une ensuite.",
   "gameplan": {

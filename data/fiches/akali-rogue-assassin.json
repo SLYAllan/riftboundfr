@@ -44,12 +44,12 @@
     },
     {
       "name": "Falling Star",
-      "role": "Cœur du deck, 96 % des listes, 2,5 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Long Sword",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -59,57 +59,62 @@
     },
     {
       "name": "Lonely Poro",
-      "role": "Standard, 76 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Guardian Angel",
-      "role": "Standard, 70 % des listes, 2 exemplaires",
+      "role": "Standard, 75 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Standard, 69 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Back Off",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "role": "Standard, 69 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sterak's Gage",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Souple, 41 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Twilight Shroud",
-      "role": "Souple, 39 % des listes, 1 exemplaire",
+      "role": "Souple, 48 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Souple, 37 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Twilight Shroud",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
+      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Mournful Witness",
+      "role": "Souple, 32 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Vilemaw",
-      "role": "Souple, 33 % des listes, 2 exemplaires",
+      "role": "Souple, 31 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Kai'Sa, Survivor": {
-      "usage": "96 %",
+      "usage": "97 %",
       "role": "3 exemplaires en moyenne"
     },
     "Akali, Deadly Weapon": {
-      "usage": "87 %",
+      "usage": "88 %",
       "role": "1 exemplaire en moyenne"
     },
     "Blitzcrank, Impassive": {
@@ -117,25 +122,29 @@
       "role": "2 exemplaires en moyenne"
     },
     "Jhin, Murderous Artist": {
-      "usage": "70 %",
+      "usage": "72 %",
       "role": "3 exemplaires en moyenne"
     },
     "Irelia, Fervent": {
-      "usage": "50 %",
+      "usage": "55 %",
       "role": "2 exemplaires en moyenne"
+    },
+    "Darius, Trifarian": {
+      "usage": "31 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Void Gate (80 %)",
-    "Targon's Peak (31 %)"
+    "Void Gate (82 %)",
+    "Targon's Peak (34 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 64,
+    "joueursClasses": 76,
     "coupe10": 6,
     "titres": 0,
-    "conversion": "9.4 %",
-    "tournois": 7,
-    "listesPubliees": 54,
+    "conversion": "7.9 %",
+    "tournois": 13,
+    "listesPubliees": 65,
     "bestPlacements": [
       {
         "placement": "6th",
@@ -164,7 +173,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 64 joueurs classés, 7 tournois, dont 54 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 76 joueurs classés, 13 tournois, dont 65 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

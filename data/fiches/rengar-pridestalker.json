@@ -6,7 +6,7 @@
     "Fury"
   ],
   "set": "Origins",
-  "tier": 2,
+  "tier": 3,
   "archetype": "Embuscades, unités posées en combat",
   "legendAbility": "Quand vous jouez une unité, donnez +1 Puissance à une unité pour le tour. Chaque arrivée fait pencher un combat.",
   "gameplan": {
@@ -16,6 +16,11 @@
     "winCondition": "Poser ses unités en plein combat, là où l'adversaire ne les attend pas, et gagner chaque échange avec les bonus."
   },
   "keyCards": [
+    {
+      "name": "Thrill of the Hunt",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
     {
       "name": "Pit Rookie",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
@@ -42,11 +47,6 @@
       "noyau": true
     },
     {
-      "name": "Thrill of the Hunt",
-      "role": "Cœur du deck, 100 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Noxus Hopeful",
       "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
       "noyau": true
@@ -57,18 +57,18 @@
       "noyau": true
     },
     {
-      "name": "Rampage",
-      "role": "Cœur du deck, 99 % des listes, 2 exemplaires",
+      "name": "Elnuk Herd",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
-      "name": "Elnuk Herd",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "name": "Rampage",
+      "role": "Cœur du deck, 98 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Inferna",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -92,12 +92,12 @@
     "Le deck veut jouer beaucoup d'unités par tour : une main pauvre en unités le ralentit"
   ],
   "competitiveResults": {
-    "joueursClasses": 82,
+    "joueursClasses": 88,
     "coupe10": 13,
     "titres": 0,
-    "conversion": "15.9 %",
-    "tournois": 7,
-    "listesPubliees": 77,
+    "conversion": "14.8 %",
+    "tournois": 11,
+    "listesPubliees": 83,
     "bestPlacements": [
       {
         "placement": "5th",
@@ -158,20 +158,20 @@
       "role": "2 exemplaires en moyenne"
     },
     "Pyke, Dockside Butcher": {
-      "usage": "70 %",
+      "usage": "67 %",
       "role": "1 exemplaire en moyenne"
     },
     "Darius, Trifarian": {
-      "usage": "35 %",
+      "usage": "34 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Seat of Power (100 %)",
-    "Sunken Temple (75 %)",
+    "Sunken Temple (73 %)",
     "Hunters' Circle (65 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 82 joueurs classés, 7 tournois, dont 77 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 88 joueurs classés, 11 tournois, dont 83 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

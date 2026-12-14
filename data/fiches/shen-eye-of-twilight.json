@@ -19,106 +19,116 @@
     },
     {
       "name": "Back Off",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 88 % des listes, 1 exemplaire",
+      "role": "Standard, 84 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Shadow Dash",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Mournful Witness",
-      "role": "Standard, 63 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Standard, 63 % des listes, 1 exemplaire",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Charm",
-      "role": "Souple, 58 % des listes, 2,5 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Disciple of Shen",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "name": "Not So Fast",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Emperor's Divide",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "role": "Souple, 56 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Disciple of Shen",
+      "role": "Souple, 52 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Astral Heron",
-      "role": "Souple, 46 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Vilemaw",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Ki Barrier",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 48 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Block",
-      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Vilemaw",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Ki Barrier",
+      "role": "Souple, 40 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Vi, Peacekeeper": {
-      "usage": "71 %",
+      "usage": "72 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "63 %",
+      "usage": "64 %",
       "role": "3 exemplaires en moyenne"
     },
     "Shen, Kinkou": {
-      "usage": "50 %",
+      "usage": "52 %",
       "role": "1 exemplaire en moyenne"
     },
     "Sona, Harmonious": {
-      "usage": "42 %",
+      "usage": "40 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kayle, Justified": {
-      "usage": "38 %",
+      "usage": "36 %",
       "role": "3 exemplaires en moyenne"
     },
     "Fiora, Victorious": {
-      "usage": "33 %",
+      "usage": "32 %",
       "role": "3 exemplaires en moyenne"
+    },
+    "Blitzcrank, Impassive": {
+      "usage": "32 %",
+      "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Kinkou Temple (92 %)"
+    "Kinkou Temple (92 %)",
+    "Forgotten Monument (32 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 27,
+    "joueursClasses": 28,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 5,
-    "listesPubliees": 24,
+    "tournois": 6,
+    "listesPubliees": 25,
     "bestPlacements": [
       {
         "placement": "54th",
         "player": "赛高.星游.信仰.猫猫头老师",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "88th",
+        "player": "梅狸猫",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
       },
       {
         "placement": "108th",
@@ -134,15 +144,10 @@
         "placement": "244th",
         "player": "Mark Katigbak",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "249th",
-        "player": "Floyd Paul Fortaleza",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 27 joueurs classés, 5 tournois, dont 24 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 28 joueurs classés, 6 tournois, dont 25 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Défense et réactions",
   "legendAbility": "En Action, épuisez Shen : une de vos unités gagne Tank pour le tour.",
   "gameplan": {

@@ -20,6 +20,11 @@
     },
     {
       "name": "Falling Star",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Ferrous Forerunner",
       "role": "Standard, 74 % des listes, 2 exemplaires",
       "noyau": false
     },
@@ -29,43 +34,38 @@
       "noyau": false
     },
     {
-      "name": "Ferrous Forerunner",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
       "name": "Bilgewater Tracker",
       "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Honest Broker",
-      "role": "Standard, 66 % des listes, 3 exemplaires",
+      "role": "Standard, 65 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Trifarian Captain",
-      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Imperial Decree",
-      "role": "Souple, 49 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Vanguard Captain",
-      "role": "Souple, 42 % des listes, 3 exemplaires",
+      "role": "Souple, 45 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sacrifice",
-      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Vanguard Captain",
+      "role": "Souple, 40 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -78,11 +78,11 @@
   "cartesDepuisBan": "2026-11-23",
   "champions": {
     "Kai'Sa, Survivor": {
-      "usage": "89 %",
+      "usage": "91 %",
       "role": "3 exemplaires en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "78 %",
+      "usage": "80 %",
       "role": "2 exemplaires en moyenne"
     },
     "Mordekaiser, Dominating": {
@@ -90,7 +90,7 @@
       "role": "1 exemplaire en moyenne"
     },
     "Shen, Kinkou": {
-      "usage": "50 %",
+      "usage": "49 %",
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Unseen": {
@@ -98,51 +98,51 @@
       "role": "2 exemplaires en moyenne"
     },
     "Rek'Sai, Breacher": {
-      "usage": "38 %",
+      "usage": "36 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Zaun Warrens (93 %)",
-    "Minefield (79 %)",
-    "Ruined Monastery (76 %)"
+    "Zaun Warrens (94 %)",
+    "Ruined Monastery (79 %)",
+    "Minefield (78 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 88,
-    "coupe10": 5,
+    "joueursClasses": 102,
+    "coupe10": 6,
     "titres": 0,
-    "conversion": "5.7 %",
-    "tournois": 8,
-    "listesPubliees": 76,
+    "conversion": "5.9 %",
+    "tournois": 13,
+    "listesPubliees": 86,
     "bestPlacements": [
+      {
+        "placement": "3rd",
+        "player": "幽鬼先生不做梦",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
+      {
+        "placement": "17th",
+        "player": "海鸥",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
       {
         "placement": "18th",
         "player": "Papagathangelou Michail",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
+        "placement": "21th",
+        "player": "Neal@帝防士",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
+      {
         "placement": "22th",
         "player": "Chuchex",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "23th",
-        "player": "羽芒丨3+x丨今今抽卡",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "34th",
-        "player": "TKL pherei",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "40th",
-        "player": "点乜乜乜",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 88 joueurs classés, 8 tournois, dont 76 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 102 joueurs classés, 13 tournois, dont 86 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Unités à Agonie et combats forcés",
   "legendAbility": "En réaction, bannissez une unité ou un équipement de votre défausse et épuisez Mordekaiser : vous gagnez une Puissance, à dépenser seulement pour jouer une unité ou un équipement.",
   "gameplan": {

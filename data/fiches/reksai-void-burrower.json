@@ -45,17 +45,17 @@
     },
     {
       "name": "Faithful Manufactor",
-      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Concert Poster",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Shimmering Swimmer",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "role": "Standard, 80 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -65,17 +65,17 @@
     },
     {
       "name": "Imperial Decree",
-      "role": "Standard, 62 % des listes, 2 exemplaires",
+      "role": "Souple, 58 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hunting Dog",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Long Sword",
-      "role": "Souple, 44 % des listes, 1 exemplaire",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -85,18 +85,23 @@
     },
     {
       "name": "Cleave",
-      "role": "Souple, 40 % des listes, 3 exemplaires",
+      "role": "Souple, 41 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 52,
-    "coupe10": 6,
+    "joueursClasses": 64,
+    "coupe10": 8,
     "titres": 0,
-    "conversion": "11.5 %",
-    "tournois": 8,
-    "listesPubliees": 52,
+    "conversion": "12.5 %",
+    "tournois": 13,
+    "listesPubliees": 64,
     "bestPlacements": [
+      {
+        "placement": "7th",
+        "player": "阿琳",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
       {
         "placement": "7th",
         "player": "酷猫.RK",
@@ -108,19 +113,14 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
+        "placement": "8th",
+        "player": "济南若叶镇-翻入你心里",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
+      {
         "placement": "11th",
         "player": "为了贞德大人",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "14th",
-        "player": "刻尔柏洛斯",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "21th",
-        "player": "明火砂锅",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
@@ -136,11 +136,11 @@
     }
   },
   "topBattlefields": [
-    "The Candlelit Sanctum (92 %)",
-    "Forbidding Waste (75 %)",
-    "Hunters' Circle (40 %)"
+    "The Candlelit Sanctum (94 %)",
+    "Forbidding Waste (73 %)",
+    "Hunters' Circle (42 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 52 joueurs classés, 8 tournois, dont 52 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 64 joueurs classés, 13 tournois, dont 64 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Agression large, unités qui reviennent du deck",
   "legendAbility": "Quand vous conquérez, épuisez Rek'Sai pour révéler les deux cartes du dessus : vous en bannissez une et la jouez, le reste retourne sous le deck.",
   "gameplan": {

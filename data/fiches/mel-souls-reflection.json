@@ -32,48 +32,33 @@
       "noyau": true
     },
     {
+      "name": "Gust",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
       "name": "Star-Crossed",
-      "role": "Cœur du deck, 90 % des listes, 1 exemplaire",
-      "noyau": true
+      "role": "Standard, 88 % des listes, 1 exemplaire",
+      "noyau": false
     },
     {
       "name": "Stupefy",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Gust",
-      "role": "Standard, 84 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Applied Researchers",
-      "role": "Standard, 67 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Dredge Up",
-      "role": "Standard, 67 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Shock Blast",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Traveling Merchant",
-      "role": "Standard, 65 % des listes, 3 exemplaires",
+      "role": "Standard, 75 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "role": "Standard, 69 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Switcheroo",
-      "role": "Standard, 65 % des listes, 1 exemplaire",
+      "name": "Traveling Merchant",
+      "role": "Standard, 67 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Tideturner",
+      "role": "Standard, 64 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -82,52 +67,60 @@
       "noyau": false
     },
     {
-      "name": "Tideturner",
+      "name": "Dredge Up",
       "role": "Souple, 59 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Ravenbloom Student",
-      "role": "Souple, 47 % des listes, 3 exemplaires",
+      "name": "Applied Researchers",
+      "role": "Souple, 58 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Up from the Deep",
-      "role": "Souple, 47 % des listes, 3 exemplaires",
+      "name": "Switcheroo",
+      "role": "Souple, 58 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Shock Blast",
+      "role": "Souple, 56 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Bellows Breath",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Mel, Defiant Soul": {
-      "usage": "76 %",
+      "usage": "77 %",
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "65 %",
+      "usage": "66 %",
       "role": "2 exemplaires en moyenne"
     },
     "Fizz, Trickster": {
-      "usage": "63 %",
+      "usage": "66 %",
       "role": "1 exemplaire en moyenne"
     },
     "Hwei, Brooding Painter": {
-      "usage": "57 %",
+      "usage": "58 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (41 %)",
-    "Threshold of the Gray (35 %)",
-    "Targon's Peak (31 %)",
-    "Forbidding Waste (31 %)"
+    "Rockfall Path (36 %)",
+    "Threshold of the Gray (31 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 52,
+    "joueursClasses": 65,
     "coupe10": 2,
     "titres": 0,
-    "conversion": "3.8 %",
-    "tournois": 5,
-    "listesPubliees": 51,
+    "conversion": "3.1 %",
+    "tournois": 10,
+    "listesPubliees": 64,
     "bestPlacements": [
       {
         "placement": "13th",
@@ -140,23 +133,23 @@
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
+        "placement": "14th",
+        "player": "猫岛巡礼.Block.J-新世界",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
+      {
         "placement": "24th",
         "player": "神切.中二病",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
-        "placement": "41th",
-        "player": "特特丨自在游戏屋",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "52th",
-        "player": "69F jeffloldee",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+        "placement": "29th",
+        "player": "PKC.虾滑",
+        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 52 joueurs classés, 5 tournois, dont 51 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 65 joueurs classés, 10 tournois, dont 64 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

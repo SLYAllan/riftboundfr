@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Origins",
-  "tier": 2,
+  "tier": 1,
   "archetype": "Unité sauvée par son bonus",
   "legendAbility": "Si une de vos unités améliorée devait mourir, payez une Puissance, épuisez Sett et dépensez le bonus pour la soigner et la rappeler à la base. Sett se prépare aussi quand vous conquérez.",
   "keyCards": [
@@ -27,22 +27,22 @@
     },
     {
       "name": "First Mate",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Call to Glory",
-      "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Rampage",
-      "role": "Cœur du deck, 97 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 98 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Punch First",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Call to Glory",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Rampage",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -52,27 +52,32 @@
     },
     {
       "name": "Irresistible Faefolk",
-      "role": "Standard, 87 % des listes, 3 exemplaires",
+      "role": "Standard, 85 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 67 % des listes, 2,5 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Ruin Runner",
-      "role": "Souple, 51 % des listes, 2 exemplaires",
+      "role": "Standard, 60 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 51 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Ruin Runner",
+      "role": "Souple, 47 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Portable Portal",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 43 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Repulse",
+      "role": "Souple, 32 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -86,36 +91,36 @@
     "Aucun titre depuis le ban"
   ],
   "competitiveResults": {
-    "joueursClasses": 40,
-    "coupe10": 7,
+    "joueursClasses": 54,
+    "coupe10": 10,
     "titres": 0,
-    "conversion": "17.5 %",
-    "tournois": 8,
-    "listesPubliees": 39,
+    "conversion": "18.5 %",
+    "tournois": 14,
+    "listesPubliees": 53,
     "bestPlacements": [
+      {
+        "placement": "2nd",
+        "player": "FSW.秦始皇🫚",
+        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
+      },
+      {
+        "placement": "3rd",
+        "player": "大喷菇",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
       {
         "placement": "4th",
         "player": "酷猫.LX",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
+        "placement": "6th",
+        "player": "你们的好朋友阿盖盖",
+        "tournament": "S5 Shanghai City Challenge (2026-12-12)"
+      },
+      {
         "placement": "7th",
         "player": "梦之星. yxx",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "11th",
-        "player": "树懒.松鼠🐿",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "11th",
-        "player": "Cas1e",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "14th",
-        "player": "燃烧小企鹅",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
@@ -139,37 +144,37 @@
   },
   "champions": {
     "Sett, Kingpin": {
-      "usage": "95 %",
+      "usage": "94 %",
       "role": "1 exemplaire en moyenne"
     },
-    "Vi, Peacekeeper": {
-      "usage": "92 %",
-      "role": "2 exemplaires en moyenne"
-    },
     "Fiora, Victorious": {
-      "usage": "90 %",
+      "usage": "91 %",
       "role": "3 exemplaires en moyenne"
     },
+    "Vi, Peacekeeper": {
+      "usage": "91 %",
+      "role": "2 exemplaires en moyenne"
+    },
     "Rengar, Trophy Hunter": {
-      "usage": "79 %",
+      "usage": "75 %",
       "role": "2 exemplaires en moyenne"
     },
     "Nidalee, Cat Form": {
-      "usage": "54 %",
+      "usage": "55 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kayle, Justified": {
-      "usage": "49 %",
+      "usage": "40 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Monastery of Hirana (90 %)",
-    "Valley of Idols (85 %)",
-    "Packed Amphitheater (54 %)",
-    "Sunken Temple (36 %)"
+    "Valley of Idols (89 %)",
+    "Monastery of Hirana (85 %)",
+    "Packed Amphitheater (55 %)",
+    "Sunken Temple (34 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 40 joueurs classés, 8 tournois, dont 39 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 54 joueurs classés, 14 tournois, dont 53 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "gameplan": {

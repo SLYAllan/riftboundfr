@@ -95,36 +95,37 @@
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 778,
-    "coupe10": 97,
-    "titres": 5,
-    "conversion": "12.5 %",
-    "tournois": 111,
+    "joueursClasses": 8,
+    "coupe10": 2,
+    "titres": 0,
+    "conversion": "25 %",
+    "tournois": 6,
+    "listesPubliees": 8,
     "bestPlacements": [
       {
-        "placement": "1st",
-        "player": "Prismaticismism",
-        "tournament": "Atlanta Regional Qualifier"
+        "placement": "4th",
+        "player": "猫岛巡礼.Mercy",
+        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
-        "placement": "1st",
-        "player": null,
-        "tournament": "S3 Beijing City Challenge (2026-04-25)"
+        "placement": "5th",
+        "player": "從龍.云开月明",
+        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       },
       {
-        "placement": "1st",
-        "player": null,
-        "tournament": "S3 Shenzhen City Challenge (2026-04-18)"
+        "placement": "36th",
+        "player": "Acc·Muk真夜",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
       },
       {
-        "placement": "1st",
-        "player": null,
-        "tournament": "S3 Shenzhen City Challenge (2026-05-16)"
+        "placement": "71th",
+        "player": "别佬",
+        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
-        "placement": "1st",
-        "player": null,
-        "tournament": "S2 Regional Open - Nanjing (2026-02-08)"
+        "placement": "79th",
+        "player": "SVE.次元.海曦",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
       }
     ]
   },
@@ -174,6 +175,5 @@
     "Zaun Warrens (54 %)",
     "Heisho, Shell of the World (31 %)"
   ],
-  "dataSource": "Classement complet des tournois, TOUTES ÈRES : 778 joueurs classés sur 111 tournois. Cette Légende n'est plus jouée dans le format en cours, ses cartes clés datent donc du dernier set où elle l'était. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
-  "cartesDepuisBan": "2026-09-15"
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 8 joueurs classés, 6 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts."
 }

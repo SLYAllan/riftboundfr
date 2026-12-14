@@ -25,100 +25,100 @@
     },
     {
       "name": "Shock Blast",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Standard, 76 % des listes, 2,5 exemplaires",
+      "role": "Standard, 77 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Bellows Breath",
-      "role": "Standard, 67 % des listes, 2 exemplaires",
+      "role": "Standard, 68 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Plundering Poro",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
+      "role": "Standard, 64 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Noxus Hopeful",
-      "role": "Standard, 62 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Retreat",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
+      "role": "Standard, 64 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Temporal Breach",
-      "role": "Souple, 57 % des listes, 2 exemplaires",
+      "role": "Souple, 59 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Retreat",
+      "role": "Souple, 55 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "The Empyrean",
-      "role": "Souple, 57 % des listes, 1,5 exemplaire",
+      "role": "Souple, 55 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
       "name": "Forecaster",
-      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Antagonistic Apparatus",
-      "role": "Souple, 48 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Time Warp",
-      "role": "Souple, 48 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Cleave",
-      "role": "Souple, 38 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Ferrous Forerunner",
-      "role": "Souple, 38 % des listes, 1,5 exemplaire",
+      "role": "Souple, 41 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Watchful Sentry",
+      "role": "Souple, 36 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "champions": {
     "Ekko, Ingenious": {
-      "usage": "81 %",
+      "usage": "77 %",
       "role": "1 exemplaire en moyenne"
     },
     "Kai'Sa, Survivor": {
-      "usage": "67 %",
+      "usage": "64 %",
       "role": "3 exemplaires en moyenne"
     },
     "Pyke, Dockside Butcher": {
-      "usage": "62 %",
+      "usage": "59 %",
       "role": "2 exemplaires en moyenne"
     },
     "Vayne, Hunter": {
-      "usage": "33 %",
+      "usage": "32 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Rockfall Path (62 %)",
-    "Ripper's Bay (52 %)",
-    "Seat of Power (43 %)"
+    "Rockfall Path (64 %)",
+    "Ripper's Bay (50 %)",
+    "Seat of Power (41 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 26,
+    "joueursClasses": 28,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "3.8 %",
-    "tournois": 5,
-    "listesPubliees": 21,
+    "conversion": "3.6 %",
+    "tournois": 7,
+    "listesPubliees": 22,
     "bestPlacements": [
       {
         "placement": "62th",
@@ -131,23 +131,23 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
+        "placement": "74th",
+        "player": "萝北@友间",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
+      {
         "placement": "97th",
         "player": "鲁智深",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
-        "placement": "109th",
-        "player": "Moses Addai",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "109th",
-        "player": "Richmond Santos",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
+        "placement": "102th",
+        "player": "Yuuj",
+        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 26 joueurs classés, 5 tournois, dont 21 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 28 joueurs classés, 7 tournois, dont 22 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo, unités payées moins cher",
   "legendAbility": "Pour une énergie, épuisez Ekko pour l'amplifier, s'il ne l'est pas déjà. Plus tard, désamplifiez-le et épuisez-le : la prochaine unité que vous jouez ce tour coûte 2 énergie et 1 Puissance de moins, mais elle meurt à la fin du tour.",
   "gameplan": {

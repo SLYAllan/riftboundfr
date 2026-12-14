@@ -34,52 +34,52 @@
     },
     {
       "name": "Grim Resolve",
-      "role": "Standard, 78 % des listes, 3 exemplaires",
+      "role": "Standard, 79 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 65 % des listes, 2 exemplaires",
+      "role": "Standard, 63 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Repulse",
-      "role": "Souple, 59 % des listes, 1 exemplaire",
+      "role": "Souple, 58 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Souple, 57 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Demacian Diplomat",
-      "role": "Souple, 54 % des listes, 2,5 exemplaires",
+      "role": "Souple, 58 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Trifarian Captain",
-      "role": "Souple, 51 % des listes, 3 exemplaires",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Demacian Diplomat",
+      "role": "Souple, 53 % des listes, 2,5 exemplaires",
       "noyau": false
     },
     {
       "name": "Enthralling Protector",
-      "role": "Souple, 49 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Onslaught",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Irresistible Faefolk",
-      "role": "Souple, 43 % des listes, 3 exemplaires",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -91,7 +91,7 @@
       "role": "1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "84 %",
+      "usage": "82 %",
       "role": "2 exemplaires en moyenne"
     },
     "Vi, Peacekeeper": {
@@ -99,27 +99,32 @@
       "role": "2 exemplaires en moyenne"
     },
     "Master Yi, Tempered": {
-      "usage": "73 %",
+      "usage": "74 %",
       "role": "3 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
       "usage": "68 %",
-      "role": "1 exemplaire en moyenne"
+      "role": "1,5 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Gardens of Becoming (46 %)",
-    "Sunken Temple (38 %)",
-    "Amateur Recital (35 %)"
+    "Gardens of Becoming (45 %)",
+    "Amateur Recital (37 %)",
+    "Sunken Temple (37 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 38,
+    "joueursClasses": 39,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 4,
-    "listesPubliees": 37,
+    "tournois": 5,
+    "listesPubliees": 38,
     "bestPlacements": [
+      {
+        "placement": "59th",
+        "player": "宝妈小白",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
       {
         "placement": "63th",
         "player": "Bryan Pocholo Miguel Illana",
@@ -139,15 +144,10 @@
         "placement": "123th",
         "player": "Kevin Pilapil",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "128th",
-        "player": "Ethan Limkakeng",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 38 joueurs classés, 4 tournois, dont 37 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 39 joueurs classés, 5 tournois, dont 38 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Champs de bataille tenus, XP et pioche",
   "legendAbility": "Quand vous tenez un champ de bataille, gagnez 1 XP. Dépensez 3 XP et épuisez Poppy : piochez une carte.",
   "gameplan": {

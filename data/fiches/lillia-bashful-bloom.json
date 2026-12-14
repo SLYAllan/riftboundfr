@@ -38,6 +38,11 @@
     },
     {
       "name": "Ravenbloom Student",
+      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Stupefy",
       "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -47,53 +52,48 @@
       "noyau": true
     },
     {
-      "name": "Stupefy",
-      "role": "Cœur du deck, 99 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Battle Preparations",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Sprite Burst",
-      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Mask of Foresight",
-      "role": "Standard, 88 % des listes, 3 exemplaires",
+      "role": "Standard, 84 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Sprite Burst",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Brutalizer",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "role": "Standard, 83 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "En Garde",
-      "role": "Standard, 78 % des listes, 2 exemplaires",
+      "role": "Standard, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Lonely Poro",
-      "role": "Standard, 63 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Smoke Screen",
-      "role": "Souple, 58 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Unchecked Power",
-      "role": "Souple, 52 % des listes, 1 exemplaire",
+      "role": "Standard, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Twilight Shroud",
-      "role": "Souple, 51 % des listes, 1 exemplaire",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Smoke Screen",
+      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Unchecked Power",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -103,7 +103,17 @@
     },
     {
       "name": "Tomb-Raider Barbara",
-      "role": "Souple, 38 % des listes, 1 exemplaire",
+      "role": "Souple, 37 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Life from Stone",
+      "role": "Souple, 33 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Scuttle Crab",
+      "role": "Souple, 31 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -118,12 +128,12 @@
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {
-    "joueursClasses": 155,
-    "coupe10": 26,
-    "titres": 2,
-    "conversion": "16.8 %",
-    "tournois": 8,
-    "listesPubliees": 154,
+    "joueursClasses": 220,
+    "coupe10": 31,
+    "titres": 4,
+    "conversion": "14.1 %",
+    "tournois": 14,
+    "listesPubliees": 219,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -136,19 +146,19 @@
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       },
       {
+        "placement": "1st",
+        "player": "YYP·今今抽卡",
+        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
+      },
+      {
+        "placement": "1st",
+        "player": "海克斯YK见手青",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
+      {
         "placement": "3rd",
         "player": "电气—羊笑了吗？",
         "tournament": "S5 Shanghai City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "5th",
-        "player": "Redik",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "5th",
-        "player": "椰球酥酥酥",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       }
     ]
   },
@@ -172,16 +182,16 @@
   },
   "champions": {
     "Lillia, Fae Fawn": {
-      "usage": "99 %",
+      "usage": "100 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Dusk Rose Lab (98 %)",
-    "Seat of Power (95 %)",
-    "Abandoned Hall (82 %)"
+    "Dusk Rose Lab (95 %)",
+    "Seat of Power (92 %)",
+    "Abandoned Hall (84 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 155 joueurs classés, 8 tournois, dont 154 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 220 joueurs classés, 14 tournois, dont 219 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

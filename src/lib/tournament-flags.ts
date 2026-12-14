@@ -418,6 +418,15 @@ export const TOURNAMENTS: Record<string, TournamentInfo> = {
   // Relevé du 7 décembre : 350. riftdecks le republie (« S5 Qingdao Regional Open »,
   // 20681) : ne pas l'importer une seconde fois.
   "S5 Qingdao Regional Open (2026-12-05)": { name: "S5 Qingdao Regional Open", shortName: "Qingdao RO S5", countryCode: "CN", city: "Qingdao", location: "Qingdao, Chine", playerCount: 1240, type: "regional", date: "2026-12-05", set: "Radiance", format: "Standard" },
+  // Relevé du 14 décembre : 352 à 355, 358, 360. Restent dehors, sous la centaine de
+  // joueurs : Pékin (356, 88), Hefei (357, 64), Zibo (359, 66) et Baltimore (361, 64).
+  // Convergence V (351, en ligne) attend la règle des tournois en ligne.
+  "S5 Qingdao Regional Open Side Event A (2026-12-06)": { name: "S5 Qingdao Regional Open Side Event A", shortName: "Qingdao Side Event A", countryCode: "CN", city: "Qingdao", location: "Qingdao, Chine", playerCount: 121, type: "city_challenge", date: "2026-12-06", set: "Radiance", format: "Standard" },
+  "S5 Qingdao Regional Open Side Event B (2026-12-06)": { name: "S5 Qingdao Regional Open Side Event B", shortName: "Qingdao Side Event B", countryCode: "CN", city: "Qingdao", location: "Qingdao, Chine", playerCount: 124, type: "city_challenge", date: "2026-12-06", set: "Radiance", format: "Standard" },
+  "S5 Qingdao Regional Open Side Event C (2026-12-06)": { name: "S5 Qingdao Regional Open Side Event C", shortName: "Qingdao Side Event C", countryCode: "CN", city: "Qingdao", location: "Qingdao, Chine", playerCount: 104, type: "city_challenge", date: "2026-12-06", set: "Radiance", format: "Standard" },
+  "S5 Shanghai City Challenge (2026-12-12)": { name: "S5 Shanghai City Challenge", shortName: "Shanghai CC", countryCode: "CN", city: "Shanghai", location: "Shanghai, Chine", playerCount: 128, type: "city_challenge", date: "2026-12-12", set: "Radiance", format: "Standard" },
+  "S5 Shenzhen City Challenge (2026-12-12)": { name: "S5 Shenzhen City Challenge", shortName: "Shenzhen CC", countryCode: "CN", city: "Shenzhen", location: "Shenzhen, Chine", playerCount: 128, type: "city_challenge", date: "2026-12-12", set: "Radiance", format: "Standard" },
+  "S5 Guangzhou City Challenge (2026-12-12)": { name: "S5 Guangzhou City Challenge", shortName: "Guangzhou CC", countryCode: "CN", city: "Guangzhou", location: "Guangzhou, Chine", playerCount: 106, type: "city_challenge", date: "2026-12-12", set: "Radiance", format: "Standard" },
   // 2 224 inscrits, 2 131 classés : le compte relevé sur la page riftdecks, pas
   // le nombre de listes publiées (118 seulement, dont 88 complètes).
   "Barcelona Regional Qualifier": { name: "Barcelona Regional Qualifier 2026", shortName: "Barcelone RQ", countryCode: "ES", city: "Barcelone", location: "Barcelone, Espagne", playerCount: 2224, type: "regional", date: "2026-08-23", set: "Vendetta", format: "Standard" },

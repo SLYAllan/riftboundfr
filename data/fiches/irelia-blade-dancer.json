@@ -43,87 +43,87 @@
     },
     {
       "name": "Scuttle Crab",
-      "role": "Cœur du deck, 95 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "The Good Stuff",
-      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 96 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Tideturner",
-      "role": "Cœur du deck, 94 % des listes, 2 exemplaires",
-      "noyau": true
-    },
-    {
-      "name": "Charm",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 95 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Ride The Wind",
-      "role": "Cœur du deck, 91 % des listes, 1 exemplaire",
+      "role": "Cœur du deck, 93 % des listes, 1 exemplaire",
+      "noyau": true
+    },
+    {
+      "name": "Charm",
+      "role": "Cœur du deck, 90 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Edge of Night",
-      "role": "Standard, 81 % des listes, 2 exemplaires",
+      "role": "Standard, 82 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Twilight Shroud",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Not So Fast",
-      "role": "Standard, 68 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Gust",
-      "role": "Standard, 67 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Star-Crossed",
-      "role": "Standard, 67 % des listes, 1 exemplaire",
+      "role": "Standard, 70 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Battle Preparations",
+      "role": "Standard, 68 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Star-Crossed",
+      "role": "Standard, 66 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Not So Fast",
       "role": "Standard, 65 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
+      "name": "Gust",
+      "role": "Standard, 63 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
       "name": "Reckless Innovator",
-      "role": "Standard, 63 % des listes, 3 exemplaires",
+      "role": "Standard, 61 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "En Garde",
-      "role": "Souple, 58 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Flash",
-      "role": "Souple, 41 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Find Your Center",
-      "role": "Souple, 38 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Lonely Poro",
-      "role": "Souple, 36 % des listes, 2 exemplaires",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Hunker Down",
-      "role": "Souple, 35 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Flash",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Find Your Center",
+      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Lonely Poro",
+      "role": "Souple, 35 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -151,17 +151,27 @@
     ]
   },
   "competitiveResults": {
-    "joueursClasses": 78,
-    "coupe10": 14,
+    "joueursClasses": 97,
+    "coupe10": 16,
     "titres": 0,
-    "conversion": "17.9 %",
-    "tournois": 8,
-    "listesPubliees": 78,
+    "conversion": "16.5 %",
+    "tournois": 13,
+    "listesPubliees": 97,
     "bestPlacements": [
       {
         "placement": "2nd",
         "player": "HXN Tats",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "2nd",
+        "player": "优极客-Chris",
+        "tournament": "S5 Shanghai City Challenge (2026-12-12)"
+      },
+      {
+        "placement": "3rd",
+        "player": "酷猫.emo顾守",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
       },
       {
         "placement": "4th",
@@ -172,16 +182,6 @@
         "placement": "4th",
         "player": "小多",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
-      },
-      {
-        "placement": "7th",
-        "player": "HXN TEMPETEDELANEIGE",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "7th",
-        "player": "Trails",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
@@ -221,20 +221,20 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "92 %",
+      "usage": "93 %",
       "role": "2 exemplaires en moyenne"
     },
     "Orianna, Exquisite": {
-      "usage": "40 %",
+      "usage": "41 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "Abandoned Hall (100 %)",
-    "Sunken Temple (95 %)",
-    "Targon's Peak (86 %)"
+    "Sunken Temple (96 %)",
+    "Targon's Peak (88 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 78 joueurs classés, 8 tournois, dont 78 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 97 joueurs classés, 13 tournois, dont 97 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

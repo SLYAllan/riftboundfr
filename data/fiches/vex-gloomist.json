@@ -43,7 +43,12 @@
     },
     {
       "name": "Astral Heron",
-      "role": "Standard, 89 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 90 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Gust",
+      "role": "Standard, 88 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -53,17 +58,12 @@
     },
     {
       "name": "Steel Paws",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Gust",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Rebuke",
-      "role": "Standard, 86 % des listes, 1 exemplaire",
+      "role": "Standard, 87 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -73,17 +73,17 @@
     },
     {
       "name": "Back Off",
-      "role": "Standard, 79 % des listes, 1,5 exemplaire",
+      "role": "Standard, 79 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "The Good Stuff",
-      "role": "Standard, 73 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Edge of Night",
-      "role": "Standard, 69 % des listes, 1,5 exemplaire",
+      "role": "Standard, 70 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -98,7 +98,12 @@
     },
     {
       "name": "Sneaky Deckhand",
-      "role": "Souple, 42 % des listes, 3 exemplaires",
+      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Kharox",
+      "role": "Souple, 36 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -114,13 +119,18 @@
     "Sans position tenue, la Légende ne pioche plus rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 208,
-    "coupe10": 31,
-    "titres": 0,
-    "conversion": "14.9 %",
-    "tournois": 8,
-    "listesPubliees": 204,
+    "joueursClasses": 249,
+    "coupe10": 36,
+    "titres": 1,
+    "conversion": "14.5 %",
+    "tournois": 14,
+    "listesPubliees": 243,
     "bestPlacements": [
+      {
+        "placement": "1st",
+        "player": "NGNL•毛豆",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
       {
         "placement": "2nd",
         "player": "LD.Ly1002",
@@ -132,18 +142,13 @@
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       },
       {
+        "placement": "2nd",
+        "player": "布启",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
+      },
+      {
         "placement": "3rd",
         "player": "假装网红PPC",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "3rd",
-        "player": "信仰.🐺BIG VDai",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "4th",
-        "player": "葱油饼",
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
@@ -171,7 +176,7 @@
       "role": "1 exemplaire en moyenne"
     },
     "Evelynn, Entrancing": {
-      "usage": "77 %",
+      "usage": "79 %",
       "role": "2 exemplaires en moyenne"
     },
     "Pyke, Returned": {
@@ -179,17 +184,17 @@
       "role": "1 exemplaire en moyenne"
     },
     "Blitzcrank, Impassive": {
-      "usage": "36 %",
+      "usage": "35 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Bandle Scouts' Academy (92 %)",
-    "Startipped Peak (63 %)",
+    "Bandle Scouts' Academy (93 %)",
+    "Startipped Peak (60 %)",
     "Hunters' Circle (55 %)",
-    "Fortified Position (42 %)"
+    "Fortified Position (43 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 208 joueurs classés, 8 tournois, dont 204 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 249 joueurs classés, 14 tournois, dont 243 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

@@ -114,12 +114,12 @@
     "Volume modeste, 155 listes : peu de références pour affiner la liste"
   ],
   "competitiveResults": {
-    "joueursClasses": 6,
+    "joueursClasses": 7,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "16.7 %",
-    "tournois": 4,
-    "listesPubliees": 6,
+    "conversion": "14.3 %",
+    "tournois": 5,
+    "listesPubliees": 7,
     "bestPlacements": [
       {
         "placement": "20th",
@@ -132,6 +132,11 @@
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
+        "placement": "42th",
+        "player": "n",
+        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
+      },
+      {
         "placement": "61th",
         "player": "幻灵卡域·维尔茨",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
@@ -140,11 +145,6 @@
         "placement": "247th",
         "player": "Joshua Adrian Aristoza",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "666th",
-        "player": "n",
-        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
@@ -199,5 +199,5 @@
     "Forge of the Fluft (35 %)",
     "Zaun Warrens (33 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 6 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 7 joueurs classés, 5 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts."
 }

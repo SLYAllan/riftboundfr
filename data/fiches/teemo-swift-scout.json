@@ -88,13 +88,18 @@
     "14 listes seulement sur les 8 919 du set Vendetta : la Légende n'est presque plus jouée en tournoi."
   ],
   "competitiveResults": {
-    "joueursClasses": 1,
+    "joueursClasses": 2,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 1,
-    "listesPubliees": 1,
+    "tournois": 2,
+    "listesPubliees": 2,
     "bestPlacements": [
+      {
+        "placement": "81th",
+        "player": "i开tv 藤咲凪彦",
+        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
+      },
       {
         "placement": "1175th",
         "player": "tbby",
@@ -120,7 +125,7 @@
     ],
     "note": "Veut tenir un terrain pour poser ses hidden ; Bandle Tree son meilleur battlefield."
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 1 joueurs classés, 1 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 2 joueurs classés, 2 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "champions": {
     "Teemo, Scout": {
       "usage": "90 %",

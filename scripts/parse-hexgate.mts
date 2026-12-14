@@ -76,6 +76,10 @@ const NOMS_PARTICULIERS: Record<number, string> = {
   // « 第五赛季 宁波区域公开赛 城市赛特别场A », le lendemain du Regional Open (330).
   // Sans ce nom, le gabarit l'appelait « S5 Ningbo Regional Open », comme le grand.
   333: "S5 Ningbo Regional Open Side Event A",
+  // « 第五赛季 青岛区域公开赛 城市赛特别场A/B/C », le lendemain du Regional Open (350).
+  352: "S5 Qingdao Regional Open Side Event A",
+  353: "S5 Qingdao Regional Open Side Event B",
+  354: "S5 Qingdao Regional Open Side Event C",
   // Tournois hors de Chine relayés par hexgate (source topdeck), pris à la demande
   // d'Allan le 18 novembre. 307 porte le libellé que riftdecks a déjà mis en base :
   // seules les listes absentes de ce relevé-là entrent.

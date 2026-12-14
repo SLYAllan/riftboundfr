@@ -54,27 +54,22 @@
     },
     {
       "name": "Runeblade Anvil",
-      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "role": "Standard, 86 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "The List",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 86 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Piercing Light",
-      "role": "Standard, 75 % des listes, 2 exemplaires",
+      "role": "Standard, 76 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Void Seeker",
-      "role": "Standard, 70 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "An Offer You Can't Refuse",
-      "role": "Souple, 30 % des listes, 1 exemplaire",
+      "role": "Standard, 71 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -89,21 +84,21 @@
     },
     "Fizz, Trickster": {
       "usage": "95 %",
-      "role": "2 exemplaires en moyenne"
+      "role": "2,5 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "Void Gate (95 %)",
-    "Sigil of the Storm (75 %)",
-    "Rockfall Path (50 %)"
+    "Sigil of the Storm (76 %)",
+    "Rockfall Path (52 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 21,
+    "joueursClasses": 22,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 7,
-    "listesPubliees": 20,
+    "tournois": 8,
+    "listesPubliees": 21,
     "bestPlacements": [
       {
         "placement": "66th",
@@ -126,13 +121,13 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
-        "placement": "169th",
-        "player": "Adam Hagara",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+        "placement": "114th",
+        "player": "闪鸣/默雨",
+        "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 21 joueurs classés, 7 tournois, dont 20 listes publiées d’où viennent les cartes. Relevé du 7 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 22 joueurs classés, 8 tournois, dont 21 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Équipements sacrifiés et Bombes",
   "legendAbility": "Pour une énergie et une Puissance, épuisez Ziggs : posez un jeton d'équipement Bombe sur un champ de bataille.",
   "gameplan": {
