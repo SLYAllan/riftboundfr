@@ -602,7 +602,9 @@ export function slugProduit(titre: string, cle: string): string {
 export function cleDuSlug(slug: string): string | null {
   const i = slug.lastIndexOf("--");
   const cle = i >= 0 ? slug.slice(i + 2) : "";
-  return /^[a-z0-9]{8,40}$/i.test(cle) ? cle : null;
+  // Les cartes de Radiance, créées par sync-set-riot, ont pour clé leur riftboundId
+  // (« rad-029-167 ») : sans le tiret ici, toutes leurs fiches répondaient 404.
+  return /^[a-z0-9][a-z0-9-]{7,39}$/i.test(cle) ? cle : null;
 }
 
 // ─── Extension Cardmarket ──────────────────────────────────────────────────────

@@ -262,6 +262,7 @@ describe("vitrine", () => {
     expect(s).toBe("kai-sa-survivor--69bc5becd308c64675ca898d");
     expect(cleDuSlug(s)).toBe("69bc5becd308c64675ca898d");
     expect(cleDuSlug("rien")).toBeNull();
+    expect(cleDuSlug(slugProduit("Life from Stone", "rad-029-167"))).toBe("rad-029-167");
   });
 
   it("livraison offerte au-delà du seuil, limite par commande", () => {
