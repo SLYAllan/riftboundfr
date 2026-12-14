@@ -11,7 +11,7 @@ const metadata: Metadata = {
 import { unstable_cache } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { Newspaper, Search } from "lucide-react";
-import { getLegendIconUrl } from "@/lib/banners";
+import { cadrageCarteUne, getLegendIconUrl } from "@/lib/banners";
 import { legendFicheSlug, legendsWithDecks } from "@/lib/legend-fiche";
 import { cn, displayLegendName, formatDate, resized, slugify } from "@/lib/utils";
 import { getTournamentInfo } from "@/lib/tournament-flags";
@@ -142,6 +142,7 @@ const getHomeData = unstable_cache(
           legendName: tournoiGagne.vainqueur.legendName,
           playerName: tournoiGagne.vainqueur.playerName,
           art: carteLegende?.imageUrl ?? null,
+          cadrage: cadrageCarteUne(tournoiGagne.vainqueur.legendName, carteLegende?.imageUrl ?? ""),
           domaines: carteLegende?.domains ?? [],
           cartes: cartesALaUne(deckUne?.cards ?? [], 6, displayLegendName(tournoiGagne.vainqueur.legendName).split(",")[0]).map((c) => ({ nom: c.card.name, image: c.card.imageUrl! })),
           tournoi: tournoiGagne.nom,
@@ -219,7 +220,7 @@ export default async function HomePage() {
             // Sur téléphone, l'illustration reste en haut : pleine hauteur, le texte de la carte passait sous le nom.
             <div className="absolute inset-x-0 top-0 h-[400px] overflow-hidden sm:inset-y-0 sm:left-auto sm:h-auto sm:w-[62%]" aria-hidden="true">
               <div className="absolute -inset-x-[24%] -top-[18%] bottom-0 sm:-inset-x-[14%]">
-                <Image src={resized(une.art, 372)} alt="" fill priority sizes="(max-width: 640px) 120vw, 75vw" className="object-cover object-[50%_12%] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-1000" style={{ filter: "url(#bichromie)" }} />
+                <Image src={resized(une.art, 372)} alt="" fill priority sizes="(max-width: 640px) 120vw, 75vw" className="object-cover object-[50%_var(--y-mobile)] sm:object-[50%_var(--y-bureau)] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-1000" style={{ filter: "url(#bichromie)", "--y-mobile": `${une.cadrage.mobile}%`, "--y-bureau": `${une.cadrage.bureau}%` } as React.CSSProperties} />
               </div>
               <div className="absolute inset-0 bg-gradient-to-t from-canvas via-canvas/40 to-transparent sm:bg-gradient-to-r sm:from-canvas sm:via-canvas/50 sm:to-transparent" />
               <div className="absolute inset-0 bg-gradient-to-t from-canvas to-transparent to-45%" />

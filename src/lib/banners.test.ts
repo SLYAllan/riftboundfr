@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { cleLegende, getBannerUrl, getLegendIconUrl } from "./banners";
+import { cadrageCarteUne, cleLegende, getBannerUrl, getLegendIconUrl } from "./banners";
+import visagesLegendes from "../../data/legendes-visages.json";
 
 describe("cleLegende", () => {
   it("garde le champion, quel que soit le séparateur du titre", () => {
@@ -50,5 +51,24 @@ describe("imageLegende", () => {
     // Le fichier doit exister : un chemin sans image laisserait une tuile vide.
     expect(existsSync(`public${chemin}`)).toBe(true);
     expect(imageLegende("Inconnue, Personne", "carre")).toBeNull();
+  });
+});
+
+describe("cadrageCarteUne", () => {
+  const carte = (cle: string) => (visagesLegendes as Record<string, { url: string }>)[cle].url;
+
+  it("garde le cadrage de Kennen, sur lequel le bandeau a été réglé", () => {
+    expect(cadrageCarteUne("Kennen, Heart of the Tempest", carte("kennen"))).toEqual({ bureau: 12, mobile: 12 });
+  });
+
+  it("remonte une carte au visage haut et descend une carte au visage bas", () => {
+    expect(cadrageCarteUne("Diana, Scorn of the Moon", carte("diana")).bureau).toBe(0);
+    const vex = cadrageCarteUne("Vex, Gloomist", carte("vex"));
+    expect(vex.bureau).toBeGreaterThan(30);
+    expect(vex.mobile).toBe(20);
+  });
+
+  it("garde 12 % pour une autre impression que la carte relevée", () => {
+    expect(cadrageCarteUne("Diana, Scorn of the Moon", "https://exemple.test/diana-alt.png")).toEqual({ bureau: 12, mobile: 12 });
   });
 });

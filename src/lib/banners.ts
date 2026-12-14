@@ -172,6 +172,25 @@ export function imageLegende(legendName: string, format: FormatTuile): string | 
   return icone && icone in visagesLegendes ? `/img/legendes/${icone}-${format}.webp` : null;
 }
 
+/**
+ * Hauteur de la carte de Légende dans le bandeau « À la une » de l'accueil, en % pour
+ * `object-position`, déduite du visage relevé dans `data/legendes-visages.json`.
+ * Un `12 %` fixe, réglé sur Kennen (visage à 26 % de la carte), coupait les yeux de
+ * Diana (16 %) et ne montrait que les cheveux de Vex (45 %) : le bandeau rogne le haut
+ * de la carte pour cacher son cadre doré. Le facteur 160 vient de la géométrie du
+ * bandeau à 1440 px. Sur téléphone, la valeur plafonne à 20 % : au-delà, le bandeau du
+ * nom de la carte entrait dans le bas du cadre (Vex, Jax, Rumble).
+ * Une carte qui n'est pas celle du relevé (autre impression) garde 12 %.
+ */
+export function cadrageCarteUne(legendName: string, imageUrl: string): { bureau: number; mobile: number } {
+  const icone = getLegendIconUrl(legendName)?.split("/").pop()?.replace(".webp", "");
+  const releve = icone ? (visagesLegendes as Record<string, { url: string; visage: number[]; source: number[] }>)[icone] : undefined;
+  if (!releve || !imageUrl.startsWith(releve.url)) return { bureau: 12, mobile: 12 };
+  const centre = (releve.visage[1] + releve.visage[3] / 2) / releve.source[1];
+  const bureau = Math.round(Math.min(100, Math.max(0, 12 + (centre - 0.26) * 160)));
+  return { bureau, mobile: Math.min(bureau, 20) };
+}
+
 export const ICON_MAP: Record<string, string> = {
   irelia: "irelia",
   sivir: "sivir",
