@@ -5,6 +5,20 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-14 · hors passe, les deux dates qui manquaient
+
+Données par Allan le 14 décembre :
+- **Boutique ouverte au public la semaine du 7 décembre** (jour exact inconnu).
+- **Deploy du bandeau `cookie-consent-2` le 13 décembre 2026.** GA4 ne compte plus un
+  visiteur tant qu'il n'a pas recliqué « Accepter » : ses chiffres, `clic_cardnexus`
+  compris, sont à lire avec prudence jusqu'au 27 décembre. La fenêtre GA4 du 7 au 13
+  décembre (relevé du 14) n'en porte qu'un jour.
+
+Le renvoi du plan du site dans Search Console, recommandé plus bas, est fait par Allan le
+14 décembre.
+
+---
+
 ## 2026-12-14 · semaine 5, avancée, pas de changement de page
 
 **Fait**
