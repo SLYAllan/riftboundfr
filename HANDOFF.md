@@ -23,10 +23,15 @@ et Master Yi, Wuju Bladesman (p = 0,037) passent en S, Rengar (14,8 %) descend e
 Globale : chiffres recalés, lettres inchangées. `META-KNOWLEDGE` v25,
 `DECKBUILDING-RULES` v24 (32 cores d'après le ban, Ezreal entre).
 
-**Pas fait** :
-- La prose des 41 fiches Radiance que liste l'étape 7 (`prose-ecarts.mts`), déjà en
-  attente depuis Qingdao : nombres de joueurs et parts de cartes à reprendre à la main.
-- Le seed prod et le Deploy.
+**Prose recalée le 14** : les 41 fiches Radiance que listait l'étape 7 (en attente
+depuis Qingdao) et leurs guides (`src/lib/legend-guides.ts`), sur les joueurs, les
+tournois, la coupe, la conversion, les titres, les meilleures places et les parts de
+cartes. Ahri, qui passe dix listes depuis le ban, est réécrite en entier : son texte
+décrivait encore Blue Sentinel et Sona, Harmonious. Mobilize sort de Jayce, Seraphine,
+Not Alone de Seraphine, Falling Star du guide de Zed. `prose-ecarts.mts` : « Les proses
+des fiches Radiance collent aux chiffres ».
+
+**Pas fait** : le Deploy.
 
 ## 7 décembre 2026 — hexgate 350 (Regional Open S5 de Qingdao)
 

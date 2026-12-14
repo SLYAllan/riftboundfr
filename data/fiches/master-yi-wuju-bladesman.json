@@ -11,8 +11,8 @@
   "legendAbility": "Tant qu'une de vos unités défend seule, elle gagne +2 Puissance. Toute la construction sert ce bonus : une unité par champ de bataille, jamais deux.",
   "gameplan": {
     "earlyGame": "Lonely Poro et Scuttle Crab, à 2 énergie, dans 99 % et 98 % des listes, occupent un champ de bataille. Le Crabe pioche en arrivant, Lonely Poro pioche si elle meurt seule. Discipline, dans toutes les listes, garde la main ouverte.",
-    "midGame": "Master Yi, Tempered, dans 98 % des listes, gagne 2 XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, dans 96 % des listes, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie, et First Mate prépare une autre unité.",
-    "lateGame": "Ruin Runner, dans 89 % des listes, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. En Garde ajoute +1 Puissance, et +1 de plus à une unité seule.",
+    "midGame": "Master Yi, Tempered, dans 98 % des listes, gagne 2 XP à chaque conquête ou contrôle. Rengar, Trophy Hunter, dans 97 % des listes, en Embuscade, se pose sur un champ de bataille où l'adversaire a des unités. Punch First donne +5 Puissance pour une énergie, et First Mate prépare une autre unité.",
+    "lateGame": "Ruin Runner, dans 91 % des listes, que les sorts adverses ne peuvent pas choisir, tient seul sous le +2. En Garde ajoute +1 Puissance, et +1 de plus à une unité seule.",
     "winCondition": "Tenir des champs de bataille avec une seule unité sur chacun, et marquer tour après tour."
   },
   "keyCards": [
@@ -93,15 +93,15 @@
     }
   ],
   "strengths": [
-    "Depuis le ban, 96 joueurs classés sur 8 tournois, 14 dans les 10 % de tête : 14,6 % de conversion contre 9,8 % pour le format",
-    "A gagné la City Challenge de Guangzhou du 29 novembre, troisième au Showdown de Budapest",
+    "Depuis le ban, 129 joueurs classés sur 14 tournois, 20 dans les 10 % de tête : 15,5 % de conversion contre 9,8 % pour le format",
+    "A gagné la City Challenge de Guangzhou du 29 novembre, deuxième et quatrième à l'épreuve annexe C du Regional Open de Qingdao, troisième au Showdown de Budapest",
     "Neuf cartes dans au moins 96 % des listes : la construction varie peu d'un joueur à l'autre",
     "Ruin Runner échappe aux sorts et aux capacités adverses"
   ],
   "weaknesses": [
     "Tout repose sur une unité isolée : sans elle, la Légende ne donne plus rien",
     "Peu de pioche : Discipline, Scuttle Crab, et Lonely Poro qui ne pioche que si elle meurt seule",
-    "L'écart avec la moyenne du format ne tient pas le test"
+    "Son écart avec la moyenne tient le test depuis le 14 décembre, mais de justesse (p = 0,037)"
   ],
   "competitiveResults": {
     "joueursClasses": 129,
