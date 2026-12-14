@@ -10,7 +10,6 @@ export interface ReglagesInitiaux {
   shopOpen: boolean;
   directSalesEnabled: boolean;
   preordersEnabled: boolean;
-  showCardmarketItems: boolean;
   allowedCountries: string[];
   realPhotosThreshold: number;
   shippingDelay: string | null;
@@ -28,7 +27,6 @@ const versSaisie = (r: ReglagesInitiaux): Saisie => ({
   shopOpen: r.shopOpen,
   directSalesEnabled: r.directSalesEnabled,
   preordersEnabled: r.preordersEnabled,
-  showCardmarketItems: r.showCardmarketItems,
   pays: r.allowedCountries.join(", "),
   seuilPhotos: (r.realPhotosThreshold / 100).toFixed(2).replace(".", ","),
   delai: r.shippingDelay ?? "",
@@ -70,7 +68,6 @@ export function FormulaireReglages({ initial, banniereIllisible }: { initial: Re
         shopOpen: s.shopOpen,
         directSalesEnabled: s.directSalesEnabled,
         preordersEnabled: s.preordersEnabled,
-        showCardmarketItems: s.showCardmarketItems,
         allowedCountries: lirePays(s.pays),
         realPhotosThreshold: photos,
         shippingDelay: s.delai,
@@ -106,7 +103,6 @@ export function FormulaireReglages({ initial, banniereIllisible }: { initial: Re
       <Panneau titre="Vente">
         <Interrupteur actif={s.directSalesEnabled} onChange={(v) => maj({ directSalesEnabled: v })} label="Vente directe" aide="Coupée, les articles renvoient vers CardNexus, ou affichent « Bientôt de retour »." />
         <Interrupteur actif={s.preordersEnabled} onChange={(v) => maj({ preordersEnabled: v })} label="Précommandes" aide="Coupées, le rayon Précommandes disparaît de la boutique." />
-        <Interrupteur actif={s.showCardmarketItems} onChange={(v) => maj({ showCardmarketItems: v })} label="Articles Cardmarket visibles" aide="Avec un bouton « Voir sur Cardmarket »." />
       </Panneau>
 
       <Panneau titre="Fiches et expédition" aide={<>Tarifs, poids et livraison offerte : onglet <a href="/admin/boutique/livraison" className="text-arcane underline">Livraison</a>.</>}>

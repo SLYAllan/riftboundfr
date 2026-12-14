@@ -7,7 +7,7 @@ import {
   prixDepuisCardnexus, prixCardnexusExemplaire, varianteReelle, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
 
-const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
+const ouvert: ReglagesVitrine = { directSalesEnabled: true, preordersEnabled: true };
 
 function article(p: Partial<ArticlePanier> = {}): ArticlePanier {
   return {
@@ -48,11 +48,8 @@ describe("actionArticle", () => {
     expect(actionArticle(article({ cardnexusUrl: "https://x" }), coupe)).toEqual({ genre: "cardnexus" });
     expect(actionArticle(article(), coupe)).toEqual({ genre: "bientot" });
   });
-  it("Cardmarket : visible seulement si le réglage le permet et qu'on a l'adresse", () => {
-    const a = article({ channel: "CARDMARKET", cardmarketUrl: "https://cardmarket.com/x" });
-    expect(actionArticle(a, ouvert)).toEqual({ genre: "cardmarket", url: "https://cardmarket.com/x" });
-    expect(actionArticle(a, { ...ouvert, showCardmarketItems: false })).toBeNull();
-    expect(actionArticle(article({ channel: "CARDMARKET" }), ouvert)).toBeNull();
+  it("Cardmarket : jamais de lien depuis le site, l'article ne paraît pas", () => {
+    expect(actionArticle(article({ channel: "CARDMARKET", cardmarketUrl: "https://cardmarket.com/x" }), ouvert)).toBeNull();
   });
   it("brouillons et archives ne paraissent pas", () => {
     expect(actionArticle(article({ status: "DRAFT" }), ouvert)).toBeNull();

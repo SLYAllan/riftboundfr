@@ -54,7 +54,7 @@ $("vider").addEventListener("click", async () => {
 });
 
 $("charger-retraits").addEventListener("click", async () => {
-  const r = await appelSite<{ articles: { id: string; title: string; cardmarketUrl: string | null; quantity: number; channel: string }[] }>("GET", "/api/ext/stock/a-retirer");
+  const r = await appelSite<{ articles: { id: string; title: string; cardmarketUrl: string | null; raison: string }[] }>("GET", "/api/ext/stock/a-retirer");
   const liste = $("retraits");
   liste.textContent = "";
   if (!r.ok) return message(r.erreur);
@@ -71,7 +71,7 @@ $("charger-retraits").addEventListener("click", async () => {
       if (ok.ok) li.remove();
       else message(ok.erreur);
     });
-    li.append(lien, ` (${a.quantity <= 0 ? "stock à zéro" : `canal ${a.channel}`}) `, fait);
+    li.append(lien, ` (${a.raison}) `, fait);
     liste.appendChild(li);
   }
 });

@@ -239,12 +239,6 @@ export function BoutonExemplaire({ p, e, choixQuantite = false }: { p: ProduitVi
           Acheter sur CardNexus
         </a>
       ) : null;
-    case "cardmarket":
-      return e.lien ? (
-        <a href={e.lien} target="_blank" rel="sponsored noopener" className="flex h-11 w-full items-center justify-center border border-hairline-field px-4 text-sm font-semibold text-ink hover:bg-surface-raised">
-          Voir sur Cardmarket
-        </a>
-      ) : null;
     case "bientot":
       return <p className="flex h-11 items-center justify-center text-sm text-ink-muted">Bientôt de retour</p>;
     default:
@@ -572,10 +566,11 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
 
 // Relevés à la main sur les profils d'Allan, jamais recopiés avis par avis : afficher
 // des avis choisis oblige (art. L. 111-7-2) à dire leur date et leur contrôle, et n'en
-// montrer que les bons tromperait. La note et le lien vers le profil se vérifient.
+// montrer que les bons tromperait. La note et le lien vers le profil se vérifient ; pas de
+// lien vers Cardmarket, où le site ne renvoie jamais (choix d'Allan, 14 décembre 2026).
 // ponytail: chiffres figés, à relever à la main.
 const AVIS_PLATEFORMES = [
-  { plateforme: "Cardmarket", note: "5/5", detail: "751 ventes, 100 % d'avis excellents", url: "https://www.cardmarket.com/fr/Pokemon/Users/UwUTCG" },
+  { plateforme: "Cardmarket", note: "5/5", detail: "751 ventes, 100 % d'avis excellents", url: null },
   { plateforme: "Vinted", note: "5/5", detail: "71 évaluations", url: "https://www.vinted.fr/member/251691495?tab=feedback" },
   { plateforme: "eBay", note: "97,8 %", detail: "d'évaluations positives, 179 avis", url: "https://www.ebay.fr/fdbk/feedback_profile/uwu.tcg" },
 ];
@@ -590,9 +585,11 @@ export function AvisAcheteurs() {
             <p className="text-sm text-ink-secondary">{a.plateforme}</p>
             <p className="mt-1 text-3xl font-semibold tabular-nums text-ink">{a.note}</p>
             <p className="text-sm text-ink-secondary">{a.detail}</p>
-            <a href={a.url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">
-              Voir les avis sur {a.plateforme}
-            </a>
+            {a.url && (
+              <a href={a.url} target="_blank" rel="noopener" className="mt-3 inline-block text-sm font-semibold text-arcane hover:underline">
+                Voir les avis sur {a.plateforme}
+              </a>
+            )}
           </li>
         ))}
       </ul>

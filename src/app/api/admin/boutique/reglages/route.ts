@@ -9,7 +9,7 @@ export async function PATCH(req: NextRequest) {
   const d = await req.json().catch(() => null);
   if (!d || typeof d !== "object") return NextResponse.json({ error: "JSON invalide" }, { status: 400 });
   const data: Record<string, unknown> = {};
-  for (const cle of ["shopOpen", "directSalesEnabled", "preordersEnabled", "showCardmarketItems"] as const) {
+  for (const cle of ["shopOpen", "directSalesEnabled", "preordersEnabled"] as const) {
     if (cle in d) {
       if (typeof d[cle] !== "boolean") return NextResponse.json({ error: `${cle} invalide` }, { status: 400 });
       data[cle] = d[cle];

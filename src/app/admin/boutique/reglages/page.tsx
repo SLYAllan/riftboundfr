@@ -20,7 +20,6 @@ export default async function Reglages() {
           shopOpen: r.shopOpen,
           directSalesEnabled: r.directSalesEnabled,
           preordersEnabled: r.preordersEnabled,
-          showCardmarketItems: r.showCardmarketItems,
           allowedCountries: r.allowedCountries,
           realPhotosThreshold: r.realPhotosThreshold,
           shippingDelay: r.shippingDelay,

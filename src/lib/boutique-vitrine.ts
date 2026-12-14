@@ -91,7 +91,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
       exemplaire: {
         id: a.id, title: a.title, language: a.language, condition: a.condition, variant: a.variant, price: a.price,
         dispo: stockDisponible(a), action, isPreorder: a.isPreorder, createdAt: a.createdAt.getTime(),
-        lien: action.genre === "cardnexus" ? lienArticleBoutique(a) : action.genre === "cardmarket" ? action.url : null,
+        lien: action.genre === "cardnexus" ? lienArticleBoutique(a) : null,
         releaseDate: a.releaseDate, preorderLimit: a.preorderLimit, maxPerOrder: a.maxPerOrder,
         images: a.images, realPhotos: a.realPhotos, description: a.description, complementIds: a.complementIds,
       } satisfies ExemplaireVitrine,

@@ -176,7 +176,6 @@ export function boutiqueVisible(ouverte: boolean, admin: boolean, chemin = "/bou
 export interface ReglagesVitrine {
   directSalesEnabled: boolean;
   preordersEnabled: boolean;
-  showCardmarketItems: boolean;
 }
 
 export interface ArticleVitrine extends ArticleStock {
@@ -192,7 +191,6 @@ export type ActionArticle =
   | { genre: "panier" }
   | { genre: "epuise" }
   | { genre: "cardnexus" }
-  | { genre: "cardmarket"; url: string }
   | { genre: "bientot" };
 
 /**
@@ -219,8 +217,9 @@ export function actionArticle(a: ArticleVitrine, r: ReglagesVitrine): ActionArti
     case "CARDNEXUS":
       return { genre: "cardnexus" };
     case "CARDMARKET":
-      // Sans adresse d'annonce, aucun lien honnête vers Cardmarket : l'article se tait.
-      return r.showCardmarketItems && a.cardmarketUrl ? { genre: "cardmarket", url: a.cardmarketUrl } : null;
+      // Le site ne renvoie jamais vers Cardmarket (choix d'Allan, 14 décembre 2026) : un
+      // article resté sur ce canal ne paraît pas en vitrine. L'extension importe en vente directe.
+      return null;
   }
 }
 
@@ -402,7 +401,7 @@ export function grouperProduits<E extends Exemplaire>(
   return [...parCle.values()];
 }
 
-const vendable = (e: Exemplaire) => e.action.genre === "panier" || e.action.genre === "cardnexus" || e.action.genre === "cardmarket";
+const vendable = (e: Exemplaire) => e.action.genre === "panier" || e.action.genre === "cardnexus";
 
 export function prixMin(p: Produit): number | null {
   const prix = p.exemplaires.filter(vendable).map((e) => e.price).filter((x): x is number => x != null);

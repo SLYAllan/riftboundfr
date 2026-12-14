@@ -7,15 +7,19 @@ seulement les pages que tu ouvres toi-même.
 
 - **Mon stock (Riftbound)** : bouton « Ajouter cette page ». Les lignes s'accumulent page
   après page. Dans la popup : « Aperçu » (nouveaux, mis à jour, inchangés), puis
-  « Envoyer au site ». Les articles arrivent dans la boutique en canal Cardmarket.
+  « Envoyer au site ». Les articles arrivent dans la boutique en vente directe, au prix de
+  Cardmarket, et restent en vente des deux côtés. Un nouvel import ne remet pas en stock
+  ce que le site a vendu depuis.
   « Exporter en CSV » garde une copie locale.
 - **Mise en vente en masse** : « Remplir depuis le site » pré-remplit quantité, prix,
   langue, état, foil et signée pour les articles Cardmarket pas encore listés. Tu relis
   et tu valides toi-même ; ensuite « Marquer comme listés ».
 - **Ventes payées** (ou la page d'une commande) : « Synchroniser cette page » décompte le
   stock du site. Une vente déjà vue ne recompte jamais.
-- **Popup, « À retirer de Cardmarket »** : les articles encore listés là-bas alors que leur
-  stock est à zéro ou qu'ils ont changé de canal, avec le lien vers l'annonce.
+- **Popup, « À retirer de Cardmarket »** : ce qu'il faut retirer là-bas, avec le lien vers
+  l'annonce. Soit l'annonce entière (stock à zéro, article archivé), soit le nombre
+  d'exemplaires vendus sur le site depuis le dernier « Retiré ». Clique « Retiré » une fois
+  l'annonce corrigée sur Cardmarket : le décompte repart de zéro.
 
 Elle ne navigue jamais seule, ne charge aucune autre page Cardmarket et ne clique sur
 aucun bouton de validation.

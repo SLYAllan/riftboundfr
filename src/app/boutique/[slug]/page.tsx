@@ -102,7 +102,6 @@ function DetailsAction({ e }: { e: ExemplaireVitrine }) {
   if (e.action.genre === "cardnexus") {
     return <p className="mt-1.5 text-xs text-ink-muted">Tu seras redirigé vers CardNexus. Lien affilié : Riftbound France touche une commission, sans surcoût pour toi.</p>;
   }
-  if (e.action.genre === "cardmarket") return <p className="mt-1.5 text-xs text-ink-muted">L&apos;article est en vente sur notre compte Cardmarket.</p>;
   if (e.action.genre === "panier" && e.isPreorder) {
     return (
       <p className="mt-1.5 text-xs text-ink-secondary">

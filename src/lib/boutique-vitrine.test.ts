@@ -273,7 +273,7 @@ describe("vitrine", () => {
       reservedQuantity: 0, isPreorder: false, preorderLimit: null, cardnexusUrl: null, cardmarketUrl: null,
       cardmarketProductId: null, maxPerOrder: 1,
     };
-    const r = { directSalesEnabled: true, preordersEnabled: true, showCardmarketItems: true };
+    const r = { directSalesEnabled: true, preordersEnabled: true };
     expect(verifierPanier([{ listingId: "a", quantity: 2 }], [a], r)).toEqual({ ok: false, erreur: "« Jinx » est limité à 1 par commande." });
   });
 });

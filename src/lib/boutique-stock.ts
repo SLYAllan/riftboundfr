@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { isAdmin } from "@/lib/auth";
-import type { ApiTokenScope, ShopListing, Prisma } from "@prisma/client";
+import { Prisma, type ApiTokenScope, type ShopListing } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { chargerPrix, type FichierPrix } from "@/lib/cardnexus";
 import { ErreurBoutique, erreurDeckMonte } from "@/lib/boutique-serveur";
@@ -273,11 +273,32 @@ function varianteCardmarket(l: LigneCardmarket): Variante {
 }
 
 /**
- * Le stock lu sur Cardmarket par l'extension. `appliquer` à false ne fait que
- * compter (l'aperçu de la popup). Rattachement : l'article Cardmarket s'il est
+ * Ce que le site a vendu, par article, depuis la dernière fois où Cardmarket et le site
+ * étaient d'accord (`cardmarketListedAt` : l'import qui l'a créé, ou le dernier « Retiré »
+ * de l'extension). Cardmarket affiche encore ces exemplaires tant qu'Allan ne les y a pas
+ * retirés : un import qui recopiait sa quantité les remettait en vente sur le site.
+ */
+async function vendusDepuisAccord(ids: string[]): Promise<Map<string, number>> {
+  if (ids.length === 0) return new Map();
+  const lignes = await prisma.$queryRaw<{ id: string; n: bigint }[]>`
+    SELECT l.id, SUM(oi.quantity) AS n
+    FROM "ShopListing" l
+    JOIN "OrderItem" oi ON oi."listingId" = l.id
+    JOIN "Order" o ON o.id = oi."orderId"
+    WHERE l.id IN (${Prisma.join(ids)}) AND l."cardmarketListedAt" IS NOT NULL
+      AND o.status NOT IN ('PENDING', 'CANCELLED') AND o."paidAt" > l."cardmarketListedAt"
+    GROUP BY l.id`;
+  return new Map(lignes.map((l) => [l.id, Number(l.n)]));
+}
+
+/**
+ * Le stock lu sur Cardmarket par l'extension, en vente directe sur le site (choix d'Allan,
+ * 14 décembre 2026 : la même carte reste en vente des deux côtés). `appliquer` à false ne
+ * fait que compter (l'aperçu de la popup). Rattachement : l'article Cardmarket s'il est
  * connu ; sinon la carte, retrouvée par l'identifiant produit d'un article déjà
  * rattaché, par extension et numéro, ou par extension et nom anglais de l'adresse,
- * avec la même langue, le même état et la même variante.
+ * avec la même langue, le même état et la même variante, parmi les articles venus de
+ * Cardmarket : un exemplaire scanné, qui n'y est pas, garde sa quantité.
  */
 export async function importerStockCardmarket(lignes: LigneCardmarket[], appliquer: boolean) {
   const bilan = { nouveaux: 0, misAJour: 0, inchanges: 0, sansCarte: [] as string[] };
@@ -291,24 +312,27 @@ export async function importerStockCardmarket(lignes: LigneCardmarket[], appliqu
       ? await prisma.card.findUnique({ where: { id: parProduit.cardId! } })
       : (l.extension && l.numero ? await carteParNumero(l.extension, l.numero) : null) ??
         (l.extension ? await carteParAdresse(l.extension, l.url, cartesDuSet) : null);
-    const memeArticle = { language: l.langue, condition: l.etat, variant: variante, channel: "CARDMARKET" as const, status: { not: "ARCHIVED" as const } };
+    const memeArticle = { language: l.langue, condition: l.etat, variant: variante, cardmarketListedAt: { not: null }, status: { not: "ARCHIVED" as const } };
     const existant =
       (l.idArticle && (await prisma.shopListing.findFirst({ where: { cardmarketArticleId: l.idArticle } }))) ||
       (l.idProduct && (await prisma.shopListing.findFirst({ where: { cardmarketProductId: l.idProduct, ...memeArticle } }))) ||
       (carte && (await prisma.shopListing.findFirst({ where: { cardId: carte.id, ...memeArticle } }))) ||
       null;
     if (existant) {
-      const change = existant.price !== l.prix || existant.quantity !== l.quantite || (l.idArticle && existant.cardmarketArticleId !== l.idArticle);
+      const quantite = Math.max(0, l.quantite - ((await vendusDepuisAccord([existant.id])).get(existant.id) ?? 0));
+      const change = existant.price !== l.prix || existant.quantity !== quantite || existant.channel !== "DIRECT" || (l.idArticle && existant.cardmarketArticleId !== l.idArticle);
       if (!change) { bilan.inchanges++; continue; }
       bilan.misAJour++;
       if (appliquer) {
         await prisma.shopListing.update({
           where: { id: existant.id },
           data: {
-            price: l.prix, quantity: l.quantite, cardmarketArticleId: l.idArticle ?? existant.cardmarketArticleId,
+            price: l.prix, quantity: quantite, cardmarketArticleId: l.idArticle ?? existant.cardmarketArticleId,
             cardmarketProductId: l.idProduct ?? existant.cardmarketProductId,
             cardmarketUrl: l.url ?? existant.cardmarketUrl, cardmarketListedAt: existant.cardmarketListedAt ?? new Date(),
-            status: l.quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
+            // Un article importé avant le 14 décembre restait sur le canal Cardmarket, invisible.
+            channel: "DIRECT", autoPrice: false,
+            status: quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
           },
         });
       }
@@ -321,7 +345,8 @@ export async function importerStockCardmarket(lignes: LigneCardmarket[], appliqu
         data: {
           type: "SINGLE", cardId: carte?.id ?? null, title: carte?.name ?? l.nom, setCode: carte?.set ?? l.extension,
           language: l.langue, condition: l.etat, variant: variante, price: l.prix, quantity: l.quantite,
-          images: carte?.imageUrl ? [carte.imageUrl] : [], channel: "CARDMARKET",
+          // Prix de Cardmarket, recopié à chaque import : le relevé CardNexus n'y touche pas.
+          images: carte?.imageUrl ? [carte.imageUrl] : [], channel: "DIRECT", autoPrice: false,
           cardmarketProductId: l.idProduct, cardmarketArticleId: l.idArticle, cardmarketUrl: l.url,
           cardmarketListedAt: new Date(), status: l.quantite > 0 ? "AVAILABLE" : "SOLD_OUT",
         },
@@ -344,12 +369,39 @@ export function articlesAMettreEnVente(set: string | null) {
   });
 }
 
-/** Encore listés sur Cardmarket alors qu'il ne faut plus : stock tombé à zéro ou canal changé. */
-export function articlesARetirer() {
-  return prisma.shopListing.findMany({
-    where: { cardmarketListedAt: { not: null }, OR: [{ quantity: { lte: 0 } }, { channel: { not: "CARDMARKET" } }, { status: "ARCHIVED" }] },
-    select: { id: true, title: true, cardmarketUrl: true, quantity: true, channel: true, language: true, condition: true },
+// Toute l'annonce Cardmarket est à retirer : plus rien en stock, article archivé, ou passé chez CardNexus.
+const ANNONCE_ENTIERE: Prisma.ShopListingWhereInput = { OR: [{ quantity: { lte: 0 } }, { status: "ARCHIVED" }, { channel: "CARDNEXUS" }] };
+
+/**
+ * À retirer de Cardmarket : l'annonce entière, ou les exemplaires vendus sur le site depuis
+ * le dernier accord. `raison` est le texte que la popup affiche.
+ */
+export async function articlesARetirer() {
+  const listes = await prisma.shopListing.findMany({
+    where: { cardmarketListedAt: { not: null } },
+    select: { id: true, title: true, cardmarketUrl: true, quantity: true, channel: true, status: true, language: true, condition: true },
   });
+  const vendus = await vendusDepuisAccord(listes.map((l) => l.id));
+  return listes.flatMap(({ status, ...l }) => {
+    const entiere = l.quantity <= 0 || status === "ARCHIVED" || l.channel === "CARDNEXUS";
+    const n = vendus.get(l.id) ?? 0;
+    if (!entiere && n === 0) return [];
+    return [{ ...l, raison: entiere ? "toute l'annonce" : `retirer ${n} exemplaire${n > 1 ? "s" : ""}, vendu${n > 1 ? "s" : ""} sur le site` }];
+  });
+}
+
+/**
+ * « Retiré » dans la popup : l'annonce entière sort de la liste ; sinon Cardmarket et le
+ * site sont de nouveau d'accord, et le décompte des ventes du site repart de maintenant.
+ * ponytail: une vente payée entre l'affichage de la liste et le clic n'est pas comptée ;
+ * Allan relit la quantité sur l'annonce au moment de la retirer.
+ */
+export async function marquerRetires(ids: string[]) {
+  const [entieres, partielles] = await prisma.$transaction([
+    prisma.shopListing.updateMany({ where: { id: { in: ids }, ...ANNONCE_ENTIERE }, data: { cardmarketListedAt: null } }),
+    prisma.shopListing.updateMany({ where: { id: { in: ids }, cardmarketListedAt: { not: null }, NOT: ANNONCE_ENTIERE }, data: { cardmarketListedAt: new Date() } }),
+  ]);
+  return entieres.count + partielles.count;
 }
 
 
@@ -361,7 +413,7 @@ export async function synchroniserVentes(ventes: VenteCardmarket[]) {
     if (await prisma.externalSale.findUnique({ where: { id } })) { bilan.dejaVues++; continue; }
     const where: Prisma.ShopListingWhereInput | null = v.idArticle
       ? { cardmarketArticleId: v.idArticle }
-      : v.idProduct ? { cardmarketProductId: v.idProduct, channel: "CARDMARKET", ...(v.langue ? { language: v.langue } : {}), ...(v.etat ? { condition: v.etat } : {}) } : null;
+      : v.idProduct ? { cardmarketProductId: v.idProduct, ...(v.langue ? { language: v.langue } : {}), ...(v.etat ? { condition: v.etat } : {}) } : null;
     const article = where ? await prisma.shopListing.findFirst({ where, orderBy: { quantity: "desc" } }) : null;
     if (!article) { bilan.introuvables.push(id); continue; }
     await prisma.$transaction(async (tx) => {
@@ -425,12 +477,12 @@ export async function monterDeck(slug: string, etatMin: Etat): Promise<string> {
  */
 export async function recalculerPrix(prix: FichierPrix) {
   // D'abord la finition : une carte imprimée seulement en foil se range en foil
-  // (`varianteReelle`), puis prend le prix foil. Pas le canal Cardmarket : son import
-  // retrouve un article par sa variante, et en aurait créé un second.
+  // (`varianteReelle`), puis prend le prix foil. Pas un article venu de Cardmarket : son
+  // import retrouve un article par sa variante, et en aurait créé un second.
   // ponytail: une normale passée en foil peut doubler une foil déjà en stock ; les deux
   // lignes se vendent, la fusion attendra un cas réel.
   const normales = await prisma.shopListing.findMany({
-    where: { type: "SINGLE", variant: "NORMAL", channel: { not: "CARDMARKET" }, status: { not: "ARCHIVED" }, cardId: { not: null } },
+    where: { type: "SINGLE", variant: "NORMAL", channel: { not: "CARDMARKET" }, cardmarketListedAt: null, status: { not: "ARCHIVED" }, cardId: { not: null } },
     select: { id: true, card: { select: { riftboundId: true } } },
   });
   const enFoil = normales.filter((a) => varianteReelle("NORMAL", prix.cards[a.card!.riftboundId]) === "FOIL").map((a) => a.id);
