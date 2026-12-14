@@ -10,7 +10,8 @@ import { resized } from "@/lib/utils";
 import Image from "next/image";
 import { BanniereVitrine } from "./banniere";
 import { BarrePanierMobile } from "./boutons";
-import { EnteteBoutique, Grille, comptesRayons, rayonsAffiches, Recherche, Stock, jsonLdProduits } from "./vitrine";
+import { ORDRE_SETS } from "@/lib/collection";
+import { EnteteBoutique, Grille, TAILLE_RANGEE, comptesRayons, estPhotoBoutique, rayonsAffiches, Recherche, Stock, jsonLdProduits } from "./vitrine";
 
 const metadata: Metadata = {
   title: { absolute: "Boutique Riftbound : cartes à l'unité, scellé, précommandes - Riftbound France" },
@@ -29,7 +30,7 @@ function Section({ titre, lien, produits }: { titre: string; lien?: string; prod
         <h2 id={id}>{titre}</h2>
         {lien && <Link href={lien} className="text-sm font-semibold text-arcane hover:underline">Tout voir</Link>}
       </div>
-      <Grille produits={produits} />
+      <Grille produits={produits} rangee />
     </section>
   );
 }
@@ -63,11 +64,13 @@ function TuilesRayons({ comptes, photos }: { comptes: Record<Rayon, number>; pho
             />
             {r.cle !== "cartes" && photo && (
               // Le fondu des bords fond le fond du gabarit dans celui de la tuile : sans lui,
-              // la photo faisait un rectangle sombre au milieu.
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={photo} alt="" loading="lazy"
-                className="absolute left-[60%] top-0 h-full w-auto max-w-none -translate-x-1/2 transition-[filter] duration-200 group-hover:brightness-110 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]"
+              // la photo faisait un rectangle sombre au milieu. La photo entière tenait le
+              // display sur 48 % de la hauteur, logo du gabarit coupé par le titre : agrandie
+              // d'un quart et remontée, le produit occupe la tuile et le logo passe sous le voile.
+              // À 140 %, les volets d'un display, plus hauts que la boîte du gabarit, sortaient du cadre.
+              <Image
+                src={photo} alt="" width={1488} height={2078} sizes="320px" unoptimized={!estPhotoBoutique(photo)}
+                className="absolute left-[60%] top-[-23%] h-[125%] w-auto max-w-none -translate-x-1/2 transition-[filter] duration-200 group-hover:brightness-110 [mask-image:linear-gradient(to_right,transparent,#000_22%,#000_78%,transparent)]"
               />
             )}
             {/* Plus léger que les autres voiles du site (demande d'Allan) : le texte garde son ombre portée. */}
@@ -81,6 +84,33 @@ function TuilesRayons({ comptes, photos }: { comptes: Record<Rayon, number>; pho
           </Link>
         );
       })}
+    </nav>
+  );
+}
+
+/**
+ * Une rangée d'onglets sous les tuiles, un par extension (demande d'Allan, 14 décembre 2026) :
+ * chacun ouvre le rayon Cartes filtré sur ce set et sur le stock, le filtre que le rayon a déjà.
+ * Le set le plus récent d'abord (`ORDRE_SETS`) ; un code inconnu de cette liste ferme la marche.
+ */
+function OngletsSets({ cartes }: { cartes: ProduitVitrine[] }) {
+  const parSet = new Map<string, number>();
+  for (const p of cartes) if (p.setCode && stockProduit(p) > 0) parSet.set(p.setCode, (parSet.get(p.setCode) ?? 0) + 1);
+  if (parSet.size === 0) return null;
+  const rang = (s: string) => (ORDRE_SETS.indexOf(s) + 1 || ORDRE_SETS.length + 1);
+  const sets = [...parSet].sort(([a], [b]) => rang(a) - rang(b) || a.localeCompare(b));
+  return (
+    <nav aria-label="Cartes par extension" className="flex items-center gap-1 overflow-x-auto border-b border-hairline">
+      <span className="shrink-0 pr-2 text-sm text-ink-muted">Cartes dispo par extension</span>
+      {sets.map(([code, n]) => (
+        <Link
+          key={code}
+          href={`/boutique/cartes?set=${code}&stock=1`}
+          className="-mb-px flex h-11 shrink-0 items-center gap-2 border-b-2 border-transparent px-4 text-sm font-semibold text-ink-secondary hover:border-arcane hover:text-ink"
+        >
+          {code} <span className="text-xs font-normal tabular-nums text-ink-muted">{n}</span>
+        </Link>
+      ))}
     </nav>
   );
 }
@@ -100,7 +130,9 @@ function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
           return (
             <li key={p.cle} className="relative flex w-[300px] shrink-0 snap-start items-center gap-4 border border-hairline bg-surface p-3 hover:border-hairline-strong">
               <div className="h-20 w-20 shrink-0 overflow-hidden bg-surface-raised">
-                {p.image && (
+                {estPhotoBoutique(p.image) ? (
+                  <Image src={p.image} alt="" width={80} height={112} sizes="80px" className="h-full w-full object-cover" />
+                ) : p.image && (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={resized(p.image, 80)} alt="" className="h-full w-full object-contain" />
                 )}
@@ -139,12 +171,21 @@ export default async function Boutique() {
   // Les runes, toujours en stock et vendues par douzaines avec les decks, prendraient la tête
   // des deux sections : elles restent dans le rayon Cartes et la recherche.
   const rune = (p: ProduitVitrine) => p.type === "SINGLE" && couleurRune(p.titre) != null;
-  const nouveautes = trierProduits(produits.filter((p) => !p.isPreorder && enVente(p) && !rune(p)), "nouveautes").slice(0, 10);
-  const vus = new Set(nouveautes.map((p) => p.cle));
-  const scelle = trierProduits(par("scelle").filter(enVente), "nouveautes").slice(0, 5);
-  const accessoires = trierProduits(par("accessoires").filter(enVente), "nouveautes").slice(0, 5);
-  const pepites = trierProduits(par("cartes").filter((p) => p.premium && enVente(p)), "prix-desc").slice(0, 5);
-  const cartes = trierProduits(par("cartes").filter((p) => enVente(p) && !vus.has(p.cle) && !rune(p)), "ventes", { ventes: (p) => p.ventes }).slice(0, 10);
+  // Une rangée par section, et un produit ne paraît qu'une fois : le même display revenait en
+  // Nouveautés et en Scellé, la même alt-art en Nouveautés et en Pépites. Le scellé et les
+  // accessoires se servent d'abord : sinon leurs rares articles, tous récents, filaient en
+  // Nouveautés et leur section disparaissait.
+  const vus = new Set<string>();
+  const rangee = (liste: ProduitVitrine[]) => {
+    const r = liste.filter((p) => !vus.has(p.cle)).slice(0, TAILLE_RANGEE);
+    for (const p of r) vus.add(p.cle);
+    return r;
+  };
+  const scelle = rangee(trierProduits(par("scelle").filter(enVente), "nouveautes"));
+  const accessoires = rangee(trierProduits(par("accessoires").filter(enVente), "nouveautes"));
+  const nouveautes = rangee(trierProduits(produits.filter((p) => !p.isPreorder && enVente(p) && !rune(p)), "nouveautes"));
+  const cartes = rangee(trierProduits(par("cartes").filter((p) => enVente(p) && !rune(p)), "ventes", { ventes: (p) => p.ventes }));
+  const pepites = rangee(trierProduits(par("cartes").filter((p) => p.premium && enVente(p)), "prix-desc"));
 
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 md:pb-16">
@@ -166,6 +207,7 @@ export default async function Boutique() {
             precommandes: precos.find((p) => p.image)?.image ?? null,
           }}
         />
+        <OngletsSets cartes={par("cartes")} />
       </div>
 
       {!vitrine && <p className="mt-8 text-ink-secondary">La boutique ne répond pas pour le moment. Réessaie dans quelques minutes.</p>}

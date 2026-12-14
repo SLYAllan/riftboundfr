@@ -1,4 +1,5 @@
 import { Search, X } from "lucide-react";
+import Image from "next/image";
 import { exigerBoutique } from "@/lib/boutique-acces";
 import Link from "@/components/lien";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -95,7 +96,14 @@ export function dateCourte(d: Date): string {
 
 // ─── Tuile ─────────────────────────────────────────────────────────────────────
 
-export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritaire?: boolean }) {
+/**
+ * Une photo envoyée depuis l'admin (`/api/boutique/images/…`) : un PNG de 1488 × 2078 et plus
+ * d'un méga, servi tel quel à une tuile de 190 px. `next/image` la réduit ; les autres sources
+ * (images Riot, `/api/decklist-image?…`) gardent leur chemin, l'optimiseur refuse leur requête.
+ */
+export const estPhotoBoutique = (src: string | null): src is string => !!src?.startsWith("/api/boutique/images/");
+
+export function Tuile({ p, prioritaire = false, className = "" }: { p: ProduitVitrine; prioritaire?: boolean; className?: string }) {
   const langues = [...new Set(p.exemplaires.map((e) => e.language))];
   const variantes = [...new Set(p.exemplaires.map((e) => e.variant))].filter((v) => v !== "NORMAL");
   const prix = prixMin(p);
@@ -103,14 +111,27 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
   const stock = stockProduit(p);
   const holo = p.premium || variantes.includes("FOIL");
   const scelle = p.type === "SEALED";
+  const photo = estPhotoBoutique(p.image);
 
   return (
     // Veille du 6 décembre 2026 (docs/DESIGN.MD) : la carte posée dans un cadre avec une
     // marge (play-in, playze), les mêmes lignes sur toutes les tuiles pour que la rangée
     // reste alignée, et une action pleine largeur en bas de chaque tuile (playze).
-    <li className={`tuile-produit ${holo ? "tuile-holo" : ""} group relative flex flex-col bg-surface p-3`}>
-      <div className={`tuile-visuel relative overflow-hidden bg-canvas aspect-[744/1039] p-2.5`}>
-        {p.image ? (
+    <li className={`tuile-produit ${holo ? "tuile-holo" : ""} group relative flex flex-col bg-surface p-3 ${className}`}>
+      {/* Une photo faite sur le gabarit produit porte déjà son fond, au format de la tuile :
+          posée dans le cadre des cartes, elle faisait un second cadre, et le display n'occupait
+          plus que 44 % de la largeur. Elle remplit donc la tuile. */}
+      <div className={`tuile-visuel relative overflow-hidden aspect-[744/1039] ${photo ? "" : "bg-canvas p-2.5"}`}>
+        {photo ? (
+          <Image
+            src={p.image!}
+            alt={texteAlt(p.titre, p.exemplaires[0])}
+            fill
+            sizes="(max-width: 640px) 50vw, 260px"
+            priority={prioritaire}
+            className="object-cover"
+          />
+        ) : p.image ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={resized(p.image, 260)}
@@ -172,10 +193,18 @@ export function Tuile({ p, prioritaire = false }: { p: ProduitVitrine; prioritai
   );
 }
 
-export function Grille({ produits, prioritaires = 0 }: { produits: ProduitVitrine[]; prioritaires?: number }) {
+// Une seule rangée sur l'accueil, quel que soit le nombre de colonnes (2, 3, 4 puis 5) : sur
+// téléphone deux rangs de deux, puis les tuiles en trop se cachent. Avec dix nouveautés sur
+// deux rangs et les mêmes produits repris de section en section, l'accueil récitait le catalogue.
+export const TAILLE_RANGEE = 5;
+const CACHEE_HORS_RANGEE = ["", "", "", "sm:hidden lg:flex", "hidden xl:flex"];
+
+export function Grille({ produits, prioritaires = 0, rangee = false }: { produits: ProduitVitrine[]; prioritaires?: number; rangee?: boolean }) {
   return (
     <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5">
-      {produits.map((p, i) => <Tuile key={p.cle} p={p} prioritaire={i < prioritaires} />)}
+      {(rangee ? produits.slice(0, TAILLE_RANGEE) : produits).map((p, i) => (
+        <Tuile key={p.cle} p={p} prioritaire={i < prioritaires} className={rangee ? CACHEE_HORS_RANGEE[i] : ""} />
+      ))}
     </ul>
   );
 }
