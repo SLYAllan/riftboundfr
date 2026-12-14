@@ -1,9 +1,10 @@
 import { cache } from "react";
 import { prisma, safeQuery } from "@/lib/prisma";
 import { lienArticleBoutique } from "@/lib/cardnexus";
+import { VARIANT_SUFFIX, normalizeCardName } from "@/lib/card-printing";
 import { reglages, versArticle } from "@/lib/boutique-serveur";
 import {
-  actionArticle, couvertureDeck, grouperProduits, rayonArticle, repartirDeck, slugProduit, stockDisponible, ETAT_DECK_DEFAUT,
+  actionArticle, couleurRune, couvertureDeck, grouperProduits, rayonArticle, repartirDeck, slugProduit, stockDisponible, ETAT_DECK_DEFAUT,
   type CarteDeck, type Exemplaire, type OffreDeck, type Produit, type RayonBoutique, type ReglagesVitrine,
 } from "@/lib/boutique";
 
@@ -127,17 +128,20 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
 });
 
 /**
- * Les exemplaires vendus ici des cartes d'un deck. Ne lit que ces cartes, pas toute
- * la vitrine : la page d'un deck est parmi les plus vues du site.
- */
-/**
- * `cardIds` null : tout le stock de cartes, pour les prébuilds de l'admin. `forcerVenteDirecte` :
+ * Les exemplaires vendus ici des cartes d'un deck, toutes impressions du même nom (foil,
+ * alt-art, surnumérotée) : `repartirDeck` compte une carte à son nom. Ne lit que ces cartes,
+ * pas toute la vitrine : la page d'un deck est parmi les plus vues du site.
+ * `noms` null : tout le stock de cartes, pour les prébuilds de l'admin. `forcerVenteDirecte` :
  * l'admin prépare ses prébuilds même quand la vente directe est coupée au public.
  */
 export async function offresDuDeck(
-  cardIds: string[] | null,
+  noms: string[] | null,
   { forcerVenteDirecte = false } = {},
 ): Promise<(OffreDeck & { image: string | null })[] | null> {
+  // « Jinx, Loose Cannon » trouve aussi « Jinx, Loose Cannon (Alternate Art) » ; le tri fin
+  // se fait sur le nom normalisé, plus bas.
+  const bases = noms ? [...new Set(noms.map((n) => n.replace(VARIANT_SUFFIX, "")))] : null;
+  const voulus = bases ? new Set(bases.map(normalizeCardName)) : null;
   const lus = await safeQuery(() => reglages(), null, "réglages boutique");
   if (!lus) return null;
   const r = forcerVenteDirecte ? { ...lus, directSalesEnabled: true } : lus;
@@ -145,7 +149,9 @@ export async function offresDuDeck(
     () => prisma.shopListing.findMany({
       // Les runes de toutes les extensions : `repartirDeck` les range à leur couleur.
       where: {
-        ...(cardIds ? { OR: [{ cardId: { in: cardIds } }, { card: { type: "Rune" } }] } : { cardId: { not: null } }),
+        ...(bases
+          ? { card: { OR: [{ type: "Rune" }, ...bases.map((b) => ({ name: { startsWith: b, mode: "insensitive" as const } }))] } }
+          : { cardId: { not: null } }),
         type: "SINGLE",
         isPreorder: false,
         status: { in: ["AVAILABLE", "SOLD_OUT"] },
@@ -157,7 +163,8 @@ export async function offresDuDeck(
   );
   if (!articles) return null;
   return articles.flatMap((a) =>
-    a.cardId && a.price != null && actionArticle(versArticle(a), r)?.genre === "panier"
+    a.cardId && a.price != null && actionArticle(versArticle(a), r)?.genre === "panier" &&
+    (!voulus || couleurRune(a.card?.name ?? a.title) != null || voulus.has(normalizeCardName(a.card?.name ?? a.title)))
       ? [{
           id: a.id, cardId: a.cardId, name: a.card?.name ?? a.title, condition: a.condition, language: a.language, variant: a.variant,
           price: a.price, dispo: stockDisponible(a), maxPerOrder: a.maxPerOrder, image: a.card?.imageUrl ?? a.images[0] ?? null,
@@ -168,6 +175,6 @@ export async function offresDuDeck(
 
 /** Ce que la boutique couvre d'un deck, pour le bouton de sa page. Null si la base ne répond pas. */
 export async function couvertureBoutique(cartes: CarteDeck[]) {
-  const offres = await offresDuDeck(cartes.map((c) => c.cardId));
+  const offres = await offresDuDeck(cartes.map((c) => c.name));
   return offres ? couvertureDeck(repartirDeck(cartes, offres, ETAT_DECK_DEFAUT)) : null;
 }

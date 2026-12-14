@@ -741,10 +741,12 @@ export function couleurRune(nom: string): string | null {
 }
 
 // Chaque extension imprime ses six runes : une rune se range à sa couleur, une autre carte
-// à son impression exacte.
-const cleDeck = (c: { cardId: string; name: string }) => {
+// à son NOM, quelle que soit l'impression (normale, foil, alt-art, surnumérotée, réédition).
+// Rangée à son impression exacte, une alt-art en stock passait pour manquante sur la page
+// d'un deck, alors que les prébuilds de l'admin la comptaient (demande d'Allan, 14 décembre 2026).
+const cleDeck = (c: { name: string }) => {
   const couleur = couleurRune(c.name);
-  return couleur ? `rune:${couleur}` : c.cardId;
+  return couleur ? `rune:${couleur}` : `nom:${normalizeCardName(c.name)}`;
 };
 
 /**
@@ -786,14 +788,14 @@ export function prebuildsDuStock<D extends { cartes: { riftboundId: string; name
   offres: OffreDeck[],
   etatMin: Etat,
 ) {
-  const parNom = <T extends { name: string }>(x: T) => ({ ...x, cardId: `nom:${normalizeCardName(x.name)}` });
   // Chaque deck ne regarde que le stock de ses cartes : filtrer tout le stock carte par carte
   // coûtait des millions de comparaisons sur un millier de listes.
   const stock = new Map<string, OffreDeck[]>();
-  for (const o of offres.map(parNom)) stock.set(cleDeck(o), [...(stock.get(cleDeck(o)) ?? []), o]);
+  for (const o of offres) stock.set(cleDeck(o), [...(stock.get(cleDeck(o)) ?? []), o]);
   return decks
     .map((deck) => {
-      const cartes = deck.cartes.map(parNom);
+      // `repartirDeck` ne lit que le nom : l'identifiant d'une carte de liste n'a pas cours ici.
+      const cartes = deck.cartes.map((c) => ({ ...c, cardId: c.riftboundId }));
       const utiles = [...new Set(cartes.map(cleDeck))].flatMap((k) => stock.get(k) ?? []);
       const { enStock, manquantes } = repartirDeck(cartes, utiles, etatMin);
       return {

@@ -85,9 +85,25 @@ describe("repartirDeck", () => {
     expect(r.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["fury", 7]]);
     expect(r.manquantes.map((c) => [c.name, c.quantity])).toEqual([["Calm Rune", 5]]);
   });
-  it("une carte qui n'est pas une rune reste liée à son impression", () => {
-    const r = repartirDeck([{ cardId: "c1", riftboundId: "ogn-001-298", name: "Jinx", quantity: 1 }], [offre({ cardId: "c9", name: "Jinx", dispo: 5 })], "NM");
-    expect(r.enStock).toEqual([]);
+  // Demande d'Allan du 14 décembre 2026 : une foil, une alt-art ou une surnumérotée en stock
+  // couvre la carte du deck, la moins chère d'abord, même si seule elle est disponible.
+  it("une carte compte à son nom : foil, alt-art et surnumérotée comprises", () => {
+    const deck = [{ cardId: "c1", riftboundId: "unl-060-219", name: "Vilemaw", quantity: 3 }];
+    const r = repartirDeck(
+      deck,
+      [
+        offre({ id: "ovn", cardId: "c3", name: "Vilemaw (Overnumbered)", price: 4000, dispo: 1 }),
+        offre({ id: "foil", cardId: "c1", name: "Vilemaw", variant: "FOIL", price: 300, dispo: 1 }),
+        offre({ id: "alt", cardId: "c2", name: "Vilemaw (Alternate Art)", price: 900, dispo: 1 }),
+        offre({ id: "autre", cardId: "c9", name: "Vilemaw's Lair", dispo: 9 }),
+      ],
+      "NM",
+    );
+    expect(r.enStock.map((x) => x.offre.id)).toEqual(["foil", "alt", "ovn"]);
+    expect(r.manquantes).toEqual([]);
+    const seuleAlt = repartirDeck(deck, [offre({ id: "alt", cardId: "c2", name: "Vilemaw (Alternate Art)", dispo: 1 })], "NM");
+    expect(seuleAlt.enStock.map((x) => [x.offre.id, x.quantite])).toEqual([["alt", 1]]);
+    expect(seuleAlt.manquantes.map((c) => c.quantity)).toEqual([2]);
   });
   it.each([["Fury Rune", "Fury"], ["Order Rune (Alternate Art)", "Order"], ["Calm Rune", "Calm"], ["Rune Prison", null], ["Runeterran Strength", null], ["Fury", null]])("couleurRune(%s) = %s", (nom, couleur) => {
     expect(couleurRune(nom)).toBe(couleur);

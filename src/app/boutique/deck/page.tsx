@@ -64,7 +64,7 @@ export default async function AcheterDeck({ searchParams }: { searchParams: Prom
     );
   }
 
-  const offres = (await offresDuDeck(deck.cartes.map((c) => c.cardId))) ?? [];
+  const offres = (await offresDuDeck(deck.cartes.map((c) => c.name))) ?? [];
   const { enStock, manquantes } = repartirDeck(deck.cartes, offres, etatMin);
   const lienReste = manquantes.length ? lienAchatDeck(manquantes) ?? lienBoutique() : null;
   const base = new URLSearchParams(p.slug ? { slug: p.slug } : { share: p.share! });
