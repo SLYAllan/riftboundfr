@@ -5,6 +5,52 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-14 · semaine 5, avancée, pas de changement de page
+
+**Fait**
+- Relevés du 14 décembre dans `etat.json` : Search Console sur deux fenêtres de 5 jours
+  (2 au 6, 7 au 11 décembre ; rien après le 11), GA4 sur le 2 au 6 et le 7 au 13.
+  DataForSEO sauté : il coûte, et ses volumes datent toujours du 12 novembre.
+- Vérifié en production, en Googlebot : `/`, `/en`, `/legendes/vex-gloomist` et sa version
+  anglaise, un deck, une carte, `/cartes`, `/tier-list`, les deux ban lists, les trois
+  guides neufs, `/articles`, `/boutique`. Tous en 200, `index, follow` (la fiche carte n'a
+  pas de balise robots : indexée par défaut), canonical sur eux-mêmes, `hreflang` fr, en
+  et x-default, un seul `h1`, texte présent sans JavaScript.
+
+**La boutique est ouverte en production** : `/boutique` rend 34 boutons « Ajouter au
+panier », et le plan du site porte ses pages (282 adresses en `/en/boutique`, autant en
+français). Date d'ouverture : **manque**. Ses pages sont en `index, follow`, sans lien vers
+Cardmarket ; panier, merci, suivi et rétractation en `noindex`. La refonte de la vitrine
+et l'import de l'extension en vente directe (commits f9d909a34 et 0caa9ef2f) ne sont pas
+déployés.
+
+**Les deux guides indexés le 5 décembre sortent** : `/guides/decks-de-depart` passe de 1 à
+14 clics (30 puis 172 impressions, position 7,2), `/guides/decks-pas-chers` de 0 à 7 (5
+puis 62, position 5,6). Aucun clic d'achat depuis les guides (GA4). Neuf jours d'index :
+rien à conclure.
+
+**Le reste bouge peu.** 1 627 puis 1 406 clics, impressions stables (26 228 puis 25 068).
+Fiches Légende 621 puis 517 clics, position 5,6 les deux fois. Vex 86 puis 53 clics,
+position 5,0 inchangée : la recherche sur Vex retombe après son passage en S. `/en/guides/ban-list`
+prend des impressions (1 730 puis 2 306) et perd des clics (129 puis 72) : « riftbound ban
+list », 431 impressions, 3 clics, 7,5e. Pas candidate : un guide n'a jamais converti.
+`clic_cardnexus` : 60 en 5 jours puis 67 en 7 ; `/cartes` en fait 15 sur la seconde
+fenêtre, contre 0 avant, à surveiller.
+
+**Plan du site** : Search Console affiche 20 356 adresses envoyées, chiffre de l'envoi du
+14 juin. Le fichier en compte 8 196 aujourd'hui (decks réduits au Top 8 depuis le 9 août),
+boutique comprise. Google relit le plan seul, mais rien ne dit quand.
+
+**Recommandation : aucun changement de page.** Les guides se jugent à partir du 19
+décembre, comme prévu le 8. Un seul geste, sans texte changé : dans Search Console,
+Sitemaps, renvoyer `https://riftboundfrance.fr/sitemap.xml`, pour que Google prenne les
+pages de la boutique. Source : rapport Sitemaps du 14 décembre (dernier envoi le 14 juin).
+
+**Attend :** ton geste dans Search Console ; la date d'ouverture de la boutique et celle du
+Deploy du bandeau `cookie-consent-2`, à écrire ici.
+
+---
+
 ## 2026-12-09 · hors passe, le bandeau des cookies redemande l'accord à tous
 
 Le suivi des paniers de la boutique (commit 2d9f89939) passe par l'accord du bandeau. Son

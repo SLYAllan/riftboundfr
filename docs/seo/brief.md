@@ -17,7 +17,7 @@ règles. Une visite ne vaut que si elle mène à l'une de ces actions, par ordre
    disent qu'une page a servi.
 4. Overlay et outils : `copie_lien_overlay`, `copie_lien_overlay_compact`,
    `copie_lien_compagnon`, `partage_tier_list`.
-5. Boutique (branche `feature/boutique`, pas encore en ligne) : `boutique_ajout_panier`,
+5. Boutique (en ligne, relevée ouverte le 14 décembre 2026) : `boutique_ajout_panier`,
    `boutique_ajout_deck` (bloc « En stock chez nous » d'un deck), `boutique_paiement`
    (départ vers Stripe), `deck_vers_boutique` (lien d'une page de deck vers son récap),
    `deck_vers_deck_monte` (bouton « Recevoir ce deck monté » d'une page de deck),

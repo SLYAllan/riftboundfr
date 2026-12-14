@@ -1,5 +1,5 @@
 {
-  "maj": "2026-12-08",
+  "maj": "2026-12-14",
   "note": "Point de départ, AVANT tout changement. Ne pas écraser : ajouter un relevé daté dans `releves`.",
   "releves": [
     {
@@ -2275,6 +2275,252 @@
       "requetes_classees": 66,
       "note": "Inchangé depuis le 5 décembre.",
       "serp_mobile_deck_vex_riftbound": "Boutiques qui vendent le deck de champion Vex préconstruit aux places 1, 2, 4, 5, 7 à 11 ; résumé IA en 3e place ; riftboundfrance.fr absent du relevé (Search Console : 3,8e en moyenne)."
+    },
+    {
+      "date": "2026-12-14",
+      "source": "Search Console, sc-domain:riftboundfrance.fr, web, tous pays",
+      "note": "Passe avancée à la demande d'Allan (prévue à partir du 19). Données jusqu'au 11 décembre : deux fenêtres de 5 jours. Plan du site : Google affiche 20 356 adresses envoyées (envoi du 14 juin), le fichier en compte 8 196 aujourd'hui, boutique comprise.",
+      "avant": {
+        "periode": {
+          "start": "2026-12-02",
+          "end": "2026-12-06"
+        },
+        "totaux": {
+          "clicks": 1627,
+          "impressions": 26228
+        },
+        "familles": {
+          "/legendes/[x]": {
+            "clics": 621,
+            "impressions": 7441,
+            "position": 5.6
+          },
+          "/en*": {
+            "clics": 564,
+            "impressions": 11928,
+            "position": 12.6
+          },
+          "/cartes": {
+            "clics": 67,
+            "impressions": 799,
+            "position": 6.5
+          },
+          "/decks/[x]": {
+            "clics": 65,
+            "impressions": 1320,
+            "position": 18.7
+          },
+          "/": {
+            "clics": 64,
+            "impressions": 908,
+            "position": 7.0
+          },
+          "/guides/ban-list": {
+            "clics": 49,
+            "impressions": 219,
+            "position": 7.9
+          },
+          "/cartes/[x]": {
+            "clics": 18,
+            "impressions": 705,
+            "position": 7.8
+          },
+          "/tier-list*": {
+            "clics": 10,
+            "impressions": 72,
+            "position": 8.8
+          },
+          "/guides/decks-de-depart": {
+            "clics": 1,
+            "impressions": 30,
+            "position": 8.8
+          },
+          "/guides/apres-ban": {
+            "clics": 0,
+            "impressions": 28,
+            "position": 9.8
+          },
+          "/guides/decks-pas-chers": {
+            "clics": 0,
+            "impressions": 5,
+            "position": 5.2
+          }
+        },
+        "vex": {
+          "clics": 86,
+          "impressions": 498,
+          "position": 5.0
+        },
+        "ban_list_en": [
+          {
+            "requete": "banlist riftbound",
+            "clics": 34,
+            "impressions": 85,
+            "position": 3.6
+          },
+          {
+            "requete": "riftbound banlist",
+            "clics": 24,
+            "impressions": 222,
+            "position": 5.6
+          },
+          {
+            "requete": "ban list riftbound",
+            "clics": 14,
+            "impressions": 64,
+            "position": 4.8
+          },
+          {
+            "requete": "riftbound ban list",
+            "clics": 8,
+            "impressions": 281,
+            "position": 7.4
+          },
+          {
+            "requete": "riftbound banned cards",
+            "clics": 2,
+            "impressions": 209,
+            "position": 7.9
+          }
+        ]
+      },
+      "apres": {
+        "periode": {
+          "start": "2026-12-07",
+          "end": "2026-12-11"
+        },
+        "totaux": {
+          "clicks": 1406,
+          "impressions": 25068
+        },
+        "familles": {
+          "/legendes/[x]": {
+            "clics": 517,
+            "impressions": 6518,
+            "position": 5.6
+          },
+          "/en*": {
+            "clics": 479,
+            "impressions": 12500,
+            "position": 10.5
+          },
+          "/": {
+            "clics": 82,
+            "impressions": 652,
+            "position": 5.7
+          },
+          "/cartes": {
+            "clics": 79,
+            "impressions": 762,
+            "position": 5.8
+          },
+          "/decks/[x]": {
+            "clics": 60,
+            "impressions": 1069,
+            "position": 15.5
+          },
+          "/guides/ban-list": {
+            "clics": 30,
+            "impressions": 178,
+            "position": 4.4
+          },
+          "/cartes/[x]": {
+            "clics": 15,
+            "impressions": 766,
+            "position": 7.4
+          },
+          "/guides/decks-de-depart": {
+            "clics": 14,
+            "impressions": 172,
+            "position": 7.2
+          },
+          "/guides/decks-pas-chers": {
+            "clics": 7,
+            "impressions": 62,
+            "position": 5.6
+          },
+          "/tier-list*": {
+            "clics": 5,
+            "impressions": 69,
+            "position": 5.7
+          },
+          "/guides/apres-ban": {
+            "clics": 1,
+            "impressions": 25,
+            "position": 6.8
+          }
+        },
+        "vex": {
+          "clics": 53,
+          "impressions": 387,
+          "position": 5.0
+        },
+        "ban_list_en": [
+          {
+            "requete": "banlist riftbound",
+            "clics": 16,
+            "impressions": 69,
+            "position": 4.8
+          },
+          {
+            "requete": "ban list riftbound",
+            "clics": 13,
+            "impressions": 65,
+            "position": 4.7
+          },
+          {
+            "requete": "riftbound banlist",
+            "clics": 7,
+            "impressions": 221,
+            "position": 6.4
+          },
+          {
+            "requete": "riftbound ban list",
+            "clics": 3,
+            "impressions": 431,
+            "position": 7.5
+          },
+          {
+            "requete": "riftbound banned cards",
+            "clics": 3,
+            "impressions": 399,
+            "position": 7.5
+          }
+        ]
+      }
+    },
+    {
+      "date": "2026-12-14",
+      "source": "GA4, propriété 539561452, API Data (eventName, pagePath), visiteurs qui acceptent les cookies",
+      "note": "Fenêtres inégales : 5 jours puis 7. Date du Deploy du bandeau cookie-consent-2 toujours inconnue.",
+      "clic_cardnexus": {
+        "2026-12-02/2026-12-06": {
+          "site": 60,
+          "/decks/[x]": 43,
+          "/legendes/[x]": 15,
+          "/cartes/[x]": 2,
+          "/legendes/vex-gloomist": 3
+        },
+        "2026-12-07/2026-12-13": {
+          "site": 67,
+          "/decks/[x]": 38,
+          "/cartes": 15,
+          "/legendes/[x]": 13,
+          "/cartes/[x]": 1,
+          "/legendes/vex-gloomist": 2
+        }
+      },
+      "connexion_discord": {
+        "2026-12-02/2026-12-06": 9,
+        "2026-12-07/2026-12-13": 3
+      },
+      "vues_guides_2026_12_07_12_13": {
+        "/guides/ban-list": 52,
+        "/guides/debuter": 40,
+        "/en/guides/ban-list": 38,
+        "/guides/decks-pas-chers": 27,
+        "/guides/deckbuilding": 14
+      }
     }
   ],
   "search_console": {

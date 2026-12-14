@@ -1,11 +1,25 @@
 # Boutique : où on en est
 
-Branche `feature/boutique`, dans le worktree `.claude/worktrees/boutique`, poussée sur
-GitHub le 3 décembre 2026. Rien n'est fusionné dans `main`, rien n'est en production. Base locale à part : `riftbound_boutique` (copie de
+Fusionnée dans `main` le 6 décembre 2026, **ouverte en production** (relevé le 14 décembre :
+`/boutique` rend ses boutons « Ajouter au panier » et le plan du site porte ses pages). Base locale à part : `riftbound_boutique` (copie de
 `riftbound` sur le conteneur `riftbound-db`, port 5433), pour ne pas toucher la tienne.
 
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
 première mise en page), puis « drapeaux et logos Riftbound ».
+
+## Demandes du 14 décembre 2026
+
+| # | Demande | État |
+|---|---|---|
+| 1 | Vitrine « brouillon », images du scellé ratées | **Fait** (f9d909a34) : la photo d'un scellé remplit sa tuile (elle faisait un second cadre, display sur 44 % de la largeur) et passe par `next/image` (PNG de 1,27 Mo pour 190 px) ; tuile Scellé des rayons recadrée sur le produit |
+| 2 | Nouveautés trop chargée | **Fait** : une rangée par section, un produit une seule fois ; le scellé et les accessoires se servent d'abord |
+| 3 | Onglets par extension sous les tuiles | **Fait** : un onglet par set en stock, vers `/boutique/cartes?set=…&stock=1` (le filtre du rayon) |
+| 4 | Prébuild : foil, alt-art, surnumérotée prises si seules dispo | **Fait** (4ebee8a97) : `repartirDeck` compte une carte à son nom partout, page de deck et `/boutique/deck` comprises |
+| 5 | Extension : import en vente directe, plus aucun renvoi vers Cardmarket | **Fait** (0caa9ef2f), voir « Décisions » |
+
+Poussé sur `main`, **pas déployé**, aucun SQL à passer. Après le Deploy, refaire le build de
+l'extension (`npm run build`, puis recharger dans `chrome://extensions`) : sa popup lit le
+nouveau champ `raison`.
 
 ## Demandes du 8 décembre 2026
 
@@ -378,6 +392,18 @@ la boutique). Lint : 0 erreur.
     GD et LP → MP, PL → HP).
 
 ## Décisions prises en route
+
+- **Cardmarket n'est qu'une source, jamais une destination** (14 décembre). Le site ne
+  renvoie pas vers Cardmarket : plus de bouton « Voir sur Cardmarket », plus de réglage pour
+  l'afficher, plus de lien vers le profil dans les avis. Un article resté sur le canal
+  Cardmarket ne paraît pas en vitrine. Seul passage : l'extension, de Cardmarket vers le site.
+- **Une carte importée reste en vente des deux côtés** (14 décembre). L'import la crée en
+  vente directe, au prix de Cardmarket (`autoPrice` coupé : le relevé CardNexus n'y touche
+  pas) ; un article importé avant passe en vente directe au prochain import. Contre la vente
+  en double : un import retire de la quantité de Cardmarket ce que le site a vendu depuis
+  le dernier accord (`cardmarketListedAt`), et « À retirer de Cardmarket » dit combien
+  d'exemplaires retirer là-bas. « Retiré » remet le décompte à zéro. Une vente sur
+  Cardmarket baisse le stock du site par « Synchroniser » (inchangé).
 
 - **Deck monté = un article que tu publies, pas un devis automatique** (5 décembre). Tu choisis
   le deck, le prix et le nombre d'exemplaires que tu peux monter ; la liste vient du deck en
