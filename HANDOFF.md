@@ -2,9 +2,9 @@
 
 ## 14 décembre 2026 — hexgate 352 à 355, 358, 360 (annexes de Qingdao, City Challenge du 12)
 
-**En local et sur `main`, pas en prod ni déployé.** Seed prod (600 listes, puis les
-sept tier lists) à lancer sur le oui d'Allan : prod à 38 085 decks au `--etat` du 14,
-38 685 attendus après.
+**Poussé sur `main` et seedé en prod le 14 décembre, pas déployé** : 600 listes
+(`seed-scraped-decks.ts hexgate-352 … hexgate-360`, 0 erreur) et les sept tier lists.
+`--etat` : 38 685 decks publiés, le compte attendu. **Reste le Deploy.**
 
 **Relevé hexgate** (`/api/tournaments?season=all`, 240 tournois, dernier 361). Entrent :
 les épreuves annexes A, B et C du Regional Open de Qingdao (352 à 354, 6 décembre, 121,
