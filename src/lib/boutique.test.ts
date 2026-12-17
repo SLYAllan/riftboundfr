@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import {
   actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation, quantitePerimee,
-  cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, numeroFacture,
+  cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, portArticleSeul, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
   prixDepuisCardnexus, prixCardnexusExemplaire, varianteReelle, decisionPrix, boutiqueVisible, poidsPanier, simulerLivraison, fraisStripe, trancheDuPoids, lireMessageContact, repartirStockPrecommandes, alertesPrecommande, lirePointRelais, pointDepuisBoxtal, lignePointRelais, lireCodePromo, reductionCode, lirePaliers, recompenseFidelite, lireOffrePrecommande, etatOffrePrecommande, libelleOffre, reductionRetenue, lireBanniere, LIMITES_BANNIERE, paysLivrable, lireGrammes, type ArticlePanier, type ReglagesVitrine,
 } from "./boutique";
@@ -213,6 +213,20 @@ describe("divers", () => {
     expect(rejets).toBe(1);
     expect(tarifsPourPanier(tarifs, ["SINGLE"]).map((t) => t.id)).toEqual(["lettre", "relais"]);
     expect(tarifsPourPanier(tarifs, ["SINGLE", "SEALED"]).map((t) => t.id)).toEqual(["colis", "relais"]);
+  });
+  it("port d'un article seul : le mode le moins cher, offert au-delà du seuil, null sans poids", () => {
+    const { tarifs } = lireTarifs([
+      { id: "lettre", label: "Lettre suivie", amount: 0, pour: "SINGLE", tranches: [{ jusqua: 20, amount: 230, cout: 217 }] },
+      { id: "colis", label: "Colissimo", amount: 790, pour: "SEALED" },
+      { id: "relais", label: "Mondial Relay", amount: 450, pour: "ALL" },
+    ]);
+    const carte = { type: "SINGLE" as const, title: "Jinx" };
+    expect(portArticleSeul(tarifs, carte, 500, null, 5)).toBe(230);
+    expect(portArticleSeul(tarifs, carte, 500, null, null)).toBe(450); // sans poids de carte, la lettre au poids disparaît
+    expect(portArticleSeul(tarifs, carte, 6000, 5000, 5)).toBe(0);
+    expect(portArticleSeul(tarifs, { type: "SEALED", title: "Booster", weightGrams: 30 }, 500, null, 5)).toBe(450);
+    expect(portArticleSeul(tarifs, { type: "SEALED", title: "Display" }, 500, null, 5)).toBe(450);
+    expect(portArticleSeul([], carte, 500, null, 5)).toBeNull();
   });
   it("tarifs au poids : la tranche du colis, emballage compris ; trop lourd, le mode disparaît", () => {
     const { tarifs, rejets } = lireTarifs([

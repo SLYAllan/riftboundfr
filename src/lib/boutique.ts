@@ -1070,6 +1070,23 @@ export function tarifsPourPanier(
 }
 
 /**
+ * Le port le moins cher d'un article commandé seul, en centimes, ou null s'il ne se calcule
+ * pas (poids inconnu, aucun mode pour ce type). Les règles sont celles du panier : c'est ce
+ * que la fiche annonce à Google (`shippingDetails`), qui le compare au paiement.
+ */
+export function portArticleSeul(
+  tarifs: TarifLivraison[],
+  article: { type: TypeArticle; weightGrams?: number | null; title: string },
+  prix: number,
+  seuilGratuit: number | null,
+  poidsCarte: number | null,
+): number | null {
+  const { grammes } = poidsPanier([{ article, quantity: 1 }], poidsCarte);
+  const montants = tarifsPourPanier(tarifs, [article.type], prix, seuilGratuit, grammes).map((t) => t.amount);
+  return montants.length ? Math.min(...montants) : null;
+}
+
+/**
  * Commission Stripe d'un paiement par carte standard de l'Espace économique européen :
  * 1,5 % + 0,25 € (stripe.com/fr/pricing, relevé le 5 décembre 2026). Une carte premium
  * coûte 2,8 % + 0,25 €, une carte britannique 2,5 % + 0,25 €.

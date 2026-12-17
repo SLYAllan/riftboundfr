@@ -8,7 +8,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
 import {
-  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, enRupture,
+  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, enRupture, lireTarifs, portArticleSeul,
   type Finition,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
@@ -36,10 +36,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const titre = `${p.titre}${p.setCode ? ` (${p.setCode}${p.numero ? ` ${p.numero}` : ""})` : ""}`;
   return {
     title: { absolute: `${titre} - Boutique Riftbound France` },
-    description: `${p.isPreorder ? "Précommande" : p.type === "SEALED" ? "Produit scellé" : "Carte à l'unité"} Riftbound ${p.titre}${prix != null ? `, à partir de ${formatEuros(prix)}` : ""}. Vendu par UwUTCG, expédié depuis la France.`,
+    description: descriptionCourte(p, prix),
     alternates: { canonical: `/boutique/${p.slug}` },
     openGraph: p.image ? { images: [p.image.startsWith("/") ? `${SITE}${p.image}` : p.image] } : undefined,
   };
+}
+
+/** La phrase de la méta-description, reprise par le schéma Product quand l'article n'a pas la sienne. */
+function descriptionCourte(p: ProduitVitrine, prix: number | null) {
+  return `${p.isPreorder ? "Précommande" : p.type === "SEALED" ? "Produit scellé" : "Carte à l'unité"} Riftbound ${p.titre}${prix != null ? `, à partir de ${formatEuros(prix)}` : ""}. Vendu par UwUTCG, expédié depuis la France.`;
 }
 
 const nomDeBase = (titre: string) => titre.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
@@ -256,15 +261,33 @@ export default async function Fiche({ params, searchParams }: Props) {
       ].filter((x): x is { q: string; r: string } => !!x)
     : [];
 
+  // Les frais de port d'un exemplaire commandé seul, calculés comme au panier : Google les
+  // compare à la page de paiement. Un port qu'on ne sait pas calculer n'est pas annoncé.
+  const tarifs = lireTarifs(r.shippingRates).tarifs;
+  const livraison = (e: ExemplaireVitrine) => {
+    const port = portArticleSeul(tarifs, { type: p.type, weightGrams: e.weightGrams, title: e.title }, e.price!, r.freeShippingThreshold, r.singleWeightGrams);
+    return port == null ? {} : {
+      shippingDetails: {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: (port / 100).toFixed(2), currency: "EUR" },
+        shippingDestination: r.allowedCountries.map((c) => ({ "@type": "DefinedRegion", addressCountry: c })),
+      },
+    };
+  };
+  const offres = p.exemplaires.filter((e) => e.price != null);
   const jsonLd = [
-    {
+    // Sans image, Google refuse la fiche marchande (erreur critique de Search Console,
+    // 17 décembre 2026) : on n'en publie pas plutôt que d'en poser une fausse.
+    ...(p.image && offres.length ? [{
       "@context": "https://schema.org",
       "@type": "Product",
       name: p.titre,
-      ...(p.image ? { image: p.image.startsWith("/") ? `${SITE}${p.image}` : p.image } : {}),
-      ...(p.setCode ? { sku: [p.setCode, p.numero].filter(Boolean).join(" ") } : {}),
+      image: p.image.startsWith("/") ? `${SITE}${p.image}` : p.image,
+      description: description ?? descriptionCourte(p, prix),
+      // Google refuse un sku qui contient une espace (« OGN 123/298 »).
+      ...(p.setCode ? { sku: [p.setCode, p.numero].filter(Boolean).join("-") } : {}),
       brand: { "@type": "Brand", name: "Riftbound" },
-      offers: p.exemplaires.filter((e) => e.price != null).map((e) => ({
+      offers: offres.map((e) => ({
         "@type": "Offer",
         price: (e.price! / 100).toFixed(2),
         priceCurrency: "EUR",
@@ -273,8 +296,9 @@ export default async function Fiche({ params, searchParams }: Props) {
         ...(e.condition ? { itemCondition: e.condition === "MT" || e.condition === "NM" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } : {}),
         seller: { "@type": "Organization", name: "UwUTCG" },
         hasMerchantReturnPolicy: RETOURS,
+        ...livraison(e),
       })),
-    },
+    }] : []),
     ...(faq.length
       ? [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.r } })) }]
       : []),
