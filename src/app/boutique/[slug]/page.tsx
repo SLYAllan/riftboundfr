@@ -240,6 +240,12 @@ export default async function Fiche({ params, searchParams }: Props) {
   const exemplaireVendable = affiche.exemplaires
     .filter((e) => e.action.genre === "panier" && e.dispo > 0)
     .sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity))[0];
+  // Le port d'un exemplaire commandé seul, calculé comme au panier : la fiche l'affiche et le
+  // schéma l'annonce à Google, qui le compare au paiement. Un port incalculable n'est pas annoncé.
+  const tarifs = lireTarifs(r.shippingRates).tarifs;
+  const portDe = (e: ExemplaireVitrine) =>
+    e.price == null ? null : portArticleSeul(tarifs, { type: p.type, weightGrams: e.weightGrams, title: e.title }, e.price, r.freeShippingThreshold, r.singleWeightGrams);
+  const portAffiche = exemplaireVendable ? portDe(exemplaireVendable) : null;
   const scelle = p.type === "SEALED";
   const description = p.exemplaires.find((e) => e.description)?.description ?? null;
   const prix = prixMin(p);
@@ -261,11 +267,8 @@ export default async function Fiche({ params, searchParams }: Props) {
       ].filter((x): x is { q: string; r: string } => !!x)
     : [];
 
-  // Les frais de port d'un exemplaire commandé seul, calculés comme au panier : Google les
-  // compare à la page de paiement. Un port qu'on ne sait pas calculer n'est pas annoncé.
-  const tarifs = lireTarifs(r.shippingRates).tarifs;
   const livraison = (e: ExemplaireVitrine) => {
-    const port = portArticleSeul(tarifs, { type: p.type, weightGrams: e.weightGrams, title: e.title }, e.price!, r.freeShippingThreshold, r.singleWeightGrams);
+    const port = portDe(e);
     return port == null ? {} : {
       shippingDetails: {
         "@type": "OfferShippingDetails",
@@ -365,7 +368,10 @@ export default async function Fiche({ params, searchParams }: Props) {
                   scelle ? "Expédié en colis protégé." : "Sleeve, toploader et enveloppe rigide.",
                   // Une précommande part après réception du stock (CGV, section 6), pas sous le délai habituel.
                   p.isPreorder ? `Expédition ${delaiExpedition(r.shippingDelay)} après réception du stock.` : `Expédition ${delaiExpedition(r.shippingDelay)}.`,
-                  <>Frais de port affichés avant le paiement. <Link href="/livraison" className="text-arcane underline">Livraison</Link></>,
+                  <>
+                    {portAffiche === 0 ? "Port offert pour cet article." : portAffiche != null ? `Port dès ${formatEuros(portAffiche)} pour cet article seul.` : "Frais de port affichés avant le paiement."}{" "}
+                    <Link href="/livraison" className="text-arcane underline">Livraison</Link>
+                  </>,
                   r.freeShippingThreshold != null ? `Offerte dès ${formatEuros(r.freeShippingThreshold)} d'achat.` : null,
                 ],
               },
@@ -379,7 +385,14 @@ export default async function Fiche({ params, searchParams }: Props) {
                     ],
                   },
               { titre: "Paiement", lignes: ["Carte bancaire, Apple Pay ou Google Pay, par Stripe.", p.isPreorder && offre?.actif ? `Dès ${formatEuros(offre.seuil)} de précommandes : ${libelleOffre(offre)}.` : null] },
-              { titre: "Vendeur", lignes: ["UwUTCG, expédié depuis la France."] },
+              {
+                titre: "Vendeur",
+                lignes: [
+                  "UwUTCG, expédié depuis la France.",
+                  // CGV, section 9. Les changer oblige à changer cette ligne et RETOURS.
+                  <>Rétractation sous 14 jours après réception, retour à ta charge. <Link href="/cgv" className="text-arcane underline">CGV</Link></>,
+                ],
+              },
             ].map((c) => (
               <div key={c.titre} className="bg-canvas p-4">
                 <p className="font-bold text-ink">{c.titre}</p>
