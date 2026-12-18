@@ -1821,7 +1821,7 @@ ses descripteurs. Résultat, sortie non nulle et AUCUNE sortie texte, à chaque
 essai — reproduit en local, code 127 et une assertion libuv. Le site n'est jamais
 tombé : Coolify n'a pas basculé, l'ancien conteneur servait toujours.
 
-La sonde est maintenant `wget` de busybox, présent dans `node:24-alpine`, et
+La sonde est maintenant `wget` de busybox, présent dans `node:26-alpine`, et
 essayée dans l'image pour les trois cas : 0 sur 2xx, 1 sur une erreur HTTP, 1 sur
 un refus de connexion, avec la raison en clair.
 

@@ -14,13 +14,11 @@
       "Read(**/*service-account*.json)",
       "Read(./dump.sql)",
       "Read(./dump2.sql)",
-
       "Bash(rm -rf *)",
       "Bash(rm -fr *)",
       "Bash(sudo rm *)",
       "PowerShell(Remove-Item -Recurse -Force *)",
       "PowerShell(rm -rf *)",
-
       "Bash(git push --force*)",
       "Bash(git push -f*)",
       "Bash(git push origin +*)",
@@ -31,7 +29,6 @@
       "Bash(git clean -fdx*)",
       "Bash(git branch -D*)",
       "Bash(git checkout -- *)",
-
       "Bash(npx prisma migrate reset*)",
       "Bash(npx prisma db push --accept-data-loss*)",
       "PowerShell(npx prisma migrate reset*)",
@@ -39,20 +36,31 @@
       "Bash(psql * -c DROP*)",
       "Bash(dropdb *)",
       "Bash(docker compose down -v*)",
-      "Bash(docker volume rm *)"
+      "Bash(docker volume rm *)",
+      "Read(.env)",
+      "Read(.env.*)",
+      "Read(./.env.prod.local)",
+      "Bash(git restore *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear*)",
+      "Bash(git clean *)",
+      "Bash(git * --hard*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh api *merge*)",
+      "Bash(npm publish *)",
+      "PowerShell(git restore *)",
+      "PowerShell(git clean *)",
+      "PowerShell(git checkout -- *)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/scripts/check.sh)"
     ],
     "ask": [
-      "Bash(git push*)",
-      "PowerShell(git push*)",
-      "Bash(gh pr merge*)",
       "Bash(gh release*)",
-
       "Bash(docker *)",
       "PowerShell(docker *)",
       "Bash(coolify*)",
       "Bash(ssh *)",
       "Bash(scp *)",
-
       "Bash(npx prisma db push*)",
       "Bash(npx prisma migrate*)",
       "PowerShell(npx prisma db push*)",
@@ -63,11 +71,26 @@
       "PowerShell(npx tsx prisma/seed-*)",
       "Bash(npx tsx scripts/sync-*)",
       "Bash(node migrate.mjs*)",
-
       "Write(./.env*)",
       "Edit(./.env*)",
       "Write(./public/**)",
       "Edit(./prisma/schema.prisma)"
+    ]
+  },
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+            ],
+            "timeout": 300
+          }
+        ]
+      }
     ]
   }
 }

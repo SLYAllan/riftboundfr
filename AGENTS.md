@@ -20,11 +20,11 @@ Autres portes d'entrée : `HANDOFF.md` (état du chantier, ce qui est cassé, pi
 `docs/PROJET.md` (le projet en entier) · `docs/README.md` (index des docs et carte
 des données) · `.hermes/PROJECT.md` (brief court pour l'orchestrateur).
 
-# Vérifier, jamais deviner — RÈGLE ABSOLUE
+# Vérifier, jamais deviner
 
 **L'outil existe déjà. Cherche-le avant d'en écrire un.** Avant de produire quoi que
 ce soit (visuel, export, script), lister ce que le site fait déjà et s'en servir. Ne
-JAMAIS créer un nouveau rendu quand une route, un composant ou un script couvre le
+jamais créer un nouveau rendu quand une route, un composant ou un script couvre le
 besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
 
 - **Prix et achat d'un deck** → `src/lib/cardnexus.ts`, et lui seul. Il porte les
@@ -74,13 +74,13 @@ besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
 - **Visuels de tier list** → `scripts/gen-tierlist-image.mts`, voir
   `content/tweets/README.md`.
 - **Décors de l'overlay** (`public/stream/decor*.webp`, `gabarit*.psd`) →
-  **ne jamais les retoucher à la main : `src/lib/overlay-decor.ts` porte le dessin ET
+  **ne jamais les retoucher à la main : `src/lib/overlay-decor.ts` porte le dessin et
   les cases que le code remplit**, et `npm run gen:decor` en tire les images et les deux
   gabarits Photoshop (demande `pip install psd-tools`). Le script relit les PSD et sort
   en 1 s'ils s'écartent du décor. La routine écrit l'empreinte du dessin
   (`overlay-decor.empreinte.json`) en dernier, une fois les PSD refaits :
   `overlay-decor.test.ts` échoue tant qu'une case ou un trait a changé sans que les
-  images ET les gabarits aient été refaits. Sans `psd-tools`, elle s'arrête donc en
+  images et les gabarits aient été refaits. Sans `psd-tools`, elle s'arrête donc en
   erreur et le test reste rouge : c'est voulu. Ne pas corriger l'empreinte
   à la main. `cartes_gauche.webp` et `cartes_droite.webp` restent
   les dessins d'Allan, à taille réelle : `placementCartes` (même fichier) dit où
@@ -91,12 +91,12 @@ besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
   Les gabarits ont des calques nommés en anglais, un par pièce dorée (`calquesGabarit`). Un décor envoyé par un streamer se pose à la place du nôtre : il
   doit partir du gabarit, et changer une découpe décale ceux déjà en ligne.
 - **Deux versions de l'overlay jusqu'au 1er décembre 2026** → `src/lib/overlay-version.ts`
-  (demande d'Allan, 15 novembre 2026). Le lien collé dans OBS garde l'ANCIENNE version ;
+  (demande d'Allan, 15 novembre 2026). Le lien collé dans OBS garde l'ancienne version ;
   `?version=2` montre la nouvelle, pour préparer sa scène ; à la date, le même lien
   bascule tout seul. L'ancienne est `overlay-v1.tsx`, copie de `main` qu'on ne corrige
   pas, avec son `fit-text-v1.tsx`, sa feuille de style et ses images (pastilles,
   `points/`, `test.webp`, `layout_sanscam.webp`, `compact.webp`, `Chrono.webp`,
-  `layout*.psd`). **Toute retouche de l'overlay se fait dans la NOUVELLE**
+  `layout*.psd`). **Toute retouche de l'overlay se fait dans la nouvelle**
   (`overlay-full.tsx`). La nouvelle a ses propres cases de décor (genres en `2` de
   `overlay.ts`), remplies depuis le bandeau du tableau de bord : un décor envoyé pour
   l'ancienne part de l'ancien gabarit et n'y passe pas. Après la bascule, le tableau de
@@ -119,11 +119,11 @@ besoin : le résultat ne ressemblera pas au reste du site et sera à jeter.
 Une supposition non vérifiée coûte plus cher que la question. Si la vérification est
 impossible, le dire et s'arrêter — ne pas livrer une approximation.
 
-# Intégrité des données decklists — RÈGLE ABSOLUE
+# Intégrité des données decklists
 
-**N'invente JAMAIS une decklist, un deck, un résultat ou des cartes.** Si la donnée
+**N'invente jamais une decklist, un deck, un résultat ou des cartes.** Si la donnée
 réelle (riftdecks / scrape brut dans `data/raw-scrapes/`) n'existe pas ou n'est pas
-vérifiable, **SKIP ou SUPPRIME** le deck — on ne publie jamais de données fausses ou
+vérifiable, **écarte ou supprime** le deck — on ne publie jamais de données fausses ou
 incertaines. Mieux vaut un deck manquant qu'un deck faux.
 
 - Toujours sourcer les cartes depuis le scrape brut réel ; jamais "de mémoire" ni par
@@ -131,12 +131,12 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
 - Ne pas "compléter" un deck partiel : si riftdecks affiche "Missing / Not available",
   le deck n'a pas de liste → on ne la fabrique pas.
 - **Avant tout seed/publication**, lancer le validateur :
-  `python -X utf8 scripts/validate-decklists.py`. Il sort en 1 sur QUATRE cas : une
+  `python -X utf8 scripts/validate-decklists.py`. Il sort en 1 sur quatre cas : une
   decklist qui ne correspond pas à sa source brute (= fabrication), une liste
   Vendetta ou Radiance incomplète (66 cartes, réserve de 10 comprise), un fichier
   illisible, et une liste sans source brute qui n'est pas au relevé
   `data/decklists-inverifiables.json`. Ce relevé fige les
-  1 159 listes importées avant les scrapes ; `--ecrire-releve` le refige, JAMAIS
+  1 159 listes importées avant les scrapes ; `--ecrire-releve` le refige, jamais
   pour faire taire un refus — une liste neuve sans source se source ou se supprime.
 - Les articles Top 8 avec decklists codées en dur (`prisma/seed-top8-articles.ts`)
   doivent refléter le scrape fidèle, pas une couche approximée.
@@ -145,29 +145,29 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
 
 **Commandes one-shot** (codes de sortie réels, à lire à part : voir « Commandes ») :
 - `npm run verify` → `tsc --noEmit && next build` (à lancer avant tout push ; vérifier l'EXIT).
-- **`npm run maj:stats` → LA routine de mise à jour des stats.** Corpus des classements,
+- **`npm run maj:stats` → la routine de mise à jour des stats.** Corpus des classements,
   tier lists, fiches Légendes et chiffres pour `DECKBUILDING-RULES` (dans
   `data/deckbuilding-stats.md`, pas dans le doc), dans l'ordre.
   **Ne jamais relancer ces scripts un par un** : ils se lisent l'un l'autre, et les lancer
   dans le désordre laissait la tier list refaite mais pas les fiches, l'accueil sur un méta
   mort, et deux chiffres différents pour la même Légende sur deux pages.
-- **`docs/META-KNOWLEDGE.md` et `docs/DECKBUILDING-RULES.md` se repassent à CHAQUE tournoi
+- **`docs/META-KNOWLEDGE.md` et `docs/DECKBUILDING-RULES.md` se repassent à chaque tournoi
   importé, dans le commit du relevé** (demande d'Allan, 9 novembre 2026). C'est la référence
   pour construire et juger un deck. Aucun script ne s'en charge, et aucun ne doit le faire :
   les chiffres sortent de `maj:stats`, `tier-stats.mts <set|tous>`, `tables-meta.mts <set|tous>`,
   `stats-deckbuilding.mts <set>` et `cores-vendetta.mts <set> 30`, puis on relit et on écrit
   ce qui change. Sautée du 17 octobre au 9 novembre, cette passe a laissé les deux docs sans
   un mot de Radiance sur onze tournois, pendant que ce fichier disait la routine responsable.
-- **`npm run maj:overlay` → LA routine de mise à jour de l'overlay.** À lancer après
+- **`npm run maj:overlay` → la routine de mise à jour de l'overlay.** À lancer après
   chaque sortie de set, une fois `npm run sync-cards` passé. Elle relève les cartes
   chinoises (étape 1, c'est `maj:cartes-zh`), puis inventorie les Légendes de la base
-  SANS bannière ni icône. C'est la panne silencieuse de l'overlay : une Légende neuve
+  sans bannière ni icône. C'est la panne silencieuse de l'overlay : une Légende neuve
   entre dans les listes du tableau de bord, un streamer la choisit, et son cadre reste
   vide sans que rien ne le dise. Elle ne fabrique aucune image — elle dit lesquelles
-  manquent — et elle SORT EN ERREUR si une entrée de `banners.ts` désigne un fichier
+  manquent — et elle sort en erreur si une entrée de `banners.ts` désigne un fichier
   absent du disque, qui est une faute de frappe et pas un visuel à dessiner.
   `-- --sec` pour un essai à blanc.
-- **`npm run maj:cartes-zh` → LA routine des cartes chinoises.** Relève les noms et les
+- **`npm run maj:cartes-zh` → la routine des cartes chinoises.** Relève les noms et les
   adresses d'images du figurier chinois officiel, écrit `data/cards-zh.json`, et dit ce
   qui a bougé depuis le dernier relevé. `-- --sec` pour un essai à blanc. À lancer à
   chaque sortie de set. Deux refus plutôt qu'une relève amputée, qui retirerait leurs
@@ -183,7 +183,7 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
 - Méta/tier/rulings → `docs/META-KNOWLEDGE.md` · règles deckbuilding/cores → `docs/DECKBUILDING-RULES.md` · par Légende → `data/fiches/*.json`.
   **Les fiches se refont par `npm run maj:stats`, jamais à la main ; les deux docs se repassent
   à chaque tournoi (voir plus haut).** Le corpus qu'ils partagent est
-  `scripts/corpus-tournois.ts` : les joueurs CLASSÉS d'un tournoi, pas ses decklists publiées.
+  `scripts/corpus-tournois.ts` : les joueurs classés d'un tournoi, pas ses decklists publiées.
   L'écart n'est pas un détail, sur Barcelone c'est 106 listes pour 2 127 joueurs, et ce sont
   ceux qui performent qui publient. `scripts/couverture-tournois.mts` dit quel tournoi est
   trop peu publié pour être mesuré.
@@ -196,7 +196,7 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   Radiance, 28 fiches sur 43 perdaient leurs cartes, Viktor compris.
   **Les cartes ne se comptent que sur les tournois d'après le dernier ban** (choix
   d'Allan, 17 octobre 2026) : daté après la dernière entrée de `DATES_BANS`, et sans
-  AUCUNE liste qui joue une carte bannie (la Chine jouait encore Stacked Deck le
+  aucune liste qui joue une carte bannie (la Chine jouait encore Stacked Deck le
   19 septembre). La règle vaut pour tout set joué après le ban, en cours ou non :
   Vendetta, devenu le set de repli, la garde. **Les résultats du set en cours se
   comptent aussi depuis le dernier ban**, dès qu'il a joué un tournoi d'après (demande
@@ -244,23 +244,23 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   **Depuis le 7 octobre 2026 (tournoi 281), hexgate écrit les Champions sans titre** :
   « Kennen » pour deux cartes différentes. Entre le scrape et `parse-hexgate.mts`, lancer
   `npx tsx --env-file=.env scripts/hexgate-sans-titre.mts <id>` : il écrit
-  `data/hexgate-cartes-sans-titre.json`, que lisent la conversion ET le validateur. Une
+  `data/hexgate-cartes-sans-titre.json`, que lisent la conversion et le validateur. Une
   ligne n'y entre que si l'image hexgate et le numéro désignent la même carte de la base
   (personnage et énergie compris) ; le reste sort en 1, à trancher à la main sur l'image
   de l'API, jamais sur l'énergie seule.
 - **Un set que Riftcodex n'a pas encore → `npx tsx --env-file=.env scripts/sync-set-riot.mts <SET> [--sec]`**,
   depuis la galerie officielle de Riot (Radiance, `RAD`, en octobre 2026). Upsert par
   `riftboundId`, la clé de Riftcodex aussi. Il recoupe d'abord sa conversion sur les cartes
-  déjà en base et en affiche les écarts. La galerie montre le texte IMPRIMÉ : le relancer
+  déjà en base et en affiche les écarts. La galerie montre le texte imprimé : le relancer
   défait un errata posé en base, que `scripts/apply-errata.ts` repose (il rejoue
   tous ceux de `src/lib/errata.ts`). Puis `npm run maj:overlay` et `npm run sync-prices`.
 - **Cartes chinoises (images et noms) → `data/cards-zh.json`, écrit par `npm run maj:cartes-zh`.**
-  Riftcodex n'a AUCUNE notion de langue : ni locale, ni traduction dans son OpenAPI. La
-  source est le **figurier OFFICIEL de l'éditeur chinois**,
+  Riftcodex n'a aucune notion de langue : ni locale, ni traduction dans son OpenAPI. La
+  source est le **figurier officiel de l'éditeur chinois**,
   `lol-api.playloltcg.com/xcx/card/searchCardCraftWeb` (adresse trouvée dans le
   `js/request/request.js` de playloltcg.com, elle n'est documentée nulle part). Il rend
-  le nom ET l'adresse officielle de l'image de chaque carte, tous sets confondus, et les
-  images sont servies depuis SON CDN : rien n'est réhébergé. **Rien n'est composé à la
+  le nom et l'adresse officielle de l'image de chaque carte, tous sets confondus, et les
+  images sont servies depuis son CDN : rien n'est réhébergé. **Rien n'est composé à la
   main** : un nom n'est retenu que si l'énergie et la puissance concordent avec notre
   carte, sinon il est jeté ; ce qui manque reste en anglais, jamais en approximation.
   La limite qui reste : ces cartes sont en chinois **simplifié** (aucune source en
@@ -268,7 +268,7 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
 - Architecture, commandes vérifiées et conventions → **plus bas dans ce fichier** · état du chantier et pièges → `HANDOFF.md` · index des docs → `docs/README.md` · le projet en entier → `docs/PROJET.md`.
 
 **Réflexes :**
-- **Coupler le nouveau à l'ancien** : recouper toute donnée importée contre les sources ci-dessus AVANT de la figer ; ne jamais traiter une info isolément.
+- **Coupler le nouveau à l'ancien** : recouper toute donnée importée contre les sources ci-dessus avant de la figer ; ne jamais traiter une info isolément.
 - **Agents/Workflow par vagues de 3-4 max** (jamais plus → rate-limit API). Pas 2 gros workflows en même temps.
 - **Déléguer par défaut** : le gros du travail (lecture, recherche, scrape, parse, édition mécanique) part à une vague de workers `pi` sur DeepSeek — voir le skill `delegate-wave`. Tu ne fais plus que découper, relire chaque diff et trancher. Ce qui reste chez toi : le jugement, l'intégrité des decklists, la base de prod, la sécurité. La porte reste `npm run verify`, lancée par toi. Plusieurs workers sur un même fichier : chacun écrit des propositions (`ancien`, `nouveau`, `source`) dans un JSON à part, et toi tu les appliques par script, en refusant un passage introuvable. Relire chacune : sur les guides, le 7 octobre, un worker gardait l'ancienne moyenne du champ et rangeait un bon chiffre parmi les faiblesses.
 - Contenu **site** rendu : **pas de tiret cadratin (—)**, terminologie FR officielle. Docs internes (META/DECKBUILDING/video-insights) : em-dash toléré.
@@ -285,45 +285,14 @@ En production sur https://riftboundfrance.fr.
 Les règles de travail (ne jamais deviner, ne jamais fabriquer une decklist,
 sources de vérité) sont plus haut. Ce qui suit décrit la machine.
 
-## Stack
+## Deux règles de rangement et un piège
 
-| Quoi | Version | Où c'est fixé |
-|---|---|---|
-| Next.js, App Router, `output: standalone` | 16.4 | `next.config.ts` |
-| React | 19.2.4 | `package.json` |
-| TypeScript, `strict` | 5 | `tsconfig.json` |
-| Prisma + PostgreSQL 16 | 6.19 | `prisma/schema.prisma` |
-| Tailwind CSS (v4, config dans le CSS) | 4 | `src/app/globals.css` |
-| Vitest (Node, pas de DOM) | 4.1 | fichiers `*.test.ts` à côté du code |
-| Node | >= 22 | `engines` de `package.json` |
-
-Les composants d'interface viennent de `@base-ui/react` et shadcn
-(`components.json`), les icônes de `lucide-react`. Le paquet `shadcn` n'est plus
-installé depuis le 10 novembre 2026 : il ne servait qu'à deux variantes CSS
-(`data-open`, `data-closed`), recopiées dans `globals.css`. `npx shadcn add` marche
-toujours ; un composant ajouté qui emploie une autre variante de
-`shadcn/tailwind.css` doit l'apporter avec lui.
-
-## Arborescence
-
-```
-src/app/          Routes (App Router). Un dossier = une URL.
-  api/            Routes serveur (voir « API » plus bas).
-  admin/          Back-office, protégé par mot de passe.
-  d/[code]/       Deck partagé par code, avec image Open Graph.
-  deckbuilder/    Constructeur de deck (gros composant client).
-  overlay/[token] Habillage de stream, la seule route qui encadre un site tiers.
-  compagnon/…     Compteur de match sur téléphone, ouvert par lien, sans compte.
-src/lib/          TOUTE la logique métier. Pas de logique dans les pages.
-src/components/   Composants partagés entre plusieurs pages.
-src/proxy.ts      CSRF, version anglaise, en-têtes de sécurité.
-prisma/           Schéma + scripts de seed par tournoi.
-scripts/          ~100 scripts : routines, scraping, seed, audit, validation.
-data/             Sources de vérité hors base : scrapes bruts, fiches, insights VOD.
-content/          Textes rédigés à la main (articles, aide de jeu, tweets).
-docs/             Connaissance du projet + archive des audits (voir docs/README.md).
-public/           Fichiers servis tels quels. Rien d'autre ne doit y atterrir.
-```
+- La logique métier vit dans `src/lib/`, jamais dans une page : une page assemble.
+- `public/` ne reçoit que des fichiers servis tels quels.
+- Le paquet `shadcn` n'est plus installé depuis le 10 novembre 2026 : il ne servait
+  qu'à deux variantes CSS (`data-open`, `data-closed`), recopiées dans `globals.css`.
+  `npx shadcn add` marche toujours ; un composant ajouté qui emploie une autre variante
+  de `shadcn/tailwind.css` doit l'apporter avec lui.
 
 ## Où vit la logique métier
 
@@ -368,54 +337,54 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   `next/headers` n'existe pas côté client, et les mélanger casse tout le site au
   chargement. Le dictionnaire `i18n-en.ts` est indexé **par le texte français
   lui-même**, donc une phrase non traduite retombe sur le français.
-  **La prose des ARTICLES vit dans un second dictionnaire**, `i18n-articles-en.ts` :
+  **La prose des articles vit dans un second dictionnaire**, `i18n-articles-en.ts` :
   un seul paragraphe d'article pèse plus que dix phrases de menu, et les mélanger
-  rend `i18n-en.ts` illisible. Ce fichier est ENGENDRÉ, jamais écrit à la main —
+  rend `i18n-en.ts` illisible. Ce fichier est engendré, jamais écrit à la main —
   les clés sont relues depuis les blocs en base par un script `gen-i18n-article-*`,
   parce qu'une clé retapée avec une apostrophe droite au lieu d'une courbe ne
   trouve rien et laisse le paragraphe en français, sans erreur.
   Les cartes d'article de l'accueil, de `/articles` et les articles liés doivent
   aussi passer leur titre et leur chapô dans `traduire` : traduire la page seule
   laisse encore le titre français dans ces listes.
-  **Le chinois traditionnel est un TROISIÈME dictionnaire**, `i18n-zh.ts`, servi sous
-  `/zh`. Il ne couvre QUE l'overlay : sa page, le tableau de bord, le compagnon et la
+  **Le chinois traditionnel est un troisième dictionnaire**, `i18n-zh.ts`, servi sous
+  `/zh`. Il ne couvre que l'overlay : sa page, le tableau de bord, le compagnon et la
   barre de navigation. Le reste du site sort en français sous `/zh`, d'où le `noindex`
   posé par le middleware sur tout `/zh` — la même page à deux adresses, dans la mauvaise
-  langue, n'a rien à faire dans un index. Le choix de langue n'est PAS dans la barre du
+  langue, n'a rien à faire dans un index. Le choix de langue n'est pas dans la barre du
   site : il vit dans les réglages du tableau de bord de l'overlay, parce que c'est là
   qu'on copie les liens OBS et compagnon, qui portent le préfixe de la page.
   `src/lib/i18n-zh.test.ts` échoue si une phrase de l'overlay perd sa traduction.
 - **`cards-zh.ts` — passage unique des cartes chinoises.** `imageChinoise(riftboundId)`
-  et `nomChinois(nom)`. La clé est le `riftboundId`, JAMAIS `set` + `collectorNumber` :
+  et `nomChinois(nom)`. La clé est le `riftboundId`, jamais `set` + `collectorNumber` :
   dans Vendetta les cartes des decks de départ (`ven-sp4-006`) portent aussi les numéros
   1 à 4, et « VEN numéro 1 » rendait Kai'Sa, Survivor au lieu de Baccai Sandspinner. Le
   suffixe fait partie de la clé (`116a` art alternatif, `229*` surnuméroté) : le figurier
-  chinois numérote pareil. Les champs de bataille sont exclus des IMAGES : l'éditeur
+  chinois numérote pareil. Les champs de bataille sont exclus des images : l'éditeur
   range ces cartes paysage dans un fichier portrait, tournées d'un quart de tour, et leur
-  texte chinois s'affichait à la verticale dans le cadre. Leur NOM, lui, est bien traduit.
+  texte chinois s'affichait à la verticale dans le cadre. Leur nom, lui, est bien traduit.
   Les noms passent par `/api/cards/noms-zh` et le hook `use-noms-zh`, lus par l'overlay,
-  le tableau de bord et le compagnon : les listes déroulantes AFFICHENT le nom chinois et
-  gardent le nom d'origine en VALEUR, qui seul retrouve la carte en base.
+  le tableau de bord et le compagnon : les listes déroulantes affichent le nom chinois et
+  gardent le nom d'origine en valeur, qui seul retrouve la carte en base.
 - `collection.ts` / `collection-server.ts` — même découpage client/serveur.
 - **`banners.ts` — bannière et icône d'une Légende, par nom de champion.** `cleLegende`
-  porte la règle de clé (le nom avant la virgule) et se PARTAGE avec la routine
+  porte la règle de clé (le nom avant la virgule) et se partage avec la routine
   `maj:overlay` : recopiée là-bas, elle aurait fini par diverger et l'inventaire aurait
   déclaré complet un cadre resté vide. Une Légende absente des deux tables n'affiche
   rien, en silence.
 - `banned-cards.ts`, `bans.ts`, `core-rules.ts`, `domains.ts`,
   `tournament-flags.ts`, `errata.ts` — règles du jeu et métadonnées de
   tournoi codées en dur, relues par plusieurs pages.
-- **Ajouter un type de bloc d'article demande QUATRE retouches**, comme `event`
+- **Ajouter un type de bloc d'article demande quatre retouches**, comme `event`
   pour l'overlay : le type dans `src/types/index.ts`, le rendu dans
   `article-block-renderer.tsx`, la liste blanche de `admin-validation.ts`, et
   `admin/block-editor.tsx`. La liste blanche refuse les types inconnus : en
   oublier une fait répondre « type inconnu » à tout enregistrement depuis
   l'admin, alors que la page publique, elle, s'affiche très bien.
-- **`deck-publication.ts` — passage unique pour PUBLIER un deck communautaire.**
+- **`deck-publication.ts` — passage unique pour publier un deck communautaire.**
   `verifierCodeDeck` décode le code, résout les cartes par `resolveDeckCards` et
   rejoue `erreursDeck`. Trois règles décidaient qu'un deck était valide : celle du
   deckbuilder, celle du bouton « Publier » (plus courte), et celle de l'API, qui
-  lisait trois compteurs DÉCLARÉS par le navigateur et les ignorait s'ils
+  lisait trois compteurs déclarés par le navigateur et les ignorait s'ils
   manquaient. Ne jamais recompter côté serveur autrement qu'ici.
 - **`json-ld.ts` — le seul échappement d'un bloc JSON-LD.** Le motif vivait dans
   six pages et l'une écrivait `"<"` avec un seul antislash, qui ne remplace
@@ -428,7 +397,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   Les images, en 1200x630 et au même gabarit (texte sombre à gauche, visuel à droite),
   sortent de `apercu-image.tsx` par les fichiers `opengraph-image.tsx` des fiches
   Légende, des tournois, des fiches carte et de la tier list. Trois pièges déjà payés :
-  une page qui a son fichier `opengraph-image` ne pose PAS `images` dans son
+  une page qui a son fichier `opengraph-image` ne pose pas `images` dans son
   `openGraph`, sinon la balise sort en double ; un `twitter-image.tsx` ne réexporte ni
   `runtime` ni `dynamic`, le build le refuse ; une image sans paramètre dans son adresse
   (la tier list) est dessinée au build si elle n'est pas `force-dynamic`, quand la base
@@ -437,7 +406,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   `public/fonts/` (Rubik et Plus Jakarta Sans, en TTF : next/og ne lit pas le WOFF2).
 - **`notifications.ts` — la cloche de la barre.** Elle ne stocke rien : tout se
   recalcule à la lecture depuis les commentaires, les j'aime et les votes. Le seul
-  état est `User.notificationsVuesLe`. Elle ne peut PAS vivre dans le panneau
+  état est `User.notificationsVuesLe`. Elle ne peut pas vivre dans le panneau
   déroulant mobile, qui porte `overflow-y-auto` et rogne son menu.
 - `export-image.ts` — rendu paysage 2258x1518 dans un canvas côté navigateur,
   déclenché par le bouton « Exporter » d'une page de deck.
@@ -465,7 +434,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   carte introuvable ; une faute de frappe de Riot va dans `CORRECTIONS`, une carte que
   rien ne permet d'identifier dans `INCONNUES` (« Shadowcloaked Assassin », deck Zed) et
   s'affiche telle quelle. Les listes d'Origins (Jinx, Viktor, Lee Sin) manquent : aucune
-  page de Riot ne les donne. Le prix affiché est celui des cartes qui MANQUENT pour
+  page de Riot ne les donne. Le prix affiché est celui des cartes qui manquent pour
   jouer une liste de tournoi de la même Légende, l'exception de la règle sur le prix.
 - `tier-list-perso.ts` — la tier list d'un visiteur (`/outils/tier-list`). Le
   classement vit tout entier dans l'adresse, rien en base : partager, c'est
@@ -476,7 +445,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   test avait cessé de couper le son : elle validait une règle que le site
   n'appliquait plus. Ne pas la recopier, l'importer.
 - `overlay-compagnon.ts` — clé du lien compagnon, `HMAC-SHA256(SESSION_SECRET,
-  "compagnon:" + jeton)`. Le jeton seul ne doit pas suffire à ÉCRIRE : il est collé
+  "compagnon:" + jeton)`. Le jeton seul ne doit pas suffire à écrire : il est collé
   dans OBS et finit lu par un viewer. Rien à stocker, et « Nouveau lien » tue
   l'ancien partage en même temps que le jeton.
 - **Le match suivant se prépare sans toucher au direct.** Après la dernière
@@ -488,13 +457,13 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   `saveStateByToken(token, patch)` pour le compagnon. **Toujours un PATCH, jamais
   l'état entier** : les deux écrivent en même temps, le dernier arrivé écraserait
   ce que l'autre vient de changer.
-- **`overlay-envoi.ts` — LA file d'envoi vers l'habillage**, tableau de bord et
+- **`overlay-envoi.ts` — la file d'envoi vers l'habillage**, tableau de bord et
   compagnon compris. Un seul envoi en vol : deux POST peuvent arriver dans le
   désordre et l'ancien écrase le neuf en base. Le paramètre `combiner` dit quoi
   faire de deux envois en attente — remplacer (état entier) ou fusionner (patchs).
   Elle a existé en deux exemplaires pendant un jour et avait déjà divergé : ne pas
   en réécrire une troisième.
-- **`src/hooks/use-listes-overlay.ts` — LE chargement des Légendes, des champs de
+- **`src/hooks/use-listes-overlay.ts` — le chargement des Légendes, des champs de
   bataille et des champions.** Porte les trois règles ci-dessus (`r.ok`, forme,
   échec visible) plus l'annulation de la requête en cours quand la Légende change,
   sinon la réponse lente arrive en dernier et affiche le mauvais deck.
@@ -518,9 +487,9 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   **Pas vérifié depuis le serveur de production** : Cloudflare peut y bloquer l'appel.
 - `overlay.ts` — `secondesChrono` rend les secondes affichées, négatives quand le
   chrono passe zéro. `echelleTexte` dit de combien réduire un texte de l'overlay :
-  `FitText` compte les caractères, et sur deux lignes il faut compter les MOTS, sinon le
+  `FitText` compte les caractères, et sur deux lignes il faut compter les mots, sinon le
   dernier part en « … ». `montrerCarteDuCote` pose une carte à gauche ou à droite et la
-  retire de l'autre liste : boutons, glisser-déposer et flèche du tableau de bord y passent. **Ajouter un champ à `event` demande TROIS retouches** : le
+  retire de l'autre liste : boutons, glisser-déposer et flèche du tableau de bord y passent. **Ajouter un champ à `event` demande trois retouches** : le
   type dans `overlay.ts`, `normaliserEvent` juste en dessous, et la liste blanche
   de `overlay-validation.ts`. Cette liste refuse les champs inconnus : un champ
   oublié là fait répondre 400 à toute écriture du tableau de bord.
@@ -528,7 +497,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   blanc de la retransmission officielle (`COULEURS_POINTS`). La rangée est dessinée dans
   le composant `Points`, plus aucune image. `encreSur` choisit le chiffre posé sur un
   point marqué, tant que le streamer n'a pas fixé le sien.
-  **Le classement** (`classement`, texte libre, la pastille s'élargit avec lui) suit le joueur : tableau de bord ET
+  **Le classement** (`classement`, texte libre, la pastille s'élargit avec lui) suit le joueur : tableau de bord et
   compagnon l'écrivent. Sans le champ côté compagnon, celui du match d'avant restait à
   l'écran sous le pseudo du nouveau joueur.
 
@@ -567,7 +536,7 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
 - `/api/auth/*` — OAuth Discord, session, profil.
 - `/api/collection/*`, `/api/community-decks/*`, `/api/comments/*` — espace
   connecté.
-- **`/api/decklist-image`** — LE visuel de deck, généré par `next/og`.
+- **`/api/decklist-image`** — le visuel de deck, généré par `next/og`.
   Paramètres : `?slug=`, `?code=` ou `?share=`, plus `?format=story`.
   Carré **2000x2000** par défaut, `story` = **1620x2880** (9:16),
   `apercu` = **1200x630** pour les aperçus de lien.
@@ -678,8 +647,8 @@ Un seul cas : `npx vitest run -t "nom du test"`
 avertissements restent à réduire sans les confondre avec des erreurs.
 
 **Quatre pièges de plateforme déjà payés :**
-- **`export const revalidate` ne met AUCUN HTML en cache sur ce site.** Le layout
-  racine lit la langue dans les en-têtes (`headers()`), ce qui met TOUTES les
+- **`export const revalidate` ne met aucun HTML en cache sur ce site.** Le layout
+  racine lit la langue dans les en-têtes (`headers()`), ce qui met toutes les
   routes en rendu dynamique — mesuré au build, `/guides/glossaire` et `/offline`
   compris. C'est le prix de « une seule page pour trois langues » et ça ne se
   répare pas sans dupliquer les 44 pages sous un segment `[locale]`. Ne pas
@@ -721,7 +690,7 @@ Coolify construit l'image depuis le `Dockerfile` et gère le reverse proxy ; le
 variables d'environnement sont posées dans Coolify, pas dans un fichier.
 Le détail est dans `docs/DEPLOIEMENT.md`.
 
-**Le déploiement est MANUEL.** Un push sur `main` ne déploie rien : Allan lance
+**Le déploiement est manuel.** Un push sur `main` ne déploie rien : Allan lance
 le Deploy dans Coolify. Ne jamais attendre un déploiement après un push, et ne
 jamais supposer que le code poussé est en ligne. Des notes ont affirmé l'inverse
 pendant des semaines ; elles étaient fausses.
@@ -809,7 +778,7 @@ comprendre à la première lecture.
   HTTP, jamais une trace d'exécution.
 - **Ne jamais avaler une donnée manquante en silence.** Une carte introuvable
   se remonte dans `missing` et s'affiche ; un `continue` muet est un bug.
-- **Un `fetch` côté navigateur se vérifie deux fois : `r.ok`, puis la FORME.**
+- **Un `fetch` côté navigateur se vérifie deux fois : `r.ok`, puis la forme.**
   `fetch(...).then(r => r.json()).then(setListe)` a déjà fait tomber le tableau de
   bord de l'habillage en plein direct : la route rendait `{ error: … }` avec un
   500, l'objet atterrissait dans l'état, et le `.map` du rendu levait. Contrôler
@@ -904,7 +873,7 @@ datés, on en ajoute, on n'en écrase aucun) et `docs/seo/journal.md` (une entr�
 passe, jamais réécrite).
 
 - **Une conversion non mesurée ne se juge pas.** Les conversions sont des événements
-  GA4 lancés par UN écouteur, dans `src/components/analytics.tsx`, selon la règle de
+  GA4 lancés par un écouteur, dans `src/components/analytics.tsx`, selon la règle de
   `src/lib/suivi-clics.ts`. Les liens CardNexus et la connexion Discord se reconnaissent
   seuls. Pour mesurer une autre action, poser `data-suivi="nom_en_minuscules"` sur
   l'élément, jamais un second écouteur ni un `gtag` dans un composant. Un nom
@@ -954,7 +923,16 @@ Un skill propose une méthode, il ne connaît pas le projet. Ce fichier prime.
 `.claude/settings.json` refuse `rm -rf`, `push --force`, les remises à zéro de
 base, la lecture des `.env`. Ça compte ici plus qu'ailleurs : `prisma db push` n'a
 aucun retour arrière, et la base de production est encore joignable depuis Internet
-(cf. `HANDOFF.md`).
+(cf. `HANDOFF.md`). Il refuse aussi ce qui jette du travail non commité
+(`restore`, `clean`, `stash drop`, `--hard`) et la fusion d'une PR. Demander avant
+`push` se règle dans `~/.claude/settings.json` : dans le dépôt, une session cloud
+attendrait une réponse que personne ne donne.
+
+`scripts/check.sh` porte les vérifications rapides (lint, types, tests). La CI le
+lance, puis le build et le validateur de decklists, trop lents pour lui. En session
+cloud, le hook Stop (`.claude/hooks/on-stop.sh`) renvoie Claude au travail tant qu'il
+échoue, trois fois au plus ; en local il ne fait rien. `REVIEW.md` dit à la relecture
+de Claude ce qu'un échec veut dire ici : il reste à la racine, où la relecture le cherche.
 
 ## Passer le travail d'une session à l'autre
 

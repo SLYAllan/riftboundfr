@@ -43,4 +43,4 @@ une erreur. Le générer avec `openssl rand -hex 32`.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · Prisma 6 · PostgreSQL 16 · Tailwind 4 ·
-TypeScript · Vitest. Node 22 ou plus. Déployé par Coolify derrière Caddy.
+TypeScript · Vitest. Node 26 ou plus. Déployé par Coolify derrière Caddy.

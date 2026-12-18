@@ -19,6 +19,9 @@ const eslintConfig = defineConfig([
     ".firecrawl/**",
     // L'extension Chrome a son propre tsconfig et son propre build (extension/README.md).
     "extension/**",
+    // Les worktrees de session portent une copie entière du dépôt.
+    ".claude/**",
+    ".playwright-mcp/**",
     "audit-task*.js",
   ]),
 ]);

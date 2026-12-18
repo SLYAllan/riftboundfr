@@ -1,0 +1,9 @@
+# Les fichiers qui décident de ce qui passe. Ne bloquent une fusion que si la
+# protection de main exige la relecture d'un propriétaire.
+/.github/                       @SLYAllan
+/.claude/                       @SLYAllan
+/scripts/check.sh               @SLYAllan
+/scripts/validate-decklists.py  @SLYAllan
+/REVIEW.md                      @SLYAllan
+/package.json                   @SLYAllan
+/tsconfig.json                  @SLYAllan
