@@ -6,7 +6,11 @@
 # minutes.
 cd "$(dirname "$0")/.." || exit 1
 
-[ -d node_modules ] || npm ci --no-audit --no-fund || exit 1
+# Sur un clone neuf, npm ci ne régénère pas toujours le client Prisma (vu sous
+# Windows le 20 décembre 2026) : tsc lisait alors des types vides, 400 erreurs.
+if [ ! -d node_modules ]; then
+  npm ci --no-audit --no-fund && npx prisma generate || exit 1
+fi
 
 echecs=()
 npm run lint --silent || echecs+=("lint")
