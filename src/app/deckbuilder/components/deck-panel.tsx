@@ -2,7 +2,7 @@
 
 import { Minus, Plus, Trash2, ArrowRightLeft, ChevronDown } from "lucide-react";
 import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { cn, resized, LARGEUR_VIGNETTE, LARGEUR_GRANDE } from "@/lib/utils";
 import { DOMAIN_COLORS, DOMAIN_LABELS_FR } from "@/lib/domains";
 
 import { DeckStats } from "./deck-stats";
@@ -81,7 +81,7 @@ function DeckCardTile({
     >
       {entry.imageUrl ? (
         <img
-          src={entry.imageUrl}
+          src={resized(entry.imageUrl, LARGEUR_VIGNETTE)}
           alt={entry.name}
           className={cn(
             "w-full rounded-lg aspect-[5/7]",
@@ -140,7 +140,7 @@ function LegendTile({ entry, onRemove, onHover, onLeave }: {
       onMouseLeave={onLeave}
     >
       {entry.imageUrl ? (
-        <img src={entry.imageUrl} alt={entry.name} className="w-full rounded-lg object-cover" loading="lazy" />
+        <img src={resized(entry.imageUrl, LARGEUR_VIGNETTE)} alt={entry.name} className="w-full rounded-lg object-cover" loading="lazy" />
       ) : (
         <div className="aspect-[5/7] w-full rounded-lg bg-surface-raised flex items-center justify-center text-sm text-ink-muted">
           {entry.name}
@@ -246,7 +246,7 @@ export function DeckPanelV2({
       {/* Aperçu carte (hover card), hors flux */}
       {preview?.entry.imageUrl && (
         <img
-          src={preview.entry.imageUrl}
+          src={resized(preview.entry.imageUrl, LARGEUR_GRANDE)}
           alt={preview.entry.name}
           className="pointer-events-none fixed z-[100] rounded-xl border border-hairline bg-canvas shadow-2xl"
           style={{ top: preview.top, left: preview.left, width: PREVIEW_W }}

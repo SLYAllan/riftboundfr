@@ -25,11 +25,19 @@ export function slugify(text: string): string {
     .replace(/(^-|-$)/g, "");
 }
 
-/** Fait redimensionner une image de carte par le CDN de Riot, au double de la largeur affichée. */
+/** Fait redimensionner une image de carte par le CDN de Riot, au double de la largeur affichée.
+ *  L'original pèse 800 Ko (PNG 744x1039) : le deckbuilder en chargeait 136 à
+ *  l'ouverture pour des vignettes de 180 px. */
 export function resized(url: string, w: number): string {
   if (!url.includes("cmsassets.rgpub.io")) return url;
   return `${url}${url.includes("?") ? "&" : "?"}w=${Math.round(w * 2)}&q=80&auto=format`;
 }
+
+// Une seule taille par usage : la grille du deckbuilder et le panneau du deck
+// demandent la même adresse, donc une carte ajoutée au deck sort du cache.
+export const LARGEUR_VIGNETTE = 180;
+// Aperçu au survol et fenêtre de détail (256 px de large).
+export const LARGEUR_GRANDE = 256;
 
 export function formatDate(date: Date | string, locale = "fr-FR"): string {
   return new Intl.DateTimeFormat(locale, {

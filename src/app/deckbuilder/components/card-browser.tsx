@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useCallback } from "react";
 import { RotateCcw, Plus, SlidersHorizontal, Eye, ChevronDown } from "lucide-react";
-import { cn } from "@/lib/utils";
+import { cn, resized, LARGEUR_VIGNETTE } from "@/lib/utils";
 import { DOMAIN_COLORS, DOMAIN_ICONS, DOMAIN_LABELS_FR, TYPE_ICONS } from "@/lib/domains";
 import { CardDetailModal } from "./card-detail-modal";
 import { KeywordFilter } from "@/components/keyword-filter";
@@ -108,7 +108,7 @@ function CardTile({
       >
         {card.imageUrl ? (
           <img
-            src={card.imageUrl}
+            src={resized(card.imageUrl, LARGEUR_VIGNETTE)}
             alt={card.name}
             className={cn(
               "w-full rounded-lg transition-colors duration-150",

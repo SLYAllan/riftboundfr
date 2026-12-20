@@ -1,6 +1,7 @@
 "use client";
 
 import { X } from "lucide-react";
+import { resized, LARGEUR_GRANDE } from "@/lib/utils";
 import { DOMAIN_COLORS, DOMAIN_LABELS_FR } from "@/lib/domains";
 import { useDialogA11y } from "@/hooks/use-dialog-a11y";
 import type { CardData } from "@/types";
@@ -25,7 +26,7 @@ export function CardDetailModal({ card, onClose }: CardDetailModalProps) {
         <div className="flex flex-col sm:flex-row gap-6 p-5">
           <div className="shrink-0 sm:w-64">
             {card.imageUrl ? (
-              <img src={card.imageUrl} alt={card.name} className="w-full rounded-lg" />
+              <img src={resized(card.imageUrl, LARGEUR_GRANDE)} alt={card.name} className="w-full rounded-lg" />
             ) : (
               <div className="aspect-[5/7] w-full rounded-lg bg-surface-raised flex items-center justify-center text-ink-muted">{t("Pas d’image")}</div>
             )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { cn, displayLegendName } from "@/lib/utils";
+import { cn, displayLegendName, resized } from "@/lib/utils";
 import { CardImage } from "@/components/card-image";
 import { DOMAIN_COLORS, DOMAIN_LABELS_FR, TYPE_LABELS_FR } from "@/lib/domains";
 import { ArrowLeftRight, Plus, Minus, Equal } from "lucide-react";
@@ -317,7 +317,7 @@ export function DeckCompare({ initialA, initialB, invalidA, invalidB, manquantes
                           >
                             <div className="w-8 h-8 shrink-0 rounded overflow-hidden">
                               {d.artUrl ? (
-                                <img src={d.artUrl} alt="" className="w-full h-full object-cover" />
+                                <img src={resized(d.artUrl, 32)} alt="" className="w-full h-full object-cover" loading="lazy" />
                               ) : (
                                 <div className="w-full h-full bg-surface-raised" />
                               )}

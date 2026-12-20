@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { slugify, formatDate, cn } from "./utils";
+import { slugify, formatDate, cn, resized } from "./utils";
 
 describe("slugify", () => {
   it("converts text to kebab-case slug", () => {
@@ -43,5 +43,17 @@ describe("cn", () => {
 
   it("deduplicates tailwind classes", () => {
     expect(cn("px-2", "px-4")).toBe("px-4");
+  });
+});
+
+describe("resized", () => {
+  it("demande au CDN de Riot le double de la largeur, en WebP ou AVIF", () => {
+    expect(resized("https://cmsassets.rgpub.io/a.png", 180)).toBe("https://cmsassets.rgpub.io/a.png?w=360&q=80&auto=format");
+  });
+  it("garde un paramètre déjà présent", () => {
+    expect(resized("https://cmsassets.rgpub.io/a.png?accountingTag=RB", 180)).toBe("https://cmsassets.rgpub.io/a.png?accountingTag=RB&w=360&q=80&auto=format");
+  });
+  it("laisse une autre adresse telle quelle", () => {
+    expect(resized("/img/a.webp", 180)).toBe("/img/a.webp");
   });
 });
