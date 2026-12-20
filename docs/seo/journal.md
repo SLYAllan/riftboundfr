@@ -5,6 +5,64 @@ entrée passée : c'est elle qui dira dans trois semaines pourquoi un titre a ch
 
 ---
 
+## 2026-12-20 · semaine 6, pas de changement de page
+
+**Fait**
+- Relevés du 20 décembre dans `etat.json` : Search Console sur deux semaines (5 au 11, 12
+  au 18 décembre), jour par jour pour les deux guides, inspection d'URL de
+  `/guides/decks-de-depart` ; GA4 sur le 6 au 12 et le 13 au 19.
+- DataForSEO : **manque**. Deux appels SERP sur « deck preconstruit riftbound » ont
+  échoué (« fetch failed »).
+- Vérifié en production, en Googlebot : `/`, `/en`, `/cartes`, `/boutique`, `/tier-list`,
+  les deux ban lists, la fiche Vex et les deux guides. Tous en 200, `index, follow`,
+  canonical sur eux-mêmes, un seul `h1`.
+
+**`/guides/decks-de-depart` a disparu des résultats le 12 décembre.** 202 impressions et 15
+clics du 5 au 11, puis aucune ligne du 12 au 18, version anglaise comprise. Le pic tombe
+le 7 (77 impressions), les dernières le 11 (4). L'inspection du 20 la dit « Submitted and
+indexed », explorée le 11 à 20 h UTC, canonical retenu par Google = elle-même. La page rend
+2 267 mots sans JavaScript, 8 liens CardNexus, et son code n'a pas changé depuis le
+7 décembre. Sur « deck preconstruit riftbound », plus aucune page du site ne sort. **Cause
+non établie** ; la SERP du jour manque (DataForSEO en panne). Lecture possible, non
+prouvée : Google l'a montrée quelques jours après l'indexation, puis l'a reclassée plus bas
+que la 10e page de résultats lue par la console.
+
+**`/guides/decks-pas-chers` monte** : 7 puis 15 clics, 67 puis 90 impressions, position 5,6
+puis 5,7. Requêtes en anglais (« riftbound budget deck », 3 clics sur 3). Un seul
+`clic_cardnexus` venu d'un guide en deux semaines (GA4). Trop peu pour la juger sur l'achat.
+
+**Le reste**
+- Site : 2 076 puis 1 952 clics, 36 712 puis 32 098 impressions.
+- Fiches Légende : 790 puis 757 clics, position 5,7 puis 4,1. Vex : 101 puis 93 clics,
+  position 4,8 puis 3,6 (contre 5,0 le 14). « vex deck » apparaît : 12 clics sur 26.
+- `/en/guides/ban-list` reprend des clics sur les requêtes courtes : « banlist riftbound »
+  31 clics, « ban list riftbound » 26. « riftbound ban list » reste vers la 7e place
+  (504 impressions, 6 clics).
+- La boutique sort : 0 puis 9 clics, 27 puis 326 impressions (`/boutique` 80, fiches
+  produit vers la 7e place).
+- `clic_cardnexus` : 67 puis 47 (37 puis 29 personnes). La seconde semaine suit le Deploy
+  du bandeau `cookie-consent-2` (13 décembre) : GA4 voit 393 visiteurs contre 514. Rien à
+  conclure avant le 27. Même prudence pour la boutique dans GA4 (49 puis 3 vues de
+  `/boutique`, aucun ajout au panier), quand Search Console lui donne plus de clics.
+- La dimension `type_achat`, demandée le 19 novembre, n'existe toujours pas dans GA4
+  (erreur 400 de l'API).
+
+**Recommandation : aucun changement de page.** GA4 n'est lisible qu'à partir du 27 ; un
+changement posé cette semaine ne se jugerait que sur un côté. Deux gestes, sans texte
+changé, à faire par Allan :
+1. Search Console, inspection d'URL de `https://riftboundfrance.fr/guides/decks-de-depart`,
+   « Tester l'URL en ligne » pour voir ce que Googlebot rend aujourd'hui. Ne pas redemander
+   l'indexation : elle est faite.
+2. GA4, Admin, Définitions personnalisées : déclarer `type_achat` (portée événement).
+
+**À la passe suivante** (à partir du 28 décembre) : `/guides/decks-de-depart` revenue ou
+non, et la SERP de « deck preconstruit riftbound » ; les `clic_cardnexus` du 20 au 26
+comparés à ceux d'avant le bandeau ; la boutique dans Search Console.
+
+**Attend :** tes deux gestes.
+
+---
+
 ## 2026-12-14 · hors passe, les deux dates qui manquaient
 
 Données par Allan le 14 décembre :
