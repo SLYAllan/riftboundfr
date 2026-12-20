@@ -549,9 +549,10 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   s'écrire dans les journaux du serveur à chaque point marqué.
 - `/api/image-proxy` — sert les images distantes en respectant la CSP.
 
-## Boutique (branche `feature/boutique`)
+## Boutique
 
-Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui reste :
+Vente du stock d'Allan (micro-entreprise UwUTCG), fusionnée dans `main` le 6 décembre 2026
+et ouverte au public en production à la mi-décembre. État, décisions et ce qui reste :
 `PROGRESS-BOUTIQUE.md`. Ce qui sert à travailler dessus :
 
 - **Règles pures et testées : `src/lib/boutique.ts`.** Canal d'un article et bouton
@@ -600,7 +601,8 @@ Vente du stock d'Allan (micro-entreprise UwUTCG). État, décisions et ce qui re
 
 ## Base de données
 
-30 modèles dans `prisma/schema.prisma` (dont les 10 de la boutique, voir plus haut). Les axes :
+32 modèles dans `prisma/schema.prisma` (dont les 12 de la boutique, voir plus haut ; relevé du
+20 décembre 2026). Les axes :
 
 - **Cartes** : `Card`, `CardSet`.
 - **Decks officiels** : `Deck` + `DeckCard`, rattachés à un `Event`.
@@ -627,10 +629,10 @@ son travail.
 | `npm run dev` | ✅ | Serveur de développement sur http://localhost:3000. |
 | `npm run build` | ✅ | Build de production. Quelques minutes. |
 | `npx tsc --noEmit` | ✅ | Vérification des types. Sortie 0, aucune erreur. |
-| `npm test` | ✅ | Vitest. **88 fichiers, 576 tests, tous verts** (relevé du 28 novembre 2026). |
+| `npm test` | ✅ | Vitest. **96 fichiers, 798 tests, tous verts** (relevé du 20 décembre 2026). |
 | `npm run verify` | ✅ | `tsc --noEmit && next build`. **La porte avant tout push.** |
 | `npm run maj:stats` | ✅ | **La routine des stats**, sept étapes dans l'ordre. `-- --sec` pour un essai à blanc. |
-| `npm run lint` | ✅ | **0 erreur, 118 avertissements** (28 novembre 2026). Les avertissements restent à réduire. |
+| `npm run lint` | ✅ | **0 erreur, 121 avertissements** (20 décembre 2026). Les avertissements restent à réduire. |
 | `npm run sync-prices` | ✅ | Relève les prix CardNexus (~30 s). Demande la base et `CARDNEXUS_API_KEY`. |
 | `npm run maj:overlay` | ✅ | **La routine de l'overlay**, deux étapes. Demande la base. `-- --sec` pour un essai à blanc. |
 | `npm run maj:cartes-zh` | ✅ | **La routine des cartes chinoises** (~20 s), étape 1 de la précédente. Demande la base. |
@@ -642,8 +644,8 @@ son travail.
 Lancer un seul test : `npx vitest run src/lib/deck-code.test.ts`
 Un seul cas : `npx vitest run -t "nom du test"`
 
-**`npm run lint` passe au dernier relevé du 28 novembre 2026** — 0 erreur et
-118 avertissements. La commande fait désormais partie de la porte CI ; les
+**`npm run lint` passe au dernier relevé du 20 décembre 2026** — 0 erreur et
+121 avertissements. La commande fait désormais partie de la porte CI ; les
 avertissements restent à réduire sans les confondre avec des erreurs.
 
 **Quatre pièges de plateforme déjà payés :**

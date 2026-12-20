@@ -8,8 +8,8 @@
 
 **Tester.**
 - Porte avant tout push : `npm run verify` (= `tsc --noEmit && next build`). Vert.
-- `npx vitest run` : 56 fichiers, 294 tests, vert. Un seul : `npx vitest run <fichier>`.
-- `npm run lint` : **PASSE (0 erreur, 97 avertissements)**. La commande fait partie de la porte CI ; les avertissements restent à réduire.
+- `npx vitest run` : 96 fichiers, 798 tests, vert (relevé du 20 décembre 2026). Un seul : `npx vitest run <fichier>`.
+- `npm run lint` : **PASSE (0 erreur, 121 avertissements, 20 décembre 2026)**. La commande fait partie de la porte CI ; les avertissements restent à réduire.
 - Lire les codes de sortie avec `cmd; Write-Output "EXIT=$LASTEXITCODE"` en PowerShell ou `cmd; echo EXIT=$?` en bash. **Jamais `rtk cmd && ...`** : `rtk` masque le code de sortie et a déjà laissé committer du code cassé.
 
 **Déployer.** Coolify construit depuis le `Dockerfile` ; le `docker-compose.yml` est local uniquement. Un déploiement **ne seede pas** les decks. Voir `docs/DEPLOIEMENT.md`.

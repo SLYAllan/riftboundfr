@@ -1,5 +1,14 @@
 # Riftbound France — le projet en entier
 
+> **Ce document date du 12 août 2026 et n'est plus à jour** (relu le 20 décembre 2026).
+> Il ne parle ni de la boutique UwUTCG, ouverte en décembre, ni du design « Nuit », ni des
+> écrans de stream, et ses chiffres sont anciens. L'état réel est dans le code, puis dans
+> `AGENTS.md` (architecture, commandes et chiffres relevés), `HANDOFF.md` (chantier en
+> cours), `PROGRESS-BOUTIQUE.md` (boutique) et `docs/croissance/` (mesure des ventes, SEO
+> de la boutique, communication). Au 20 décembre 2026 : 61 pages publiques et 19 pages
+> d'admin, 93 routes d'API, 32 modèles Prisma dont 12 pour la boutique, 96 fichiers de
+> tests (798 tests).
+
 Document de référence. Écrit le 12 août 2026 pour quelqu'un qui arrive sans rien
 savoir : ce qu'est le site, ce qu'il contient, comment il est fait, comment on le
 fait tourner et comment on le nourrit.
