@@ -7,6 +7,12 @@ Fusionnée dans `main` le 6 décembre 2026, **ouverte en production** (relevé l
 Demandes suivies : `PROMPT-BOUTIQUE.md`, puis `BOUTIQUE-DESIGN.md` (qui a remplacé ma
 première mise en page), puis « drapeaux et logos Riftbound ».
 
+## Demande du 19 décembre 2026
+
+| # | Demande | État |
+|---|---|---|
+| 1 | Les précommandes de l'accueil boutique ne se voient pas | **Fait**, version C choisie sur une page d'essai (`essais-design-decembre/essai-precommandes.html`) : la sortie la plus proche en grand sur la bannière `precommandes.webp`, date, compte à rebours, prix et « Précommander » ; les trois suivantes dessous, puis « Toutes les précommandes (N) ». Les vignettes de 300 px coupaient le titre. Si la bannière de vitrine passe sur `precommandes.webp`, la même image paraîtra deux fois de suite |
+
 ## Demandes du 14 décembre 2026
 
 | # | Demande | État |

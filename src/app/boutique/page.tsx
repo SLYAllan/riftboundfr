@@ -10,6 +10,7 @@ import { resized } from "@/lib/utils";
 import Image from "next/image";
 import { BanniereVitrine } from "./banniere";
 import { BarrePanierMobile } from "./boutons";
+import { BoutonLien } from "@/components/bouton";
 import { ORDRE_SETS } from "@/lib/collection";
 import { EnteteBoutique, Grille, TAILLE_RANGEE, comptesRayons, estPhotoBoutique, rayonsAffiches, Recherche, Stock, jsonLdProduits } from "./vitrine";
 
@@ -115,44 +116,81 @@ function OngletsSets({ cartes }: { cartes: ProduitVitrine[] }) {
   );
 }
 
-/** Les précommandes en cours, en tête : la date de sortie d'abord, c'est ce qu'on vient chercher. */
-function BandeauPrecommandes({ produits }: { produits: ProduitVitrine[] }) {
-  if (produits.length === 0) return null;
+const dateLongue = (d: Date) => d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" });
+const AUTRES_PRECOS = 3;
+
+// Lu au chargement des données, pas dans le rendu : `Date.now()` dans un composant est une
+// lecture impure, refusée par le lint.
+function joursAvant(d: Date | null | undefined): number {
+  return d ? Math.ceil((d.getTime() - Date.now()) / 864e5) : 0;
+}
+
+function VignettePreco({ p, taille }: { p: ProduitVitrine; taille: number }) {
+  if (estPhotoBoutique(p.image)) return <Image src={p.image} alt="" width={taille} height={taille} sizes={`${taille}px`} className="h-full w-full object-cover" />;
+  // eslint-disable-next-line @next/next/no-img-element
+  return p.image ? <img src={resized(p.image, taille)} alt="" className="h-full w-full object-contain" /> : null;
+}
+
+/**
+ * Les précommandes, en tête : la sortie la plus proche en grand sur la bannière, les trois
+ * suivantes dessous (choix d'Allan du 19 décembre 2026, page d'essai). Les vignettes de
+ * 300 px d'avant ne se voyaient pas et coupaient le titre.
+ */
+function BandeauPrecommandes({ produits, jours }: { produits: ProduitVitrine[]; jours: number }) {
+  const [p, ...reste] = produits;
+  if (!p) return null;
+  const prix = prixMin(p);
+  const autres = reste.slice(0, AUTRES_PRECOS);
   return (
     <section aria-labelledby="precos" className="mt-14">
-      <div className="mb-5 flex items-baseline justify-between gap-4">
-        <h2 id="precos">Précommandes en cours</h2>
-        <Link href="/boutique/precommandes" className="text-sm font-semibold text-arcane hover:underline">Toutes les précommandes</Link>
+      <div className="relative overflow-hidden bg-canvas px-6 py-8 sm:px-11 sm:py-10">
+        <Image src="/img/boutique/bannieres/precommandes.webp" alt="" fill sizes="(min-width: 1280px) 1232px, 100vw" className="object-cover object-[70%_center] sm:object-right" />
+        {/* Le voile sous le texte : sans lui, le titre se perd sur les cartes de la bannière. */}
+        <div className="absolute inset-0 bg-canvas/85 sm:bg-transparent sm:bg-gradient-to-r sm:from-canvas sm:via-canvas/85 sm:to-canvas/20" />
+        <div className="relative max-w-xl">
+          <h2 id="precos" className="text-sm font-bold uppercase tracking-widest text-arcane">Précommande ouverte</h2>
+          {p.releaseDate && (
+            <>
+              <p className="mt-2.5 text-4xl font-black leading-tight text-ink sm:text-5xl">Sortie le {dateLongue(p.releaseDate)}</p>
+              {jours > 0 && <p className="mt-1.5 font-bold text-corail">{jours === 1 ? "Demain" : `Dans ${jours} jours`}</p>}
+            </>
+          )}
+          <Link href={`/boutique/${p.slug}`} className="mt-4 block text-xl font-bold text-ink hover:underline">{p.titre}</Link>
+          <p className="mt-1.5 text-sm text-ink-secondary">Payée à la commande, expédiée dès que le stock arrive. La date est celle annoncée par l&apos;éditeur.</p>
+          {reste.length <= AUTRES_PRECOS && (
+            <Link href="/boutique/precommandes" className="mt-2 inline-block text-sm font-semibold text-arcane hover:underline">Toutes les précommandes</Link>
+          )}
+          <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {prix != null && <span className="text-3xl font-black tabular-nums text-ink">{formatEuros(prix)}</span>}
+            <Stock n={stockProduit(p)} type={p.type} precommande />
+            <BoutonLien href={`/boutique/${p.slug}`} variante="achat" className="w-full sm:w-auto">Précommander</BoutonLien>
+          </div>
+        </div>
       </div>
-      <ul className="flex snap-x gap-3 overflow-x-auto pb-2">
-        {produits.map((p) => {
-          const prix = prixMin(p);
-          return (
-            <li key={p.cle} className="relative flex w-[300px] shrink-0 snap-start items-center gap-4 border border-hairline bg-surface p-3 hover:border-hairline-strong">
-              <div className="h-20 w-20 shrink-0 overflow-hidden bg-surface-raised">
-                {estPhotoBoutique(p.image) ? (
-                  <Image src={p.image} alt="" width={80} height={112} sizes="80px" className="h-full w-full object-cover" />
-                ) : p.image && (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img src={resized(p.image, 80)} alt="" className="h-full w-full object-contain" />
-                )}
-              </div>
-              <div className="min-w-0">
-                {p.releaseDate && (
-                  <p className="text-sm font-semibold text-corail">
-                    Sortie le {p.releaseDate.toLocaleDateString("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" })}
-                  </p>
-                )}
-                <Link href={`/boutique/${p.slug}`} className="block truncate font-semibold text-ink after:absolute after:inset-0">{p.titre}</Link>
-                <p className="flex items-baseline gap-2 text-sm">
-                  {prix != null && <span className="tabular-nums text-ink-secondary">{formatEuros(prix)}</span>}
-                  <Stock n={stockProduit(p)} type={p.type} precommande />
-                </p>
-              </div>
+      {autres.length > 0 && (
+        <ul className="mt-2.5 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          {autres.map((a) => {
+            const pa = prixMin(a);
+            return (
+              <li key={a.cle} className="relative flex items-center gap-3.5 bg-surface p-3 outline-2 outline-transparent hover:outline-arcane">
+                <div className="h-14 w-14 shrink-0 overflow-hidden bg-surface-raised"><VignettePreco p={a} taille={56} /></div>
+                <div className="min-w-0">
+                  {a.releaseDate && <p className="text-sm font-semibold text-corail">Sortie le {dateLongue(a.releaseDate)}</p>}
+                  <Link href={`/boutique/${a.slug}`} className="block font-semibold leading-snug text-ink after:absolute after:inset-0">{a.titre}</Link>
+                  {pa != null && <p className="text-sm tabular-nums text-ink-muted">{formatEuros(pa)}</p>}
+                </div>
+              </li>
+            );
+          })}
+          {reste.length > AUTRES_PRECOS && (
+            <li className="flex">
+              <Link href="/boutique/precommandes" className="flex w-full items-center justify-center bg-surface p-3 font-bold text-arcane hover:underline">
+                Toutes les précommandes ({produits.length})
+              </Link>
             </li>
-          );
-        })}
-      </ul>
+          )}
+        </ul>
+      )}
     </section>
   );
 }
@@ -168,6 +206,7 @@ export default async function Boutique() {
   const precos = [...par("precommandes")].sort(
     (a, b) => (a.releaseDate?.getTime() ?? Infinity) - (b.releaseDate?.getTime() ?? Infinity),
   );
+  const joursPreco = joursAvant(precos[0]?.releaseDate);
   // Les runes, toujours en stock et vendues par douzaines avec les decks, prendraient la tête
   // des deux sections : elles restent dans le rayon Cartes et la recherche.
   const rune = (p: ProduitVitrine) => p.type === "SINGLE" && couleurRune(p.titre) != null;
@@ -220,7 +259,7 @@ export default async function Boutique() {
         </div>
       )}
 
-      <BandeauPrecommandes produits={precos} />
+      <BandeauPrecommandes produits={precos} jours={joursPreco} />
       <Section titre="Nouveautés" produits={nouveautes} />
       <Section titre="Scellé" lien="/boutique/scelle" produits={scelle} />
       <Section titre="Accessoires" lien="/boutique/accessoires" produits={accessoires} />
