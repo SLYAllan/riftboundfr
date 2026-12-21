@@ -9,7 +9,7 @@ const prod = (o: Partial<ProduitFlux> = {}): ProduitFlux => ({
   cle: "c1", type: "SINGLE", titre: "Jinx, Loose Cannon", setCode: "OGN", exemplaires: [ex()], slug: "jinx-loose-cannon-c1",
   image: "https://cdn.exemple/jinx.png", deckSlug: null, accessoire: false, ...o,
 });
-const r = { site: "https://riftboundfrance.fr", tarifs: [], seuilGratuit: null, poidsCarte: null };
+const r = { site: "https://riftboundfrance.fr", tarifs: [], seuilGratuit: null, poidsCarte: 12 };
 
 describe("gtinValide", () => {
   it("accepte un EAN-13 à la clé juste, refuse le reste", () => {
@@ -40,6 +40,12 @@ describe("articlesDuFlux", () => {
     expect(acc).toMatchObject({ marque: null, categorie: 6853 });
     const [deck] = articlesDuFlux([prod({ type: "SEALED", titre: "Deck Riven", deckSlug: "riven" })], r);
     expect(deck.etat).toBe("used");
+  });
+  it("donne le poids : celui de l'article, sinon celui d'une carte protégée ; un scellé sans poids n'en a pas", () => {
+    expect(articlesDuFlux([prod()], r)[0].poids).toBe(12);
+    expect(articlesDuFlux([prod({ exemplaires: [ex({ weightGrams: 30 })] })], r)[0].poids).toBe(30);
+    expect(articlesDuFlux([prod({ type: "SEALED", titre: "Display" })], r)[0].poids).toBeNull();
+    expect(fluxXml(articlesDuFlux([prod()], r), r.site)).toContain("<g:shipping_weight>12 g</g:shipping_weight>");
   });
   it("écarte ce qui ne s'achète pas ici et ce qui n'a pas d'image", () => {
     expect(articlesDuFlux([prod({ exemplaires: [ex({ action: { genre: "epuise" } })] })], r)).toEqual([]);

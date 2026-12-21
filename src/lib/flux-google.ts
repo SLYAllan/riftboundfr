@@ -48,6 +48,8 @@ export interface ArticleFlux {
   categorie: 6997 | 1247 | 6853;
   typeProduit: string;
   port: number | null;
+  /** Grammes, protection comprise : Merchant Center refusait tout article sans poids (21 décembre 2026). */
+  poids: number | null;
 }
 
 /** Un EAN plausible (8, 12, 13 ou 14 chiffres, clé de contrôle juste). Faux, il ferait refuser l'article. */
@@ -119,6 +121,9 @@ export function articlesDuFlux(produits: ProduitFlux[], r: ReglagesFlux): Articl
         categorie: p.accessoire ? 6853 : p.type === "SINGLE" ? 6997 : 1247,
         typeProduit: [p.accessoire ? "Accessoires" : e.isPreorder ? "Précommandes" : p.deckSlug ? "Decks montés" : RAYON[p.type], p.setCode].filter(Boolean).join(" > "),
         port: portArticleSeul(r.tarifs, { type: p.type, weightGrams: e.weightGrams, title: p.titre }, e.price, r.seuilGratuit, r.poidsCarte),
+        // Le poids de l'article, sinon celui d'une carte protégée (réglage de la boutique) ; un
+        // scellé sans poids saisi n'en a pas : on ne le devine pas.
+        poids: e.weightGrams ?? (p.type === "SINGLE" ? r.poidsCarte : null),
       });
     }
   }
@@ -145,6 +150,7 @@ export function fluxXml(articles: ArticleFlux[], site: string): string {
     `<g:google_product_category>${a.categorie}</g:google_product_category>`,
     `<g:product_type>${xml(a.typeProduit)}</g:product_type>`,
     a.port != null ? `<g:shipping><g:country>FR</g:country><g:price>${euros(a.port)}</g:price></g:shipping>` : "",
+    a.poids != null ? `<g:shipping_weight>${a.poids} g</g:shipping_weight>` : "",
     "</item>",
   ].filter(Boolean).join(""));
   return [
