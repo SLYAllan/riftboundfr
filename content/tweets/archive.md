@@ -32,3 +32,25 @@ publications d'avant cette date ne sont pas tracées ici.
 2026-08-10 | posté | Communauté | Laquelle des quatre listes Vendetta vous montez, les quatre decks en images | /deckbuilder
 2026-08-10 | proposé | Site | Master Yi, une des quatre Légendes de Proving Grounds, a gagné le dernier RQ et coûte le moins cher à monter | /articles/proving-grounds-quel-deck-monter
 2026-08-10 | proposé | Actu | Ottawa 594 joueurs, premier grand tournoi Vendetta, Rengar Pridestalker vainqueur 12-0-2 | /cartes?set=vendetta
+
+## 2026-12
+
+2026-12-21 | proposé | Actu | Programme de janvier : révélations, avant-premières, sortie d'Héritage | playriftbound.com
+2026-12-21 | proposé | Communauté | Neuf Légendes d'Héritage connues sur douze, qui sont les trois autres | aucun
+2026-12-21 | proposé | Meta | Lux et Garen, presque absents en Radiance, reçoivent une deuxième Légende | /legendes/lux-lady-of-luminosity
+2026-12-21 | proposé | Actu | Tirage au sort de la boutique Riot pour un display d'Héritage | /boutique/precommandes
+2026-12-21 | proposé | Communauté | Journey to the Freljord prend une unité dans votre collection, laquelle | aucun
+2026-12-21 | proposé | Actu | Breakflip puis Gameblog révèlent une carte d'Héritage | aucun
+2026-12-21 | proposé | Communauté | Dimanche sans révélation, quel deck en premier | aucun
+2026-12-21 | proposé | Actu | Regional de Lyon, 25 au 27 juin, 5-2 pour rejouer le samedi | playriftbound.com
+2026-12-21 | proposé | Actu | « Jouer » passe de 4 significations à 1,2 sur les cartes | playriftbound.com
+2026-12-21 | proposé | Actu | Booster d'Héritage, 6 communes et une place Légende ou champ de bataille | /boutique/precommandes
+2026-12-21 | proposé | Communauté | Sondage : quelle Légende d'Héritage en premier | aucun
+2026-12-21 | proposé | Actu | Huit decks prêts à jouer, le 29 janvier et le 19 février | /guides/decks-de-depart
+2026-12-21 | proposé | Communauté | Avant-premières du 22 au 28, dans quelle boutique | playriftbound.com
+2026-12-21 | proposé | Actu | World Showcase de Shanghai, trois decks sans domaine commun | playriftbound.com
+2026-12-21 | proposé | Actu | Le premier champion du monde (à remplir) | aucun
+2026-12-21 | proposé | Meta | Fin de Radiance, Vex la plus jouée depuis le ban devant Diana | /tier-list
+2026-12-21 | proposé | Communauté | Sortie d'Héritage, vous avez ouvert quoi | /cartes
+2026-12-21 | proposé | Site | Cocher ses cartes d'Héritage dans la collection | /collection
+2026-12-21 | proposé | Communauté | Regional de Madrid, Légende d'Héritage ou deck de Radiance | aucun

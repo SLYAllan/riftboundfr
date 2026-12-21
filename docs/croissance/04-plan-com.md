@@ -9,7 +9,7 @@ ce que le site produit déjà et sur ce que les chantiers 1 à 6 ont trouvé. Ca
 | Date | Quoi | Source |
 |---|---|---|
 | 4 janvier 2027 | Présentation d'Héritage (Legacy, set 6) | playriftbound.com, « Legacy preview season » |
-| 5 au 16 janvier | Une révélation de carte par jour | idem |
+| 5 au 16 janvier | Révélations chaque jour chez une quinzaine de créateurs et médias, sauf le dimanche 10 (Breakflip le 9, Gameblog le 12) | idem |
 | 22 au 23 janvier | World Showcase de Shanghai, joué en Héritage (l'article du programme 2027 écrit 23-24) | « Riftbound 2027 Premier Play » |
 | 22 au 28 janvier | Avant-premières en boutique | « Products and sets into 2027 » |
 | **29 janvier** | **Sortie d'Héritage** ; en français le même jour selon Play-in et Gamosaurus, pas lu chez Riot | idem ; play-in.com |
@@ -72,8 +72,8 @@ Sources : tier list du site, mise à jour le 14 décembre 2026, quatorze tournoi
    > Réponse : la tier list complète → `riftboundfrance.fr/tier-list?utm_source=x&utm_medium=social&utm_campaign=tierlist-1412`
 2. > Irelia est passée de C à S depuis le ban du 23 novembre. 97 joueurs, 16,5 % de conversion.
 3. > Riven, S avant le ban, tombe en C. 94 joueurs depuis, aucun titre.
-4. > Vex est la Légende la plus jouée depuis le ban : 249 joueurs. Lillia suit avec 220.
-5. > Héritage sort le 29 janvier. Les révélations commencent le 5, une carte par jour jusqu'au 16. On les met sur les fiches au fur et à mesure.
+4. > Vex est la Légende la plus jouée depuis le ban : 249 joueurs. Diana suit avec 243.
+5. > Héritage sort le 29 janvier. Les révélations reprennent le 5 janvier et durent jusqu'au 16.
    >
    > Réponse : la précommande du display → `riftboundfrance.fr/boutique/precommandes?utm_source=x&utm_medium=social&utm_campaign=heritage-precommande`
 6. > La boîte de decks de confrontation Radiance donne 25 des 66 cartes de la liste Evelynn arrivée 2e au Showdown de Manille. Il en manque 41. Le préconstruit est une entrée, pas un deck de tournoi.
@@ -88,6 +88,8 @@ Sources : tier list du site, mise à jour le 14 décembre 2026, quatorze tournoi
 
 Adresses vérifiées dans le code le 21 décembre : `/collection` et `/profil/overlay` (le lien
 « Overlay » de la barre du site ; il demande la connexion Discord).
+
+Les posts de janvier, datés et prêts à copier : `content/tweets/2026-12-21-janvier-heritage.md`.
 
 ## Ce qu'on mesure, canal par canal
 
