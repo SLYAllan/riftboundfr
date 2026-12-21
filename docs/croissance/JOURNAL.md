@@ -30,3 +30,36 @@ Tenu au fil de l'eau. Trois rubriques par jour : fait, trouvé, en attente d'All
 ### En attente d'Allan
 
 - Précision du carton : faite (15 x 15 cm, carton épais). Recherche réorientée.
+
+## 21 décembre 2026
+
+### Fait
+
+- Chantier 1 committé (`croissance/stats`) : module de stats, page admin, script, événements
+  GA4, achat par le serveur, source des commandes, recherches vides. Essayé en local avec un
+  identifiant GA factice (`G-ESSAILOCAL0`) pour ne pas salir les vraies statistiques : la source
+  « carton / print / colis » s'écrit sur la commande, la recherche « ahri nine tailed » est notée,
+  `add_to_cart` et `begin_checkout` partent.
+- Chantier 3 (`croissance/seo`) : flux Merchant Center, double anglais de la boutique supprimé,
+  règle d'état commune au flux et au schéma, « Jouée en tournoi par », plan du site complété.
+- Chantiers 6 et 7 (`croissance/carton`) : générateur du carton, page `/boutique/colis`, rapport
+  tapis avec demande de devis et contrôle de l'échantillon.
+- Chantier 5 (`croissance/kits`) : calcul des kits, rapport, trois brouillons dans la base locale.
+- Chantiers 2 et 4 : rapports. Synthèse écrite.
+- `npm ci` dans le worktree : Turbopack refusait le `node_modules` partagé par jonction.
+
+### Trouvé
+
+- Les quatre premières recherches et les trois suivantes se sont arrêtées sur la limite
+  d'usage ; relancées, elles ont fini.
+- **DataForSEO répond « fetch failed »** (deux essais à moi, trois au sous-agent) ;
+  **PageSpeed Insights** a épuisé son quota anonyme du jour.
+- **Le plancher CardNexus met des cartes à 0,02 €**, une Légende comprise (relevé du 8 décembre
+  en local) ; en production, `/guides/decks-pas-chers` affiche un deck Jayce complet à 3 € et
+  Lillia à 7 € (relevé du 21 décembre). À corriger à part.
+- Aucun préconstruit ne fournit plus de 25 cartes sur 66 d'une liste de tournoi légale.
+- Aucun imprimeur en ligne ne vend un carton rigide de 15 x 15 cm sans devis.
+
+### En attente d'Allan
+
+Tout est dans `SYNTHESE.md`, section « À trancher », et la liste des dix actions.
