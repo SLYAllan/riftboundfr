@@ -254,6 +254,7 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   déjà en base et en affiche les écarts. La galerie montre le texte imprimé : le relancer
   défait un errata posé en base, que `scripts/apply-errata.ts` repose (il rejoue
   tous ceux de `src/lib/errata.ts`). Puis `npm run maj:overlay` et `npm run sync-prices`.
+  `--neuves` n'écrit que les cartes absentes, pour compléter un set déjà en ligne.
   Pendant des révélations, le relancer chaque jour : il nomme les cartes neuves, retouchées
   ou disparues. La lecture et la conversion sont dans `scripts/galerie-riot.ts`, testées.
   Quatre pièges de la galerie, vus le 21 décembre 2026 : sa pagination saute une carte

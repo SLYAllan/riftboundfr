@@ -6,6 +6,10 @@
  *   npx tsx --env-file=.env scripts/sync-set-riot.mts RAD --sec   # dit ce qui serait écrit
  *   npx tsx --env-file=.env scripts/sync-set-riot.mts RAD         # écrit en base
  *   npx tsx --env-file=.env scripts/sync-set-riot.mts RAD --domaines  # n'écrit QUE les domaines
+ *   npx tsx --env-file=.env scripts/sync-set-riot.mts VEN --neuves    # n'écrit QUE les absentes
+ *
+ * `--neuves` complète un set venu de Riftcodex sans réécrire ses cartes : sur Vendetta,
+ * un passage complet en aurait changé 124, noms et raretés compris.
  *
  * `--domaines` corrige le domaine des cartes déjà en base sans rien toucher d'autre :
  * un passage complet réécrit aussi le texte et les chiffres que Riot a retouchés
@@ -48,6 +52,7 @@ import { convertir, domainesSuspects, estJeton, idMaison, lireGalerie, marquesNe
 const SET = process.argv[2]?.toUpperCase();
 const sec = process.argv.includes("--sec");
 const domainesSeuls = process.argv.includes("--domaines");
+const neuvesSeules = process.argv.includes("--neuves");
 if (!SET || SET.startsWith("-")) throw new Error("Préciser le set : sync-set-riot.mts RAD [--sec]");
 
 const TYPE_CHINOIS: Record<string, string> = {
@@ -178,14 +183,17 @@ async function main() {
       update: { name: duSet[0].set.value.label, cardCount: lignes.length },
       create: { id: SET, setId: SET, name: duSet[0].set.value.label, cardCount: lignes.length },
     });
+    let ecrites = 0;
     for (const [i, ligne] of lignes.entries()) {
+      if (neuvesSeules && avant.has(ids[i])) continue;
+      ecrites++;
       await prisma.card.upsert({
         where: { riftboundId: ids[i] },
         update: ligne,
         create: { id: ids[i], riftboundId: ids[i], ...ligne },
       });
     }
-    console.log(`\n${lignes.length} cartes ${SET} écrites.`);
+    console.log(`\n${ecrites} cartes ${SET} écrites${neuvesSeules ? ", celles déjà en base sont laissées telles quelles" : ""}.`);
     if (ecartees.length) process.exitCode = 1;
   } finally {
     await prisma.$disconnect();
