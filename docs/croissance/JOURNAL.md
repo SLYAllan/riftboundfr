@@ -54,12 +54,24 @@ Tenu au fil de l'eau. Trois rubriques par jour : fait, trouvé, en attente d'All
   d'usage ; relancées, elles ont fini.
 - **DataForSEO répond « fetch failed »** (deux essais à moi, trois au sous-agent) ;
   **PageSpeed Insights** a épuisé son quota anonyme du jour.
-- **Le plancher CardNexus met des cartes à 0,02 €**, une Légende comprise (relevé du 8 décembre
-  en local) ; en production, `/guides/decks-pas-chers` affiche un deck Jayce complet à 3 € et
-  Lillia à 7 € (relevé du 21 décembre). À corriger à part.
+- Le plancher CardNexus met des cartes à 0,02 €, une Légende comprise ; en production,
+  `/guides/decks-pas-chers` affiche un deck Jayce complet à 3 €. **Corrigé plus bas : ces prix
+  sont réels**, ce n'est pas un bug.
 - Aucun préconstruit ne fournit plus de 25 cartes sur 66 d'une liste de tournoi légale.
 - Aucun imprimeur en ligne ne vend un carton rigide de 15 x 15 cm sans devis.
 
 ### En attente d'Allan
 
 Tout est dans `SYNTHESE.md`, section « À trancher », et la liste des dix actions.
+
+### Correction, 21 décembre (suite)
+
+- **Les prix à 0,02 € sont réels.** Vérifié sur CardNexus le 21 décembre : la Légende Jayce,
+  Defender of Tomorrow (rare, VEN 149) a 57 annonces en Europe, la moins chère à 0,02 €, prix de
+  marché 0,13 € ; Forecaster, Cloud Drake et Stupefy partent à 0,02 €. Le deck Jayce de la page
+  `/guides/decks-pas-chers` coûte bien environ 3 € de cartes. Ce qui manque à la page, c'est le
+  port de chaque vendeur : proposition « hors frais de port », à caler avec la passe SEO.
+  J'avais écrit « prix faux » dans la synthèse, le plan de com et le rapport des kits : corrigé.
+- Retour envoyé à Stripe avec l'accord d'Allan (fbk_Vqn7QGbP8wYGv1) : la case d'accord
+  promotionnel de Checkout est réservée aux États-Unis, ce qui bloque la relance de panier en
+  France.

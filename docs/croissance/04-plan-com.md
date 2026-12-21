@@ -51,8 +51,9 @@ porte un lien de désinscription. Rien de tout ça n'est en place : pas de newsl
 2. **Tier list mise à jour** : qui monte, qui descend, avec les chiffres de la page.
 3. **Héritage** : une révélation par jour du 5 au 16 janvier relayée en une phrase, la
    précommande en lien de réponse, puis l'arrivée du stock.
-4. **Le deck de la semaine** : une liste de tournoi classée, sans prix tant que le chiffrage des
-   decks pas chers est faux (voir SYNTHESE).
+4. **Le deck de la semaine** : une liste de tournoi classée. Un prix seulement avec « hors frais
+   de port » : le prix du site est celui des annonces les moins chères, et un deck « à 3 € »
+   coûte plus cher une fois le port de chaque vendeur payé.
 
 ## Règles de ton sur X, tenues dans chaque exemple
 

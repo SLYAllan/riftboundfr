@@ -53,9 +53,12 @@ d'un deck monté carte par carte, avec en plus 40 à 90 cartes du préconstruit 
 
 ## Limites, à dire avant de vendre quoi que ce soit
 
-- **Prix des cartes** : le plancher CardNexus classe mal (il met des cartes à 0,02 €, une
-  Légende comprise) ; il sous-estimait déjà un deck de 75 à 80 € le 21 novembre. Les totaux sont
-  des ordres de grandeur. Le classement se fait donc sur le nombre de cartes à ajouter.
+- **Prix des cartes** : le plancher CardNexus est le prix de l'annonce la moins chère, sans le
+  port. Il est réel : le 21 décembre, la Légende Jayce, Defender of Tomorrow avait 57 annonces en
+  Europe, la moins chère à 0,02 €, pour un prix de marché de 0,13 € (CardNexus). Un deck de cartes
+  courantes coûte donc quelques euros, et passait en tête d'un classement au prix sans que le kit
+  lui apporte rien. Le classement se fait sur le nombre de cartes à ajouter ; les totaux restent
+  des ordres de grandeur (le plancher sous-estimait un deck de 75 à 80 € le 21 novembre).
 - **Prix d'achat des préconstruits** : ceux d'Allan ne sont pas connus ; le calcul prend le prix
   public le plus bas relevé (Philibert, Play-in). Voir « À trancher ».
 - **Préconstruits absents** : les decks d'Origins (Jinx, Viktor, Lee Sin) et le coffret Premiers

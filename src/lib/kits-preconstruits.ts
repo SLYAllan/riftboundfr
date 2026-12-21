@@ -131,8 +131,8 @@ export function meilleuresMontees<T extends ListeClassee>(
     const enStock = ecart.manquantes.reduce((s, c) => s + Math.min(c.quantity, stock.get(normalizeCardName(c.name)) ?? 0), 0);
     sortie.push({ liste: l, ecart, prixManquantes: total, enStock, aAjouter, total: kit.prix / 100 + total });
   }
-  // Le moins de cartes à ajouter d'abord : le plancher CardNexus met des cartes à 0,02 €, une
-  // Légende comprise (relevé du 8 décembre 2026), et classait en tête des listes que le kit
-  // n'aidait en rien. Le prix ne départage qu'à nombre égal.
+  // Le moins de cartes à ajouter d'abord : des decks de cartes courantes, vendues 0,02 € pièce
+  // sur CardNexus (prix réels, vérifiés le 21 décembre 2026), passaient en tête d'un classement
+  // au prix alors que le kit ne leur apportait rien. Le prix ne départage qu'à nombre égal.
   return sortie.sort((a, b) => a.aAjouter - b.aAjouter || a.total - b.total).slice(0, n);
 }

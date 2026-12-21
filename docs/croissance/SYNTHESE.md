@@ -11,7 +11,7 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 | 2 | **Renvoyer le plan du site** dans Search Console : le fichier envoyé date du 14 juin, la boutique n'y est pas | Allan | 2 min |
 | 3 | **Ouvrir Google Merchant Center** et y brancher `/boutique/flux-google.xml` (fiches Shopping gratuites) ; pas à pas dans `03-seo-boutique.md` | Allan | 1 h |
 | 4 | **Régler l'adresse** : domiciliation, puis mentions légales visibles. La loi l'impose, Merchant Center et le règlement sur la sécurité des produits aussi | Allan | quelques jours |
-| 5 | **Corriger le chiffrage des decks pas chers** : la page publique annonce un deck Jayce complet à 3 € et Lillia à 7 € ; le plancher CardNexus met des cartes à 0,02 €, une Légende comprise | session à part | 1/2 journée |
+| 5 | **Écrire « hors frais de port » sur `/guides/decks-pas-chers`** : la page annonce un deck Jayce complet à 3 €. Le prix est juste (vérifié sur CardNexus le 21 décembre : la Légende et les cartes courantes partent à 0,02 €), mais l'acheteur paie en plus le port de chaque vendeur. Changement de texte sur une page suivie : à caler avec la passe SEO | Allan | 5 min |
 | 6 | **Afficher un seuil de livraison offerte** (concurrents : 35 € pour les cartes, 50 à 60 € pour le scellé) | Allan, réglage de l'admin | 5 min |
 | 7 | **Titres des fiches de scellé** avec les mots tapés : « Héritage (Legacy) », « Origines », « FR », « 24 boosters » | Allan, dans l'admin | 30 min |
 | 8 | **Poster sur X** au rythme du plan (`04-plan-com.md`), révélations d'Héritage du 5 au 16 janvier | Allan | 20 min par jour |
