@@ -5,9 +5,12 @@ export default function robots(): MetadataRoute.Robots {
 
   return {
     rules: [
+      // Les photos des articles scellés vivent sous /api/. Merchant Center refusait les
+      // deux displays, faute de pouvoir lire leur image (21 décembre 2026). Google suit la
+      // règle la plus longue : cette autorisation passe avant l'interdiction de /api/.
       {
         userAgent: "*",
-        allow: "/",
+        allow: ["/", "/api/boutique/images/"],
         disallow: ["/admin", "/api/"],
       },
       // L'image d'aperçu d'un deck vit sous /api/. Les robots d'aperçu qui respectent ce
