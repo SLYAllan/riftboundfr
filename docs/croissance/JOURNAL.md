@@ -87,3 +87,9 @@ Tout est dans `SYNTHESE.md`, section « À trancher », et la liste des dix acti
   `X-Robots-Tag: noindex` ; la boutique française sans `hreflang`, le reste du site avec ;
   « Jouée en tournoi par » sur la fiche de Battle Preparations, schéma Product avec l'état et
   le port. Les changements SEO se jugent à partir du 4 janvier 2027 (deux semaines).
+- Merchant Center : le compte existait (nommé « Riftbound France »), 285 produits trouvés seuls
+  sur le site, tous refusés (« poids du colis manquant », « attribut manquant : availability »).
+  Le flux porte maintenant le poids (0982b5915), déployé et vérifié : 373 articles, cartes à
+  10 g, displays à 850 g. Le flux est mis en cache une heure : juste après un Deploy, l'adresse
+  normale peut servir l'ancienne version pendant ce temps.
+- `GA_API_SECRET` posé par Allan et déployé le 21 décembre ; à vérifier au premier achat.

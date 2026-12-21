@@ -9,14 +9,14 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 |---|---|---|---|
 | 1 | ~~Deploy et SQL du 20 décembre~~ : **faits le 21 décembre**, vérifiés en production (flux, noindex de `/en/boutique`, plan du site, « Jouée en tournoi par ») | Allan | fait |
 | 2 | **Renvoyer le plan du site** dans Search Console : le fichier envoyé date du 14 juin, la boutique n'y est pas | Allan | 2 min |
-| 3 | **Ouvrir Google Merchant Center** et y brancher `/boutique/flux-google.xml` (fiches Shopping gratuites) ; pas à pas dans `03-seo-boutique.md` | Allan | 1 h |
+| 3 | **Brancher le flux dans Merchant Center** : le compte existait déjà ; ses 285 produits, trouvés seuls sur le site, étaient refusés (poids et disponibilité manquants). Le flux porte les deux depuis le 21 décembre : l'ajouter comme source, puis couper l'ancienne | Allan | 15 min |
 | 4 | **Régler l'adresse** : domiciliation, puis mentions légales visibles. La loi l'impose, Merchant Center et le règlement sur la sécurité des produits aussi | Allan | quelques jours |
 | 5 | **Écrire « hors frais de port » sur `/guides/decks-pas-chers`** : la page annonce un deck Jayce complet à 3 €. Le prix est juste (vérifié sur CardNexus le 21 décembre : la Légende et les cartes courantes partent à 0,02 €), mais l'acheteur paie en plus le port de chaque vendeur. Changement de texte sur une page suivie : à caler avec la passe SEO | Allan | 5 min |
 | 6 | **Afficher un seuil de livraison offerte** (concurrents : 35 € pour les cartes, 50 à 60 € pour le scellé) | Allan, réglage de l'admin | 5 min |
 | 7 | **Titres des fiches de scellé** avec les mots tapés : « Héritage (Legacy) », « Origines », « FR », « 24 boosters » | Allan, dans l'admin | 30 min |
 | 8 | **Poster sur X** au rythme du plan (`04-plan-com.md`), révélations d'Héritage du 5 au 16 janvier | Allan | 20 min par jour |
 | 9 | **Carton des colis** : choisir l'offre, créer le code, commander le sous-bock 9,3 cm ou demander un devis 15 x 15 | Allan | 1 h |
-| 10 | **Secret GA4** `GA_API_SECRET` dans Coolify, pour que les achats arrivent dans GA4 | Allan | 5 min |
+| 10 | ~~Secret GA4 `GA_API_SECRET`~~ : **posé et déployé le 21 décembre** ; à vérifier au premier achat (GA4 > Temps réel) | Allan | fait |
 
 ## Ce qui est codé
 
