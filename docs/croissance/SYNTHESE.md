@@ -7,7 +7,7 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 
 | # | Action | Qui | Effort |
 |---|---|---|---|
-| 1 | **Deploy** des commits en attente (14, 19, 20 décembre et ceux-ci). Le SQL du 20 décembre est **passé en production le 21 décembre** (tunnel ouvert par Allan) | Allan | 15 min |
+| 1 | ~~Deploy et SQL du 20 décembre~~ : **faits le 21 décembre**, vérifiés en production (flux, noindex de `/en/boutique`, plan du site, « Jouée en tournoi par ») | Allan | fait |
 | 2 | **Renvoyer le plan du site** dans Search Console : le fichier envoyé date du 14 juin, la boutique n'y est pas | Allan | 2 min |
 | 3 | **Ouvrir Google Merchant Center** et y brancher `/boutique/flux-google.xml` (fiches Shopping gratuites) ; pas à pas dans `03-seo-boutique.md` | Allan | 1 h |
 | 4 | **Régler l'adresse** : domiciliation, puis mentions légales visibles. La loi l'impose, Merchant Center et le règlement sur la sécurité des produits aussi | Allan | quelques jours |
@@ -23,8 +23,7 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 Tout est sur des branches empilées l'une sur l'autre, tirées d'`origin/main` (5b7ed4c48) :
 `croissance/docs` → `croissance/stats` → `croissance/seo` → `croissance/carton` →
 `croissance/kits`. Tests : **103 fichiers, 840 tests, verts** ; `tsc` vert ; `npm run verify`
-vert (voir `JOURNAL.md` pour le dernier relevé). Rien n'est en ligne tant qu'Allan n'a pas lancé le
-Deploy.
+vert (voir `JOURNAL.md` pour le dernier relevé). **Déployé le 21 décembre** et vérifié en production (voir `JOURNAL.md`).
 
 | Chantier | Ce qui change | Testé | Attend |
 |---|---|---|---|

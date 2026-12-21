@@ -80,3 +80,10 @@ Tout est dans `SYNTHESE.md`, section « À trancher », et la liste des dix acti
   relancés sur la production, en lecture seule ; les résultats sont dans `Documents\Claude\`,
   hors du dépôt public. Le script des kits lit maintenant ses données à côté de lui : le tunnel
   se lance depuis la racine, dont les fichiers datent.
+- **Deploy le 21 décembre** (dit par Allan), vérifié en production en lecture seule :
+  `/boutique/flux-google.xml` en 200 (373 articles, port sur chacun, 2 EAN) ;
+  `/boutique/colis` en `noindex, follow` ; plan du site à 8 016 adresses, plus aucune
+  `/en/boutique`, accessoires et UwUTCG présents ; `/en/boutique/*` et `/en/cgv` en
+  `X-Robots-Tag: noindex` ; la boutique française sans `hreflang`, le reste du site avec ;
+  « Jouée en tournoi par » sur la fiche de Battle Preparations, schéma Product avec l'état et
+  le port. Les changements SEO se jugent à partir du 4 janvier 2027 (deux semaines).
