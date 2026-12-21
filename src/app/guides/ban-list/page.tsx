@@ -2,6 +2,7 @@
 // (le build Coolify utilise une fausse DATABASE_URL injoignable).
 export const dynamic = "force-dynamic";
 
+import { CODES_PROMO } from "@/lib/sets-cartes";
 import type { Metadata } from "next";
 import Link from "@/components/lien";
 import { unstable_cache } from "next/cache";
@@ -76,7 +77,6 @@ type BanCard = {
   signature: boolean;
 };
 
-const PROMO_SETS = new Set(["PR", "OPP", "JDG"]);
 
 // Les cartes bannies/erratées ne changent pas d'une visite à l'autre → cache long.
 const getBanCards = unstable_cache(
@@ -97,7 +97,7 @@ const getBanCards = unstable_cache(
 // L'édition la plus "canonique" : ni alt-art, ni overnumbered, ni signature, ni promo.
 function bestEdition(cards: BanCard[], name: string): BanCard | null {
   const score = (c: BanCard) =>
-    (c.alternateArt ? 1 : 0) + (c.overnumbered ? 1 : 0) + (c.signature ? 1 : 0) + (PROMO_SETS.has(c.set) ? 1 : 0);
+    (c.alternateArt ? 1 : 0) + (c.overnumbered ? 1 : 0) + (c.signature ? 1 : 0) + (CODES_PROMO.includes(c.set) ? 1 : 0);
   const cands = cards
     .filter((c) => c.name === name || c.name.startsWith(name + " ("))
     .sort((a, b) => score(a) - score(b) || (a.collectorNumber ?? 999) - (b.collectorNumber ?? 999));

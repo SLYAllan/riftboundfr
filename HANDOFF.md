@@ -1,5 +1,48 @@
 # HANDOFF — état des lieux
 
+## 21 décembre 2026 — import d'Héritage (`LGC`) prêt, rien à importer encore
+
+Au 21 décembre, la galerie de Riot n'a aucune carte `LGC` : `sync-set-riot.mts LGC --sec`
+sort en 1 et le dit. Riot annonce une mise à jour chaque nuit à 2 h avec les cartes de la
+veille, du 5 au 16 janvier, hors week-end.
+
+**Chaque jour de révélation**, une fois ce code déployé et le tunnel ouvert par Allan :
+
+```bash
+npx tsx scripts/prod-tunnel.mts --etat
+npx tsx scripts/prod-tunnel.mts scripts/sync-set-riot.mts LGC --sec   # à lire en entier
+npx tsx scripts/prod-tunnel.mts scripts/sync-set-riot.mts LGC
+```
+
+Pas de Deploy à refaire : le filtre « Legacy » de `/cartes` apparaît avec la première carte.
+
+**Lire dans l'essai à blanc** : les noms des Légendes (Riot met le champion dans les tags ;
+Héritage joue sur les régions, un « Demacia, … » voudrait dire que l'ordre a changé), les
+cartes écartées faute de type, les domaines qui jurent avec leurs voisines (à relire sur
+l'image, le figurier chinois n'aura peut-être pas le set), les mots-clés neufs et les
+cartes à deux types.
+
+**Essayé en local** en faisant passer Unleashed pour `LGC` sur trois passages (272 neuves,
+puis 0, puis 8 neuves, 1 retouchée, 1 disparue), puis effacé : 1 494 cartes, comme avant.
+La forme exacte des vraies cartes d'Héritage reste à voir le jour venu.
+
+**À faire après le premier import** :
+- bannière et icône (`public/bannieres`, `public/icons`, `banners.ts`) d'Ashe, Heimerdinger,
+  Illaoi, Karma, Singed, Tryndamere, Vladimir et des trois Légendes pas encore annoncées :
+  sans elles, l'overlay montre un cadre vide. Garen et Lux ont les leurs. `maj:overlay` ;
+- le texte et les métadonnées de `/cartes` citent les sets un par un (trois phrases, et
+  leurs traductions dans `i18n-en.ts`) ;
+- à la sortie, le 29 janvier : `sync-prices`, `maj:cartes-zh`.
+
+**Au premier tournoi joué en Héritage** (le World Showcase, les 22 et 23 janvier) :
+`tournament-order.ts`, le type `set` de `tournament-flags.ts`, `S6` dans
+`parse-hexgate.mts`, `SETS_A_RESERVE` de `decklist-integrity.ts`, `gen-tierlist-image.mts`,
+`tier-list-tabs.tsx`, `home-tier-list.tsx`, et la tier list de l'admin (page et route).
+
+**Trouvé en passant, pas corrigé** : 35 équipements (Origins à Radiance) n'affichent que
+leur coût d'équipement, sans leur effet (« When I conquer, channel 1 rune exhausted » de
+Boneshiver manque), et les 9 cartes signées de Vendetta (189 à 197) ne sont pas en base.
+
 ## 14 décembre 2026 — hexgate 352 à 355, 358, 360 (annexes de Qingdao, City Challenge du 12)
 
 **Poussé sur `main` et seedé en prod le 14 décembre, pas déployé** : 600 listes

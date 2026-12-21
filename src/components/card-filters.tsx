@@ -10,17 +10,14 @@ import { CARD_TYPES, RARITIES } from "@/lib/utils";
 import { DOMAIN_ICONS, DOMAIN_LABELS_FR, TYPE_LABELS_FR, RARITY_LABELS_FR } from "@/lib/domains";
 import { KeywordFilter } from "@/components/keyword-filter";
 import type { FiltreMotCle } from "@/lib/card-keywords";
+import { SETS_CARTES } from "@/lib/sets-cartes";
 
 // Ordre de la maquette Nuit : deux rangées de trois tuiles.
 const DOMAIN_ORDER = ["Fury", "Calm", "Mind", "Body", "Chaos", "Order"];
 const ENERGIES = ["0", "1", "2", "3", "4", "5", "6", "7+"];
 
 const SET_LABELS: Record<string, string> = {
-  origins: "Origins",
-  spiritforged: "Spiritforged",
-  unleashed: "Unleashed",
-  vendetta: "Vendetta",
-  radiance: "Radiance",
+  ...Object.fromEntries(SETS_CARTES.map((s) => [s.cle, s.nom])),
   promo: "Promo",
 };
 
@@ -66,7 +63,7 @@ function Bloc({ titre, children }: { titre: string; children: React.ReactNode })
 }
 
 /** Colonne de filtres de la maquette Nuit : domaines, type, énergie, rareté, mécanique, set. */
-export function CardFilters({ mecaniques }: { mecaniques: FiltreMotCle[] }) {
+export function CardFilters({ mecaniques, sets }: { mecaniques: FiltreMotCle[]; sets: string[] }) {
   const t = useT();
   const { get, set, basculer } = useFiltresCartes();
   const mecanique = mecaniques.find(({ value }) => value === get("mechanic"));
@@ -142,7 +139,7 @@ export function CardFilters({ mecaniques }: { mecaniques: FiltreMotCle[] }) {
           onChange={(e) => set("set", e.target.value)}
         >
           <option value="all">{t("Tous les sets")}</option>
-          {Object.entries(SET_LABELS).map(([v, l]) => (
+          {Object.entries(SET_LABELS).filter(([v]) => v === "promo" || sets.includes(v)).map(([v, l]) => (
             <option key={v} value={v}>{t(l)}</option>
           ))}
         </select>

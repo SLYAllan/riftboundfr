@@ -1,9 +1,9 @@
+import { CODES_PROMO } from "@/lib/sets-cartes";
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { imageChinoise } from "@/lib/cards-zh";
 
 // Sets promotionnels : Organized Play, promos génériques, cartes de juge.
-const PROMO_SETS = new Set(["OPP", "PR", "JDG"]);
 
 // Une même carte existe souvent en plusieurs éditions. 70 noms sur les 100 tirages
 // promo ont aussi une édition de base. `findFirst` sans tri rendait n'importe
@@ -15,7 +15,7 @@ const PROMO_SETS = new Set(["OPP", "PR", "JDG"]);
 // On classe donc les éditions et on rend la plus ordinaire : ni variante, ni promo,
 // et à égalité le plus petit numéro de collection.
 function canonicalScore(c: { set: string; overnumbered: boolean; signature: boolean }): number {
-  return (c.overnumbered ? 4 : 0) + (c.signature ? 2 : 0) + (PROMO_SETS.has(c.set) ? 1 : 0);
+  return (c.overnumbered ? 4 : 0) + (c.signature ? 2 : 0) + (CODES_PROMO.includes(c.set) ? 1 : 0);
 }
 
 export async function GET(req: NextRequest) {

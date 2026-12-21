@@ -1,3 +1,5 @@
+import { CODES_PROMO } from "./sets-cartes";
+
 /**
  * Les sets de tournoi, du plus récent au plus ancien. Le premier est le set en
  * cours : l'accueil, /decks, /meta et les fiches Légendes s'ouvrent dessus. Il
@@ -14,7 +16,7 @@ export function rangSet(set: string | null): number {
 }
 
 /**
- * Ordre par défaut de /cartes : set en cours d'abord, puis les plus anciens, les
+ * Ordre par défaut de /cartes : le set qui sort, le set en cours, puis les plus anciens, les
  * promos à la fin ; dans un set, par numéro. Le tri par code (JDG, OGN, OPP…)
  * ouvrait la page sur la promo des juges et rangeait Radiance au milieu.
  * Proving Grounds (OGS) est le deck de départ d'Origins : il suit Origins.
@@ -23,7 +25,11 @@ export function comparerCartesParSet(
   a: { set: string; setName: string; collectorNumber: number | null },
   b: { set: string; setName: string; collectorNumber: number | null },
 ): number {
-  const rang = (c: typeof a) => rangSet(c.set === "OGS" ? "Origins" : c.setName);
+  const rang = (c: typeof a) => {
+    const r = rangSet(c.set === "OGS" ? "Origins" : c.setName);
+    // Un set hors promo qu'aucun tournoi n'a joué vient de sortir : il ouvre la page.
+    return r === ORDRE_SETS.length && !CODES_PROMO.includes(c.set) ? -1 : r;
+  };
   return (
     rang(a) - rang(b) ||
     a.set.localeCompare(b.set) ||

@@ -12,6 +12,7 @@ import type { Prisma } from "@prisma/client";
 import { metaTraduite, tr } from "@/lib/i18n-server";
 import { preparerFiltreMotCle } from "@/lib/card-keywords";
 import { comparerCartesParSet } from "@/lib/tournament-order";
+import { SETS_CARTES, codesDuSet } from "@/lib/sets-cartes";
 
 // Ordres proposés dans le filtre "Tri". Le défaut, « numero », n'est pas ici :
 // Prisma ne trie pas sur une liste de sets, il passe par `comparerCartesParSet`.
@@ -57,17 +58,7 @@ export default async function CartesPage({ searchParams }: PageProps) {
   const where: Prisma.CardWhereInput = {};
   if (search) where.name = { contains: search, mode: "insensitive" };
   if (set && set !== "all") {
-    const setMap: Record<string, string[]> = {
-      origins: ["OGN", "OGS"],
-      spiritforged: ["SFD"],
-      unleashed: ["UNL"],
-      vendetta: ["VEN"],
-      radiance: ["RAD"],
-      promo: ["PR", "OPP", "JDG"],
-    };
-    const setIds = setMap[set];
-    if (setIds) where.set = { in: setIds };
-    else where.set = set;
+    where.set = { in: codesDuSet(set) };
   }
   if (set !== "promo") {
     where.signature = false;
@@ -79,10 +70,16 @@ export default async function CartesPage({ searchParams }: PageProps) {
   if (energie === "7+") where.energy = { gte: 7 };
   else if (energie && /^\d$/.test(energie)) where.energy = Number(energie);
 
-  const candidates = await prisma.card.findMany({
-    where,
-    select: { id: true, textPlain: true, set: true, setName: true, collectorNumber: true },
-  });
+  const [candidates, enBase] = await Promise.all([
+    prisma.card.findMany({
+      where,
+      select: { id: true, textPlain: true, set: true, setName: true, collectorNumber: true },
+    }),
+    prisma.card.groupBy({ by: ["set"] }),
+  ]);
+  // Le code d'un set part en ligne avant ses cartes : sans ce tri, le filtre
+  // proposait un set vide jusqu'à l'import.
+  const setsEnBase = SETS_CARTES.filter((s) => s.codes.some((code) => enBase.some((e) => e.set === code))).map((s) => s.cle);
   const filtreMecanique = preparerFiltreMotCle(candidates, params.mechanic);
   const mecaniques = filtreMecanique.options;
   if (filtreMecanique.value) where.id = { in: filtreMecanique.cartes.map(({ id }) => id) };
@@ -116,7 +113,7 @@ export default async function CartesPage({ searchParams }: PageProps) {
       />
       {/* Maquette Nuit : les filtres en colonne à gauche, la recherche et le tri au-dessus des cartes. */}
       <div className="mt-8 grid gap-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
-        <aside aria-label={t("Filtres")}><Suspense><CardFilters mecaniques={mecaniques} /></Suspense></aside>
+        <aside aria-label={t("Filtres")}><Suspense><CardFilters mecaniques={mecaniques} sets={setsEnBase} /></Suspense></aside>
         <div className="min-w-0">
           <div className="flex flex-col gap-2.5 sm:flex-row">
             <Suspense><SearchBar /></Suspense>

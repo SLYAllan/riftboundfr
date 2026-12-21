@@ -15,16 +15,20 @@
  * Rejouable : upsert par `riftboundId`, le même identifiant que chez Riftcodex. Un
  * import Riftcodex passé plus tard retrouvera donc les mêmes cartes.
  *
- * SOURCE : le `__NEXT_DATA__` de playriftbound.com/en-us/card-gallery, toutes les
- * cartes de tous les sets d'un coup. Riftcodex recopie ces mêmes champs : le texte
+ * Pendant une saison de révélations, le relancer chaque jour : il nomme les cartes
+ * neuves, celles que Riot a retouchées, et celles qui ont quitté la galerie.
+ *
+ * SOURCE : l'API de playriftbound.com/en-us/card-gallery (`galerie-riot.ts`), toutes
+ * les cartes de tous les sets. Riftcodex recopie ces mêmes champs : le texte
  * riche et l'image sont identiques au caractère près. Ce qui diffère, le script le
- * rattrape, et chaque règle a été recoupée sur les 1 135 cartes déjà en base :
+ * rattrape, et chaque règle a été recoupée sur les cartes déjà en base :
  *   - le nom : Riot range le champion d'une Légende dans ses tags et le titre d'un
  *     champion dans `subtitle`, la base écrit « Champion, Titre » ;
  *   - la puissance d'un équipement (son bonus) reste vide, comme dans la base ;
  *   - un art alternatif garde la rareté de sa carte de base (Riot écrit Showcase,
  *     la règle d'Allan du 24 juillet dit l'inverse) ; seul un surnuméroté passe en
- *     Showcase ;
+ *     Showcase, comme une signée, que Riot écrit `-star-` et la base `*` ;
+ *   - un jeton (`-t03`) n'entre pas : le deckbuilder le proposerait comme une carte ;
  *   - une carte dont Riot n'a pas encore rempli le type le prend au figurier chinois
  *     officiel, au même numéro. Sans les deux, elle est écartée et nommée ;
  *   - le domaine vient du figurier chinois quand il en donne un. Le 27 novembre 2026,
@@ -39,31 +43,12 @@
  */
 import { PrismaClient } from "@prisma/client";
 import { DOMAINE_PAR_COULEUR, figurierOfficiel } from "./figurier-chinois";
+import { convertir, domainesSuspects, estJeton, idMaison, lireGalerie, marquesNeuves, numero, typeDeCarte } from "./galerie-riot";
 
-const GALERIE = "https://playriftbound.com/en-us/card-gallery/";
 const SET = process.argv[2]?.toUpperCase();
 const sec = process.argv.includes("--sec");
 const domainesSeuls = process.argv.includes("--domaines");
 if (!SET || SET.startsWith("-")) throw new Error("Préciser le set : sync-set-riot.mts RAD [--sec]");
-
-type Valeur = { value?: { id: string | number; label: string } };
-type CarteRiot = {
-  id: string;
-  collectorNumber: number;
-  name: string;
-  subtitle?: string;
-  set: { value: { id: string; label: string } };
-  cardType: { type: { id: string; label: string }[]; superType?: { label: string }[] };
-  rarity: Valeur;
-  domain?: { values: { label: string }[] };
-  cardImage?: { url: string };
-  illustrator?: { values: { label: string }[] };
-  text?: { richText?: { body: string } };
-  energy?: Valeur;
-  might?: Valeur;
-  power?: Valeur;
-  tags?: { tags: string[] };
-};
 
 const TYPE_CHINOIS: Record<string, string> = {
   unit: "Unit", hero_unit: "Unit", exclusive_unit: "Unit",
@@ -72,66 +57,14 @@ const TYPE_CHINOIS: Record<string, string> = {
   legendary: "Legend", battlefield: "Battlefield", rune: "Rune",
 };
 
-async function galerie(): Promise<CarteRiot[]> {
-  const r = await fetch(GALERIE, { headers: { "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/130" } });
-  if (!r.ok) throw new Error(`Galerie Riot : ${r.status}`);
-  const m = /<script id="__NEXT_DATA__"[^>]*>([\s\S]*?)<\/script>/.exec(await r.text());
-  if (!m) throw new Error("Galerie Riot : __NEXT_DATA__ introuvable, la page a changé de forme");
-  const blades = JSON.parse(m[1])?.props?.pageProps?.page?.blades;
-  const cartes = Array.isArray(blades) ? blades.find((b) => Array.isArray(b?.cards?.items))?.cards.items : null;
-  if (!cartes?.length) throw new Error("Galerie Riot : aucune liste de cartes dans la page");
-  return cartes;
-}
-
-// Le numéro tel que les deux figuriers l'impriment : « rad-020a-167 » → « 020A ».
-const numero = (riftboundId: string) => riftboundId.split("-")[1]?.toUpperCase() ?? "";
-const nombre = (v?: Valeur) => (typeof v?.value?.id === "number" ? v.value.id : null);
-// Même règle que les cleanName de Riftcodex : tiret → espace, ponctuation retirée.
-const nomPropre = (nom: string) => nom.replace(/-/g, " ").replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
-
-function convertir(c: CarteRiot, type: string, rareteDeBase: string | undefined) {
-  const tags = c.tags?.tags ?? [];
-  const total = Number(/-(\d+)$/.exec(c.id)?.[1]);
-  // Les cartes des decks de départ (`rad-sp1-005`) ont leur propre total : jamais surnumérotées.
-  const surnumerote = !c.id.includes("-sp") && c.collectorNumber > total;
-  const artAlternatif = /^[a-z]+-r?\d+a(-|$)/.test(c.id);
-  // Riot met aussi le champion en sous-titre d'une carte Signature (« Bullet Time, Miss
-  // Fortune », « Tibbers, Annie ») : la base ne l'écrit que pour une unité champion.
-  const champion = c.cardType.superType?.[0]?.label === "Champion";
-  let nom = type === "Legend" ? `${tags.at(-1)}, ${c.name}` : champion && c.subtitle ? `${c.name}, ${c.subtitle}` : c.name;
-  if (surnumerote) nom += " (Overnumbered)";
-  if (artAlternatif) nom += " (Alternate Art)";
-  const texte = c.text?.richText?.body ?? "";
-  return {
-    name: nom,
-    cleanName: nomPropre(nom),
-    collectorNumber: c.collectorNumber,
-    set: c.set.value.id,
-    setName: c.set.value.label,
-    type,
-    supertype: c.cardType.superType?.[0]?.label ?? null,
-    rarity: surnumerote ? "Showcase" : artAlternatif && rareteDeBase ? rareteDeBase : (c.rarity.value?.label ?? ""),
-    domains: (c.domain?.values ?? []).map((d) => d.label),
-    energy: nombre(c.energy),
-    might: type === "Gear" ? null : nombre(c.might),
-    power: nombre(c.power),
-    textRich: texte,
-    textPlain: texte.replace(/<[^>]+>/g, ""),
-    imageUrl: c.cardImage?.url ?? null,
-    artist: (c.illustrator?.values ?? []).map((a) => a.label).join(" & ") || null,
-    tags,
-    alternateArt: artAlternatif,
-    overnumbered: surnumerote,
-    signature: c.id.includes("*"),
-  };
-}
-
 async function main() {
-  const [riot, chinois] = await Promise.all([galerie(), figurierOfficiel()]);
+  const [{ cartes: riot, annoncees, rattrapees }, chinois] = await Promise.all([lireGalerie(), figurierOfficiel()]);
+  // L'écart est ordinaire (8 cartes le 21 décembre 2026, retenues par Riot) : c'est
+  // un écart qui grandit qu'il faut lire.
+  console.log(`Galerie : ${riot.length} cartes lues, ${annoncees} annoncées par Riot`);
+  if (rattrapees.length) console.log(`Sautées par la pagination de Riot, rattrapées : ${rattrapees.join(" · ")}`);
   const prisma = new PrismaClient();
   try {
-    const typeRiot = (c: CarteRiot) => c.cardType.type[0]?.label;
-
     // Recoupement : les cartes déjà en base, converties par les mêmes règles, doivent
     // retomber sur ce qu'on a. Un écart massif veut dire que Riot a changé sa forme.
     const enBase = new Map(
@@ -141,8 +74,8 @@ async function main() {
     const ecarts: string[] = [];
     let compares = 0;
     for (const c of riot) {
-      const b = enBase.get(c.id);
-      const type = typeRiot(c);
+      const b = enBase.get(idMaison(c.id));
+      const type = typeDeCarte(c);
       if (!b || !type || c.set.value.id === SET) continue;
       compares++;
       const n = convertir(c, type, undefined);
@@ -156,23 +89,25 @@ async function main() {
     const zhParNumero = new Map(
       chinois.filter((z) => z.cardNo?.startsWith(SET)).map((z) => [z.cardNo.replace(/^[A-Z]+[·-]/, "").split("/")[0].toUpperCase(), z]),
     );
-    const duSet = riot.filter((c) => c.set.value.id === SET);
+    const toutLeSet = riot.filter((c) => c.set.value.id === SET);
+    const duSet = toutLeSet.filter((c) => !estJeton(c.id));
     if (!duSet.length) throw new Error(`Aucune carte ${SET} dans la galerie Riot`);
-    const rareteParNumero = new Map(duSet.map((c) => [numero(c.id), c.rarity.value?.label]));
+    const rareteParNumero = new Map(duSet.map((c) => [numero(idMaison(c.id)), c.rarity.value?.label]));
 
     const lignes: ReturnType<typeof convertir>[] = [];
     const ids: string[] = [];
     const ecartees: string[] = [];
     const desaccordsZh: string[] = [];
     const domainesRepris: string[] = [];
+    const sansFigurier: ReturnType<typeof convertir>[] = [];
     for (const c of duSet) {
-      const zh = zhParNumero.get(numero(c.id));
-      const type = typeRiot(c) ?? TYPE_CHINOIS[zh?.cardCategoryList?.[0] ?? ""];
+      const zh = zhParNumero.get(numero(idMaison(c.id)));
+      const type = typeDeCarte(c) ?? TYPE_CHINOIS[zh?.cardCategoryList?.[0] ?? ""];
       if (!type) {
         ecartees.push(`${c.id} ${c.name}`);
         continue;
       }
-      const ligne = convertir(c, type, rareteParNumero.get(numero(c.id).replace(/A$/, "")));
+      const ligne = convertir(c, type, rareteParNumero.get(numero(idMaison(c.id)).replace(/A$/, "")));
       if (zh && (zh.energy !== ligne.energy || (type === "Unit" && zh.power !== ligne.might))) {
         desaccordsZh.push(`${c.id} ${ligne.name} : Riot ${ligne.energy}/${ligne.might}, Chine ${zh.energy}/${zh.power}`);
       }
@@ -185,16 +120,42 @@ async function main() {
         ligne.domains = domainesZh;
       }
       lignes.push(ligne);
-      ids.push(c.id);
+      ids.push(idMaison(c.id));
+      if (!zh) sansFigurier.push(ligne);
     }
 
     const parType: Record<string, number> = {};
     for (const l of lignes) parType[l.type] = (parType[l.type] ?? 0) + 1;
     console.log(`\n${SET} : ${lignes.length} cartes à écrire`, parType);
-    console.log(`Types repris au figurier chinois : ${duSet.filter((c) => !typeRiot(c)).length - ecartees.length}`);
-    console.log("Légendes :", lignes.filter((l) => l.type === "Legend" && !l.overnumbered).map((l) => l.name).join(" · "));
+    console.log(`Types repris au figurier chinois : ${duSet.filter((c) => !typeDeCarte(c)).length - ecartees.length}`);
+    console.log("Légendes :", lignes.filter((l) => l.type === "Legend" && !l.overnumbered && !l.signature).map((l) => l.name).join(" · "));
     if (desaccordsZh.length) console.log(`\nÉnergie ou puissance différente du figurier chinois (${desaccordsZh.length}) :\n  ${desaccordsZh.join("\n  ")}`);
     if (domainesRepris.length) console.log(`\nDomaine repris au figurier chinois (${domainesRepris.length}) :\n  ${domainesRepris.join("\n  ")}`);
+    const suspects = domainesSuspects(lignes).filter((s) => sansFigurier.some((l) => s.startsWith(`${l.collectorNumber} ${l.name} `)));
+    const jetons = toutLeSet.filter((c) => estJeton(c.id)).map((c) => c.name);
+    const doubles = duSet.filter((c) => (c.cardType.type?.length ?? 0) > 1).map((c) => `${c.name} (${c.cardType.type!.map((t) => t.label).join("+")} → ${typeDeCarte(c)})`);
+    const neuves = marquesNeuves(duSet, riot.filter((c) => c.set.value.id !== SET));
+    if (sansFigurier.length) console.log(`\nAbsentes du figurier chinois, donc sans recoupement : ${sansFigurier.length} sur ${lignes.length}`);
+    if (suspects.length) console.log(`\nDomaine à relire sur l'image, il jure avec les numéros voisins (${suspects.length}) :\n  ${suspects.join("\n  ")}`);
+    if (doubles.length) console.log(`\nDeux types, un seul gardé : ${doubles.join(" · ")}`);
+    if (neuves.length) console.log(`\nMots-clés, symboles ou balises qu'aucun autre set n'emploie : ${neuves.join(" · ")}`);
+    if (jetons.length) console.log(`\nJetons laissés de côté : ${jetons.join(" · ")}`);
+
+    // Ce qui bouge par rapport à la base : de quoi relancer le script chaque jour.
+    const avant = new Map((await prisma.card.findMany({ where: { set: SET } })).map((c) => [c.riftboundId, c]));
+    const ajouts: string[] = [];
+    const retouches: string[] = [];
+    for (const [i, ligne] of lignes.entries()) {
+      const b = avant.get(ids[i]);
+      if (!b) { ajouts.push(ligne.name); continue; }
+      const champs = (Object.keys(ligne) as (keyof typeof ligne)[]).filter((k) => JSON.stringify(b[k]) !== JSON.stringify(ligne[k]));
+      if (champs.length) retouches.push(`${ids[i]} ${ligne.name} : ${champs.join(", ")}`);
+    }
+    const parties = [...avant.values()].filter((c) => !ids.includes(c.riftboundId)).map((c) => `${c.riftboundId} ${c.name}`);
+    console.log(`\nPar rapport à la base : ${ajouts.length} neuves, ${retouches.length} retouchées, ${lignes.length - ajouts.length - retouches.length} identiques`);
+    if (ajouts.length) console.log(`  Neuves : ${ajouts.join(" · ")}`);
+    if (retouches.length) console.log(`  Retouchées :\n    ${retouches.join("\n    ")}`);
+    if (parties.length) console.log(`  En base mais plus dans la galerie, à regarder : ${parties.join(" · ")}`);
     if (ecartees.length) console.log(`\nÉCARTÉES, type inconnu des deux côtés (${ecartees.length}) :\n  ${ecartees.join("\n  ")}`);
 
     if (sec) {

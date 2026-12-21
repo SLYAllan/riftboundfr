@@ -21,6 +21,8 @@ const MOTS_CLES = GLOSSARY_TERMS
 
 const DECLENCHEURS: Array<MecaniqueCarte & { motif: RegExp }> = [
   { value: "when-you-play", label: "Quand vous jouez", labelEn: "When you play", categorie: "declencheur", motif: /\bwhen you play\b/i },
+  // Héritage écrit « When I enter » là où les sets d'avant disent « When you play me ».
+  { value: "when-i-enter", label: "Quand j’entre", labelEn: "When I enter", categorie: "declencheur", motif: /\bwhen i enter\b/i },
   { value: "when-i-attack", label: "Quand j’attaque", labelEn: "When I attack", categorie: "declencheur", motif: /\bwhen i attack\b/i },
   { value: "when-i-defend", label: "Quand je défends", labelEn: "When I defend", categorie: "declencheur", motif: /\bwhen i (?:attack or )?defend\b/i },
   { value: "when-i-conquer", label: "Quand je conquiers", labelEn: "When I conquer", categorie: "declencheur", motif: /\bwhen i conquer\b/i },

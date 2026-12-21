@@ -37,6 +37,7 @@ export const EN: Record<string, string> = {
   "Niveau": "Level",
   "Protection": "Deflect",
   "Quand j’attaque": "When I attack",
+  "Quand j’entre": "When I enter",
   "Quand je conquiers": "When I conquer",
   "Quand je contrôle": "When I hold",
   "Quand je défends": "When I defend",

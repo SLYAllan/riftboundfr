@@ -254,6 +254,12 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   déjà en base et en affiche les écarts. La galerie montre le texte imprimé : le relancer
   défait un errata posé en base, que `scripts/apply-errata.ts` repose (il rejoue
   tous ceux de `src/lib/errata.ts`). Puis `npm run maj:overlay` et `npm run sync-prices`.
+  Pendant des révélations, le relancer chaque jour : il nomme les cartes neuves, retouchées
+  ou disparues. La lecture et la conversion sont dans `scripts/galerie-riot.ts`, testées.
+  Quatre pièges de la galerie, vus le 21 décembre 2026 : sa pagination saute une carte
+  quand deux homonymes tombent à cheval sur deux pages (d'où les deux passages) ; une
+  signée s'y écrit `-star-` et chez nous `*` ; un jeton (`-t03`) n'entre pas en base ;
+  l'effet d'un équipement est dans `effect`, que Riftcodex ne recopie pas.
 - **Cartes chinoises (images et noms) → `data/cards-zh.json`, écrit par `npm run maj:cartes-zh`.**
   Riftcodex n'a aucune notion de langue : ni locale, ni traduction dans son OpenAPI. La
   source est le **figurier officiel de l'éditeur chinois**,
@@ -310,6 +316,10 @@ Tout est dans `src/lib/`. Les points d'entrée qui comptent :
   `tournamentContext: null OR featured: true` : il cachait tous les decks
   Vendetta et vidait les liens venus de `/legendes`. `placement` est du texte en
   base ; le tri passe par `comparerPlacements`, sinon `10th` précède `2nd`.
+- **`sets-cartes.ts` — les sets que le visiteur filtre** sur `/cartes` et dans le
+  deckbuilder, et les codes des promos. Un set s'y ajoute avant son import : le filtre de
+  `/cartes` ne montre que les sets qui ont des cartes en base. Rien à voir avec les sets
+  de tournoi, juste en dessous.
 - **`tournament-order.ts` — le set en cours.** `ORDRE_SETS` range les sets de
   tournoi du plus récent au plus ancien ; son premier, `SET_EN_COURS`, ouvre
   l'accueil, `/decks`, `/meta` et la routine `maj:stats`. Un nouveau set s'ajoute

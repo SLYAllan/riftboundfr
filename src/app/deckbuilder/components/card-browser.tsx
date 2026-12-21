@@ -7,7 +7,8 @@ import { DOMAIN_COLORS, DOMAIN_ICONS, DOMAIN_LABELS_FR, TYPE_ICONS } from "@/lib
 import { CardDetailModal } from "./card-detail-modal";
 import { KeywordFilter } from "@/components/keyword-filter";
 import { SearchBar } from "./search-bar";
-import { parseSearchQuery, getSetCodesFromAlias, type ParsedSearch } from "../lib/search-parser";
+import { parseSearchQuery, type ParsedSearch } from "../lib/search-parser";
+import { codesDuSet } from "@/lib/sets-cartes";
 import { dansLesDomaines } from "../lib/deck-rules";
 import { filtrerParMotCle, listerMotsCles } from "@/lib/card-keywords";
 import type { CardData, BuilderTab } from "@/types";
@@ -285,7 +286,7 @@ export function CardBrowserV2({ cards, onAddCard, deckCardCounts, legendDomains,
             if (!c.domains.some((d) => d.toLowerCase() === token.value)) return false;
             break;
           case "set": {
-            const setCodes = getSetCodesFromAlias(token.value);
+            const setCodes = codesDuSet(token.value);
             if (!setCodes.includes(c.set)) return false;
             break;
           }

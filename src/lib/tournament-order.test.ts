@@ -47,6 +47,11 @@ describe("comparerCartesParSet", () => {
     ]);
   });
 
+  it("un set neuf, sans tournoi, passe devant le set en cours", () => {
+    const cartes = [carte("RAD", "Radiance", 1), carte("PR", "Riftbound Promotional Cards", 1), carte("LGC", "Legacy", 1)];
+    expect([...cartes].sort(comparerCartesParSet).map((c) => c.set)).toEqual(["LGC", "RAD", "PR"]);
+  });
+
   it("range une carte sans numéro après les numérotées de son set", () => {
     expect(comparerCartesParSet(carte("RAD", "Radiance", null), carte("RAD", "Radiance", 300))).toBeGreaterThan(0);
   });

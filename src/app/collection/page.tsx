@@ -1,5 +1,6 @@
 export const dynamic = "force-dynamic";
 
+import { CODES_PROMO } from "@/lib/sets-cartes";
 import { Layers, Library, PackageSearch } from "lucide-react";
 import { BoutonLien } from "@/components/bouton";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -29,7 +30,6 @@ const POCKETS = 9;
 // Les trois lots de promos ne se complètent pas comme un set, et leurs noms
 // ("Riftbound Organized Play Promotional Cards") arrivent tronqués en
 // « Riftboun… ». Une seule barre « Promos », total inchangé.
-const PROMO_SETS = ["PR", "OPP", "JDG"];
 const SET_SHORT_NAMES: Record<string, string> = { OGS: "Proving Grounds" };
 
 export default async function CollectionPage() {
@@ -101,9 +101,9 @@ export default async function CollectionPage() {
   };
   const countOf = (setId: string) => cards.filter((c) => c.set === setId).length;
 
-  const promos = dbSets.filter((s) => PROMO_SETS.includes(s.setId) && presentSets.has(s.setId));
+  const promos = dbSets.filter((s) => CODES_PROMO.includes(s.setId) && presentSets.has(s.setId));
   const sets: DashSet[] = dbSets
-    .filter((s) => presentSets.has(s.setId) && !PROMO_SETS.includes(s.setId))
+    .filter((s) => presentSets.has(s.setId) && !CODES_PROMO.includes(s.setId))
     .map((s) => ({
       key: s.setId,
       setIds: [s.setId],
