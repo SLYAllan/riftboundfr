@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+// Relatif : Vitest tourne sans configuration, donc sans l'alias « @/ ».
+import { sansVersionAnglaise } from "./lib/sitemap";
 
 export function proxy(request: NextRequest) {
   const chemin = request.nextUrl.pathname;
@@ -54,7 +56,9 @@ export function proxy(request: NextRequest) {
   // Le panier affiche la carte des points relais de Boxtal : un script et un cadre de
   // maps.boxtal.com. Lui seul y a droit.
   const estPanier = cheminNu === "/boutique/panier";
-  if (estOverlay || estScan || cheminNu.startsWith("/compagnon/") || langue === "zh") {
+  // La boutique n'a pas de version anglaise : sous /en, c'est la page française en double.
+  const doublonAnglais = langue === "en" && sansVersionAnglaise(cheminNu);
+  if (estOverlay || estScan || cheminNu.startsWith("/compagnon/") || langue === "zh" || doublonAnglais) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");
   }
 

@@ -26,6 +26,7 @@ export interface ExemplaireVitrine extends Exemplaire {
   description: string | null;
   complementIds: string[];
   weightGrams: number | null;
+  ean: string | null;
 }
 
 export interface ProduitVitrine extends Produit<ExemplaireVitrine> {
@@ -95,7 +96,7 @@ export const chargerVitrine = cache(async (): Promise<{ reglages: ReglagesVitrin
         lien: action.genre === "cardnexus" ? lienArticleBoutique(a) : null,
         releaseDate: a.releaseDate, preorderLimit: a.preorderLimit, maxPerOrder: a.maxPerOrder,
         images: a.images, realPhotos: a.realPhotos, description: a.description, complementIds: a.complementIds,
-        weightGrams: a.weightGrams,
+        weightGrams: a.weightGrams, ean: a.ean,
       } satisfies ExemplaireVitrine,
     });
   }

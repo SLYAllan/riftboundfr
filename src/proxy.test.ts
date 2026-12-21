@@ -64,6 +64,9 @@ it("ouvre la caméra et jsDelivr à la page de scan, et nulle part ailleurs", ()
   expect(scan.headers.get("Content-Security-Policy")).toContain("worker-src 'self' blob: https://cdn.jsdelivr.net");
   expect(scan.headers.get("X-Robots-Tag")).toContain("noindex");
   const boutique = proxy(new NextRequest("https://riftboundfrance.fr/boutique", { headers: { host: "riftboundfrance.fr" } }));
+  expect(boutique.headers.get("X-Robots-Tag")).toBeNull();
+  const enAnglais = proxy(new NextRequest("https://riftboundfrance.fr/en/boutique/cartes", { headers: { host: "riftboundfrance.fr" } }));
+  expect(enAnglais.headers.get("X-Robots-Tag")).toContain("noindex");
   expect(boutique.headers.get("Permissions-Policy")).toContain("camera=()");
   expect(boutique.headers.get("Content-Security-Policy")).not.toContain("jsdelivr");
 });

@@ -16,6 +16,9 @@ import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
 import { MesureGa } from "@/components/mesure-ga";
 import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
+import { etatGoogle } from "@/lib/flux-google";
+import { legendesQuiJouent } from "@/lib/cartes-jouees";
+import { chargerFichesCartes } from "@/lib/cartes-jouees-serveur";
 import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, RAYONS, Stock, dateCourte, texteAlt } from "../vitrine";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
@@ -228,6 +231,9 @@ export default async function Fiche({ params, searchParams }: Props) {
       )
     : null;
 
+  // Qui joue cette carte en tournoi : ce que le site sait et qu'aucune autre boutique ne dit.
+  const joueurs = carte ? legendesQuiJouent(carte.name, await safeQuery(() => chargerFichesCartes(), [], "fiches Légende")) : [];
+
   const autres = vitrine.produits.filter((x) => x.cle !== p.cle && x.type === "SINGLE" && !x.isPreorder);
   const variantes = p.type === "SINGLE" ? autres.filter((x) => nomDeBase(x.titre) === nomDeBase(p.titre)).slice(0, 5) : [];
   const memeChampion = champion
@@ -298,7 +304,8 @@ export default async function Fiche({ params, searchParams }: Props) {
         priceCurrency: "EUR",
         url: `${SITE}/boutique/${p.slug}`,
         availability: e.isPreorder ? "https://schema.org/PreOrder" : e.dispo > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-        ...(e.condition ? { itemCondition: e.condition === "MT" || e.condition === "NM" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition" } : {}),
+        // Même règle que le flux Merchant Center : les deux doivent dire le même état.
+        itemCondition: etatGoogle(p, e.condition) === "new" ? "https://schema.org/NewCondition" : "https://schema.org/UsedCondition",
         seller: { "@type": "Organization", name: "UwUTCG" },
         hasMerchantReturnPolicy: RETOURS,
         ...livraison(e),
@@ -434,6 +441,20 @@ export default async function Fiche({ params, searchParams }: Props) {
           )}
 
           {p.deckSlug && <ListeDeckMonte slug={p.deckSlug} />}
+
+          {joueurs.length > 0 && (
+            <section aria-labelledby="meta" className="border border-hairline p-4">
+              <h2 id="meta" className="titre-bloc text-base font-semibold text-ink">Jouée en tournoi par</h2>
+              <ul className="mt-2 space-y-1 text-sm text-ink-secondary">
+                {joueurs.slice(0, 6).map((j) => (
+                  <li key={j.legende}>
+                    <Link href={legendHref(j.legende)} className="text-arcane underline">{j.legende}</Link> : {j.role.charAt(0).toLowerCase() + j.role.slice(1)}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-ink-muted">Chiffres des fiches Légende, sur les tournois joués depuis le dernier ban.</p>
+            </section>
+          )}
 
           {carte && (
             <section aria-labelledby="rbf" className="border border-hairline p-4">

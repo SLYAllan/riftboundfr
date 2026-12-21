@@ -1,4 +1,5 @@
 ﻿import type { Metadata, Viewport } from "next";
+import { sansVersionAnglaise } from "@/lib/sitemap";
 import { Rubik, Plus_Jakarta_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { Navbar } from "@/components/navbar";
@@ -181,9 +182,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <link rel="alternate" type="application/rss+xml" title="Riftbound France" href="/rss.xml" />
         {/* Déclaré ici plutôt que page par page : le middleware nous donne le
             chemin sans préfixe, ce qui couvre les 44 pages d'un coup. */}
-        <link rel="alternate" hrefLang="fr" href={`${site}${cheminFr}`} />
-        <link rel="alternate" hrefLang="en" href={`${site}${PREFIXE_EN}${cheminFr}`} />
-        <link rel="alternate" hrefLang="x-default" href={`${site}${cheminFr}`} />
+        {!sansVersionAnglaise(chemin) && (
+          <>
+            <link rel="alternate" hrefLang="fr" href={`${site}${cheminFr}`} />
+            <link rel="alternate" hrefLang="en" href={`${site}${PREFIXE_EN}${cheminFr}`} />
+            <link rel="alternate" hrefLang="x-default" href={`${site}${cheminFr}`} />
+          </>
+        )}
         {/* Le chinois n'a de glyphes dans aucune des polices du site (Rubik, Jakarta,
             Arpona) : sans elle, chaque machine choisit la sienne et deux streams ne
             se ressemblent pas. Chargée UNIQUEMENT sur /zh — une page française ne
