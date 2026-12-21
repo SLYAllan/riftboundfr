@@ -49,7 +49,14 @@ tunnel, a complété 41 cartes, sept promos OPP comprises, et n'a touché qu'à 
 Second passage : 0 à compléter. Les 41 fiches relues en ligne montrent l'effet. À rejouer
 après `sync-cards` ou la synchronisation de l'admin.
 
-**Pas corrigé** : les 9 cartes signées de Vendetta (189 à 197) ne sont pas en base.
+**Les 9 Légendes signées de Vendetta (189* à 197*) : en prod depuis le 21 décembre**, par
+`sync-set-riot.mts VEN --neuves`, qui n'écrit que les cartes absentes (un import entier en
+aurait changé 124 autres). 1 503 cartes en base. Leur prix arrive au relevé quotidien du
+serveur : CardNexus les connaît au même numéro.
+
+**Toujours absentes : les 15 signées de Radiance** (168* à 176*, 178* à 183*). CardNexus les
+vend, mais la galerie de Riot n'en montre aucune, donc ni texte ni image à la source. Le
+jour où Riot les publie : `sync-set-riot.mts RAD --neuves`.
 
 ## 14 décembre 2026 — hexgate 352 à 355, 358, 360 (annexes de Qingdao, City Challenge du 12)
 
