@@ -16,6 +16,7 @@ import { dernierBanAnnonce, listesApresBan } from "../src/lib/listes-classees";
 import { PRECONSTRUITS, kitsPossibles, meilleuresMontees } from "../src/lib/kits-preconstruits";
 import { normalizeCardName } from "../src/lib/card-printing";
 import type { DeckDeDepart } from "../src/lib/decks-de-depart";
+import type { FichierPrix } from "../src/lib/cardnexus";
 
 if (!process.env.DATABASE_URL) throw new Error("DATABASE_URL environment variable is required");
 const args = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith("--")).map((a) => {
@@ -25,9 +26,12 @@ const args = Object.fromEntries(process.argv.slice(2).filter((a) => a.startsWith
 
 const { prisma } = await import("../src/lib/prisma");
 const { listesClassees } = await import("../src/lib/listes-classees-serveur");
-const { chiffrerDeck, chargerPrix } = await import("../src/lib/cardnexus");
+const { chiffrerDeck } = await import("../src/lib/cardnexus");
 
-const { decks } = JSON.parse(await readFile("data/decks-de-depart.json", "utf8")) as { decks: DeckDeDepart[] };
+// Lus à côté du script, pas dans le dossier courant : le tunnel de production se lance depuis
+// la racine du dépôt (elle seule porte .env.prod.local), dont les données peuvent dater.
+const ici = (chemin: string) => new URL(`../${chemin}`, import.meta.url);
+const { decks } = JSON.parse(await readFile(ici("data/decks-de-depart.json"), "utf8")) as { decks: DeckDeDepart[] };
 const sets = ORDRE_SETS.slice(0, 2);
 const aujourdhui = new Date().toISOString().slice(0, 10);
 const { effet } = dernierBanAnnonce();
@@ -45,7 +49,7 @@ for (const a of articles) {
   stock.set(k, (stock.get(k) ?? 0) + Math.max(0, a.quantity - a.reservedQuantity));
 }
 
-const prix = chargerPrix();
+const prix = JSON.parse(await readFile(ici("data/prices/card-prices.json"), "utf8")) as FichierPrix;
 const kits = kitsPossibles(PRECONSTRUITS, decks);
 const resultats = kits
   .map((kit) => ({ kit, montees: meilleuresMontees(kit, listes, (c) => chiffrerDeck(c, prix), stock, 3) }))

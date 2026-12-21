@@ -107,9 +107,8 @@ lien).
 
 ## Ce qu'Allan doit faire
 
-1. **Passer le SQL du 20 décembre en production** (fin de `prisma/boutique.sql`, deux
-   `CREATE TABLE IF NOT EXISTS`, rejouable). Avant ou après le Deploy, peu importe : sans lui,
-   la boutique marche, seules la source et les recherches vides manquent.
+1. ~~Passer le SQL du 20 décembre en production~~ : **fait le 21 décembre** par le tunnel
+   (deux tables, colonnes vérifiées, vides).
 2. **Créer le secret du Measurement Protocol** : GA4 > Administration > Flux de données >
    le flux du site > Secrets du Measurement Protocol > Créer. Le poser dans Coolify sous
    `GA_API_SECRET`. Sans lui, l'achat ne part pas vers GA4 (le journal le dit une fois) ; la
@@ -127,7 +126,11 @@ En local, sur la base d'essai :
 $env:DATABASE_URL="postgresql://postgres:postgres@127.0.0.1:5433/riftbound_boutique"; npm run stats:boutique -- --jours=30
 ```
 
-Sur la production, par le tunnel (lecture seule, rien n'est écrit) :
+Sur la production, par le tunnel (lecture seule, rien n'est écrit), depuis la racine du dépôt,
+qui seule porte `.env.prod.local`. La racine doit être à jour (`git pull`) : sinon `tsx` lit un
+`tsconfig` qui ne connaît pas les nouveaux modules et le script s'arrête sur
+« Cannot find module '@/lib/boutique-stats' » (vu le 21 décembre) ; à défaut, le préfixer de
+`$env:TSX_TSCONFIG_PATH="<copie à jour>\tsconfig.json";`.
 
 ```powershell
 npx tsx scripts/prod-tunnel.mts scripts/stats-boutique.mts --jours=30

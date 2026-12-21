@@ -75,3 +75,8 @@ Tout est dans `SYNTHESE.md`, section « À trancher », et la liste des dix acti
 - Retour envoyé à Stripe avec l'accord d'Allan (fbk_Vqn7QGbP8wYGv1) : la case d'accord
   promotionnel de Checkout est réservée aux États-Unis, ce qui bloque la relance de panier en
   France.
+- Tunnel ouvert par Allan : SQL du 20 décembre passé en production (`OrderSource`,
+  `ShopSearchMiss`, une transaction, colonnes vérifiées, vides). Stats sur 30 jours et kits
+  relancés sur la production, en lecture seule ; les résultats sont dans `Documents\Claude\`,
+  hors du dépôt public. Le script des kits lit maintenant ses données à côté de lui : le tunnel
+  se lance depuis la racine, dont les fichiers datent.

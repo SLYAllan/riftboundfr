@@ -37,6 +37,12 @@ cartes sur 66 ; il en reste 41 à acheter, soit l'essentiel du prix. Deux préco
 n'aident presque pas (39 cartes à ajouter au mieux). Un « kit » coûte donc à peu près le prix
 d'un deck monté carte par carte, avec en plus 40 à 90 cartes du préconstruit qui ne servent pas.
 
+**Relancé sur la production le 21 décembre** (tunnel, lecture seule, sans brouillon) : 3 174
+listes légales, dernier tournoi le 12 décembre. Même conclusion : de 41 à 49 cartes à ajouter.
+Zed a désormais une liste (8e d'un tournoi annexe du Regional Open de Qingdao, 46 cartes à
+ajouter). Le rapport complet, avec le stock réel, est gardé hors du dépôt, dans
+`Documents\Claude\kits-preconstruits-2026-12-21.md`.
+
 ## Recommandation
 
 1. **Ne pas lancer de kit préconstruit + cartes** pour l'instant : le client paie le préconstruit

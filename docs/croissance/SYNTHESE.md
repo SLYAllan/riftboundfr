@@ -7,7 +7,7 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 
 | # | Action | Qui | Effort |
 |---|---|---|---|
-| 1 | **Deploy** des commits en attente (14, 19, 20 décembre et ceux-ci), puis le SQL du 20 décembre (fin de `prisma/boutique.sql`) | Allan | 15 min |
+| 1 | **Deploy** des commits en attente (14, 19, 20 décembre et ceux-ci). Le SQL du 20 décembre est **passé en production le 21 décembre** (tunnel ouvert par Allan) | Allan | 15 min |
 | 2 | **Renvoyer le plan du site** dans Search Console : le fichier envoyé date du 14 juin, la boutique n'y est pas | Allan | 2 min |
 | 3 | **Ouvrir Google Merchant Center** et y brancher `/boutique/flux-google.xml` (fiches Shopping gratuites) ; pas à pas dans `03-seo-boutique.md` | Allan | 1 h |
 | 4 | **Régler l'adresse** : domiciliation, puis mentions légales visibles. La loi l'impose, Merchant Center et le règlement sur la sécurité des produits aussi | Allan | quelques jours |
@@ -35,7 +35,7 @@ Deploy.
 | 6 | `npm run gen:carton` (PDF CMJN, aperçus), page `/boutique/colis` | 4 tests ; aperçus relus | choix de l'offre, du format, BAT |
 
 **Le SQL** : deux `CREATE TABLE IF NOT EXISTS` (`OrderSource`, `ShopSearchMiss`), rejouables,
-à passer par le tunnel. Le code tourne sans eux : la boutique marche, seules la source des
+**passés en production le 21 décembre** par le tunnel, dans une transaction, colonnes vérifiées. Le code tourne sans eux : la boutique marche, seules la source des
 commandes et les recherches vides ne s'écrivent pas, et le tableau de bord le dit.
 
 ## À trancher
