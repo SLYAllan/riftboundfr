@@ -6,7 +6,10 @@ Au 21 décembre, la galerie de Riot n'a aucune carte `LGC` : `sync-set-riot.mts 
 sort en 1 et le dit. Riot annonce une mise à jour chaque nuit à 2 h avec les cartes de la
 veille, du 5 au 16 janvier, hors week-end.
 
-**Chaque jour de révélation**, une fois ce code déployé et le tunnel ouvert par Allan :
+**Chaque jour de révélation**, une fois ce code déployé et le tunnel ouvert par Allan. À lancer
+depuis la racine du dépôt, seule à porter `.env.prod.local` ; si elle est en retard sur
+`main`, y lancer les scripts du worktree par leur chemin, avec
+`TSX_TSCONFIG_PATH=<worktree>/tsconfig.json` devant :
 
 ```bash
 npx tsx scripts/prod-tunnel.mts --etat
