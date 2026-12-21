@@ -8,9 +8,9 @@ sourcées dans `recherche/`, le fil du travail dans `JOURNAL.md`.
 | # | Action | Qui | Effort |
 |---|---|---|---|
 | 1 | ~~Deploy et SQL du 20 décembre~~ : **faits le 21 décembre**, vérifiés en production (flux, noindex de `/en/boutique`, plan du site, « Jouée en tournoi par ») | Allan | fait |
-| 2 | **Renvoyer le plan du site** dans Search Console : le fichier envoyé date du 14 juin, la boutique n'y est pas | Allan | 2 min |
+| 2 | ~~Renvoyer le plan du site~~ : **fait le 21 décembre** (Search Console : 8 016 adresses, 0 erreur) | Allan | fait |
 | 3 | **Brancher le flux dans Merchant Center** : le compte existait déjà ; ses 285 produits, trouvés seuls sur le site, étaient refusés (poids et disponibilité manquants). Le flux porte les deux depuis le 21 décembre : l'ajouter comme source, puis couper l'ancienne | Allan | 15 min |
-| 4 | **Régler l'adresse** : domiciliation, puis mentions légales visibles. La loi l'impose, Merchant Center et le règlement sur la sécurité des produits aussi | Allan | quelques jours |
+| 4 | ~~Régler l'adresse~~ : **affichée sur `/mentions-legales`**, vu en ligne le 21 décembre | Allan | fait |
 | 5 | **Écrire « hors frais de port » sur `/guides/decks-pas-chers`** : la page annonce un deck Jayce complet à 3 €. Le prix est juste (vérifié sur CardNexus le 21 décembre : la Légende et les cartes courantes partent à 0,02 €), mais l'acheteur paie en plus le port de chaque vendeur. Changement de texte sur une page suivie : à caler avec la passe SEO | Allan | 5 min |
 | 6 | **Afficher un seuil de livraison offerte** (concurrents : 35 € pour les cartes, 50 à 60 € pour le scellé) | Allan, réglage de l'admin | 5 min |
 | 7 | **Titres des fiches de scellé** avec les mots tapés : « Héritage (Legacy) », « Origines », « FR », « 24 boosters » | Allan, dans l'admin | 30 min |
@@ -41,7 +41,7 @@ commandes et les recherches vides ne s'écrivent pas, et le tableau de bord le d
 
 | Question | Options | Ma recommandation |
 |---|---|---|
-| **Adresse publique** (mentions légales, Merchant Center, sécurité des produits) | domiciliation ; adresse personnelle ; rester sans | domiciliation : elle débloque les trois |
+| ~~Adresse publique~~ | | réglé : l'adresse est sur `/mentions-legales` depuis le 21 décembre au plus tard |
 | **État « neuf » d'une carte Near Mint** dans Google | garder MT et NM = neuf (choix d'avant) ; tout passer en « d'occasion » (lecture stricte de Google) | garder, et basculer si Merchant Center refuse des articles (une ligne d'`etatGoogle`) |
 | **Taille du tapis** | 60 x 35 (taille officielle, tient en tournoi) ; 60 x 60 (tapis commun à deux) | 60 x 35 ; un 60 x 60 seulement pour le jeu à la maison |
 | **Fournisseur du tapis** | Chine (5 à 7 € rendu, délais et risques) ; Pologne, Netfire (12 € rendu, EN 71 annoncé) | échantillons chez B-Enjoy (gratuit) et Huayin (4,71 €), et un chez Netfire pour comparer |
