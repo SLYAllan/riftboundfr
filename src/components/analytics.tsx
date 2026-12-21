@@ -8,10 +8,8 @@ import { Bouton } from "@/components/bouton";
 import { Check, X } from "lucide-react";
 import { CHEMINS_PRIVES, CLE_CONSENTEMENT, consentement, evenementClic, pagePrivee } from "@/lib/suivi-clics";
 import { envoyerPanierSuivi, lirePanier, oublierPanierSuivi } from "@/lib/panier";
-
-// Measurement ID hardcoded as the default (a GA4 ID is a public, client-side
-// value, not a secret). NEXT_PUBLIC_GA_ID can still override it if needed.
-const GA_ID = process.env.NEXT_PUBLIC_GA_ID || "G-J8D0P8V55Q";
+import { GA_ID } from "@/lib/ga-ecommerce";
+import { memoriserSource, oublierSource } from "@/lib/mesure-boutique";
 
 const getConsent = consentement;
 
@@ -28,7 +26,11 @@ export function Analytics() {
   }, [chemin]);
 
   useEffect(() => {
-    const consentTimer = setTimeout(() => setConsent(getConsent()), 0);
+    const consentTimer = setTimeout(() => {
+      setConsent(getConsent());
+      // D'où vient la visite, pour l'écrire sur la commande : seulement avec l'accord.
+      memoriserSource();
+    }, 0);
     return () => clearTimeout(consentTimer);
   }, []);
 
@@ -90,6 +92,7 @@ export function CookieBanner() {
     localStorage.setItem(CLE_CONSENTEMENT, "accepted");
     setVisible(false);
     envoyerPanierSuivi(lirePanier());
+    memoriserSource();
     if (GA_ID && typeof window !== "undefined") {
       const s = document.createElement("script");
       s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
@@ -107,6 +110,7 @@ export function CookieBanner() {
     localStorage.setItem(CLE_CONSENTEMENT, "refused");
     setVisible(false);
     oublierPanierSuivi();
+    oublierSource();
   };
 
   return (

@@ -7,6 +7,8 @@ import { formatEuros, type LignePanier, type PointRelais } from "@/lib/boutique"
 import { ChoixPointRelais, pointEnregistre } from "./point-relais";
 import { codeEnregistre, ecouterPanier, ecrirePanier, enregistrerCode, lirePanier } from "@/lib/panier";
 import { resized } from "@/lib/utils";
+import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
+import { envoyerGa, idsGa, sourceMemorisee } from "@/lib/mesure-boutique";
 
 interface ArticleServeur {
   id: string;
@@ -79,8 +81,15 @@ export function Panier() {
     void relire();
   }
 
-  const changer = (id: string, quantite: number) =>
+  function changer(id: string, quantite: number) {
+    const avant = lirePanier().find((l) => l.listingId === id)?.quantity ?? 0;
+    const a = serveur?.articles.find((x) => x.id === id);
+    if (a && quantite !== avant) {
+      const item = itemGa({ id, titre: a.title, prix: a.price }, Math.abs(quantite - avant));
+      envoyerGa(quantite < avant ? "remove_from_cart" : "add_to_cart", paramsArticles([item]));
+    }
     ecrirePanier(lirePanier().map((l) => (l.listingId === id ? { ...l, quantity: quantite } : l)));
+  }
 
   /** Panier mixte : on garde l'une des deux moitiés, l'autre se commandera ensuite. */
   function garder(precommandes: boolean) {
@@ -92,7 +101,15 @@ export function Panier() {
     setPaiement(true);
     setErreur(null);
     try {
-      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lirePanier(), pointRelais: point, code: serveur?.code?.code }) });
+      const lues = lirePanier();
+      const parId = new Map(serveur?.articles.map((a) => [a.id, a]));
+      envoyerGa("begin_checkout", paramsArticles(
+        lues.flatMap((l) => { const a = parId.get(l.listingId); return a ? [itemGa({ id: a.id, titre: a.title, prix: a.price }, l.quantity)] : []; }),
+        serveur?.code?.code ? { coupon: serveur.code.code } : {},
+      ));
+      // Source de la visite et identifiants GA : vides sans l'accord du bandeau.
+      const mesure = { source: sourceMemorisee(), ga: await idsGa() };
+      const r = await fetch("/api/boutique/checkout", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ lignes: lues, pointRelais: point, code: serveur?.code?.code, ...mesure }) });
       const data = await r.json().catch(() => null);
       if (!r.ok || typeof data?.url !== "string") {
         setPaiement(false);

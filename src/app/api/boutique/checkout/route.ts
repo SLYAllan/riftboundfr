@@ -5,6 +5,8 @@ import { chercherCode } from "@/lib/boutique-codes";
 import { boxtalActif } from "@/lib/boxtal";
 import { boutiqueVisiblePourMoi } from "@/lib/boutique-acces";
 import { rateLimit, tooMany } from "@/lib/rate-limit";
+import { lireSourceVisite } from "@/lib/source-visite";
+import { lireIdsGa } from "@/lib/ga-ecommerce";
 
 export async function POST(req: NextRequest) {
   // Chaque appel réserve le stock pour une session Stripe de 31 minutes, libérée au plus
@@ -21,7 +23,7 @@ export async function POST(req: NextRequest) {
     const saisi = d?.code ? lireCodePromo(d.code) : null;
     const code = saisi ? await chercherCode(saisi) : null;
     if (d?.code && !code) return NextResponse.json({ error: "Ce code n'est plus valable. Retire-le pour payer." }, { status: 409 });
-    return NextResponse.json(await creerCommande(lignes, point, code));
+    return NextResponse.json(await creerCommande(lignes, point, code, { source: lireSourceVisite(d?.source), ga: lireIdsGa(d?.ga) }));
   } catch (cause) {
     if (cause instanceof ErreurBoutique) return NextResponse.json({ error: cause.message }, { status: 409 });
     console.error("[boutique] paiement impossible :", cause);

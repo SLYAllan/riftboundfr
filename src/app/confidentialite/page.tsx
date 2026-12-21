@@ -21,6 +21,8 @@ const CONTACT = "contact@riftboundfrance.fr";
 
 // Chaque phrase décrit ce que fait le code (5 décembre 2026) : analytics.tsx pour la
 // mesure d'audience, lib/panier.ts et api/boutique/panier/suivi pour le panier (8 décembre),
+// lib/mesure-boutique.ts, ga-serveur.ts et boutique-stats-serveur.ts pour la mesure des ventes
+// (20 décembre),
 // api/auth/discord pour le compte, api/auth/profile pour l'effacement.
 // Un changement de ces fichiers oblige à relire cette page.
 export default async function Confidentialite() {
@@ -44,6 +46,17 @@ export default async function Confidentialite() {
         {JOURS_GARDE_PANIER} jours après ton dernier changement. Si tu refuses, rien n&apos;est chargé ni envoyé. Ton choix
         reste sur ton appareil ; tu peux le changer ici :
       </p>
+      {boutique && (
+        <p className={p}>
+          Avec ton accord toujours, nous notons d&apos;où tu arrives (un moteur de recherche, un réseau social, un lien de
+          campagne, et la première page vue) et, si tu commandes, nous l&apos;écrivons sur ta commande, pour savoir quels
+          liens amènent des achats. Google Analytics reçoit les articles que tu regardes et que tu mets au panier, puis,
+          envoyés par notre serveur après le paiement, les articles et le montant de ta commande : jamais ton nom, ton mail
+          ni ton adresse, et nous lui demandons de ne pas s&apos;en servir pour la publicité. Sans ton accord, rien de tout
+          ça. Les recherches de la boutique qui ne trouvent rien sont comptées dans tous les cas, mais seulement le texte
+          cherché, rien sur toi.
+        </p>
+      )}
       <div className="mt-4"><ChangerChoixCookies /></div>
 
       <h2 className={h2}>Ton compte</h2>
@@ -62,6 +75,7 @@ export default async function Confidentialite() {
       <ul className={ul}>
         <li>Un cookie de connexion, si tu te connectes : 30 jours.</li>
         <li>Ton choix sur la mesure d&apos;audience, tes brouillons du deckbuilder{boutique ? " et ton panier (avec son numéro, si tu as accepté la mesure d’audience)" : ""}, gardés par ton navigateur.</li>
+        {boutique && <li>D&apos;où tu es arrivé, si tu as accepté la mesure d&apos;audience : le temps de l&apos;onglet, effacé à sa fermeture ou si tu retires ton accord.</li>}
       </ul>
 
       {boutique && (

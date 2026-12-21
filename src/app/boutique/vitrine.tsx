@@ -1,5 +1,9 @@
 import { Search, X } from "lucide-react";
 import Image from "next/image";
+import { after } from "next/server";
+import { MesureGa } from "@/components/mesure-ga";
+import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
+import { noterRechercheVide } from "@/lib/boutique-stats-serveur";
 import { exigerBoutique } from "@/lib/boutique-acces";
 import Link from "@/components/lien";
 import { Breadcrumbs } from "@/components/breadcrumbs";
@@ -492,6 +496,8 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
   if (rayon === "precommandes" && !p.tri) {
     produits = [...produits].sort((a, b) => (a.releaseDate?.getTime() ?? Infinity) - (b.releaseDate?.getTime() ?? Infinity));
   }
+  // Ce que les clients cherchent et qu'on n'a pas : noté après la réponse, sans la ralentir.
+  if (f.q && produits.length === 0) after(() => noterRechercheVide(f.q));
   const vue = p.vue === "liste" && rayon === "cartes" ? "liste" : "grille";
   const actifs = f.set.length + f.langue.length + f.variante.length + f.etat.length + (f.stock ? 1 : 0) + (f.prixMin != null || f.prixMax != null ? 1 : 0);
   const titre = RAYONS.find((r) => r.cle === rayon)!.label;
@@ -500,6 +506,16 @@ export async function PageRayon({ rayon, p }: { rayon: Rayon; p: Params }) {
   return (
     <div className="mx-auto max-w-7xl px-4 pb-28 pt-10 sm:px-6 md:pb-16">
       {produits.length > 0 && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLdProduits(produits)) }} />}
+      {produits.length > 0 && (
+        <MesureGa
+          nom="view_item_list"
+          cle={`${rayon}|${JSON.stringify(p)}`}
+          params={paramsArticles(
+            produits.slice(0, 20).map((pr) => itemGa({ id: pr.exemplaires[0]?.id ?? pr.cle, titre: pr.titre, prix: prixMin(pr), categorie: RAYONS.find((r) => r.cle === rayon)!.label })),
+            { item_list_name: RAYONS.find((r) => r.cle === rayon)!.label },
+          )}
+        />
+      )}
       <EnteteBoutique
         titre={titre}
         intro={rayon === "precommandes" ? "Payées à la commande, expédiées dès que le stock arrive. Les dates sont celles annoncées par l'éditeur." : undefined}

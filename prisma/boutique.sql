@@ -301,3 +301,26 @@ CREATE INDEX IF NOT EXISTS "ShopCart_updatedAt_idx" ON "ShopCart"("updatedAt");
 
 -- Telephone de l'acheteur, obligatoire au paiement (12 decembre 2026) : ajout seul, rejouable.
 ALTER TABLE "Order" ADD COLUMN IF NOT EXISTS "phone" TEXT NOT NULL DEFAULT '';
+
+-- Mesure des ventes (20 decembre 2026) : source d'une commande et recherches sans resultat. Ajout seul, rejouable.
+CREATE TABLE IF NOT EXISTS "OrderSource" (
+    "orderId" TEXT NOT NULL,
+    "source" TEXT NOT NULL,
+    "medium" TEXT,
+    "campaign" TEXT,
+    "landing" TEXT,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "OrderSource_pkey" PRIMARY KEY ("orderId"),
+    CONSTRAINT "OrderSource_orderId_fkey" FOREIGN KEY ("orderId") REFERENCES "Order"("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE INDEX IF NOT EXISTS "OrderSource_source_idx" ON "OrderSource"("source");
+CREATE TABLE IF NOT EXISTS "ShopSearchMiss" (
+    "query" TEXT NOT NULL,
+    "count" INTEGER NOT NULL DEFAULT 1,
+    "firstAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "lastAt" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "ShopSearchMiss_pkey" PRIMARY KEY ("query")
+);
+CREATE INDEX IF NOT EXISTS "ShopSearchMiss_lastAt_idx" ON "ShopSearchMiss"("lastAt");

@@ -3,6 +3,8 @@
 import { useState } from "react";
 import { formatEuros } from "@/lib/boutique";
 import { ajouterAuPanier } from "@/lib/panier";
+import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
+import { envoyerGa } from "@/lib/mesure-boutique";
 
 interface Ligne { listingId: string; nom: string; details: string; prix: number; quantite: number; max: number; image: string | null }
 
@@ -14,6 +16,11 @@ export function AjoutDeck({ lignes }: { lignes: Ligne[] }) {
 
   function toutAjouter() {
     for (const l of lignes) if (q[l.listingId] > 0) ajouterAuPanier(l.listingId, q[l.listingId]);
+    // Le deck entier en un clic : la liste porte ce nom dans GA, pour le distinguer d'un ajout seul.
+    envoyerGa("add_to_cart", paramsArticles(
+      lignes.filter((l) => q[l.listingId] > 0).map((l) => itemGa({ id: l.listingId, titre: l.nom, prix: l.prix }, q[l.listingId])),
+      { item_list_name: "Deck complet" },
+    ));
     window.dispatchEvent(new CustomEvent("boutique-ajout", {
       detail: { titre: `${nombre} carte${nombre > 1 ? "s" : ""} du deck`, details: "Ajoutées en une fois", prix: total, image: lignes[0]?.image ?? null, quantite: 1 },
     }));

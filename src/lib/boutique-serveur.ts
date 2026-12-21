@@ -14,6 +14,10 @@ import { vendeur, vendeurObligatoire } from "@/lib/vendeur";
 import { contenuCgv } from "@/lib/cgv";
 import { cgvPdf } from "@/lib/cgv-pdf";
 import { boxtalActif } from "@/lib/boxtal";
+import { noterSource } from "@/lib/boutique-stats-serveur";
+import { envoyerAchatGa } from "@/lib/ga-serveur";
+import type { SourceVisite } from "@/lib/source-visite";
+import type { IdsGa } from "@/lib/ga-ecommerce";
 
 /**
  * Commandes de la boutique : réservation, paiement Stripe, libération,
@@ -96,7 +100,12 @@ export function versArticle(l: ShopListing): ArticlePanier {
 
 // ─── Panier → Stripe Checkout ──────────────────────────────────────────────────
 
-export async function creerCommande(lignes: LignePanier[], point: PointRelais | null = null, code: CodeReduction | null = null): Promise<{ url: string }> {
+export async function creerCommande(
+  lignes: LignePanier[],
+  point: PointRelais | null = null,
+  code: CodeReduction | null = null,
+  mesure: { source: SourceVisite | null; ga: IdsGa | null } = { source: null, ga: null },
+): Promise<{ url: string }> {
   const r = await reglages();
   const ids = [...new Set(lignes.map((l) => l.listingId))];
   const articles = await prisma.shopListing.findMany({ where: { id: { in: ids } } });
@@ -158,6 +167,8 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
     });
   });
 
+  if (mesure.source) await noterSource(commande.id, mesure.source);
+
   const sorties = new Map(articles.map((a) => [a.id, a.releaseDate]));
   let session: Stripe.Checkout.Session;
   try {
@@ -185,6 +196,8 @@ export async function creerCommande(lignes: LignePanier[], point: PointRelais | 
         orderId: commande.id,
         ...(tarifRelais ? { tarifRelais: tarifRelais.id } : {}),
         ...(retenue === "code" && code ? { code: code.code } : retenue === "offre" ? { code: "OFFRE-PRECOMMANDE" } : {}),
+        // Pour rattacher l'achat à la visite dans Google Analytics (ga-serveur.ts).
+        ...(mesure.ga ? { ga_cid: mesure.ga.clientId, ...(mesure.ga.sessionId ? { ga_sid: mesure.ga.sessionId } : {}) } : {}),
       },
       ...(retenue === "code" && code ? { discounts: [{ promotion_code: code.id }] } : {}),
       ...(retenue === "offre" ? { discounts: [{ coupon: await couponOffre(etatOffre!.reduction) }] } : {}),
@@ -330,6 +343,7 @@ async function tarifChoisi(session: Stripe.Checkout.Session): Promise<{ nom: str
 export async function traiterEvenement(event: Stripe.Event): Promise<"traite" | "deja" | "ignore"> {
   if (await prisma.stripeEvent.findUnique({ where: { id: event.id } })) return "deja";
   let payee: string | null = null;
+  let metaPayee: Record<string, string> | null = null;
   let aLiberer: string | null = null;
   let resultat: "traite" | "ignore" = "traite";
   await prisma.$transaction(async (tx) => {
@@ -341,7 +355,10 @@ export async function traiterEvenement(event: Stripe.Event): Promise<"traite" | 
         // refuser faisait rejouer l'événement pendant trois jours.
         // Un virement ou un prélèvement arrive « completed » mais pas encore payé :
         // on attend async_payment_succeeded.
-        if (session.metadata?.orderId && sessionPayee(session)) payee = await encaisser(session, tx);
+        if (session.metadata?.orderId && sessionPayee(session)) {
+          payee = await encaisser(session, tx);
+          metaPayee = session.metadata;
+        }
         else resultat = "ignore";
         break;
       }
@@ -355,7 +372,10 @@ export async function traiterEvenement(event: Stripe.Event): Promise<"traite" | 
     await tx.stripeEvent.create({ data: { id: event.id, type: event.type } });
   }, { timeout: 20_000 });
   if (aLiberer) await libererCommande(aLiberer);
-  if (payee) await mailConfirmation(payee);
+  if (payee) {
+    await mailConfirmation(payee);
+    await envoyerAchatGa(payee, metaPayee);
+  }
   return resultat;
 }
 
@@ -377,7 +397,7 @@ export async function libererReservationsAnciennes(): Promise<{ liberees: number
       const suite = suiteSessionEnAttente(session);
       if (suite === "encaisser") {
         const id = await prisma.$transaction((tx) => encaisser(session, tx), { timeout: 20_000 });
-        if (id) { encaissees++; await mailConfirmation(id); }
+        if (id) { encaissees++; await mailConfirmation(id); await envoyerAchatGa(id, session.metadata); }
         continue;
       }
       // Prélèvement ou virement en cours : async_payment_succeeded ou _failed tranchera.

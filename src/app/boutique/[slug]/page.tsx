@@ -14,6 +14,8 @@ import {
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
 import { resized } from "@/lib/utils";
 import { AlerteStock, ZoomImage } from "../boutons";
+import { MesureGa } from "@/components/mesure-ga";
+import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
 import { Badge, BoutonExemplaire, Drapeau, Gemme, Grille, RAYONS, Stock, dateCourte, texteAlt } from "../vitrine";
 
 const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://riftboundfrance.fr";
@@ -310,6 +312,7 @@ export default async function Fiche({ params, searchParams }: Props) {
   return (
     <div className="mx-auto max-w-7xl px-4 pb-32 pt-10 sm:px-6 md:pb-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml(jsonLd) }} />
+      <MesureGa nom="view_item" cle={p.cle} params={paramsArticles([itemGa({ id: p.exemplaires[0]?.id ?? p.cle, titre: p.titre, prix: prixMin(p), categorie: rayon.label })])} />
       <Breadcrumbs items={[{ name: "Boutique", href: "/boutique" }, { name: rayon.label, href: rayon.chemin }, { name: p.titre, href: `/boutique/${p.slug}` }]} />
 
       <div className="mt-6 grid gap-8 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-12">

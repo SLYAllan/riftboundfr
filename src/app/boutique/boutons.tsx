@@ -6,6 +6,8 @@ import { Check, Plus, ShoppingCart, SlidersHorizontal, X } from "lucide-react";
 import Link from "@/components/lien";
 import { formatEuros } from "@/lib/boutique";
 import { ajouterAuPanier, codeEnregistre, ecouterPanier, lirePanier } from "@/lib/panier";
+import { itemGa, paramsArticles } from "@/lib/ga-ecommerce";
+import { envoyerGa } from "@/lib/mesure-boutique";
 
 /** Ce que le tiroir montre de l'article qu'on vient d'ajouter. */
 export interface AjoutPanier {
@@ -41,6 +43,7 @@ export function BoutonPanier({
       return;
     }
     ajouterAuPanier(listingId, voulu);
+    envoyerGa("add_to_cart", paramsArticles([itemGa({ id: listingId, titre, prix: apercu.prix }, voulu)]));
     setMessage(null);
     window.dispatchEvent(new CustomEvent<AjoutPanier>(EVENEMENT_AJOUT, { detail: { ...apercu, quantite: voulu } }));
   }
