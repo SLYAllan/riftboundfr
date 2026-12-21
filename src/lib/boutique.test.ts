@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import {
-  actionArticle, delaiExpedition, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
+  actionArticle, delaiExpedition, descriptionCourte, retractationPossible, lireRetractation, texteRetractation, verifierPanier, stockDisponible, lireCodeCollector, riftboundIdDuCode, varianteDuCode,
   effetRemboursement, suiteSessionEnAttente, sessionPayee, precommandeFermee, placeRendueAAnnulation, quantitePerimee,
   cleFusion, lireCsv, ecrireCsv, lireInventaire, lireEuros, lireTarifs, tarifsPourPanier, portArticleSeul, numeroFacture,
   consignesChangementCanal, MESSAGE_PANIER_MIXTE, csvCardnexus, validerArticle, etapesCommande,
@@ -33,6 +33,18 @@ describe("boutiqueVisible", () => {
     expect(boutiqueVisible(false, false, "/boutique/merci")).toBe(true);
     // Un préfixe ne suffit pas : /boutique/commandes n'est pas /boutique/commande.
     expect(boutiqueVisible(false, false, "/boutique/commandes")).toBe(false);
+  });
+});
+
+describe("descriptionCourte", () => {
+  it("ne répète pas le nom du jeu quand le titre le porte déjà", () => {
+    const d = descriptionCourte({ titre: "Display Riftbound Origines (Origins) FR, 24 boosters", type: "SEALED", isPreorder: false }, 12500);
+    expect(d).toMatch(/^Produit scellé : Display Riftbound Origines \(Origins\) FR, 24 boosters, à partir de 125,00/);
+    expect(d.match(/Riftbound/g)).toHaveLength(1);
+    expect(descriptionCourte({ titre: "Display Riftbound Héritage", type: "SEALED", isPreorder: true }, null)).toBe("Précommande : Display Riftbound Héritage. Vendu par UwUTCG, expédié depuis la France.");
+  });
+  it("nomme le jeu devant une carte, dont le nom ne le dit pas", () => {
+    expect(descriptionCourte({ titre: "Jinx, Loose Cannon", type: "SINGLE", isPreorder: false }, null)).toBe("Carte à l'unité Riftbound Jinx, Loose Cannon. Vendu par UwUTCG, expédié depuis la France.");
   });
 });
 

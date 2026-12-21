@@ -114,7 +114,7 @@ France, français, et noter le volume mensuel moyen dans `docs/seo/etat.json`.
 ## Ce qui reste à faire (propositions, rien de codé)
 
 1. **Titres des fiches de scellé** : y mettre ce que les gens tapent, dans l'ordre :
-   « Display Riftbound Origines (FR, 24 boosters) ». Le titre est saisi par Allan dans
+   « Display Riftbound Origines (Origins) FR, 24 boosters ». Le titre est saisi par Allan dans
    l'admin. Changement de texte : une page à la fois, deux semaines avant de juger
    (règle de `docs/seo/brief.md`).
 2. **Une page par extension** (`/boutique/extension/origins`…) avec un vrai texte : ce que

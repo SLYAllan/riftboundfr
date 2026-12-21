@@ -593,6 +593,17 @@ export function correspond(titre: string, requete: string): boolean {
   });
 }
 
+/**
+ * La phrase de la méta-description, reprise par le schéma Product quand l'article n'a pas la
+ * sienne. Le titre d'un scellé porte déjà le nom du jeu : l'ajouter devant donnait
+ * « Produit scellé Riftbound Riftbound Origines » dans Google (21 décembre 2026).
+ */
+export function descriptionCourte(p: { titre: string; type: TypeArticle; isPreorder: boolean }, prix: number | null): string {
+  const genre = p.isPreorder ? "Précommande" : p.type === "SEALED" ? "Produit scellé" : "Carte à l'unité";
+  const jeu = /riftbound/i.test(p.titre) ? " :" : " Riftbound";
+  return `${genre}${jeu} ${p.titre}${prix != null ? `, à partir de ${formatEuros(prix)}` : ""}. Vendu par UwUTCG, expédié depuis la France.`;
+}
+
 /** L'adresse d'une fiche : un nom lisible, puis la clé après « -- ». */
 export function slugProduit(titre: string, cle: string): string {
   const nom = titre.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");

@@ -8,7 +8,7 @@ import { jsonLdHtml } from "@/lib/json-ld";
 import { legendHref } from "@/lib/legend-fiche";
 import { RARITY_LABELS_FR } from "@/lib/domains";
 import {
-  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, enRupture, lireTarifs, portArticleSeul,
+  BLANC_IMPRESSION_COURT, libelleOffre, lireOffrePrecommande, NOM_ETAT, NOM_LANGUE, NOM_VARIANTE, cleDuSlug, delaiExpedition, descriptionCourte, exemplairesDeFinition, finitionsProduit, formatEuros, prixMin, enRupture, lireTarifs, portArticleSeul,
   type Finition,
 } from "@/lib/boutique";
 import { chargerVitrine, rayonDe, type ExemplaireVitrine, type ProduitVitrine } from "@/lib/boutique-vitrine";
@@ -45,11 +45,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     alternates: { canonical: `/boutique/${p.slug}` },
     openGraph: p.image ? { images: [p.image.startsWith("/") ? `${SITE}${p.image}` : p.image] } : undefined,
   };
-}
-
-/** La phrase de la méta-description, reprise par le schéma Product quand l'article n'a pas la sienne. */
-function descriptionCourte(p: ProduitVitrine, prix: number | null) {
-  return `${p.isPreorder ? "Précommande" : p.type === "SEALED" ? "Produit scellé" : "Carte à l'unité"} Riftbound ${p.titre}${prix != null ? `, à partir de ${formatEuros(prix)}` : ""}. Vendu par UwUTCG, expédié depuis la France.`;
 }
 
 const nomDeBase = (titre: string) => titre.replace(/\s*\([^)]*\)\s*$/, "").trim().toLowerCase();
