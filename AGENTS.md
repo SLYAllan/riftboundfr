@@ -260,6 +260,9 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   quand deux homonymes tombent à cheval sur deux pages (d'où les deux passages) ; une
   signée s'y écrit `-star-` et chez nous `*` ; un jeton (`-t03`) n'entre pas en base ;
   l'effet d'un équipement est dans `effect`, que Riftcodex ne recopie pas.
+- **Après `npm run sync-cards` ou la synchronisation de l'admin, rejouer deux scripts** :
+  `scripts/apply-errata.ts` et `scripts/effets-equipement.mts` (`--sec` pour un essai à
+  blanc). Riftcodex remet le texte imprimé, et celui d'un équipement sans son effet.
 - **Cartes chinoises (images et noms) → `data/cards-zh.json`, écrit par `npm run maj:cartes-zh`.**
   Riftcodex n'a aucune notion de langue : ni locale, ni traduction dans son OpenAPI. La
   source est le **figurier officiel de l'éditeur chinois**,

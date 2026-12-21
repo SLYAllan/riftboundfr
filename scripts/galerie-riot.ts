@@ -85,6 +85,25 @@ const nombre = (v?: Valeur) => (typeof v?.value?.id === "number" ? v.value.id : 
 // Même règle que les cleanName de Riftcodex : tiret → espace, ponctuation retirée.
 const nomPropre = (nom: string) => nom.replace(/-/g, " ").replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
 
+const sansBalises = (texte: string) => texte.replace(/<[^>]+>/g, "");
+
+/**
+ * Le texte d'une carte, suivi de ce que fait l'équipement une fois attaché. Riot range
+ * cette partie dans `effect` et Riftcodex ne la recopie pas : 34 équipements
+ * n'affichaient que leur coût. Un effet sans une seule lettre est un reste de saisie
+ * (« 1 » sur Shadows of the Past, un sort). Rejouable : un effet déjà là n'est pas répété.
+ */
+export function avecEffet(carte: { textRich: string; textPlain: string }, effet: string | undefined) {
+  const plat = sansBalises(effet ?? "").trim();
+  if (!/\p{L}/u.test(plat) || carte.textPlain.includes(plat)) return { textRich: carte.textRich, textPlain: carte.textPlain };
+  if (!carte.textPlain) return { textRich: effet!, textPlain: plat };
+  return {
+    // Un seul paragraphe et des retours à la ligne, comme tous les textes de la base.
+    textRich: `${carte.textRich.replace(/<\/p>$/, "")}<br />${effet!.replace(/^<p>/, "")}`,
+    textPlain: `${carte.textPlain} ${plat}`,
+  };
+}
+
 export function convertir(c: CarteRiot, type: string, rareteDeBase: string | undefined) {
   const tags = c.tags?.tags ?? [];
   const id = idMaison(c.id);
@@ -100,9 +119,7 @@ export function convertir(c: CarteRiot, type: string, rareteDeBase: string | und
   if (signee) nom += " (Signature)";
   if (surnumerote) nom += " (Overnumbered)";
   if (artAlternatif) nom += " (Alternate Art)";
-  // `effect` porte ce que fait un équipement une fois attaché. Riftcodex ne le recopie
-  // pas : 35 équipements n'affichent chez nous que leur coût d'équipement.
-  const texte = [c.text?.richText?.body, c.effect?.richText?.body].filter(Boolean).join(" ");
+  const texte = c.text?.richText?.body ?? "";
   return {
     name: nom,
     cleanName: nomPropre(nom),
@@ -116,8 +133,7 @@ export function convertir(c: CarteRiot, type: string, rareteDeBase: string | und
     energy: nombre(c.energy),
     might: type === "Gear" ? null : nombre(c.might),
     power: nombre(c.power),
-    textRich: texte,
-    textPlain: texte.replace(/<[^>]+>/g, ""),
+    ...avecEffet({ textRich: texte, textPlain: sansBalises(texte) }, c.effect?.richText?.body),
     imageUrl: c.cardImage?.url ?? null,
     artist: (c.illustrator?.values ?? []).map((a) => a.label).join(" & ") || null,
     tags,

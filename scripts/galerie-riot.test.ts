@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { convertir, domainesSuspects, estJeton, idMaison, lireGalerie, marquesNeuves, typeDeCarte, type CarteRiot } from "./galerie-riot";
+import { avecEffet, convertir, domainesSuspects, estJeton, idMaison, lireGalerie, marquesNeuves, typeDeCarte, type CarteRiot } from "./galerie-riot";
 
 const v = (id: string | number) => ({ value: { id, label: String(id) } });
 // Cartes montrées par Riot le 13 décembre 2026. La forme est celle de la galerie, qui
@@ -42,6 +42,19 @@ describe("convertir", () => {
     }), "Gear", undefined);
     expect(l.textPlain).toBe("[Equip] When I conquer, channel 1 rune exhausted.");
   });
+});
+
+it("n'ajoute l'effet qu'une fois, et jamais un reste de saisie", () => {
+  const cull = { textRich: "<p>[Equip] :rb_rune_chaos:</p>", textPlain: "[Equip] :rb_rune_chaos:" };
+  const complet = avecEffet(cull, "<p>When I conquer, play a Gold gear token exhausted.</p>");
+  expect(complet).toEqual({
+    textRich: "<p>[Equip] :rb_rune_chaos:<br />When I conquer, play a Gold gear token exhausted.</p>",
+    textPlain: "[Equip] :rb_rune_chaos: When I conquer, play a Gold gear token exhausted.",
+  });
+  expect(avecEffet(complet, "<p>When I conquer, play a Gold gear token exhausted.</p>")).toEqual(complet);
+  // Shadows of the Past, un sort : Riot y laisse « 1 ».
+  expect(avecEffet(cull, "<p>1</p>")).toEqual(cull);
+  expect(avecEffet(cull, undefined)).toEqual(cull);
 });
 
 it("reconnaît un jeton et écrit une signée comme la base", () => {

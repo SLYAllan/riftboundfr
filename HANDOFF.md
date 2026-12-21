@@ -42,9 +42,19 @@ La forme exacte des vraies cartes d'Héritage reste à voir le jour venu.
 `parse-hexgate.mts`, `SETS_A_RESERVE` de `decklist-integrity.ts`, `gen-tierlist-image.mts`,
 `tier-list-tabs.tsx`, `home-tier-list.tsx`, et la tier list de l'admin (page et route).
 
-**Trouvé en passant, pas corrigé** : 35 équipements (Origins à Radiance) n'affichent que
-leur coût d'équipement, sans leur effet (« When I conquer, channel 1 rune exhausted » de
-Boneshiver manque), et les 9 cartes signées de Vendetta (189 à 197) ne sont pas en base.
+**Effet manquant de 34 équipements : prêt, à passer en prod.** Le site n'affichait que leur
+coût (« When I conquer, channel 1 rune exhausted. » de Boneshiver manquait), et le filtre
+de mécaniques ne les trouvait pas. `scripts/effets-equipement.mts` complète 41 cartes, sept
+promos OPP comprises, et ne touche qu'à leur texte. Passé en local le 21 décembre : 41
+écrites, 0 au second passage. Aucun Deploy à attendre, le tunnel suffit :
+
+```bash
+npx tsx scripts/prod-tunnel.mts --etat
+npx tsx scripts/prod-tunnel.mts scripts/effets-equipement.mts --sec   # 41 cartes attendues
+npx tsx scripts/prod-tunnel.mts scripts/effets-equipement.mts
+```
+
+**Pas corrigé** : les 9 cartes signées de Vendetta (189 à 197) ne sont pas en base.
 
 ## 14 décembre 2026 — hexgate 352 à 355, 358, 360 (annexes de Qingdao, City Challenge du 12)
 
