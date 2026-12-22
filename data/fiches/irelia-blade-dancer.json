@@ -3,10 +3,10 @@
   "legendId": "Irelia, Blade Dancer",
   "domains": [
     "Calm",
-    "Order"
+    "Chaos"
   ],
   "set": "Spiritforged",
-  "tier": 1,
+  "tier": 3,
   "archetype": "Tempo et mouvement, une unité préparée deux fois",
   "legendAbility": "Quand vous choisissez une de vos unités, vous pouvez épuiser Irelia et payer une Puissance pour la préparer. Et quand vous conquérez, une énergie la prépare elle-même.",
   "gameplan": {
@@ -108,17 +108,17 @@
     },
     {
       "name": "Hunker Down",
-      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "role": "Souple, 43 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Find Your Center",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Flash",
       "role": "Souple, 42 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Find Your Center",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -128,13 +128,13 @@
     }
   ],
   "strengths": [
-    "Depuis le ban, 97 joueurs classés sur 13 tournois, 16 dans les 10 % de tête : 16,5 % de conversion contre 9,8 % pour le format, un écart qui tient le test",
-    "Trois places du Top 8 au Showdown de Budapest, dont la deuxième, deuxième à la City Challenge de Shanghai du 12 décembre, troisième à l'épreuve annexe A de Qingdao",
+    "Depuis le ban, 150 joueurs classés sur 15 tournois, 22 dans les 10 % de tête : 14,7 % de conversion contre 9,8 % pour le format",
+    "Deuxième au Showdown de Mexico, au Showdown de Budapest, où elle place trois listes dans le Top 8, et à la City Challenge de Shanghai du 12 décembre. Neuvième au Regional Championship d'Amérique du Nord",
     "Neuf cartes dans au moins 94 % des listes : la liste est fixée",
     "Irelia, Fervent dans toutes les listes : chaque sort qui la choisit la renforce"
   ],
   "weaknesses": [
-    "Aucun titre depuis le ban",
+    "Aucun titre depuis le ban, malgré trois deuxièmes places, et l'écart avec la moyenne ne tient plus le test, de peu (p = 0,054)",
     "La Légende coûte une Puissance à chaque unité préparée"
   ],
   "matchups": {
@@ -151,17 +151,22 @@
     ]
   },
   "competitiveResults": {
-    "joueursClasses": 97,
-    "coupe10": 16,
+    "joueursClasses": 150,
+    "coupe10": 22,
     "titres": 0,
-    "conversion": "16.5 %",
-    "tournois": 13,
-    "listesPubliees": 97,
+    "conversion": "14.7 %",
+    "tournois": 15,
+    "listesPubliees": 98,
     "bestPlacements": [
       {
         "placement": "2nd",
         "player": "HXN Tats",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
+      },
+      {
+        "placement": "2nd",
+        "player": "CoronelSupremo#0496",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       },
       {
         "placement": "2nd",
@@ -177,11 +182,6 @@
         "placement": "4th",
         "player": "Gillian Thomas",
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
-      },
-      {
-        "placement": "4th",
-        "player": "小多",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
@@ -234,7 +234,7 @@
     "Sunken Temple (96 %)",
     "Targon's Peak (88 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 97 joueurs classés, 13 tournois, dont 97 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 150 joueurs classés, 15 tournois, dont 98 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

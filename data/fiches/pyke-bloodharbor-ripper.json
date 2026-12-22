@@ -25,72 +25,72 @@
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 80 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Gust",
-      "role": "Standard, 77 % des listes, 1 exemplaire",
+      "role": "Standard, 76 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Void Seeker",
-      "role": "Standard, 63 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Treasure Hunter",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "role": "Standard, 61 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Baron Nashor",
-      "role": "Souple, 56 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Switcheroo",
-      "role": "Souple, 56 % des listes, 1 exemplaire",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Lost to the Sands",
-      "role": "Souple, 56 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Shimmering Swimmer",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "role": "Souple, 57 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Pack of Wonders",
-      "role": "Souple, 54 % des listes, 3 exemplaires",
+      "role": "Souple, 55 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
-      "name": "Ferrous Forerunner",
-      "role": "Souple, 54 % des listes, 1 exemplaire",
+      "name": "Treasure Hunter",
+      "role": "Souple, 55 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Switcheroo",
+      "role": "Souple, 55 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Shimmering Swimmer",
+      "role": "Souple, 53 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Amateur Demolitionist",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "role": "Souple, 53 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
-      "name": "Treasure Trove",
-      "role": "Souple, 52 % des listes, 2 exemplaires",
+      "name": "Ferrous Forerunner",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "The List",
+      "role": "Souple, 51 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 48,
+    "joueursClasses": 55,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 9,
-    "listesPubliees": 48,
+    "tournois": 11,
+    "listesPubliees": 49,
     "bestPlacements": [
       {
         "placement": "23th",
@@ -130,27 +130,27 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "83 %",
+      "usage": "82 %",
       "role": "2 exemplaires en moyenne"
     },
     "Ezreal, Prodigy": {
-      "usage": "54 %",
+      "usage": "53 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "Ripper's Bay (98 %)",
     "Void Gate (63 %)",
-    "Frozen Fortress (52 %)",
-    "Forbidding Waste (50 %)"
+    "Frozen Fortress (53 %)",
+    "Forbidding Waste (49 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 48 joueurs classés, 9 tournois, dont 48 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 55 joueurs classés, 11 tournois, dont 49 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Retours en main et or",
   "legendAbility": "Une énergie et épuiser Pyke renvoient une de vos unités en main et posent un jeton Or épuisé. On récupère l'unité et la ressource.",
   "gameplan": {
     "earlyGame": "Bewitching Spirit, dans 90 % des listes, fait défausser une carte au joueur de votre choix en arrivant. Amateur Demolitionist pose une Bombe sur un champ de bataille. Pyke, Dockside Butcher, dans 98 % des listes, caché, arrive préparé avec +2 Puissance si vous payez une Puissance de Furie en plus.",
-    "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et rejouer son effet d'arrivée. Pack of Wonders, dans 54 % des listes, renvoie lui aussi une de vos cartes en main. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Star-Crossed, dans 98 %, renvoie en main une de vos unités et une unité adverse.",
-    "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Vex, Apathetic, dans 83 % des listes, étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille. Baron Nashor donne +2 Puissance à vos autres unités.",
+    "midGame": "La Légende renvoie une de vos unités en main et pose un jeton d'or : de quoi sauver une unité condamnée et rejouer son effet d'arrivée. Pack of Wonders, dans 55 % des listes, renvoie lui aussi une de vos cartes en main. Falling Star, dans toutes les listes, inflige 3 dégâts deux fois. Star-Crossed, dans 98 %, renvoie en main une de vos unités et une unité adverse.",
+    "lateGame": "Fizz, Trickster, dans toutes les listes, rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Vex, Apathetic, dans 82 % des listes, étourdit chaque unité que l'adversaire joue tant qu'elle est sur un champ de bataille. Baron Nashor donne +2 Puissance à vos autres unités.",
     "winCondition": "Rejouer ses unités pour en tirer l'effet d'arrivée une fois de plus, et accumuler l'or."
   },
   "strengths": [
@@ -158,8 +158,8 @@
     "La Légende sauve une unité et rend un jeton d'or au passage"
   ],
   "weaknesses": [
-    "Depuis le ban, 48 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une cinquante-sixième, au Showdown de Manille",
-    "Trois cartes seulement au-dessus de 90 % : personne n'a fixé la liste"
+    "Depuis le ban, 55 joueurs classés sur 11 tournois, aucun dans les 10 % de tête, aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une vingt-troisième, à l'épreuve annexe A du Regional Open de Qingdao",
+    "Cinq cartes seulement dans 90 % des listes ou plus : personne n'a fixé le reste"
   ],
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"

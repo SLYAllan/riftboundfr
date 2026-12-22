@@ -47,7 +47,7 @@
     },
     {
       "name": "Trifarian Captain",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -57,17 +57,17 @@
     },
     {
       "name": "Kinkou Initiate",
-      "role": "Standard, 60 % des listes, 2 exemplaires",
+      "role": "Standard, 61 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Souple, 51 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Ruin Runner",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -77,27 +77,32 @@
     },
     {
       "name": "Repulse",
-      "role": "Souple, 32 % des listes, 1 exemplaire",
+      "role": "Souple, 31 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "strengths": [
-    "Depuis le ban, 54 joueurs classés sur 14 tournois, 10 dans les 10 % de tête : 18,5 % de conversion contre 9,8 % pour le format",
-    "Deuxième et troisième aux épreuves annexes B et C du Regional Open de Qingdao, quatrième à la City Challenge de Shanghai du 28 novembre, sixième à celle du 12 décembre",
+    "Depuis le ban, 80 joueurs classés sur 16 tournois, 15 dans les 10 % de tête : 18,8 % de conversion contre 9,8 % pour le format, un écart qui tient le test (p = 0,013)",
+    "Deuxième au Regional Championship d'Amérique du Nord, deuxième et troisième aux épreuves annexes B et C du Regional Open de Qingdao, quatrième à la City Challenge de Shanghai du 28 novembre, sixième à celle du 12 décembre",
     "Neuf cartes dans au moins 92 % des listes, dont Pillaged Armory, Showstopper et Pit Rookie dans toutes"
   ],
   "weaknesses": [
-    "54 joueurs seulement : l'écart tient de nouveau le test (p = 0,039), mais de justesse",
+    "80 joueurs seulement : son bon chiffre repose sur peu de monde",
     "Aucun titre depuis le ban"
   ],
   "competitiveResults": {
-    "joueursClasses": 54,
-    "coupe10": 10,
+    "joueursClasses": 80,
+    "coupe10": 15,
     "titres": 0,
-    "conversion": "18.5 %",
-    "tournois": 14,
-    "listesPubliees": 53,
+    "conversion": "18.8 %",
+    "tournois": 16,
+    "listesPubliees": 54,
     "bestPlacements": [
+      {
+        "placement": "2nd",
+        "player": "100T Collin K",
+        "tournament": "North America Regional Championship"
+      },
       {
         "placement": "2nd",
         "player": "FSW.秦始皇🫚",
@@ -117,11 +122,6 @@
         "placement": "6th",
         "player": "你们的好朋友阿盖盖",
         "tournament": "S5 Shanghai City Challenge (2026-12-12)"
-      },
-      {
-        "placement": "7th",
-        "player": "梦之星. yxx",
-        "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
       }
     ]
   },
@@ -156,25 +156,25 @@
       "role": "2 exemplaires en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "75 %",
+      "usage": "76 %",
       "role": "2 exemplaires en moyenne"
     },
     "Nidalee, Cat Form": {
-      "usage": "55 %",
+      "usage": "56 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kayle, Justified": {
-      "usage": "40 %",
+      "usage": "41 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "Valley of Idols (89 %)",
     "Monastery of Hirana (85 %)",
-    "Packed Amphitheater (55 %)",
-    "Sunken Temple (34 %)"
+    "Packed Amphitheater (54 %)",
+    "Sunken Temple (33 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 54 joueurs classés, 14 tournois, dont 53 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 80 joueurs classés, 16 tournois, dont 54 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23",
   "gameplan": {

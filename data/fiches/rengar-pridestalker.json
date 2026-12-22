@@ -6,21 +6,16 @@
     "Fury"
   ],
   "set": "Origins",
-  "tier": 3,
+  "tier": 2,
   "archetype": "Embuscades, unités posées en combat",
   "legendAbility": "Quand vous jouez une unité, donnez +1 Puissance à une unité pour le tour. Chaque arrivée fait pencher un combat.",
   "gameplan": {
-    "earlyGame": "Pit Rookie, dans toutes les listes, se pose pour deux énergie et donne un bonus à une autre unité. Inferna, dans 93 % des listes, arrive en Embuscade avec Assaut 2. Irresistible Faefolk, dans toutes les listes, attire une unité adverse sur le champ de bataille où il se déplace. Sabotage, dans 86 % des listes, fait révéler la main adverse et recycler une carte qui n'est pas une unité.",
+    "earlyGame": "Pit Rookie, dans toutes les listes, se pose pour deux énergie et donne un bonus à une autre unité. Inferna, dans 93 % des listes, arrive en Embuscade avec Assaut 2. Irresistible Faefolk, dans toutes les listes, attire une unité adverse sur le champ de bataille où il se déplace. Sabotage, dans 85 % des listes, fait révéler la main adverse et recycler une carte qui n'est pas une unité.",
     "midGame": "Grim Apothecary, dans toutes les listes, arrive en Embuscade et peut renvoyer en main une de vos unités, pour la rejouer. Thrill of the Hunt, en réaction, bannit une de vos unités et la rejoue gratuitement sur le champ de bataille de votre choix. Noxus Hopeful coûte 2 énergie de moins si vous avez déjà joué une carte ce tour. Chaque unité jouée déclenche la Légende.",
     "lateGame": "Rengar, Trophy Hunter, dans toutes les listes, se pose sur un champ de bataille occupé par l'adversaire. Kai'Sa, Survivor a Accélération et pioche à chaque conquête. Punch First donne +5 Puissance pour une énergie.",
     "winCondition": "Poser ses unités en plein combat, là où l'adversaire ne les attend pas, et gagner chaque échange avec les bonus."
   },
   "keyCards": [
-    {
-      "name": "Thrill of the Hunt",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
     {
       "name": "Pit Rookie",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
@@ -44,6 +39,11 @@
     {
       "name": "Punch First",
       "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
+      "noyau": true
+    },
+    {
+      "name": "Thrill of the Hunt",
+      "role": "Cœur du deck, 100 % des listes, 2,5 exemplaires",
       "noyau": true
     },
     {
@@ -78,31 +78,37 @@
     },
     {
       "name": "Sabotage",
-      "role": "Standard, 86 % des listes, 2 exemplaires",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
   "strengths": [
-    "Depuis le ban, 88 joueurs classés sur 11 tournois, 13 dans les 10 % de tête : 14,8 % de conversion contre 9,8 % pour le format",
+    "Depuis le ban, 113 joueurs classés sur 13 tournois, 17 dans les 10 % de tête : 15,0 % de conversion contre 9,8 % pour le format",
+    "Huitième et dixième au Showdown de Mexico, neuvième au Regional Open de Qingdao, dixième au Showdown de Manille",
     "Treize cartes dans au moins 97 % des listes : la liste est fixée",
     "Inferna, Grim Apothecary, Nidalee, Cat Form et Rengar, Trophy Hunter arrivent en Embuscade"
   ],
   "weaknesses": [
-    "Aucun titre depuis le ban : sa meilleure place est une cinquième, à la City Challenge de Guangzhou",
+    "Aucun titre depuis le ban, et l'écart avec la moyenne ne tient pas encore le test (p = 0,079). Sa meilleure place est une cinquième, à la City Challenge de Guangzhou du 29 novembre",
     "Le deck veut jouer beaucoup d'unités par tour : une main pauvre en unités le ralentit"
   ],
   "competitiveResults": {
-    "joueursClasses": 88,
-    "coupe10": 13,
+    "joueursClasses": 113,
+    "coupe10": 17,
     "titres": 0,
-    "conversion": "14.8 %",
-    "tournois": 11,
-    "listesPubliees": 83,
+    "conversion": "15 %",
+    "tournois": 13,
+    "listesPubliees": 84,
     "bestPlacements": [
       {
         "placement": "5th",
         "player": "飛行艇",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
+      },
+      {
+        "placement": "8th",
+        "player": "Storm7#1290",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       },
       {
         "placement": "9th",
@@ -115,14 +121,9 @@
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
       },
       {
-        "placement": "20th",
-        "player": "宝库卡牌-戏精",
-        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
-      },
-      {
-        "placement": "21th",
-        "player": "旋木时光.三哥",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
+        "placement": "10th",
+        "player": "Yuya 4IQ#Loman",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       }
     ]
   },
@@ -162,16 +163,16 @@
       "role": "1 exemplaire en moyenne"
     },
     "Darius, Trifarian": {
-      "usage": "34 %",
+      "usage": "33 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Seat of Power (100 %)",
-    "Sunken Temple (73 %)",
+    "Sunken Temple (74 %)",
     "Hunters' Circle (65 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 88 joueurs classés, 11 tournois, dont 83 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 113 joueurs classés, 13 tournois, dont 84 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

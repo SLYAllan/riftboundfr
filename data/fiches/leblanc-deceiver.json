@@ -11,7 +11,7 @@
   "legendAbility": "Quand vous conquérez ou contrôlez, défaussez une carte et épuisez LeBlanc pour poser un jeton Reflet, copie d'une unité présente, temporaire.",
   "gameplan": {
     "earlyGame": "Soaring Scout, dans 93 % des listes, canalise une rune épuisée en mourant, Watchful Sentry pioche une carte. Honest Broker laisse un jeton d'or épuisé.",
-    "midGame": "Sacrifice, dans 90 % des listes, tue une de vos unités Puissantes pour piocher deux cartes et canaliser une rune. Deathgrip tue une de vos unités et donne sa Puissance à une autre. Karthus, Eternal, dans 81 % des listes, fait déclencher deux fois vos effets d'Agonie. Mirror Image, dans 92 % des listes, pose une copie préparée et temporaire d'une unité.",
+    "midGame": "Sacrifice, dans 90 % des listes, tue une de vos unités Puissantes pour piocher deux cartes et canaliser une rune. Deathgrip tue une de vos unités et donne sa Puissance à une autre. Karthus, Eternal, dans 82 % des listes, fait déclencher deux fois vos effets d'Agonie. Mirror Image, dans 92 % des listes, pose une copie préparée et temporaire d'une unité.",
     "lateGame": "Glasc Mixologist, en mourant, rejoue gratuitement une unité de 3 énergie ou moins depuis la défausse. Ruined Rex inflige 4 dégâts à une unité adverse en mourant. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
     "winCondition": "Faire mourir ses propres unités au bon moment, et en tirer le double avec Karthus."
   },
@@ -23,7 +23,7 @@
     },
     {
       "name": "Watchful Sentry",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -43,12 +43,12 @@
     },
     {
       "name": "Glasc Mixologist",
-      "role": "Standard, 79 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 78 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "name": "Ruined Rex",
-      "role": "Standard, 77 % des listes, 3 exemplaires",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -73,7 +73,7 @@
     },
     {
       "name": "Rift Herald",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "role": "Souple, 58 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -93,26 +93,36 @@
     }
   ],
   "strengths": [
-    "Depuis le ban, 124 joueurs classés sur 13 tournois, 16 dans les 10 % de tête : 12,9 % de conversion contre 9,8 % pour le format",
-    "Cinquième à la City Challenge de Shenzhen du 12 décembre, septième à celle de Chengdu",
-    "Karthus, Eternal dans 81 % des listes : chaque Agonie compte double"
+    "Depuis le ban, 148 joueurs classés sur 15 tournois, 19 dans les 10 % de tête : 12,8 % de conversion contre 9,8 % pour le format",
+    "Quatrième et septième au Showdown de Mexico, cinquième à la City Challenge de Shenzhen du 12 décembre, septième à celle de Chengdu",
+    "Karthus, Eternal dans 82 % des listes : chaque Agonie compte double"
   ],
   "weaknesses": [
     "Aucun titre depuis le ban, et l'écart avec la moyenne ne tient pas le test",
     "La Légende demande de défausser une carte à chaque copie"
   ],
   "competitiveResults": {
-    "joueursClasses": 124,
-    "coupe10": 16,
+    "joueursClasses": 148,
+    "coupe10": 19,
     "titres": 0,
-    "conversion": "12.9 %",
-    "tournois": 13,
-    "listesPubliees": 124,
+    "conversion": "12.8 %",
+    "tournois": 15,
+    "listesPubliees": 125,
     "bestPlacements": [
+      {
+        "placement": "4th",
+        "player": "angelfer#afor",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
       {
         "placement": "5th",
         "player": "KB-结",
         "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
+      },
+      {
+        "placement": "7th",
+        "player": "MarkRawr#621",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       },
       {
         "placement": "7th",
@@ -122,16 +132,6 @@
       {
         "placement": "10th",
         "player": "集换社Pro-Wolfe2014",
-        "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "10th",
-        "player": "Gambit-Stiuk",
-        "tournament": "S5 Shenzhen City Challenge (2026-12-12)"
-      },
-      {
-        "placement": "11th",
-        "player": "聪",
         "tournament": "S5 Guangzhou City Challenge (2026-11-29)"
       }
     ]
@@ -161,15 +161,15 @@
       "role": "2 exemplaires en moyenne"
     },
     "Karthus, Eternal": {
-      "usage": "81 %",
+      "usage": "82 %",
       "role": "3 exemplaires en moyenne"
     },
     "LeBlanc, Fragmented": {
-      "usage": "79 %",
+      "usage": "78 %",
       "role": "1 exemplaire en moyenne"
     },
     "Mordekaiser, Dominating": {
-      "usage": "37 %",
+      "usage": "38 %",
       "role": "2 exemplaires en moyenne"
     },
     "Kennen, Keeper of Balance": {
@@ -180,9 +180,9 @@
   "topBattlefields": [
     "Windswept Hillock (92 %)",
     "Dusk Rose Lab (80 %)",
-    "Forbidding Waste (43 %)"
+    "Forbidding Waste (42 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 124 joueurs classés, 13 tournois, dont 124 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 148 joueurs classés, 15 tournois, dont 125 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

@@ -25,7 +25,7 @@
     },
     {
       "name": "Concert Poster",
-      "role": "Standard, 86 % des listes, 3 exemplaires",
+      "role": "Standard, 87 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -35,17 +35,17 @@
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Hidden Blade",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Raucous Anthem",
-      "role": "Standard, 71 % des listes, 2 exemplaires",
+      "role": "Standard, 72 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -55,32 +55,32 @@
     },
     {
       "name": "Plundering Poro",
-      "role": "Standard, 61 % des listes, 3 exemplaires",
+      "role": "Standard, 62 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Shadow's Call",
-      "role": "Souple, 58 % des listes, 2 exemplaires",
+      "role": "Souple, 57 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sprite Burst",
-      "role": "Souple, 53 % des listes, 2 exemplaires",
+      "role": "Souple, 52 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Cull the Weak",
-      "role": "Souple, 51 % des listes, 2 exemplaires",
+      "role": "Souple, 50 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Wages of Pain",
-      "role": "Souple, 49 % des listes, 2 exemplaires",
+      "role": "Souple, 48 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Carrion Dredger",
-      "role": "Souple, 44 % des listes, 3 exemplaires",
+      "role": "Souple, 43 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -89,26 +89,35 @@
   "champions": {
     "Jayce, Man of Progress": {
       "usage": "73 %",
-      "role": "2 exemplaires en moyenne"
+      "role": "2,5 exemplaires en moyenne"
     },
     "Seraphine, Inspiring": {
-      "usage": "73 %",
+      "usage": "72 %",
+      "role": "1 exemplaire en moyenne"
+    },
+    "Seraphine, Not Alone": {
+      "usage": "30 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Trifarian War Camp (64 %)",
-    "Forbidding Waste (56 %)",
+    "Trifarian War Camp (65 %)",
+    "Forbidding Waste (57 %)",
     "Rockfall Path (37 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 60,
-    "coupe10": 0,
+    "joueursClasses": 74,
+    "coupe10": 1,
     "titres": 0,
-    "conversion": "0 %",
-    "tournois": 9,
-    "listesPubliees": 59,
+    "conversion": "1.4 %",
+    "tournois": 11,
+    "listesPubliees": 60,
     "bestPlacements": [
+      {
+        "placement": "26th",
+        "player": "SocalsFinest#Socal",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
       {
         "placement": "39th",
         "player": "空域",
@@ -128,29 +137,24 @@
         "placement": "70th",
         "player": "幻灵·soyo",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "72th",
-        "player": "大黄",
-        "tournament": "S5 Shanghai City Challenge (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 60 joueurs classés, 9 tournois, dont 59 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 74 joueurs classés, 11 tournois, dont 60 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Jetons Recrue et sorts moins chers",
   "legendAbility": "Pour jouer un sort, vous pouvez en plus épuiser Seraphine et trois de vos unités : le sort coûte alors 2 énergie de moins.",
   "gameplan": {
-    "earlyGame": "Concert Poster, dans 86 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans 97 % des listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
+    "earlyGame": "Concert Poster, dans 87 % des listes, pose un jeton Recrue de 1 Puissance pour une énergie, à son arrivée puis à chaque conquête. Encore, dans 97 % des listes, choisit deux effets parmi quatre : 2 dégâts, deux jetons Recrue, +1 Puissance à deux unités, ou regarder deux cartes et en piocher une.",
     "midGame": "Avec trois unités à épuiser, la Légende baisse de 2 énergie le coût d'un sort. Seraphine, Inspiring pioche une carte, une fois par tour, quand vous épuisez trois unités ou plus en même temps. Bellows Breath inflige 1 à trois unités au même endroit.",
     "lateGame": "Vanguard Armory, dans 78 % des listes, pose trois jetons Recrue chaque fois qu'on l'épuise. Raucous Anthem prépare toutes vos unités et leur donne +3 Puissance pour le tour. Imperial Decree, dans 97 % des listes, tue toute unité qui subit des dégâts ce tour-là.",
     "winCondition": "Remplir le terrain de jetons, et s'en servir pour payer ses sorts moins cher."
   },
   "strengths": [
-    "Imperial Decree et Encore dans 97 % des listes, Concert Poster dans 86 %",
+    "Imperial Decree et Encore dans 97 % des listes, Concert Poster dans 87 %",
     "Imperial Decree et Hidden Blade retirent des unités adverses"
   ],
   "weaknesses": [
-    "Depuis le ban, 60 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une trente-neuvième, à la City Challenge de Hangzhou",
+    "Depuis le ban, 74 joueurs classés sur 11 tournois, 1 dans les 10 % de tête (1,4 %), aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une vingt-sixième, au Showdown de Mexico",
     "Deux cartes seulement au-dessus de 90 % : personne n'a encore fixé la liste"
   ]
 }

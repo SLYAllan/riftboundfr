@@ -437,6 +437,11 @@ export const TOURNAMENTS: Record<string, TournamentInfo> = {
   // relaie aussi (tournoi 309), avec 43 listes toutes présentes chez riftdecks :
   // une seule source, sinon il compte deux fois.
   "Europe Regional Championship": { name: "Europe Regional Championship 2026", shortName: "RC Europe", countryCode: "DE", city: "Stuttgart", location: "Stuttgart, Allemagne", playerCount: 315, type: "regional", date: "2026-11-08", set: "Radiance", format: "Standard" },
+  // Las Vegas, du 11 au 13 décembre : 390 inscrits, 373 classés. Seules les listes de
+  // l'article de Riot sont en base : riftdecks cache les cartes derrière un contrôle humain.
+  "North America Regional Championship": { name: "North America Regional Championship 2026", shortName: "RC Amérique du Nord", countryCode: "US", city: "Las Vegas", location: "Las Vegas, NV, USA", playerCount: 390, type: "regional", date: "2026-12-13", set: "Radiance", format: "Standard" },
+  // Classement seul, aucune liste en base au 22 décembre. riftdecks ne donne pas la ville.
+  "Riftbound Showdown Mexico (2026-12-19)": { name: "Riftbound Showdown Mexico", shortName: "Mexico Showdown", countryCode: "MX", city: "Mexique", location: "Mexique", playerCount: 519, type: "regional", date: "2026-12-19", set: "Radiance", format: "Standard" },
   "Singapore Regional Qualifier": { name: "Singapore Regional Qualifier 2026", shortName: "Singapour RQ", countryCode: "SG", city: "Singapour", location: "Singapour", playerCount: 1893, type: "regional", date: "2026-09-06", set: "Vendetta", format: "Standard" },
   "Hangzhou Regional Open (2025-09-14)": { name: "Hangzhou Regional Open (2025-09-14)", shortName: "Hangzhou RO", countryCode: "CN", city: "Hangzhou", location: "Hangzhou, Chine", playerCount: 510, type: "regional", date: "2025-09-14", set: "Origins", format: "Conquest" },
   // 1 280 joueurs classés ET 1 280 listes publiées : hexgate publie tout le champ,

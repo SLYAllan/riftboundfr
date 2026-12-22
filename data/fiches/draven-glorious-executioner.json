@@ -114,13 +114,18 @@
     "Volume modeste, 155 listes : peu de références pour affiner la liste"
   ],
   "competitiveResults": {
-    "joueursClasses": 7,
-    "coupe10": 1,
+    "joueursClasses": 11,
+    "coupe10": 2,
     "titres": 0,
-    "conversion": "14.3 %",
-    "tournois": 5,
-    "listesPubliees": 7,
+    "conversion": "18.2 %",
+    "tournois": 6,
+    "listesPubliees": 8,
     "bestPlacements": [
+      {
+        "placement": "15th",
+        "player": "Aikado#Awoo",
+        "tournament": "North America Regional Championship"
+      },
       {
         "placement": "20th",
         "player": "POGOFz",
@@ -140,11 +145,6 @@
         "placement": "61th",
         "player": "幻灵卡域·维尔茨",
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "247th",
-        "player": "Joshua Adrian Aristoza",
-        "tournament": "Riftbound Showdown Manila (2026-11-27)"
       }
     ]
   },
@@ -199,5 +199,5 @@
     "Forge of the Fluft (35 %)",
     "Zaun Warrens (33 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 7 joueurs classés, 5 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 11 joueurs classés, 6 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts."
 }

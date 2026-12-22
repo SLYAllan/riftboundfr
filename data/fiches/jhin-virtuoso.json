@@ -129,11 +129,11 @@
     "Sigil of the Storm (42 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 37,
+    "joueursClasses": 43,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "2.7 %",
-    "tournois": 4,
+    "conversion": "2.3 %",
+    "tournois": 5,
     "listesPubliees": 33,
     "bestPlacements": [
       {
@@ -152,18 +152,18 @@
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       },
       {
+        "placement": "180th",
+        "player": "Lockhart#MCR",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
+      {
         "placement": "185th",
         "player": "Dwight Giron",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "198th",
-        "player": "first绚神",
-        "tournament": "S5 Qingdao Regional Open (2026-12-05)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 37 joueurs classés, 4 tournois, dont 33 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 43 joueurs classés, 5 tournois, dont 33 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts à 4 énergie et plus",
   "legendAbility": "Quand vous jouez un sort en dépensant 4 énergie ou plus, vous pouvez le bannir sous Jhin. Au quatrième sort banni, ils retournent tous dans votre défausse, vous canalisez 4 runes et piochez une carte.",
   "gameplan": {
@@ -177,7 +177,7 @@
     "La Légende rend quatre runes d'un coup, de quoi lancer les sorts les plus chers"
   ],
   "weaknesses": [
-    "Depuis le ban, 37 joueurs classés sur 4 tournois, 1 dans les 10 % de tête (2,7 %), aucun titre. Sa meilleure place est une vingt-cinquième, au Showdown de Manille",
+    "Depuis le ban, 43 joueurs classés sur 5 tournois, 1 dans les 10 % de tête (2,3 %), aucun titre. Sa meilleure place est une vingt-cinquième, au Showdown de Manille",
     "Beaucoup de sorts à 4 énergie ou plus : les premiers tours sont lents"
   ]
 }

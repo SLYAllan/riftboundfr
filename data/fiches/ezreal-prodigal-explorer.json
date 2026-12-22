@@ -10,9 +10,9 @@
   "archetype": "Sorts en chaîne, pioche conditionnelle",
   "legendAbility": "Épuisez Ezreal pour piocher, à condition d'avoir ciblé deux fois des unités ou des équipements adverses dans le tour. Il récompense les tours où l'on répond deux fois.",
   "gameplan": {
-    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 81 % des listes, fait défausser une carte au joueur de votre choix.",
-    "midGame": "Wages of Pain, dans 97 % des listes, et Deadly Flourish, dans 78 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
-    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 72 % des listes, inflige 6 dégâts à deux unités.",
+    "earlyGame": "Bellows Breath, Stupefy et Gust, dans toutes les listes, coûtent une énergie et choisissent des unités adverses : deux fois dans le tour, et la Légende pioche. Ezreal, Prodigy, dans toutes les listes, défausse une carte puis en pioche deux en arrivant. Bewitching Spirit, dans 79 % des listes, fait défausser une carte au joueur de votre choix.",
+    "midGame": "Wages of Pain, dans 97 % des listes, et Deadly Flourish, dans 76 %, infligent 3 dégâts à une unité et laissent un jeton d'or. Star-Crossed renvoie en main une de vos unités et une unité adverse. Treasure Trove pioche une carte et canalise une rune quand il quitte le jeu.",
+    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, retire 3 Puissance à toutes les unités adverses. Fizz, Trickster rejoue depuis la défausse un sort de 3 énergie ou moins sans payer son énergie. Singularity, dans 73 % des listes, inflige 6 dégâts à deux unités.",
     "winCondition": "Répondre deux fois par tour pour piocher, et ne rien laisser en face."
   },
   "keyCards": [
@@ -48,57 +48,62 @@
     },
     {
       "name": "Bewitching Spirit",
-      "role": "Standard, 81 % des listes, 3 exemplaires",
+      "role": "Standard, 79 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Deadly Flourish",
-      "role": "Standard, 78 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Pack of Wonders",
-      "role": "Standard, 72 % des listes, 3 exemplaires",
+      "role": "Standard, 76 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Singularity",
-      "role": "Standard, 72 % des listes, 1 exemplaire",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Pack of Wonders",
+      "role": "Standard, 70 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "The List",
-      "role": "Standard, 69 % des listes, 2 exemplaires",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Treasure Trove",
-      "role": "Standard, 69 % des listes, 2 exemplaires",
+      "role": "Standard, 67 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "An Offer You Can't Refuse",
-      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "role": "Souple, 55 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Hard Bargain",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Souple, 52 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Temporal Breach",
-      "role": "Souple, 47 % des listes, 2 exemplaires",
+      "role": "Souple, 45 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Eclipse",
-      "role": "Souple, 41 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Sprite Fountain",
-      "role": "Souple, 31 % des listes, 1 exemplaire",
+      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Arcane Shift",
+      "role": "Souple, 30 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -107,15 +112,15 @@
     "Beaucoup de sorts à une énergie : la Légende pioche presque chaque tour"
   ],
   "weaknesses": [
-    "Depuis le ban, 32 joueurs classés sur 12 tournois, 2 dans les 10 % de tête : 6,3 % de conversion, sous la moyenne du format (9,8 %), malgré un titre à la City Challenge de Shenzhen du 12 décembre. Trop peu de joueurs pour conclure"
+    "Depuis le ban, 41 joueurs classés sur 14 tournois, 2 dans les 10 % de tête : 4,9 % de conversion, sous la moyenne du format (9,8 %), malgré un titre à la City Challenge de Shenzhen du 12 décembre. Trop peu de joueurs pour conclure"
   ],
   "competitiveResults": {
-    "joueursClasses": 32,
+    "joueursClasses": 41,
     "coupe10": 2,
     "titres": 1,
-    "conversion": "6.3 %",
-    "tournois": 12,
-    "listesPubliees": 32,
+    "conversion": "4.9 %",
+    "tournois": 14,
+    "listesPubliees": 33,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -172,17 +177,17 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vex, Apathetic": {
-      "usage": "84 %",
+      "usage": "85 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
-    "Frozen Fortress (88 %)",
-    "Sigil of the Storm (66 %)",
-    "Void Gate (44 %)",
-    "Heisho, Shell of the World (31 %)"
+    "Frozen Fortress (85 %)",
+    "Sigil of the Storm (64 %)",
+    "Void Gate (45 %)",
+    "Heisho, Shell of the World (33 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 32 joueurs classés, 12 tournois, dont 32 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 41 joueurs classés, 14 tournois, dont 33 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

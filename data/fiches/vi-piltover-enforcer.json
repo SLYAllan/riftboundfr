@@ -120,11 +120,11 @@
     "Forge of the Fluft (41 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 50,
+    "joueursClasses": 62,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 9,
+    "tournois": 10,
     "listesPubliees": 46,
     "bestPlacements": [
       {
@@ -138,6 +138,11 @@
         "tournament": "S5 Chengdu City Challenge (2026-11-29)"
       },
       {
+        "placement": "51th",
+        "player": "nuncaooga#LAN",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
+      {
         "placement": "53th",
         "player": "Dionne Pascua",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
@@ -146,15 +151,10 @@
         "placement": "74th",
         "player": "菠萝菠萝油",
         "tournament": "S5 Shanghai City Challenge (2026-12-12)"
-      },
-      {
-        "placement": "78th",
-        "player": "一年一换",
-        "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 50 joueurs classés, 9 tournois, dont 46 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 62 joueurs classés, 10 tournois, dont 46 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Grosses unités équipées, conquêtes en série",
   "legendAbility": "Quand vous conquérez un champ de bataille en infligeant au moins 3 dégâts en excès, vous pouvez épuiser Vi pour préparer une unité.",
   "gameplan": {
@@ -168,7 +168,7 @@
     "Vi, Peacekeeper dans 96 % des listes, Kai'Sa, Survivor dans 83 %"
   ],
   "weaknesses": [
-    "Depuis le ban, 50 joueurs classés sur 9 tournois, aucun dans les 10 % de tête, aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
+    "Depuis le ban, 62 joueurs classés sur 10 tournois, aucun dans les 10 % de tête, aucun titre : l'écart en dessous de la moyenne tient le test. Sa meilleure place est une vingt-quatrième, à la City Challenge de Pékin",
     "La Légende ne sert que sur une conquête avec au moins 3 dégâts en excès"
   ]
 }

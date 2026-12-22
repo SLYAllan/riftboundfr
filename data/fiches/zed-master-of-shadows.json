@@ -16,12 +16,12 @@
     "winCondition": "Bannir pour amplifier Zed, trier sa main à chaque tour, et frapper où l'adversaire ne l'attend pas."
   },
   "strengths": [
-    "Depuis le ban, 35 joueurs classés sur 8 tournois, 5 dans les 10 % de tête : 14,3 % de conversion contre 9,8 % pour le format",
+    "Depuis le ban, 40 joueurs classés sur 9 tournois, 5 dans les 10 % de tête : 12,5 % de conversion contre 9,8 % pour le format",
     "Huitième à l'épreuve annexe A du Regional Open de Qingdao, vingt-septième et trente et unième au Showdown de Manille"
   ],
   "weaknesses": [
-    "35 joueurs seulement, et aucun titre : trop peu pour conclure",
-    "Aucune carte dans plus de 89 % des listes : personne n'a fixé la liste"
+    "40 joueurs seulement, et aucun titre : trop peu pour conclure",
+    "Aucune carte dans plus de 85 % des listes : personne n'a fixé la liste"
   ],
   "difficulty": "Difficile",
   "beginnerFriendly": false,
@@ -111,11 +111,11 @@
     "Minefield (44 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 35,
+    "joueursClasses": 40,
     "coupe10": 5,
     "titres": 0,
-    "conversion": "14.3 %",
-    "tournois": 8,
+    "conversion": "12.5 %",
+    "tournois": 9,
     "listesPubliees": 34,
     "bestPlacements": [
       {
@@ -145,7 +145,7 @@
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 35 joueurs classés, 8 tournois, dont 34 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 40 joueurs classés, 9 tournois, dont 34 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

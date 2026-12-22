@@ -1,4 +1,5 @@
 # META-KNOWLEDGE.md — Riftbound Game Intelligence
+> Mis à jour le 22 décembre 2026 (v26). **Deux tournois occidentaux d'après le ban entrent par leur classement** : le Regional Championship d'Amérique du Nord (Las Vegas, 11 au 13 décembre, riftdecks 21071, 390 inscrits, 372 classés comptés, vainqueur Kennen) et le Showdown de Mexico (19 décembre, riftdecks 21435, 519 classés, vainqueur Nasus). À Mexico, 51 joueurs n'ont pas de Légende lisible, presque tous après la 430e place : ils sortent du compte, qui porte sur 468. riftdecks cache ses decklists derrière un contrôle humain : 28 listes pour le championnat, prises chez Riot, aucune pour Mexico. Radiance passe à 9 395 joueurs classés sur 40 tournois, le cumul à 55 374 sur 178. **La tier list d'après le ban passe à 16 tournois et 4 162 joueurs** : Nasus tient le test (p = 0,044) et entre en S ; Irelia, Lillia et Master Yi, Wuju Bladesman ne le tiennent plus et vont en B. Les tableaux du set entier, plus bas, restent ceux du 30 novembre ; la section « Après le ban » est à jour.
 > Mis à jour le 14 décembre 2026 (v25). **Six épreuves chinoises entrent, toutes d'après le ban** : les trois épreuves annexes du Regional Open de Qingdao (6 décembre, hexgate 352 à 354, vainqueurs Diana, Lillia et Lillia) et les City Challenge de Shanghai, Shenzhen et Guangzhou du 12 décembre (355, 358, 360, vainqueurs Fiora, Ezreal et Vex). 625 joueurs classés, 600 listes converties (25 au Champion ambigu écartées). Pékin (356, 88 joueurs), Hefei (357, 64), Zibo (359, 66) et Baltimore (361, 64) restent sous la centaine ; Convergence V (351, en ligne) attend la règle des tournois en ligne. Radiance passe à 8 555 joueurs classés sur 38 tournois, le cumul à 54 534 sur 176. **La tier list d'après le ban passe à 14 tournois et 3 322 joueurs** : Sett (p = 0,039) et Master Yi, Wuju Bladesman (p = 0,037) tiennent le test et passent en S, Rengar (14,8 %) descend en B. Les tableaux du set entier, plus bas, restent ceux du 30 novembre ; la section « Après le ban » est à jour.
 > Mis à jour le 7 décembre 2026 (v24). **Le Regional Open S5 de Qingdao entre** (5 décembre, hexgate 350, 1 240 joueurs, 1 113 listes complètes relevées, 1 048 converties : 124 incomplètes à la source et 65 au Champion ambigu écartées ; vainqueur Kennen). riftdecks le republie (20681) : pas importé une seconde fois. Radiance passe à 7 930 joueurs classés sur 32 tournois, le cumul à 53 909 sur 170. **La tier list d'après le ban passe à 8 tournois et 2 697 joueurs** : Kennen, Irelia, Lillia et Vex tiennent le test et sont en S ; Sett ne le tient plus (p = 0,109) et descend en A. Les tableaux du set entier, plus bas, restent ceux du 30 novembre ; la section « Après le ban » est à jour.
 > Mis à jour le 1er décembre 2026 (v23). **Budapest est complété et Hangzhou entre.** hexgate (345) publie les listes du Showdown de Budapest que Cloudflare cachait sur riftdecks : 433 de plus, 500 listes pour 536 classés (64 doublons de riftdecks, identiques carte pour carte, pas repris ; 35 listes au Champion ambigu et 4 incomplètes écartées). La City Challenge de Hangzhou du 28 novembre entre aussi (hexgate 348, 95 classés et 95 listes, vainqueur Lillia). Radiance passe à 6 817 joueurs classés sur 31 tournois, le cumul à 52 796 sur 169. **La tier list en ligne est celle d'après le ban depuis le 30 novembre**, refaite ce jour sur 7 tournois et 1 584 joueurs : Sett, Kennen et Lillia tiennent le test et passent en S. Les tableaux du set entier, plus bas, restent ceux du 30 novembre, sans Hangzhou (95 joueurs) ; la section « Après le ban » est à jour.
@@ -174,62 +175,67 @@ Treize écarts en dessous parmi les Légendes au-dessus du seuil : **Seraphine**
 
 **Trop peu pour conclure** : Sett place 10 joueurs sur 54 en coupe (18,5 %), la meilleure conversion du set, sans que l'écart tienne le test (p = 0,064). Pyke en place 4 sur 87 (4,6 %).
 
-### Après le ban : quatorze tournois, 3 322 joueurs
+### Après le ban : seize tournois, 4 162 joueurs
 
-> Chiffres par `npx tsx --env-file=.env scripts/tier-stats.mts Radiance 0.10 15 --apres-ban` (le drapeau `--apres-ban` réduit le corpus aux tournois datés du dernier ban ou après, règle `joueDepuisBan`). Le Regional Open de Qingdao (1 113 classés) et ses trois épreuves annexes du 6 décembre, Manille, Budapest, les City Challenge de Shanghai et de Hangzhou (28 novembre), de Pékin, de Guangzhou et de Chengdu (29 novembre), de Shanghai, de Shenzhen et de Guangzhou (12 décembre). Conversion moyenne 9,8 %.
+> Chiffres par `npx tsx --env-file=.env scripts/tier-stats.mts Radiance 0.10 15 --apres-ban` (le drapeau `--apres-ban` réduit le corpus aux tournois datés du dernier ban ou après, règle `joueDepuisBan`). Le Regional Championship d'Amérique du Nord (372 classés), le Showdown de Mexico (468), le Regional Open de Qingdao (1 113) et ses trois épreuves annexes du 6 décembre, Manille, Budapest, les City Challenge de Shanghai et de Hangzhou (28 novembre), de Pékin, de Guangzhou et de Chengdu (29 novembre), de Shanghai, de Shenzhen et de Guangzhou (12 décembre). Conversion moyenne 9,8 %.
 
 | Légende | Joueurs | Part | Coupe | Conv. |
 |---|---:|---:|---:|---:|
-| Vex, Gloomist | 249 | 7,5 % | 36 | 14,5 % |
-| Diana, Scorn of the Moon | 243 | 7,3 % | 27 | 11,1 % |
-| Lillia, Bashful Bloom | 220 | 6,6 % | 31 | 14,1 % |
-| Nasus, Curator of the Sands | 184 | 5,5 % | 26 | 14,1 % |
-| Kai'Sa, Daughter of the Void | 167 | 5,0 % | 13 | 7,8 % |
-| Evelynn, Agony's Embrace | 146 | 4,4 % | 17 | 11,6 % |
-| Master Yi, Wuju Bladesman | 129 | 3,9 % | 20 | 15,5 % |
-| LeBlanc, Deceiver | 124 | 3,7 % | 16 | 12,9 % |
-| Kennen, Heart of the Tempest | 105 | 3,2 % | 18 | 17,1 % |
-| Mordekaiser, Iron Revenant | 102 | 3,1 % | 6 | 5,9 % |
-| Irelia, Blade Dancer | 97 | 2,9 % | 16 | 16,5 % |
-| Orianna, Lady of Clockwork | 96 | 2,9 % | 4 | 4,2 % |
-| Azir, Emperor of the Sands | 95 | 2,9 % | 8 | 8,4 % |
-| Riven, The Exile | 94 | 2,8 % | 7 | 7,4 % |
-| Rengar, Pridestalker | 88 | 2,6 % | 13 | 14,8 % |
-| Kha'Zix, Voidreaver | 82 | 2,5 % | 4 | 4,9 % |
-| Akali, Rogue Assassin | 76 | 2,3 % | 6 | 7,9 % |
-| Fiora, Grand Duelist | 73 | 2,2 % | 12 | 16,4 % |
-| Mel, Soul's Reflection | 65 | 2,0 % | 2 | 3,1 % |
-| Rek'sai, Void Burrower | 64 | 1,9 % | 8 | 12,5 % |
-| Seraphine, Starry-Eyed Songstress | 60 | 1,8 % | 0 | 0,0 % |
-| Master Yi, Wuju Master | 58 | 1,7 % | 0 | 0,0 % |
-| Sett, The Boss | 54 | 1,6 % | 10 | 18,5 % |
-| Vi, Piltover Enforcer | 50 | 1,5 % | 0 | 0,0 % |
+| Vex, Gloomist | 314 | 7,5 % | 46 | 14,6 % |
+| Diana, Scorn of the Moon | 290 | 7,0 % | 32 | 11,0 % |
+| Lillia, Bashful Bloom | 271 | 6,5 % | 36 | 13,3 % |
+| Nasus, Curator of the Sands | 254 | 6,1 % | 35 | 13,8 % |
+| Kai'Sa, Daughter of the Void | 206 | 4,9 % | 15 | 7,3 % |
+| Evelynn, Agony's Embrace | 167 | 4,0 % | 18 | 10,8 % |
+| Master Yi, Wuju Bladesman | 155 | 3,7 % | 21 | 13,5 % |
+| Kennen, Heart of the Tempest | 151 | 3,6 % | 25 | 16,6 % |
+| Irelia, Blade Dancer | 150 | 3,6 % | 22 | 14,7 % |
+| LeBlanc, Deceiver | 148 | 3,6 % | 19 | 12,8 % |
+| Azir, Emperor of the Sands | 123 | 3,0 % | 14 | 11,4 % |
+| Fiora, Grand Duelist | 122 | 2,9 % | 17 | 13,9 % |
+| Riven, The Exile | 117 | 2,8 % | 10 | 8,5 % |
+| Mordekaiser, Iron Revenant | 116 | 2,8 % | 7 | 6,0 % |
+| Rengar, Pridestalker | 113 | 2,7 % | 17 | 15,0 % |
+| Orianna, Lady of Clockwork | 104 | 2,5 % | 4 | 3,8 % |
+| Kha'Zix, Voidreaver | 97 | 2,3 % | 5 | 5,2 % |
+| Rek'sai, Void Burrower | 89 | 2,1 % | 13 | 14,6 % |
+| Akali, Rogue Assassin | 87 | 2,1 % | 6 | 6,9 % |
+| Sett, The Boss | 80 | 1,9 % | 15 | 18,8 % |
+| Ornn, Fire Below the Mountain | 78 | 1,9 % | 8 | 10,3 % |
+| Seraphine, Starry-Eyed Songstress | 74 | 1,8 % | 1 | 1,4 % |
+| Mel, Soul's Reflection | 71 | 1,7 % | 2 | 2,8 % |
+| Vi, Piltover Enforcer | 62 | 1,5 % | 0 | 0,0 % |
+| Master Yi, Wuju Master | 61 | 1,5 % | 0 | 0,0 % |
+| Pyke, Bloodharbor Ripper | 55 | 1,3 % | 0 | 0,0 % |
+| Jayce, Defender of Tomorrow | 51 | 1,2 % | 4 | 7,8 % |
 
-- **Six écarts au-dessus tiennent le test** : Sett (18,5 % sur 54 joueurs, p = 0,039), Kennen (17,1 % sur 105, p = 0,020), Irelia (16,5 % sur 97, p = 0,038), Master Yi, Wuju Bladesman (15,5 % sur 129, p = 0,037), Vex (14,5 % sur 249, p = 0,018) et Lillia (14,1 % sur 220, p = 0,040). Sett, sorti du test le 7 décembre, y revient ; Master Yi y entre. Fiora (16,4 % sur 73, p = 0,072) et Nasus (14,1 % sur 184, p = 0,061) s'en approchent sans le tenir.
-- **Huit Légendes tiennent le test en dessous**, sans une place en coupe : Seraphine (60 joueurs, p = 0,004), Master Yi, Wuju Master (58), Pyke (48), Vi (50), Poppy (39), Ivern (41), Jarvan IV (36) et K'Sante (35, p = 0,045).
-- **Les six épreuves du 6 et du 12 décembre** : Lillia gagne deux des trois épreuves annexes de Qingdao, Diana la troisième. Le 12, Fiora gagne à Shanghai, Ezreal à Shenzhen, Vex à Guangzhou. Kennen fait trois Top 4 ce jour-là (deuxième à Shenzhen, troisième à Shanghai et à Guangzhou), Nasus place six joueurs dans les Top 8 des six épreuves.
-- **Riven reste au plancher** : 15,6 % du champ sur tout le set, 2,8 % après le ban, 7,4 % de conversion. Riven, Broken Blade est dans la liste du 23 novembre.
-- **Le champ s'étale toujours** : aucune Légende ne dépasse 7,5 % (Vex), Diana suit à 7,3 %. Quatorze titres pour onze Légendes : Lillia quatre fois (Chengdu, Hangzhou, épreuves annexes B et C de Qingdao), Kennen (Qingdao), Evelynn (Manille), Ornn (Budapest), Nasus (Shanghai, 28 novembre), Master Yi, Wuju Bladesman (Guangzhou, 29 novembre), Kai'Sa (Pékin), Diana (épreuve annexe A de Qingdao), Fiora (Shanghai, 12 décembre), Ezreal (Shenzhen) et Vex (Guangzhou, 12 décembre).
-- **Kennen garde sa conversion**, mais bien moins de joueurs le prennent : 3,2 % du champ, contre 7,8 % sur tout le set.
+- **Quatre écarts au-dessus tiennent le test** : Sett (18,8 % sur 80 joueurs, p = 0,013), Kennen (16,6 % sur 151, p = 0,009), Vex (14,6 % sur 314, p = 0,006) et Nasus (13,8 % sur 254, p = 0,044), qui y entre de justesse. Irelia (14,7 % sur 150, p = 0,054) et Lillia (13,3 % sur 271, p = 0,065) en sortent de peu, Master Yi, Wuju Bladesman (13,5 % sur 155, p = 0,136) plus nettement. Rengar (15,0 % sur 113, p = 0,079) s'en approche.
+- **Dix Légendes tiennent le test en dessous.** Sept n'ont aucune place en coupe : Master Yi, Wuju Master (61 joueurs), Vi (62), Pyke (55), Ivern (47), Jarvan IV (43), K'Sante (43) et Poppy (42). Seraphine en a une (74 joueurs, p = 0,009), Orianna quatre (104, p = 0,046) et Mel deux (71, p = 0,045).
+- **À Las Vegas**, Nasus est la Légende la plus jouée (52 joueurs, 14 %) et place sept joueurs en coupe, mais aucun mieux que sixième. Kennen gagne et prend la cinquième place avec 18 joueurs. Sett place quatre de ses 15 joueurs en coupe, dont le finaliste, et Rek'Sai trois de ses onze, dont le troisième. Kai'Sa n'en place aucun sur 22.
+- **À Mexico**, Nasus gagne devant Irelia et Kennen. Le Top 8 compte sept Légendes, LeBlanc deux fois. Kennen place cinq joueurs en coupe, Vex, Lillia, Rengar et Azir quatre chacun.
+- **Riven reste basse** : 15,6 % du champ sur tout le set au 30 novembre, 2,8 % après le ban, 8,5 % de conversion. Riven, Broken Blade est dans la liste du 23 novembre.
+- **Le champ s'étale toujours** : aucune Légende ne dépasse 7,5 % (Vex), Diana suit à 7,0 %. Seize titres pour onze Légendes : Lillia quatre fois (Chengdu, Hangzhou, épreuves annexes B et C de Qingdao), Kennen (Qingdao, Las Vegas) et Nasus (Shanghai le 28 novembre, Mexico) deux fois, Evelynn (Manille), Ornn (Budapest), Master Yi, Wuju Bladesman (Guangzhou, 29 novembre), Kai'Sa (Pékin), Diana (épreuve annexe A de Qingdao), Fiora (Shanghai, 12 décembre), Ezreal (Shenzhen) et Vex (Guangzhou, 12 décembre).
 
 Les cartes de ces Légendes, les cores et les neuf Légendes nouvelles (domaines, archétype, terrains) sont dans `DECKBUILDING-RULES.md`.
 
 ### Tier list en ligne
 
-**Depuis le 30 novembre, la tier list Radiance en ligne est celle d'après le ban** (`radianceApresBanTier`, `scripts/tier-tables.ts`), refaite le 14 décembre sur 14 tournois et 3 322 joueurs. Celle d'avant le ban reste en ligne dans un onglet « Radiance avant le ban » (`radianceTier`, gelée, hors de l'accueil et du contrôle `tier-ecarts`). Règle validée par Allan le 30 novembre : S pour un écart établi au-dessus, la lettre des voisins de conversion pour le reste ; A au-dessus de 15 %, B de la moyenne à 15 %, C sous la moyenne, D sans place en coupe ou écart établi en dessous. Les lettres des fiches Légendes la suivent (`fiches-maj.mts`).
+**Depuis le 30 novembre, la tier list Radiance en ligne est celle d'après le ban** (`radianceApresBanTier`, `scripts/tier-tables.ts`), refaite le 22 décembre sur 16 tournois et 4 162 joueurs. Celle d'avant le ban reste en ligne dans un onglet « Radiance avant le ban » (`radianceTier`, gelée, hors de l'accueil et du contrôle `tier-ecarts`). Règle validée par Allan le 30 novembre : S pour un écart établi au-dessus, la lettre des voisins de conversion pour le reste ; A au-dessus de 15 %, B de la moyenne à 15 %, C sous la moyenne, D sans place en coupe ou écart établi en dessous. Les lettres des fiches Légendes la suivent (`fiches-maj.mts`).
 
-- **S** : Sett, Kennen, Irelia, Master Yi (Wuju Bladesman), Vex, Lillia
-- **A** : Fiora
-- **B** : Rengar, Zed, Nasus, LeBlanc, Rek'Sai, Evelynn, Diana, Ornn
-- **C** : Jayce, Azir, Akali, Kai'Sa, Riven, Ezreal, Mordekaiser, Kha'Zix, Orianna, Viktor, Ekko, Mel, Jhin
-- **D** : Seraphine, Master Yi (Wuju Master), Vi, Pyke, Ivern, Poppy, Jarvan IV, K'Sante, Shen, Renekton, Ziggs, Ambessa
+- **S** : Sett, Kennen, Vex, Nasus
+- **A** : Rengar
+- **B** : Irelia, Rek'Sai, Fiora, Master Yi (Wuju Bladesman), Lillia, LeBlanc, Zed, Azir, Diana, Evelynn, Ornn
+- **C** : Riven, Jayce, Kai'Sa, Akali, Mordekaiser, Volibear, Kha'Zix, Ezreal, Viktor, Ekko, Jhin
+- **D** : Orianna, Mel, Seraphine, Master Yi (Wuju Master), Vi, Pyke, Ivern, Jarvan IV, K'Sante, Poppy, Shen, Renekton, Ziggs, Ambessa
 
-Sous le seuil de 15 joueurs, absentes : Volibear (14), Ahri, Annie, Draven, Lux, Leona, Teemo, Rumble, Miss Fortune, Sivir, Yasuo.
+Sous le seuil de 15 joueurs, absentes : Draven, Ahri, Annie, Teemo, Rumble, Lux, Miss Fortune, Lucian, Leona, Yasuo, Jax, Sivir.
 
 ### Résultats par tournoi
 
 | Contexte | Joueurs classés | Coupe 10 % | Vainqueur | Listes publiées |
 |---|---:|---:|---|---:|
+| Riftbound Showdown Mexico (2026-12-19) | 468 | 47 | Nasus, Curator of the Sands | 0 |
+| North America Regional Championship | 372 | 37 | Kennen, Heart of the Tempest | 28 |
 | S5 Qingdao Regional Open (2026-12-05) | 1113 | 111 | Kennen, Heart of the Tempest | 1048 |
 | S5 Shanghai City Challenge (2026-12-12) | 117 | 12 | Fiora, Grand Duelist | 115 |
 | S5 Qingdao Regional Open Side Event B (2026-12-06) | 112 | 11 | Lillia, Bashful Bloom | 106 |

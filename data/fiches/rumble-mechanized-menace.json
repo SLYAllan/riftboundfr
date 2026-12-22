@@ -115,12 +115,12 @@
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 2,
+    "joueursClasses": 4,
     "coupe10": 0,
     "titres": 0,
     "conversion": "0 %",
-    "tournois": 2,
-    "listesPubliees": 2,
+    "tournois": 4,
+    "listesPubliees": 3,
     "bestPlacements": [
       {
         "placement": "41th",
@@ -131,6 +131,16 @@
         "placement": "289th",
         "player": "虫需云力白勺虫且",
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
+      },
+      {
+        "placement": "338th",
+        "player": "CATL rmdljet#jsmn",
+        "tournament": "North America Regional Championship"
+      },
+      {
+        "placement": "377th",
+        "player": "PPG Gio DTH#Zyra",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       }
     ]
   },
@@ -155,5 +165,5 @@
     "Heisho, Shell of the World (35 %)",
     "Startipped Peak (35 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 2 joueurs classés, 2 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts."
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 4 joueurs classés, 4 tournois. Moins de dix listes publiées depuis la ban list du 23 novembre 2026 : cartes non recomptées. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts."
 }

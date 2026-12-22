@@ -6,7 +6,7 @@
     "Body"
   ],
   "set": "Origins (Starter)",
-  "tier": 1,
+  "tier": 3,
   "archetype": "Contrôle de terrain, une seule unité qui tient",
   "legendAbility": "Tant qu'une de vos unités défend seule, elle gagne +2 Puissance. Toute la construction sert ce bonus : une unité par champ de bataille, jamais deux.",
   "gameplan": {
@@ -88,12 +88,12 @@
     },
     {
       "name": "Tomb-Raider Barbara",
-      "role": "Souple, 48 % des listes, 1 exemplaire",
+      "role": "Souple, 47 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "strengths": [
-    "Depuis le ban, 129 joueurs classés sur 14 tournois, 20 dans les 10 % de tête : 15,5 % de conversion contre 9,8 % pour le format",
+    "Depuis le ban, 155 joueurs classés sur 16 tournois, 21 dans les 10 % de tête : 13,5 % de conversion contre 9,8 % pour le format",
     "A gagné la City Challenge de Guangzhou du 29 novembre, deuxième et quatrième à l'épreuve annexe C du Regional Open de Qingdao, troisième au Showdown de Budapest",
     "Neuf cartes dans au moins 96 % des listes : la construction varie peu d'un joueur à l'autre",
     "Ruin Runner échappe aux sorts et aux capacités adverses"
@@ -101,15 +101,15 @@
   "weaknesses": [
     "Tout repose sur une unité isolée : sans elle, la Légende ne donne plus rien",
     "Peu de pioche : Discipline, Scuttle Crab, et Lonely Poro qui ne pioche que si elle meurt seule",
-    "Son écart avec la moyenne tient le test depuis le 14 décembre, mais de justesse (p = 0,037)"
+    "L'écart avec la moyenne ne tient plus le test (p = 0,136) : une seule place dans les 10 % de tête pour 26 joueurs au Regional Championship d'Amérique du Nord et au Showdown de Mexico"
   ],
   "competitiveResults": {
-    "joueursClasses": 129,
-    "coupe10": 20,
+    "joueursClasses": 155,
+    "coupe10": 21,
     "titres": 1,
-    "conversion": "15.5 %",
-    "tournois": 14,
-    "listesPubliees": 128,
+    "conversion": "13.5 %",
+    "tournois": 16,
+    "listesPubliees": 129,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -166,7 +166,7 @@
       "role": "3 exemplaires en moyenne"
     },
     "Irelia, Fervent": {
-      "usage": "37 %",
+      "usage": "36 %",
       "role": "1 exemplaire en moyenne"
     }
   },
@@ -175,7 +175,7 @@
     "Grove of the God-Willow (61 %)",
     "Vilemaw's Lair (40 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 129 joueurs classés, 14 tournois, dont 128 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 155 joueurs classés, 16 tournois, dont 129 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

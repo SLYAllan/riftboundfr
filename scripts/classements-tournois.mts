@@ -81,6 +81,10 @@ const CONTEXTES: Record<string, { contexte: string; set: string; decks?: string 
   // Vendetta : Singapour, 38 listes publiées par Riot seulement. Pas de dossier
   // de decks riftdecks : la Légende se lit dans la ligne, comme à Barcelone.
   "singapore-rq-classement": { contexte: "Singapore Regional Qualifier", set: "Vendetta" },
+  // Décembre 2026 : riftdecks cache les cartes derrière un contrôle humain. Aucune page de
+  // deck sur le disque, donc rien pour retrouver le contexte tout seul.
+  "north-america-rc": { contexte: "North America Regional Championship", set: "Radiance" },
+  "mexico-showdown": { contexte: "Riftbound Showdown Mexico (2026-12-19)", set: "Radiance" },
   // Los Angeles, 2 165 joueurs, 85 listes publiées sur riftdecks.
   "los-angeles-rq-classement": { contexte: "Los Angeles Regional Qualifier", set: "Vendetta", decks: "los-angeles-rq" },
 

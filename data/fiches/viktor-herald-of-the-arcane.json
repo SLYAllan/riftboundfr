@@ -9,9 +9,9 @@
   "archetype": "Contrôle par le retrait, jetons en défense",
   "legendAbility": "Une énergie et épuiser Viktor jouent un jeton Recrue de 1 Puissance. Un bloqueur gratuit à chaque tour.",
   "gameplan": {
-    "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Sprite Fountain, dans 92 % des listes, pose un Esprit de 3 Puissance, temporaire, et un autre quand il meurt. La Légende pose un jeton Recrue chaque tour.",
-    "midGame": "Cull the Weak, dans 92 % des listes, oblige chaque joueur à tuer une de ses unités : vous perdez un jeton, l'adversaire une vraie unité. Viktor, Leader, dans 92 % des listes, pose une Recrue chaque fois qu'une autre de vos unités meurt. Hidden Blade et Wages of Pain retirent des unités adverses.",
-    "lateGame": "Imperial Decree, dans toutes les listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, le terrain adverse se vide. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
+    "earlyGame": "Bellows Breath, dans toutes les listes, inflige 1 à trois unités au même endroit. Sprite Fountain, dans 88 % des listes, pose un Esprit de 3 Puissance, temporaire, et un autre quand il meurt. La Légende pose un jeton Recrue chaque tour.",
+    "midGame": "Cull the Weak, dans 88 % des listes, oblige chaque joueur à tuer une de ses unités : vous perdez un jeton, l'adversaire une vraie unité. Viktor, Leader, dans 92 % des listes, pose une Recrue chaque fois qu'une autre de vos unités meurt. Hidden Blade et Wages of Pain retirent des unités adverses.",
+    "lateGame": "Imperial Decree, dans 96 % des listes, tue toute unité qui subit des dégâts ce tour-là : avec Bellows Breath, le terrain adverse se vide. Thousand-Tailed Watcher retire 3 Puissance à toutes les unités adverses.",
     "winCondition": "Retirer chaque menace adverse, et tenir le terrain avec des jetons qui ne coûtent presque rien."
   },
   "keyCards": [
@@ -21,18 +21,13 @@
       "noyau": true
     },
     {
-      "name": "Imperial Decree",
-      "role": "Cœur du deck, 100 % des listes, 3 exemplaires",
-      "noyau": true
-    },
-    {
       "name": "Hidden Blade",
       "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Cull the Weak",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
+      "name": "Imperial Decree",
+      "role": "Cœur du deck, 96 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -41,68 +36,63 @@
       "noyau": true
     },
     {
-      "name": "Sprite Fountain",
-      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
-      "noyau": true
+      "name": "Cull the Weak",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
+      "noyau": false
     },
     {
-      "name": "Shadow's Call",
-      "role": "Standard, 88 % des listes, 2 exemplaires",
+      "name": "Sprite Fountain",
+      "role": "Standard, 88 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Stupefy",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
+      "role": "Standard, 85 % des listes, 3 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Shadow's Call",
+      "role": "Standard, 85 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Thousand-Tailed Watcher",
-      "role": "Standard, 76 % des listes, 2 exemplaires",
+      "role": "Standard, 77 % des listes, 1,5 exemplaire",
       "noyau": false
     },
     {
       "name": "Carrion Dredger",
-      "role": "Souple, 56 % des listes, 3 exemplaires",
+      "role": "Souple, 54 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Blood Money",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "role": "Souple, 54 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Sprite Burst",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "role": "Souple, 54 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Concert Poster",
-      "role": "Souple, 52 % des listes, 3 exemplaires",
+      "role": "Souple, 50 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Singularity",
-      "role": "Souple, 52 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Salvage",
-      "role": "Souple, 48 % des listes, 1 exemplaire",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Deadly Flourish",
-      "role": "Souple, 44 % des listes, 2 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "B.F. Sword",
-      "role": "Souple, 40 % des listes, 1 exemplaire",
-      "noyau": false
-    },
-    {
-      "name": "Facebreaker",
-      "role": "Souple, 36 % des listes, 1 exemplaire",
+      "role": "Souple, 42 % des listes, 2 exemplaires",
       "noyau": false
     }
   ],
@@ -112,30 +102,30 @@
       "role": "1 exemplaire en moyenne"
     },
     "Vi, Peacekeeper": {
-      "usage": "44 %",
+      "usage": "42 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
-    "Forbidding Waste (80 %)",
-    "Rockfall Path (60 %)",
-    "Treasure Hoard (36 %)"
+    "Forbidding Waste (77 %)",
+    "Rockfall Path (62 %)",
+    "Treasure Hoard (35 %)"
   ],
   "strengths": [
-    "Bellows Breath et Imperial Decree dans toutes les listes, Hidden Blade dans 96 %, Cull the Weak dans 92 %",
+    "Bellows Breath dans toutes les listes, Imperial Decree et Hidden Blade dans 96 %, Viktor, Leader dans 92 %",
     "La Légende pose un bloqueur à chaque tour pour une énergie"
   ],
   "weaknesses": [
-    "Depuis le ban, 25 joueurs classés sur 10 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trente-neuvième, à la City Challenge de Guangzhou",
+    "Depuis le ban, 33 joueurs classés sur 12 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une trentième, à la City Challenge de Shanghai du 12 décembre",
     "Les jetons Recrue n'ont qu'une Puissance : le deck ne gagne qu'en retirant tout en face"
   ],
   "competitiveResults": {
-    "joueursClasses": 25,
+    "joueursClasses": 33,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "4 %",
-    "tournois": 10,
-    "listesPubliees": 25,
+    "conversion": "3 %",
+    "tournois": 12,
+    "listesPubliees": 26,
     "bestPlacements": [
       {
         "placement": "30th",
@@ -167,7 +157,7 @@
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 25 joueurs classés, 10 tournois, dont 25 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 33 joueurs classés, 12 tournois, dont 26 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

@@ -30,12 +30,12 @@
     },
     {
       "name": "Discipline",
-      "role": "Cœur du deck, 91 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "The Good Stuff",
-      "role": "Standard, 85 % des listes, 2 exemplaires",
+      "role": "Standard, 84 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -50,7 +50,7 @@
     },
     {
       "name": "Gust",
-      "role": "Standard, 80 % des listes, 2 exemplaires",
+      "role": "Standard, 79 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -65,7 +65,7 @@
     },
     {
       "name": "Baron Nashor",
-      "role": "Standard, 72 % des listes, 1 exemplaire",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -75,7 +75,7 @@
     },
     {
       "name": "Traveling Merchant",
-      "role": "Souple, 56 % des listes, 2 exemplaires",
+      "role": "Souple, 57 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -90,7 +90,7 @@
     },
     {
       "name": "Not So Fast",
-      "role": "Souple, 46 % des listes, 1 exemplaire",
+      "role": "Souple, 45 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
@@ -111,17 +111,17 @@
     }
   },
   "topBattlefields": [
-    "Hunters' Circle (91 %)",
-    "Rakelstake (70 %)",
+    "Hunters' Circle (92 %)",
+    "Rakelstake (69 %)",
     "Forge of the Fluft (46 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 94,
-    "coupe10": 7,
+    "joueursClasses": 117,
+    "coupe10": 10,
     "titres": 0,
-    "conversion": "7.4 %",
-    "tournois": 14,
-    "listesPubliees": 94,
+    "conversion": "8.5 %",
+    "tournois": 16,
+    "listesPubliees": 95,
     "bestPlacements": [
       {
         "placement": "4th",
@@ -139,24 +139,24 @@
         "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       },
       {
-        "placement": "20th",
-        "player": "阿志·今今抽卡",
-        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
+        "placement": "13th",
+        "player": "Pablo Duque#Pablo",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
       },
       {
-        "placement": "21th",
-        "player": "Zoo海羊.海洋",
-        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
+        "placement": "18th",
+        "player": "BurningX#NA1",
+        "tournament": "North America Regional Championship"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 94 joueurs classés, 14 tournois, dont 94 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 117 joueurs classés, 16 tournois, dont 95 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo et réactions, unités qui arrivent préparées",
   "legendAbility": "Les unités que vous jouez sur un champ de bataille que vous contrôlez arrivent préparées. Une unité posée là peut servir tout de suite, sans attendre le tour suivant.",
   "gameplan": {
     "earlyGame": "Reckless Innovator est dans toutes les listes, Bedeviling Stranger dans 93 %. Bedeviling Stranger attend caché, puis renvoie une unité adverse dans la main de son propriétaire sur un champ de bataille qui compte au moins 4 unités. Scuttle Crab, dans 66 % des listes, pioche en arrivant et peut conquérir malgré ses 0 Puissance. Defy, dans 96 % des listes, contre un sort jusqu'à 4 énergie.",
     "midGame": "Depuis le ban, le champion joué est Riven, Deserter, dans 96 % des listes. Elle gagne +1 Puissance pour le tour chaque fois qu'une autre unité alliée s'épuise, et une fois par tour elle épuise une unité alliée pour en préparer une. Reckless Innovator, quand il s'épuise, pose un équipement Gold ou fait piocher. Blade of the Exile, dans toutes les listes, s'équipe en épuisant une unité alliée. Vex, Apathetic étourdit chaque unité qu'un adversaire joue sur son champ de bataille.",
-    "lateGame": "Astral Heron, dans 80 % des listes, posé sur un champ de bataille, baisse de 2 énergie et 2 Puissance le coût de la deuxième carte du tour. Baron Nashor, dans 72 % des listes, donne +2 Puissance à toutes vos autres unités et ne peut pas être choisi par les sorts adverses.",
+    "lateGame": "Astral Heron, dans 80 % des listes, posé sur un champ de bataille, baisse de 2 énergie et 2 Puissance le coût de la deuxième carte du tour. Baron Nashor, dans 73 % des listes, donne +2 Puissance à toutes vos autres unités et ne peut pas être choisi par les sorts adverses.",
     "winCondition": "Tenir les champs de bataille avec des unités qui arrivent prêtes, et répondre à chaque sort adverse."
   },
   "strengths": [
@@ -164,7 +164,7 @@
     "Defy, Discipline, Gust, Star-Crossed et Battle Preparations se jouent en Réaction, pendant le tour adverse"
   ],
   "weaknesses": [
-    "Le ban l'a frappée : depuis le 23 novembre, 94 joueurs classés sur 14 tournois et 7 dans les 10 % de tête, soit 7,4 % de conversion contre 9,8 % pour le format, et aucun titre. Sa meilleure place est quatrième au Showdown de Manille",
+    "Le ban l'a frappée : depuis le 23 novembre, 117 joueurs classés sur 16 tournois et 10 dans les 10 % de tête, soit 8,5 % de conversion contre 9,8 % pour le format, et aucun titre. Sa meilleure place est quatrième au Showdown de Manille",
     "La Légende n'aide que sur un champ de bataille que vous contrôlez déjà",
     "Le deck vit de ses réactions et de ses cartes cachées : il faut garder des runes pour le tour adverse, et choisir le bon moment"
   ]

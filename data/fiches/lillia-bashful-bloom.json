@@ -6,13 +6,13 @@
     "Mind"
   ],
   "set": "Unleashed",
-  "tier": 1,
+  "tier": 3,
   "archetype": "Jetons temporaires, tempo à répétition",
   "legendAbility": "Quatre énergie et épuiser Lillia posent un jeton Esprit de 3 Puissance, temporaire. La capacité coûte une énergie de moins par unité temporaire déjà en jeu.",
   "gameplan": {
     "earlyGame": "Sprite Fountain, dans toutes les listes, pose un Esprit de 3 Puissance, préparé et temporaire, et en pose un autre quand il meurt. Ravenbloom Student gagne +1 Puissance à chaque sort joué. Defy et Discipline, dans toutes les listes, répondent pendant le tour adverse.",
     "midGame": "Sprite Burst, dans 83 % des listes, pose deux Esprits d'un coup. Chaque unité temporaire baisse d'une énergie le coût de la Légende. Lillia, Fae Fawn, dans toutes les listes, laisse un Esprit derrière elle chaque fois qu'elle quitte un endroit. Smoke and Mirrors échange deux de vos unités de place et pioche.",
-    "lateGame": "Unchecked Power, dans 47 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
+    "lateGame": "Unchecked Power, dans 46 % des listes, épuise vos unités, puis inflige 12 à toutes les unités sur les champs de bataille : vous y perdez des jetons, l'adversaire de vraies unités.",
     "winCondition": "Couvrir les champs de bataille d'Esprits qui ne coûtent presque rien, et vider le terrain avec Unchecked Power si besoin."
   },
   "keyCards": [
@@ -58,7 +58,7 @@
     },
     {
       "name": "Mask of Foresight",
-      "role": "Standard, 84 % des listes, 3 exemplaires",
+      "role": "Standard, 83 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "name": "Brutalizer",
-      "role": "Standard, 83 % des listes, 2 exemplaires",
+      "role": "Standard, 82 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
@@ -93,7 +93,7 @@
     },
     {
       "name": "Unchecked Power",
-      "role": "Souple, 47 % des listes, 1 exemplaire",
+      "role": "Souple, 46 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -108,7 +108,7 @@
     },
     {
       "name": "Life from Stone",
-      "role": "Souple, 33 % des listes, 3 exemplaires",
+      "role": "Souple, 34 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -118,22 +118,22 @@
     }
   ],
   "strengths": [
-    "Depuis le ban, 220 joueurs classés sur 14 tournois, 31 dans les 10 % de tête : 14,1 % de conversion contre 9,8 % pour le format, un écart qui tient le test (p = 0,040)",
-    "A gagné les City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste, et de Hangzhou, puis les épreuves annexes B et C du Regional Open de Qingdao. Troisième à Shanghai, cinquième au Showdown de Budapest, septième et huitième au Regional Open de Qingdao",
+    "Depuis le ban, 271 joueurs classés sur 16 tournois, 36 dans les 10 % de tête : 13,3 % de conversion contre 9,8 % pour le format",
+    "A gagné les City Challenge de Chengdu, où elle place aussi la cinquième et la sixième liste, et de Hangzhou, puis les épreuves annexes B et C du Regional Open de Qingdao. Troisième à Shanghai, cinquième au Showdown de Budapest, sixième à celui de Mexico, septième et huitième au Regional Open de Qingdao",
     "Neuf cartes dans au moins 90 % des listes : la liste est fixée",
     "Defy, Discipline, Stupefy, En Garde et Battle Preparations répondent pendant le tour adverse"
   ],
   "weaknesses": [
-    "Son écart tient le test, mais de moins en moins nettement (p = 0,040, contre 0,006 au 7 décembre) : il peut encore bouger",
+    "L'écart avec la moyenne ne tient plus le test (p = 0,065) : une seule place dans les 10 % de tête pour 26 joueurs au Regional Championship d'Amérique du Nord",
     "Les Esprits sont temporaires : ils ne restent pas d'un tour à l'autre"
   ],
   "competitiveResults": {
-    "joueursClasses": 220,
-    "coupe10": 31,
+    "joueursClasses": 271,
+    "coupe10": 36,
     "titres": 4,
-    "conversion": "14.1 %",
-    "tournois": 14,
-    "listesPubliees": 219,
+    "conversion": "13.3 %",
+    "tournois": 16,
+    "listesPubliees": 220,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -189,9 +189,9 @@
   "topBattlefields": [
     "Dusk Rose Lab (95 %)",
     "Seat of Power (92 %)",
-    "Abandoned Hall (84 %)"
+    "Abandoned Hall (85 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 220 joueurs classés, 14 tournois, dont 219 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 271 joueurs classés, 16 tournois, dont 220 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

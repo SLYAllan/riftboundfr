@@ -2,8 +2,8 @@
   "legendName": "Kha'Zix, Voidreaver",
   "legendId": "Void Assault",
   "domains": [
-    "Fury",
-    "Body"
+    "Body",
+    "Chaos"
   ],
   "set": "Unleashed",
   "tier": 4,
@@ -58,7 +58,7 @@
     },
     {
       "name": "Switcheroo",
-      "role": "Standard, 81 % des listes, 1 exemplaire",
+      "role": "Standard, 82 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -68,7 +68,7 @@
     },
     {
       "name": "Grim Resolve",
-      "role": "Standard, 62 % des listes, 1 exemplaire",
+      "role": "Standard, 61 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -83,7 +83,7 @@
     },
     {
       "name": "Ride The Wind",
-      "role": "Souple, 51 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -108,16 +108,16 @@
     "Cinquième à la City Challenge de Pékin"
   ],
   "weaknesses": [
-    "Depuis le ban, 82 joueurs classés sur 13 tournois, 4 dans les 10 % de tête : 4,9 % de conversion contre 9,8 % pour le format, aucun titre",
+    "Depuis le ban, 97 joueurs classés sur 15 tournois, 5 dans les 10 % de tête : 5,2 % de conversion contre 9,8 % pour le format, aucun titre",
     "Un adversaire qui ne laisse jamais une unité seule le prive de son meilleur combat"
   ],
   "competitiveResults": {
-    "joueursClasses": 82,
-    "coupe10": 4,
+    "joueursClasses": 97,
+    "coupe10": 5,
     "titres": 0,
-    "conversion": "4.9 %",
-    "tournois": 13,
-    "listesPubliees": 81,
+    "conversion": "5.2 %",
+    "tournois": 15,
+    "listesPubliees": 82,
     "bestPlacements": [
       {
         "placement": "5th",
@@ -182,25 +182,25 @@
       "role": "2 exemplaires en moyenne"
     },
     "Evelynn, Entrancing": {
-      "usage": "70 %",
+      "usage": "71 %",
       "role": "2 exemplaires en moyenne"
     },
     "Zed, Without a Sound": {
-      "usage": "64 %",
+      "usage": "65 %",
       "role": "1 exemplaire en moyenne"
     },
     "Pyke, Returned": {
-      "usage": "35 %",
+      "usage": "34 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Sandswept Tomb (95 %)",
-    "Forbidding Waste (70 %)",
+    "Forbidding Waste (71 %)",
     "Packed Amphitheater (65 %)",
-    "Zaun Warrens (49 %)"
+    "Zaun Warrens (50 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 82 joueurs classés, 13 tournois, dont 81 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 97 joueurs classés, 15 tournois, dont 82 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "cartesDepuisBan": "2026-11-23",
   "setDesChiffres": "Radiance"
 }

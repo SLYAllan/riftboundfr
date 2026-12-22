@@ -6,23 +6,23 @@
     "Mind"
   ],
   "set": "Vendetta",
-  "tier": 3,
+  "tier": 1,
   "archetype": "Grosses unités payées deux fois",
   "legendAbility": "Quand vous jouez une unité, un équipement ou une capacité qui coûte 7 énergie ou plus, épuisez Nasus pour préparer jusqu'à deux runes. Le gros coup se rembourse.",
   "gameplan": {
     "earlyGame": "Scuttle Crab, dans 97 % des listes, pioche en arrivant. Defy, dans toutes les listes, contre un sort adverse jusqu'à 4 énergie. Bellows Breath inflige 1 à trois unités au même endroit.",
-    "midGame": "Find Your Center, dans 99 % des listes, pioche une carte et canalise une rune, pour 2 énergie de moins quand un adversaire approche de la victoire. Steel Paws, dans 80 % des listes, s'amplifie pour 7 énergie et gagne +7 Puissance : la Légende rend alors deux runes. Temporal Breach, dans 97 % des listes, caché, bannit une unité et la rejoue au même endroit.",
-    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, coûte 7 énergie et déclenche la Légende ; The Empyrean, dans 97 % des listes, en coûte 8. Nasus, Ascended, dans 97 % des listes, a Protection 2, s'amplifie pour 8 énergie et marque alors un point à chaque conquête. Time Warp, dans 80 % des listes, donne un tour de plus.",
+    "midGame": "Find Your Center, dans 99 % des listes, pioche une carte et canalise une rune, pour 2 énergie de moins quand un adversaire approche de la victoire. Steel Paws, dans 81 % des listes, s'amplifie pour 7 énergie et gagne +7 Puissance : la Légende rend alors deux runes. Temporal Breach, dans 97 % des listes, caché, bannit une unité et la rejoue au même endroit.",
+    "lateGame": "Thousand-Tailed Watcher, dans toutes les listes, coûte 7 énergie et déclenche la Légende ; The Empyrean, dans 97 % des listes, en coûte 8. Nasus, Ascended, dans 97 % des listes, a Protection 2, s'amplifie pour 8 énergie et marque alors un point à chaque conquête. Time Warp, dans 81 % des listes, donne un tour de plus.",
     "winCondition": "Payer de gros coûts, se faire rendre deux runes par la Légende, et finir avec Nasus, Ascended."
   },
   "strengths": [
-    "Depuis le ban, 184 joueurs classés sur 13 tournois, 26 dans les 10 % de tête : 14,1 % de conversion contre 9,8 % pour le format",
-    "A gagné la City Challenge de Shanghai du 28 novembre, deuxième et sixième à celle de Guangzhou du 12 décembre, troisième à celle de Hangzhou, quatrième à l'épreuve annexe A du Regional Open de Qingdao, sixième au Showdown de Budapest",
+    "Depuis le ban, 254 joueurs classés sur 15 tournois, 35 dans les 10 % de tête : 13,8 % de conversion contre 9,8 % pour le format, un écart qui tient le test (p = 0,044)",
+    "A gagné le Showdown de Mexico et la City Challenge de Shanghai du 28 novembre. Sixième et dixième au Regional Championship d'Amérique du Nord, où il était la Légende la plus jouée, sixième au Showdown de Budapest, deuxième à la City Challenge de Guangzhou du 12 décembre",
     "Thousand-Tailed Watcher et Defy dans toutes les listes, Nasus, Ascended dans 97 %",
     "Chaque coût de 7 énergie ou plus rend deux runes"
   ],
   "weaknesses": [
-    "L'écart avec la moyenne du format ne tient pas encore le test (p = 0,061)",
+    "L'écart avec la moyenne tient le test de justesse : il peut encore bouger",
     "Le deck attend ses cartes à 7 énergie : les premiers tours servent surtout à tenir"
   ],
   "difficulty": "Moyenne",
@@ -54,12 +54,12 @@
       "noyau": true
     },
     {
-      "name": "Scuttle Crab",
+      "name": "Temporal Breach",
       "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
-      "name": "Temporal Breach",
+      "name": "Scuttle Crab",
       "role": "Cœur du deck, 97 % des listes, 3 exemplaires",
       "noyau": true
     },
@@ -70,12 +70,12 @@
     },
     {
       "name": "Steel Paws",
-      "role": "Standard, 80 % des listes, 3 exemplaires",
+      "role": "Standard, 81 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Time Warp",
-      "role": "Standard, 80 % des listes, 1 exemplaire",
+      "role": "Standard, 81 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -110,7 +110,7 @@
     },
     {
       "name": "Charm",
-      "role": "Souple, 49 % des listes, 1 exemplaire",
+      "role": "Souple, 50 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -136,13 +136,18 @@
     "Ripper's Bay (54 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 184,
-    "coupe10": 26,
-    "titres": 1,
-    "conversion": "14.1 %",
-    "tournois": 13,
-    "listesPubliees": 184,
+    "joueursClasses": 254,
+    "coupe10": 35,
+    "titres": 2,
+    "conversion": "13.8 %",
+    "tournois": 15,
+    "listesPubliees": 185,
     "bestPlacements": [
+      {
+        "placement": "1st",
+        "player": "Mudkip#POKMN",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
       {
         "placement": "1st",
         "player": "XXT.叶吕泡Cypher",
@@ -162,15 +167,10 @@
         "placement": "4th",
         "player": "PDX.叉歪",
         "tournament": "S5 Qingdao Regional Open Side Event A (2026-12-06)"
-      },
-      {
-        "placement": "6th",
-        "player": "wojtek",
-        "tournament": "Riftbound Showdown Budapest (2026-11-28)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 184 joueurs classés, 13 tournois, dont 184 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 254 joueurs classés, 15 tournois, dont 185 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

@@ -55,12 +55,12 @@
     },
     {
       "name": "Shimmering Swimmer",
-      "role": "Standard, 80 % des listes, 3 exemplaires",
+      "role": "Standard, 78 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Trifarian Captain",
-      "role": "Standard, 69 % des listes, 3 exemplaires",
+      "role": "Standard, 68 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -70,7 +70,7 @@
     },
     {
       "name": "Hunting Dog",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Souple, 51 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -80,23 +80,28 @@
     },
     {
       "name": "Blood Rush",
-      "role": "Souple, 42 % des listes, 2 exemplaires",
+      "role": "Souple, 43 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Cleave",
-      "role": "Souple, 41 % des listes, 3 exemplaires",
+      "role": "Souple, 42 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 64,
-    "coupe10": 8,
+    "joueursClasses": 89,
+    "coupe10": 13,
     "titres": 0,
-    "conversion": "12.5 %",
-    "tournois": 13,
-    "listesPubliees": 64,
+    "conversion": "14.6 %",
+    "tournois": 15,
+    "listesPubliees": 65,
     "bestPlacements": [
+      {
+        "placement": "3rd",
+        "player": "DSS Ddragon999#DSS",
+        "tournament": "North America Regional Championship"
+      },
       {
         "placement": "7th",
         "player": "阿琳",
@@ -116,11 +121,6 @@
         "placement": "8th",
         "player": "济南若叶镇-翻入你心里",
         "tournament": "S5 Qingdao Regional Open Side Event C (2026-12-06)"
-      },
-      {
-        "placement": "11th",
-        "player": "为了贞德大人",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
@@ -131,16 +131,16 @@
       "role": "1 exemplaire en moyenne"
     },
     "Rengar, Pouncing": {
-      "usage": "67 %",
+      "usage": "66 %",
       "role": "2 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "The Candlelit Sanctum (94 %)",
-    "Forbidding Waste (73 %)",
-    "Hunters' Circle (42 %)"
+    "Forbidding Waste (74 %)",
+    "Hunters' Circle (43 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 64 joueurs classés, 13 tournois, dont 64 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 89 joueurs classés, 15 tournois, dont 65 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Agression large, unités qui reviennent du deck",
   "legendAbility": "Quand vous conquérez, épuisez Rek'Sai pour révéler les deux cartes du dessus : vous en bannissez une et la jouez, le reste retourne sous le deck.",
   "gameplan": {
@@ -150,12 +150,12 @@
     "winCondition": "Conquérir, puis enchaîner sur les cartes que la Légende révèle, avec des unités qui arrivent prêtes."
   },
   "strengths": [
-    "Depuis le ban, 64 joueurs classés sur 13 tournois, 8 dans les 10 % de tête : 12,5 % de conversion contre 9,8 % pour le format",
-    "Septième aux City Challenge de Shanghai du 28 novembre et de Guangzhou du 12 décembre, huitième à celle de Pékin et à l'épreuve annexe C du Regional Open de Qingdao",
+    "Depuis le ban, 89 joueurs classés sur 15 tournois, 13 dans les 10 % de tête : 14,6 % de conversion contre 9,8 % pour le format",
+    "Troisième au Regional Championship d'Amérique du Nord, neuvième au Showdown de Mexico, septième aux City Challenge de Shanghai du 28 novembre et de Guangzhou du 12 décembre",
     "Huit cartes dans au moins 98 % des listes, dont Cull the Weak et Falling Star dans toutes"
   ],
   "weaknesses": [
-    "Aucun titre depuis le ban, et 64 joueurs seulement : trop peu pour trancher",
+    "Aucun titre depuis le ban, et l'écart avec la moyenne ne tient pas encore le test",
     "La Légende ne sert qu'après une conquête"
   ],
   "cartesDepuisBan": "2026-11-23",

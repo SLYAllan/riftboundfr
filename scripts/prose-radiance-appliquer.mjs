@@ -27,8 +27,9 @@ for (const f of fichiers) {
   if (!p.guide && pack.guide_actuel) faute(slug, "guide manquant alors que la Légende en a un");
   for (const m of texteGuide.matchAll(/\[\[([^\]]+)\]\]/g)) if (!jouees.has(m[1])) faute(slug, `carte du guide hors listes Radiance : ${m[1]}`);
   // « City Challenge » n'est pas la carte Challenge : un simple `includes` refusait
-  // toute phrase qui nommait une City Challenge.
-  const cite = (texte, n) => new RegExp(`(?<!City )${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(texte);
+  // toute phrase qui nommait une City Challenge. « Kadregrin the Infernal » n'est pas
+  // non plus la carte Inferna.
+  const cite = (texte, n) => new RegExp(`(?<!City )${n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![A-Za-z])`).test(texte);
   for (const n of mortes) if (cite(texteProse + texteGuide, n)) faute(slug, `carte plus jouée encore citée : ${n}`);
   if (/[—–]/.test(texteProse + texteGuide)) faute(slug, "tiret cadratin ou demi-cadratin");
   if (/`|\$\{/.test(texteGuide)) faute(slug, "backtick ou ${ dans le guide");

@@ -36,67 +36,62 @@
     },
     {
       "name": "Falling Star",
-      "role": "Cœur du deck, 93 % des listes, 1 exemplaire",
-      "noyau": true
-    },
-    {
-      "name": "Portable Portal",
-      "role": "Standard, 79 % des listes, 2 exemplaires",
+      "role": "Standard, 87 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Challenge",
-      "role": "Standard, 79 % des listes, 1 exemplaire",
+      "name": "Portable Portal",
+      "role": "Standard, 80 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Bilgewater Tracker",
-      "role": "Standard, 71 % des listes, 2,5 exemplaires",
+      "role": "Standard, 73 % des listes, 2 exemplaires",
       "noyau": false
     },
     {
       "name": "Herald of Scales",
-      "role": "Standard, Dragon d'early game, 71 % des listes, 2 exemplaires",
+      "role": "Standard, Dragon d'early game, 73 % des listes, 2 exemplaires",
+      "noyau": false
+    },
+    {
+      "name": "Challenge",
+      "role": "Standard, 73 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Blazing Scorcher",
-      "role": "Standard, Dragon d'early game, 64 % des listes, 3 exemplaires",
+      "role": "Standard, Dragon d'early game, 67 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Dragonsoul Sage",
-      "role": "Souple, 57 % des listes, 3 exemplaires",
+      "role": "Standard, 60 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Sabotage",
-      "role": "Souple, Disruption, 57 % des listes, 1 exemplaire",
+      "role": "Standard, Disruption, 60 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
       "name": "Mobilize",
-      "role": "Souple, Ramp essentiel, 50 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Kinkou Initiate",
-      "role": "Souple, 50 % des listes, 3 exemplaires",
+      "role": "Souple, Ramp essentiel, 53 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Punch First",
-      "role": "Souple, 50 % des listes, 1 exemplaire",
+      "role": "Souple, 53 % des listes, 1 exemplaire",
+      "noyau": false
+    },
+    {
+      "name": "Kinkou Initiate",
+      "role": "Souple, 47 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
       "name": "Dune Drake",
-      "role": "Souple, 36 % des listes, 3 exemplaires",
-      "noyau": false
-    },
-    {
-      "name": "Minotaur Reckoner",
-      "role": "Souple, 36 % des listes, 2 exemplaires",
+      "role": "Souple, 40 % des listes, 3 exemplaires",
       "noyau": false
     }
   ],
@@ -106,36 +101,36 @@
       "role": "Seul champion du build, 1 exemplaire en moyenne"
     },
     "Rengar, Trophy Hunter": {
-      "usage": "86 %",
+      "usage": "87 %",
       "role": "3 exemplaires en moyenne"
     },
     "Poppy, Paragon": {
-      "usage": "36 %",
+      "usage": "33 %",
       "role": "3 exemplaires en moyenne"
     }
   },
   "topBattlefields": [
     "Sigil of the Storm (93 %)",
-    "Dragon Roost (71 %)",
-    "Forgotten Monument (50 %)",
-    "Black Market (36 %)"
+    "Dragon Roost (73 %)",
+    "Forgotten Monument (47 %)",
+    "Black Market (33 %)"
   ],
   "strengths": [
     "Kadregrin the Infernal, Elder Dragon et Seraphic Wyvern dans toutes les listes",
     "Chaque unité de 5 Puissance ou plus rapporte une rune"
   ],
   "weaknesses": [
-    "Depuis le ban, 14 joueurs classés sur 8 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure",
+    "Depuis le ban, 18 joueurs classés sur 10 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure",
     "Sa meilleure place est une neuvième, à la City Challenge de Hangzhou du 28 novembre",
     "Les premiers tours servent à préparer les runes : peu d'unités tôt"
   ],
   "competitiveResults": {
-    "joueursClasses": 14,
+    "joueursClasses": 18,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "7.1 %",
-    "tournois": 8,
-    "listesPubliees": 14,
+    "conversion": "5.6 %",
+    "tournois": 10,
+    "listesPubliees": 15,
     "bestPlacements": [
       {
         "placement": "9th",
@@ -167,7 +162,7 @@
   "difficulty": "Moyen",
   "beginnerFriendly": true,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 14 joueurs classés, 8 tournois, dont 14 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 18 joueurs classés, 10 tournois, dont 15 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [
@@ -184,7 +179,7 @@
     "note": "Tendance : on coupe de plus en plus Aurora des listes Dragons (la légende donne une rune gratuite par unité mighty)."
   },
   "gameplan": {
-    "earlyGame": "Mobilize, dans 50 % des listes, canalise une rune épuisée, ou pioche si vous ne pouvez pas. Dragonsoul Sage s'épuise en réaction pour une énergie. Herald of Scales baisse de 2 énergie le coût de vos Dragons.",
+    "earlyGame": "Mobilize, dans 53 % des listes, canalise une rune épuisée, ou pioche si vous ne pouvez pas. Dragonsoul Sage s'épuise en réaction pour une énergie. Herald of Scales baisse de 2 énergie le coût de vos Dragons.",
     "midGame": "Blazing Scorcher, 5 Puissance et Accélération, déclenche la Légende dès qu'il arrive. Gentle Gemdragon, dans 93 % des listes, prépare deux runes quand vous jouez un Dragon. Seraphic Wyvern ajoute une rune épuisée chaque fois que vous en canalisez.",
     "lateGame": "Kadregrin the Infernal, dans toutes les listes, pioche une carte par unité Puissante que vous contrôlez. Elder Dragon, dans toutes les listes aussi, rend mortel le moindre dégât que vous infligez. Sky Splitter inflige 5 dégâts et coûte moins cher selon votre plus grosse unité.",
     "winCondition": "Accélérer les runes avec chaque grosse unité, puis poser les Dragons avant l'adversaire."

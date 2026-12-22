@@ -6,7 +6,7 @@
     "Order"
   ],
   "set": "Origins",
-  "tier": 4,
+  "tier": 3,
   "archetype": "Équipements et jetons Soldat des Sables",
   "legendAbility": "Vos Soldats des Sables sont Experts en armes. Pour une énergie, épuisez Azir et posez un Soldat de 2 Puissance, à condition d'avoir joué un Équipement ce tour-là.",
   "gameplan": {
@@ -73,12 +73,12 @@
     },
     {
       "name": "Hidden Blade",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
       "name": "Back Off",
-      "role": "Cœur du deck, 91 % des listes, 2 exemplaires",
+      "role": "Cœur du deck, 92 % des listes, 2 exemplaires",
       "noyau": true
     },
     {
@@ -93,26 +93,32 @@
     }
   ],
   "strengths": [
+    "Depuis le ban, 123 joueurs classés sur 16 tournois, 14 dans les 10 % de tête : 11,4 % de conversion contre 9,8 % pour le format",
+    "Quatrième au Regional Championship d'Amérique du Nord, quatrième et sixième au Regional Open de Qingdao, troisième à son épreuve annexe B",
     "Douze cartes dans au moins 95 % des listes : la liste est fixée",
     "Arise! pose d'un coup autant de Soldats que vous avez d'équipements"
   ],
   "weaknesses": [
-    "Depuis le ban, 95 joueurs classés sur 14 tournois, 8 dans les 10 % de tête : 8,4 % de conversion, sous la moyenne du format (9,8 %), et aucun titre",
-    "Quatrième et sixième au Regional Open de Qingdao, troisième à son épreuve annexe B, quatrième à la City Challenge de Guangzhou du 12 décembre : ces places ne suffisent pas à remonter sa conversion",
+    "Aucun titre depuis le ban, et l'écart avec la moyenne ne tient pas le test",
     "Sans équipement joué dans le tour, la Légende ne fait rien"
   ],
   "competitiveResults": {
-    "joueursClasses": 95,
-    "coupe10": 8,
+    "joueursClasses": 123,
+    "coupe10": 14,
     "titres": 0,
-    "conversion": "8.4 %",
-    "tournois": 14,
-    "listesPubliees": 94,
+    "conversion": "11.4 %",
+    "tournois": 16,
+    "listesPubliees": 95,
     "bestPlacements": [
       {
         "placement": "3rd",
         "player": "1001.筑梦.加比",
         "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
+      },
+      {
+        "placement": "4th",
+        "player": "pieisgood15#NA1",
+        "tournament": "North America Regional Championship"
       },
       {
         "placement": "4th",
@@ -128,11 +134,6 @@
         "placement": "6th",
         "player": "TXG.粉色商业街.暗律",
         "tournament": "S5 Qingdao Regional Open (2026-12-05)"
-      },
-      {
-        "placement": "9th",
-        "player": "马特",
-        "tournament": "S5 Beijing City Challenge (2026-11-29)"
       }
     ]
   },
@@ -163,17 +164,17 @@
       "role": "1 exemplaire en moyenne"
     },
     "Kennen, Keeper of Balance": {
-      "usage": "44 %",
+      "usage": "43 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Hall of Legends (97 %)",
     "Trifarian War Camp (97 %)",
-    "Seat of Power (50 %)",
-    "Ornn's Forge (49 %)"
+    "Seat of Power (51 %)",
+    "Ornn's Forge (48 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 95 joueurs classés, 14 tournois, dont 94 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 123 joueurs classés, 16 tournois, dont 95 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "setDesChiffres": "Radiance",
   "cartesDepuisBan": "2026-11-23"
 }

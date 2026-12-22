@@ -113,11 +113,11 @@
     "Seat of Power (41 %)"
   ],
   "competitiveResults": {
-    "joueursClasses": 28,
+    "joueursClasses": 35,
     "coupe10": 1,
     "titres": 0,
-    "conversion": "3.6 %",
-    "tournois": 7,
+    "conversion": "2.9 %",
+    "tournois": 8,
     "listesPubliees": 22,
     "bestPlacements": [
       {
@@ -131,23 +131,23 @@
         "tournament": "S5 Beijing City Challenge (2026-11-29)"
       },
       {
+        "placement": "71th",
+        "player": "MapacheFanfarron#Mapac",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
+      {
+        "placement": "72th",
+        "player": "Hugachaga#LAN",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
+      {
         "placement": "74th",
         "player": "萝北@友间",
         "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
-      },
-      {
-        "placement": "97th",
-        "player": "鲁智深",
-        "tournament": "S5 Chengdu City Challenge (2026-11-29)"
-      },
-      {
-        "placement": "102th",
-        "player": "Yuuj",
-        "tournament": "S5 Qingdao Regional Open Side Event B (2026-12-06)"
       }
     ]
   },
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 28 joueurs classés, 7 tournois, dont 22 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 35 joueurs classés, 8 tournois, dont 22 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Tempo, unités payées moins cher",
   "legendAbility": "Pour une énergie, épuisez Ekko pour l'amplifier, s'il ne l'est pas déjà. Plus tard, désamplifiez-le et épuisez-le : la prochaine unité que vous jouez ce tour coûte 2 énergie et 1 Puissance de moins, mais elle meurt à la fin du tour.",
   "gameplan": {
@@ -161,7 +161,7 @@
     "La Légende amplifiée rend Shock Blast moins cher"
   ],
   "weaknesses": [
-    "Depuis le ban, 28 joueurs classés sur 7 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une soixante-deuxième, à la City Challenge de Chengdu",
+    "Depuis le ban, 35 joueurs classés sur 8 tournois, 1 dans les 10 % de tête, aucun titre : trop peu pour conclure. Sa meilleure place est une soixante-deuxième, à la City Challenge de Chengdu",
     "L'unité payée moins cher par la Légende meurt à la fin du tour"
   ],
   "setDesChiffres": "Radiance",

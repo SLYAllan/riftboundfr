@@ -1,5 +1,57 @@
 # HANDOFF — état des lieux
 
+## 22 décembre 2026 — Regional Championship d'Amérique du Nord, Showdown de Mexico
+
+**En base locale seulement**, branche `tournois/championnat-us` : ni commit, ni seed prod.
+
+**riftdecks cache maintenant les cartes** derrière un contrôle humain (« Verify you are
+human to see the cards ») : aucune page de deck relevée, et on ne contourne pas ce
+contrôle. Les pages de classement passent encore.
+
+- **Championnat** (riftdecks 21071, Las Vegas, du 11 au 13 décembre, 390 inscrits, 373
+  classés) : 28 listes, toutes de l'article de Riot (`north-america-rc-officiel.md`),
+  recoupées une à une avec le classement (rang, pseudo, Légende). La 29e, le Vex de
+  bsweitz (7e), a 40 cartes et le Champion chez Riot : écartée. riftdecks publie 91 listes.
+- **Mexico** (riftdecks 21435, 19 décembre, 519 classés) : classement seul. 18 listes
+  publiées, hors d'atteinte. 51 joueurs sans Légende, dont 50 à partir de la
+  432e place : la 187e est un titre de deck que le relevé ne sait pas lire.
+- hexgate (jusqu'au 368) n'a ni l'un ni l'autre. Il a relayé le RC Europe après coup :
+  y repasser. De ses City Challenge du 19 et du 20 décembre (362 à 368), seule Shanghai (365, 104 joueurs) passe la barre des cent : à importer.
+
+**Article** : `scripts/seed-north-america-rc-bestof.mts`, 27 decks, sans Vex. Il lui
+manque un visuel du tournoi : la couverture est la bannière de Kennen.
+
+**Preuve** : validateur 36 627 vérifiées, 0 MISMATCH ; eslint, vitest (856) et
+`npm run verify` à 0.
+
+**Stats refaites le 22** : `maj:stats` sortie 0, « les cinq tier lists collent aux chiffres ».
+Tier list d'après le ban sur 16 tournois et 4 162 joueurs : Nasus entre en S (p = 0,044) ;
+Irelia, Lillia et Master Yi, Wuju Bladesman passent de S à B ; Fiora de A à B, Rengar de B à
+A, Azir de C à B, Orianna et Mel de C à D ; Volibear entre en C. Globale : chiffres recalés,
+lettres inchangées. `META-KNOWLEDGE` v26, `DECKBUILDING-RULES` v25. `maj:stats` demande
+`DATABASE_URL` dans le terminal pour son étape 2 : sans elle, il s'arrête là.
+Le relevé du championnat perd un joueur : deux lignes portent le rang 162.
+
+**Prose recalée le 22** : 42 fiches Radiance et leurs guides, sur les seize tournois. L'étape 7
+de `maj:stats` dit « collent aux chiffres ». Corrigé au passage : les domaines d'Irelia
+(Calme/Chaos) et de Kha'Zix (Corps/Chaos) dans leur guide, ceux de Sivir dans sa fiche, et la
+« meilleure place » d'Orianna, Master Yi (Wuju Master), Poppy, Pyke, Renekton et Viktor : elle
+se lit dans `classements.json`, pas dans `bestPlacements`, qui ne voit que les listes publiées.
+
+**Pas fait** :
+- Seed prod, dans l'ordre : `seed-tournament-decks.ts north-america-rc "North America
+  Regional Championship" Radiance "tournoi,radiance,regional"`, `mark-bestof-tournois.mts
+  "North America Regional Championship"`, puis l'article et les
+  tier lists (`seed-tier-lists.ts`). Puis le Deploy.
+
+**Règles du site, corrigé le même jour** : 56 sous-règles du dernier niveau (`135.2.b.5.a`)
+étaient collées dans le texte de leur parente, en français et en anglais. Les deux JSON passent
+de 2 438 à 2 494 règles, redécoupés depuis leur propre texte, sans les PDF, et la
+recherche de `/outils/regles` accepte un numéro de règle. L'anglais est
+identique, règle par règle, à celui du dépôt Pocket-Judge. Le motif de `parse-core-rules.py`
+est corrigé mais n'a pas tourné sur un PDF ; `core-rules.test.ts` échoue si le défaut revient,
+et `scripts/check.sh` le lance.
+
 ## 21 décembre 2026 — import d'Héritage (`LGC`) prêt, rien à importer encore
 
 Au 21 décembre, la galerie de Riot n'a aucune carte `LGC` : `sync-set-riot.mts LGC --sec`

@@ -99,13 +99,13 @@
       "noyau": false
     },
     {
-      "name": "Watchful Sentry",
-      "role": "Souple, 33 % des listes, 3 exemplaires",
+      "name": "Brittle Steel",
+      "role": "Souple, 33 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Brittle Steel",
-      "role": "Souple, 33 % des listes, 1 exemplaire",
+      "name": "Watchful Sentry",
+      "role": "Souple, 33 % des listes, 3 exemplaires",
       "noyau": false
     },
     {
@@ -115,12 +115,12 @@
     }
   ],
   "competitiveResults": {
-    "joueursClasses": 167,
-    "coupe10": 13,
+    "joueursClasses": 206,
+    "coupe10": 15,
     "titres": 1,
-    "conversion": "7.8 %",
-    "tournois": 14,
-    "listesPubliees": 165,
+    "conversion": "7.3 %",
+    "tournois": 16,
+    "listesPubliees": 166,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -162,7 +162,7 @@
     "Frozen Fortress (57 %)",
     "Heisho, Shell of the World (32 %)"
   ],
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 167 joueurs classés, 14 tournois, dont 165 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 206 joueurs classés, 16 tournois, dont 166 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "archetype": "Sorts et tempo, pioche massive",
   "legendAbility": "Épuisez Kai'Sa en réaction pour ajouter une Puissance, utilisable seulement pour jouer des sorts. Elle rend les contres et les retraits gratuits d'un tour à l'autre.",
   "gameplan": {
@@ -178,7 +178,7 @@
     "La Légende paie les sorts sans toucher aux runes du tour"
   ],
   "weaknesses": [
-    "Depuis le ban, 167 joueurs classés sur 14 tournois, 13 dans les 10 % de tête : 7,8 % de conversion, sous la moyenne du format (9,8 %)",
+    "Depuis le ban, 206 joueurs classés sur 16 tournois, 15 dans les 10 % de tête : 7,3 % de conversion, sous la moyenne du format (9,8 %), et aucune place dans les 10 % de tête pour 22 joueurs au Regional Championship d'Amérique du Nord",
     "Le moteur coûte cher : 7 énergie pour Thousand-Tailed Watcher, 8 pour The Empyrean et 10 pour Time Warp",
     "La Puissance de la Légende ne sert qu'aux sorts, jamais à poser une unité"
   ],

@@ -10,9 +10,9 @@
   "archetype": "Équipements, ressources en réaction",
   "legendAbility": "Épuisez Ornn en réaction pour ajouter une Puissance, utilisable seulement pour jouer un équipement ou activer sa capacité.",
   "gameplan": {
-    "earlyGame": "Sprite Fountain, dans toutes les listes, et Poro Snax, dans 98 %, posent un équipement pour 2 et 1 énergie, et Poro Snax pioche. Seal of Focus ajoute une rune Calme en réaction. Scuttle Crab, dans 93 % des listes, tient le terrain.",
+    "earlyGame": "Sprite Fountain, dans toutes les listes, et Poro Snax, dans 98 %, posent un équipement pour 2 et 1 énergie, et Poro Snax pioche. Seal of Focus ajoute une rune Calme en réaction. Scuttle Crab, dans 94 % des listes, tient le terrain.",
     "midGame": "Pit Crew, dans 96 % des listes, se prépare à chaque équipement joué. Sterak's Gage et Cloth Armor s'attachent en réaction. Patched Porobot pioche dès trois autres équipements en jeu.",
-    "lateGame": "Ornn, Blacksmith, dans 78 % des listes, regarde les quatre cartes du dessus quand il arrive ou tient, et va y chercher un équipement. Aspiring Engineer ramène un équipement de la défausse.",
+    "lateGame": "Ornn, Blacksmith, dans 79 % des listes, regarde les quatre cartes du dessus quand il arrive ou tient, et va y chercher un équipement. Aspiring Engineer ramène un équipement de la défausse.",
     "winCondition": "Une unité surchargée d'équipements que la Puissance de la Légende paie sans toucher aux runes."
   },
   "keyCards": [
@@ -58,12 +58,12 @@
     },
     {
       "name": "Scuttle Crab",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
       "name": "Sterak's Gage",
-      "role": "Cœur du deck, 93 % des listes, 3 exemplaires",
+      "role": "Cœur du deck, 94 % des listes, 3 exemplaires",
       "noyau": true
     },
     {
@@ -78,7 +78,7 @@
     },
     {
       "name": "Mask of Foresight",
-      "role": "Standard, 80 % des listes, 1 exemplaire",
+      "role": "Standard, 81 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
@@ -87,26 +87,26 @@
       "noyau": false
     },
     {
-      "name": "Twilight Shroud",
-      "role": "Standard, 70 % des listes, 1 exemplaire",
+      "name": "Cloth Armor",
+      "role": "Standard, 68 % des listes, 1 exemplaire",
       "noyau": false
     },
     {
-      "name": "Cloth Armor",
-      "role": "Standard, 67 % des listes, 1 exemplaire",
+      "name": "Twilight Shroud",
+      "role": "Standard, 68 % des listes, 1 exemplaire",
       "noyau": false
     }
   ],
   "champions": {
     "Ornn, Blacksmith": {
-      "usage": "78 %",
+      "usage": "79 %",
       "role": "1 exemplaire en moyenne"
     }
   },
   "topBattlefields": [
     "Ornn's Forge (91 %)",
     "Veiled Temple (85 %)",
-    "Seat of Power (80 %)"
+    "Seat of Power (81 %)"
   ],
   "strengths": [
     "A gagné le Showdown de Budapest",
@@ -115,16 +115,16 @@
     "La Légende paie les équipements sans dépenser le tour"
   ],
   "weaknesses": [
-    "Depuis le ban, 49 joueurs classés sur 13 tournois, 5 dans les 10 % de tête : 10,2 % de conversion, à peine au-dessus de la moyenne du format (9,8 %)",
+    "Depuis le ban, 78 joueurs classés sur 15 tournois, 8 dans les 10 % de tête : 10,3 % de conversion, à peine au-dessus de la moyenne du format (9,8 %)",
     "Le retrait d'équipement fait s'effondrer le deck entier"
   ],
   "competitiveResults": {
-    "joueursClasses": 49,
-    "coupe10": 5,
+    "joueursClasses": 78,
+    "coupe10": 8,
     "titres": 1,
-    "conversion": "10.2 %",
-    "tournois": 13,
-    "listesPubliees": 46,
+    "conversion": "10.3 %",
+    "tournois": 15,
+    "listesPubliees": 47,
     "bestPlacements": [
       {
         "placement": "1st",
@@ -137,6 +137,11 @@
         "tournament": "S5 Shanghai City Challenge (2026-12-12)"
       },
       {
+        "placement": "16th",
+        "player": "AngetSanto#LAN",
+        "tournament": "Riftbound Showdown Mexico (2026-12-19)"
+      },
+      {
         "placement": "20th",
         "player": "菜月昴",
         "tournament": "S5 Hangzhou City Challenge (2026-11-28)"
@@ -145,18 +150,13 @@
         "placement": "21th",
         "player": "MVG KhủngLongXinhXắn",
         "tournament": "Riftbound Showdown Manila (2026-11-27)"
-      },
-      {
-        "placement": "25th",
-        "player": "SD.尘冠西",
-        "tournament": "S5 Guangzhou City Challenge (2026-12-12)"
       }
     ]
   },
   "difficulty": "Élevé",
   "beginnerFriendly": false,
   "sourceUrl": null,
-  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 49 joueurs classés, 13 tournois, dont 46 listes publiées d’où viennent les cartes. Relevé du 14 décembre 2026, calcul par scripts/fiches-stats.mts.",
+  "dataSource": "Classement complet des tournois joués depuis la ban list du 23 novembre 2026 : 78 joueurs classés, 15 tournois, dont 47 listes publiées d’où viennent les cartes. Relevé du 22 décembre 2026, calcul par scripts/fiches-stats.mts.",
   "vodInsights": {
     "source": "Casts compétitifs (juin 2026) — cf. data/video-insights/. Noms de cartes EN, à recouper au scrape brut. Avis casters pour le tier.",
     "matchups": [

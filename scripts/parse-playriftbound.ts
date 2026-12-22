@@ -243,6 +243,7 @@ async function main() {
   const verite: { url: string; main: { name: string; quantity: number; type: string }[] }[] = [];
   const ecrits: string[] = [];
   const divergences: string[] = [];
+  const ecartes: string[] = [];
   let doublons = 0;
 
   for (const d of decks) {
@@ -305,7 +306,11 @@ async function main() {
 
     const manques = decklistVendettaComplete(deckJson);
     if (!manques.complete) {
-      throw new Error(`${d.player} : decklist incomplète (${manques.missing.join(", ")})`);
+      // Championnat nord-américain : Riot donne 40 cartes et le Champion à bsweitz.
+      // Rien ne dit laquelle est en trop, donc la liste s'écarte. Lever ici laissait
+      // la moitié des autres decks écrits.
+      ecartes.push(`${d.player}, ${d.overall}e, ${deckJson.legend} : ${manques.missing.join(", ")}`);
+      continue;
     }
 
     const dossierLegende = deckJson.legend.split(",")[0].trim().toLowerCase()
@@ -323,6 +328,10 @@ async function main() {
 
   console.log(`\n${ecrits.length} decklists écrites (absentes de riftdecks) :`);
   for (const f of ecrits) console.log(`   ${f}`);
+  if (ecartes.length) {
+    console.log(`\n⚠ ${ecartes.length} liste(s) écartée(s), illégale(s) dans l'article :`);
+    for (const e of ecartes) console.log(`   ${e}`);
+  }
   console.log(`\n${doublons} joueurs déjà couverts par riftdecks.`);
   if (divergences.length) {
     console.log(`\n⚠ ${divergences.length} divergence(s) entre riftdecks et l'article officiel :`);
