@@ -42,7 +42,7 @@ export interface CoreRule {
   top: string;
 }
 
-// Le fichier est lu une fois par processus et par langue : 2 300 règles, on ne relit
+// Le fichier est lu une fois par processus et par langue : 2 494 règles, on ne relit
 // pas à chaque recherche.
 const cache = new Map<LangueRegles, CoreRule[]>();
 

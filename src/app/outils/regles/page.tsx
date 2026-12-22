@@ -79,8 +79,15 @@ export default async function ReglesPage({
       )
     : [];
 
+  // Les règles se renvoient l'une à l'autre par leur numéro (« Voir règle 103.2.a. ») :
+  // le numéro tapé rend la règle et ses sous-règles.
+  const numero = needle.replace(/\.$/, "");
   const rules = hasQuery
-    ? allRules.filter((r) => fold(r.text).includes(needle) || fold(r.section).includes(needle))
+    ? allRules.filter(
+        (r) =>
+          r.id === numero || r.id.startsWith(`${numero}.`) ||
+          fold(r.text).includes(needle) || fold(r.section).includes(needle),
+      )
     : [];
 
   const bans = hasQuery

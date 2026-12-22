@@ -175,6 +175,11 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   une relève qui a maigri de plus de 10 %. `-- --force` passe outre le second, en
   connaissance de cause.
 - `npm run fix:names <doc.md>` → auto-corrige les noms Whisper (distance ≤ 2 vs DB cartes) ; `npm run validate:names` = gate (exit 1 si suspects).
+- **Règles de base (`data/rules/core-rules-*.json`) → contrôlées par `bash scripts/check.sh`**, donc par
+  la CI, via `src/lib/core-rules.test.ts` : aucune sous-règle collée dans sa parente, mêmes
+  numéros en français et en anglais. Le 22 décembre 2026, 56 sous-règles (`135.2.b.5.a`)
+  étaient collées depuis la révision du 9 octobre sans que rien ne le dise. À chaque révision de Riot,
+  suivre le commentaire en tête de `src/lib/core-rules.ts`, puis lancer ce contrôle avant de committer.
 - `npm run validate:decks` → garde-fou anti-fabrication decklists (voir plus haut les quatre cas de refus) ; `npm run validate:regles` = ses tests Python. Les deux tournent en CI, dans un job à part.
 
 **Sources de vérité (où vit quoi) :**

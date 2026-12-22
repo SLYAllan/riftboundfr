@@ -24,7 +24,9 @@ for lig, lettres in [("ﬀ", "ff"), ("ﬁ", "fi"), ("ﬂ", "fl"), ("ﬃ", "ffi")
 lines = [re.sub(r"\s+", " ", l).strip() for l in raw.split("\n")]
 lines = [l for l in lines if l]
 
-NUM = re.compile(r"^(\d{3}(?:\.\d+)*(?:\.[a-z])?(?:\.\d+)*)\.\s+(.*)$")
+# Chiffres et lettres alternent sans limite : « 135.2.b.5.a » a deux lettres. Le motif
+# n'en acceptait qu'une, et 56 sous-regles se collaient au texte de leur parente.
+NUM = re.compile(r"^(\d{3}(?:\.(?:\d+|[a-z]))*)\.\s+(.*)$")
 
 entries = []
 cur = None
