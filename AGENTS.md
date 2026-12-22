@@ -181,6 +181,7 @@ incertaines. Mieux vaut un deck manquant qu'un deck faux.
   étaient collées depuis la révision du 9 octobre sans que rien ne le dise. À chaque révision de Riot,
   suivre le commentaire en tête de `src/lib/core-rules.ts`, puis lancer ce contrôle avant de committer.
 - `npm run validate:decks` → garde-fou anti-fabrication decklists (voir plus haut les quatre cas de refus) ; `npm run validate:regles` = ses tests Python. Les deux tournent en CI, dans un job à part.
+- Job `image` de `ci.yml` → sur `main`, construit l'image de prod et la pousse dans GHCR (`ghcr.io/slyallan/riftboundfr:<sha>` et `:main`) pour le serveur maison. Sur une PR, il la construit avec une adresse témoin pour prouver que `NEXT_PUBLIC_SITE_URL` entre dans le build. Coolify ne s'en sert pas : il construit lui-même jusqu'à la migration.
 
 **Sources de vérité (où vit quoi) :**
 - Cartes / noms canoniques → **DB cartes** + `src/lib/banned-cards.ts` (22 bans : 7 du 31 mars 2026 + 3 du 24 juillet 2026 + 2 du 18 septembre 2026 + 10 annoncés le 13 novembre 2026, en vigueur le 23) + `data/raw-scrapes/` (riftdecks). **Les liens web fournis par Allan + la DB priment sur les transcriptions Whisper pour les noms.**
